@@ -1,0 +1,26 @@
+import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { vendorProducts, setVendorProductStatus } from "@app/store.js"
+
+export default function setup() {
+	const search = ref("")
+	const filter = ref("all")
+	const totalCount = computed(() => vendorProducts.length)
+	const activeCount = computed(() => vendorProducts.filter((p) => p.status === 'active').length)
+	const outCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 0).length)
+	const rejectedCount = computed(() => vendorProducts.filter((p) => p.status === 'rejected').length)
+
+	const items = computed(() => {
+		let list = vendorProducts
+		const query = search.value.trim()
+		if (query) list = list.filter((p) => p.name.includes(query) || (p.sku || '').includes(query))
+		if (filter.value === 'active') list = list.filter((p) => p.status === 'active')
+		if (filter.value === 'rejected') list = list.filter((p) => p.status === 'rejected')
+		if (filter.value === 'low') list = list.filter((p) => Number(p.stock) <= 20)
+		return list.map((p) => ({ ...p, priceLabel: formatPrice(p.price) }))
+	})
+
+	function activate(id) { setVendorProductStatus(id, 'active') }
+
+	return { search, filter, totalCount, activeCount, outCount, rejectedCount, items, activate }
+}

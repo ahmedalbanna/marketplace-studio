@@ -1,0 +1,2703 @@
+from common import *
+
+
+VENDOR_NAV = [
+    ("lucide-layout-dashboard", "الرئيسية", "dashboard", "/vendor/dashboard"),
+    ("lucide-package", "المنتجات", "products", "/vendor/products"),
+    ("lucide-truck", "الطلبات", "orders", "/vendor/orders"),
+    ("lucide-shield-check", "المراجعة", "approval", "/vendor/approval"),
+    ("lucide-badge-check", "الهوية", "kyc", "/vendor/kyc"),
+]
+
+
+def vendor_shell(children, active=None):
+    root = block(
+        "div",
+        "root",
+        styles={
+            "display": "flex",
+            "justifyContent": "center",
+            "width": "inherit",
+            "minHeight": "100%",
+            "backgroundColor": BG,
+            "direction": "rtl",
+            "overflowX": "hidden",
+        },
+        original="body",
+        block_name="body",
+    )
+    phone = div(
+        styles={
+            "display": "flex",
+            "flexDirection": "column",
+            "width": "100%",
+            "maxWidth": "1280px",
+            "minHeight": "100vh",
+            "backgroundColor": WHITE,
+            "padding": "0px 40px 40px",
+            "position": "relative",
+        },
+        mobile={"maxWidth": "480px", "padding": "0px 0px 84px"},
+    )
+
+    def nav_item(ic, label, color, script=None):
+        return div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "4px",
+                "flex": "1",
+                "padding": "4px 0px",
+            },
+            children=[
+                icon(ic, color, {"fontSize": "21px"}),
+                text(label, "text-xs", color, "600"),
+            ],
+            events=run("click", script) if script else None,
+        )
+
+    nav = div(
+        styles={
+            "display": "none",
+            "backgroundColor": WHITE,
+            "borderTop": "1px solid " + BORDER,
+            "padding": "8px 4px",
+        },
+        mobile={
+            "display": "flex",
+            "position": "fixed",
+            "left": "0",
+            "right": "0",
+            "bottom": "0",
+            "zIndex": "11",
+        },
+        children=[
+            nav_item(
+                ic,
+                label,
+                BLUE_DARK if active == key else MUTED,
+                None if active == key else f"router.push('{route}')",
+            )
+            for ic, label, key, route in VENDOR_NAV
+        ],
+    )
+
+    def top_link(label, route):
+        return div(
+            styles={"padding": "6px 4px"},
+            children=[text(label, "text-sm", MUTED, "600")],
+            events=run("click", f"router.push('{route}')"),
+        )
+
+    desktop_bar = div(
+        styles={
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "gap": "16px",
+            "padding": "14px 0px",
+            "borderBottom": "1px solid " + BORDER,
+        },
+        mobile={"display": "none"},
+        children=[
+            div(
+                styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                children=[
+                    icon("lucide-store", BLUE_DARK, {"fontSize": "24px"}),
+                    div(
+                        styles={
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px",
+                        },
+                        children=[
+                            text("لوحة البائع", "text-base", TEXT, "700"),
+                            text("SOUQ YEMEN SELLER", "text-2xs", MUTED, "600"),
+                        ],
+                    ),
+                ],
+            ),
+            div(
+                styles={"display": "flex", "alignItems": "center", "gap": "16px"},
+                children=[top_link(label, route) for _, label, _, route in VENDOR_NAV]
+                + [top_link("المتجر", "/store")],
+            ),
+            div(
+                styles={
+                    "backgroundColor": BLUE_DARK,
+                    "borderRadius": "8px",
+                    "padding": "8px 14px",
+                },
+                children=[text("متجر محمد للإلكترونيات", "text-xs", WHITE, "700")],
+                events=run("click", "router.push('/vendor/dashboard')"),
+            ),
+        ],
+    )
+    footer = div(
+        styles={
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "marginTop": "40px",
+            "padding": "24px 0px",
+            "borderTop": "1px solid " + BORDER,
+        },
+        mobile={"display": "none"},
+        children=[
+            text("سوق اليمن © 2026", "text-xs", MUTED),
+            text("مركز البائعين • دعم 24/7", "text-xs", MUTED),
+        ],
+    )
+    phone["children"] = [desktop_bar] + children + [footer, nav]
+    root["children"] = [phone]
+    return [root]
+
+
+def vendor_header(title):
+    return div(
+        styles={
+            "display": "none",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "padding": "12px 16px",
+            "minHeight": "56px",
+            "gap": "8px",
+            "borderBottom": "1px solid " + BORDER,
+        },
+        mobile={"display": "flex"},
+        children=[
+            div(
+                styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                children=[
+                    div(
+                        styles={
+                            "display": "flex",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "width": "28px",
+                            "height": "28px",
+                        },
+                        children=[
+                            icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})
+                        ],
+                        events=run("click", "router.back()"),
+                    ),
+                    text(title, "text-lg", TEXT, "700"),
+                ],
+            ),
+            div(
+                styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                children=[
+                    icon("lucide-bell", TEXT, {"fontSize": "21px"}),
+                    div(
+                        styles={
+                            "width": "30px",
+                            "height": "30px",
+                            "borderRadius": "9999px",
+                            "backgroundColor": BLUE_DARK,
+                            "display": "flex",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                        },
+                        children=[text("م", "text-xs", WHITE, "700")],
+                        events=run("click", "router.push('/vendor/dashboard')"),
+                    ),
+                ],
+            ),
+        ],
+    )
+
+
+def card(children, margin="0px 16px", padding="14px"):
+    return div(
+        styles={
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "12px",
+            "backgroundColor": WHITE,
+            "border": "1px solid " + BORDER,
+            "borderRadius": "14px",
+            "padding": padding,
+            "margin": margin,
+        },
+        children=children,
+    )
+
+
+def page(children, max_width="1000px"):
+    return div(
+        styles={
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "14px",
+            "width": "100%",
+            "maxWidth": max_width,
+            "margin": "0px auto",
+            "padding": "20px 40px 28px",
+        },
+        mobile={"padding": "16px 0px 28px"},
+        children=children,
+    )
+
+
+def wide_button(label, script, theme="blue", outline=False):
+    return block(
+        "Button",
+        props={
+            "label": label,
+            "variant": "outline" if outline else "solid",
+            "theme": theme,
+            "size": "md",
+        },
+        styles={"width": "100%", "minHeight": "46px"},
+        events=run("click", script),
+    )
+
+
+def chip(label, expr, script):
+    return div(
+        styles={
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "center",
+            "height": "34px",
+            "padding": "0px 12px",
+            "borderRadius": "9999px",
+            "flexShrink": "0",
+            "backgroundColor": "{{ " + expr + " ? '#1976D2' : '#FFFFFF' }}",
+            "border": "1px solid {{ " + expr + " ? '#1976D2' : '#E0E0E0' }}",
+        },
+        children=[
+            text(label, "text-xs", "{{ " + expr + " ? '#FFFFFF' : '#757575' }}", "600")
+        ],
+        events=run("click", script),
+    )
+
+
+def chip_row(children):
+    return div(
+        styles={
+            "display": "flex",
+            "gap": "8px",
+            "overflowX": "auto",
+            "padding": "4px 16px",
+        },
+        children=children,
+    )
+
+
+def field(label, variable, placeholder, input_type=None, icon_name=None):
+    props = {
+        "placeholder": placeholder,
+        "modelValue": {"$type": "variable", "name": variable},
+    }
+    if input_type:
+        props["type"] = input_type
+    inner = [block("TextInput", props=props, styles={"flex": "1", "width": "100%"})]
+    if icon_name:
+        inner.insert(0, icon(icon_name, MUTED, {"fontSize": "19px"}))
+    return div(
+        styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+        children=[
+            text(label, "text-sm", TEXT, "700"),
+            div(
+                styles={
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "backgroundColor": "#F5F5F5",
+                    "borderRadius": "10px",
+                    "padding": "0px 10px",
+                    "minHeight": "48px",
+                },
+                children=inner,
+            ),
+        ],
+    )
+
+
+# ========================================================= Dashboard
+vendor_profile = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "12px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "14px",
+        "padding": "12px 14px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "width": "46px",
+                "height": "46px",
+                "borderRadius": "9999px",
+                "backgroundColor": "#C8E6C9",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": "0",
+            },
+            children=[text("م", "text-lg", "#2E7D32", "700")],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px",
+                "flex": "1",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    children=[
+                        text("متجر محمد للإلكترونيات", "text-sm", TEXT, "700"),
+                        icon("lucide-badge-check", BLUE_DARK, {"fontSize": "15px"}),
+                    ],
+                ),
+                text("تقييم المتجر 4.9 ★ (156) • صنعاء، اليمن", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "2px",
+                "alignItems": "center",
+            },
+            children=[
+                text("98.4%", "text-sm", GREEN, "700"),
+                text("الالتزام", "text-2xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+dash_actions = div(
+    styles={
+        "display": "grid",
+        "gridTemplateColumns": "repeat(4, minmax(0,1fr))",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "gap": "6px",
+                "minHeight": "84px",
+                "borderRadius": "12px",
+                "backgroundColor": tone,
+            },
+            children=[
+                icon(ic, color, {"fontSize": "22px"}),
+                text(label, "text-2xs", TEXT, "700"),
+            ],
+            events=run("click", f"router.push('{route}')"),
+        )
+        for ic, label, tone, color, route in [
+            (
+                "lucide-plus-circle",
+                "إضافة منتج",
+                "#E3F2FD",
+                BLUE_DARK,
+                "/vendor/add-product",
+            ),
+            ("lucide-boxes", "المنتجات", "#E8F5E9", GREEN, "/vendor/products"),
+            ("lucide-truck", "الطلبات", "#FFF3E0", ORANGE, "/vendor/orders"),
+            ("lucide-wallet", "الأرباح", "#F3E5F5", "#8E24AA", "/vendor/dashboard"),
+        ]
+    ],
+)
+
+wallet_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px",
+        "backgroundColor": BLUE_DARK,
+        "borderRadius": "14px",
+        "padding": "16px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("أرباح متاحة للسحب", "text-xs", "#BBDEFB"),
+                div(
+                    styles={
+                        "backgroundColor": "#4CAF50",
+                        "borderRadius": "9999px",
+                        "padding": "3px 8px",
+                    },
+                    children=[text("+14%", "text-2xs", WHITE, "700")],
+                ),
+            ],
+        ),
+        text("15,420,000 ر.ي", "text-2xl", WHITE, "700"),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "flex-end",
+                "gap": "8px",
+                "height": "52px",
+                "direction": "ltr",
+            },
+            children=[
+                div(
+                    styles={
+                        "flex": "1",
+                        "height": "24px",
+                        "backgroundColor": "#64B5F6",
+                        "borderRadius": "4px 4px 0 0",
+                    }
+                ),
+                div(
+                    styles={
+                        "flex": "1",
+                        "height": "40px",
+                        "backgroundColor": "#64B5F6",
+                        "borderRadius": "4px 4px 0 0",
+                    }
+                ),
+                div(
+                    styles={
+                        "flex": "1",
+                        "height": "32px",
+                        "backgroundColor": "#64B5F6",
+                        "borderRadius": "4px 4px 0 0",
+                    }
+                ),
+                div(
+                    styles={
+                        "flex": "1",
+                        "height": "50px",
+                        "backgroundColor": "#90CAF9",
+                        "borderRadius": "4px 4px 0 0",
+                    }
+                ),
+                div(
+                    styles={
+                        "flex": "1",
+                        "height": "38px",
+                        "backgroundColor": "#90CAF9",
+                        "borderRadius": "4px 4px 0 0",
+                    }
+                ),
+                div(
+                    styles={
+                        "flex": "1",
+                        "height": "30px",
+                        "backgroundColor": "#90CAF9",
+                        "borderRadius": "4px 4px 0 0",
+                    }
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "justifyContent": "space-between",
+                "direction": "ltr",
+            },
+            children=[
+                text("الأحد", "text-2xs", "#BBDEFB"),
+                text("الاثنين", "text-2xs", "#BBDEFB"),
+                text("الثلاثاء", "text-2xs", "#BBDEFB"),
+                text("الأربعاء", "text-2xs", WHITE, "700"),
+                text("الخميس", "text-2xs", "#BBDEFB"),
+                text("الجمعة", "text-2xs", "#BBDEFB"),
+            ],
+        ),
+    ],
+)
+
+fulfillment = div(
+    styles={
+        "display": "grid",
+        "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    children=[
+                        icon("lucide-hourglass", ORANGE, {"fontSize": "16px"}),
+                        text("الطلبات الواردة", "text-xs", TEXT, "700"),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "alignItems": "baseline", "gap": "6px"},
+                    children=[
+                        text("5", "text-xl", ORANGE, "700"),
+                        text("بانتظار التنفيذ", "text-2xs", MUTED),
+                    ],
+                ),
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "6px",
+                        "borderTop": "1px solid " + BORDER,
+                        "paddingTop": "8px",
+                    },
+                    children=[
+                        icon("lucide-package", MUTED, {"fontSize": "15px"}),
+                        text("8 جاري التجهيز", "text-2xs", MUTED),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    children=[
+                        icon("lucide-circle-check", GREEN, {"fontSize": "16px"}),
+                        text("تم التسليم", "text-xs", TEXT, "700"),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "alignItems": "baseline", "gap": "6px"},
+                    children=[
+                        text("295", "text-xl", GREEN, "700"),
+                        text("طلب مكتمل", "text-2xs", MUTED),
+                    ],
+                ),
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "6px",
+                        "borderTop": "1px solid " + BORDER,
+                        "paddingTop": "8px",
+                    },
+                    children=[
+                        icon("lucide-star", ORANGE, {"fontSize": "15px"}),
+                        text("98% رضا العملاء", "text-2xs", MUTED),
+                    ],
+                ),
+            ],
+        ),
+    ],
+)
+
+review_banners = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "10px",
+                "backgroundColor": "#FFF3E0",
+                "borderRadius": "10px",
+                "padding": "10px 12px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                    children=[
+                        icon("lucide-shield-alert", ORANGE, {"fontSize": "19px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                            },
+                            children=[
+                                text("منتجات بانتظار المراجعة", "text-xs", TEXT, "700"),
+                                text("5 منتجات تحتاج موافقتك", "text-2xs", MUTED),
+                            ],
+                        ),
+                    ],
+                ),
+                text("مراجعة ←", "text-xs", BLUE_DARK, "700"),
+            ],
+            events=run("click", "router.push('/vendor/approval')"),
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "10px",
+                "backgroundColor": "#E3F2FD",
+                "borderRadius": "10px",
+                "padding": "10px 12px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                    children=[
+                        icon("lucide-badge-check", BLUE_DARK, {"fontSize": "19px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                            },
+                            children=[
+                                text("توثيق الهوية", "text-xs", TEXT, "700"),
+                                text("{{ kycLabel }}", "text-2xs", MUTED),
+                            ],
+                        ),
+                    ],
+                ),
+                text("عرض ←", "text-xs", BLUE_DARK, "700"),
+            ],
+            events=run("click", "router.push('/vendor/kyc')"),
+        ),
+    ],
+)
+
+dash_order_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "12px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("#{{ dataItem.id }}", "text-sm", TEXT, "700"),
+                text("{{ dataItem.time }}", "text-2xs", MUTED),
+            ],
+        ),
+        text("{{ dataItem.customer }} • {{ dataItem.city }}", "text-xs", MUTED),
+        text("{{ dataItem.product }}", "text-xs", TEXT, "600"),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "8px",
+            },
+            children=[
+                text("{{ dataItem.totalLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
+                div(
+                    styles={"display": "flex", "gap": "6px"},
+                    visibility="{{ dataItem.status === 'new' }}",
+                    children=[
+                        div(
+                            styles={
+                                "border": "1px solid " + BORDER,
+                                "borderRadius": "8px",
+                                "padding": "6px 12px",
+                            },
+                            children=[text("رفض", "text-xs", RED, "700")],
+                            events=run("click", "rejectOrder(dataItem.id)"),
+                        ),
+                        div(
+                            styles={
+                                "backgroundColor": BLUE_DARK,
+                                "borderRadius": "8px",
+                                "padding": "6px 12px",
+                            },
+                            children=[text("قبول", "text-xs", WHITE, "700")],
+                            events=run("click", "acceptOrder(dataItem.id)"),
+                        ),
+                    ],
+                ),
+            ],
+        ),
+    ],
+)
+
+dash_orders = block(
+    "Repeater",
+    props={
+        "data": "{{ recentOrders }}",
+        "dataKey": "id",
+        "emptyStateMessage": "لا توجد طلبات حالياً",
+    },
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    slots={"default": {"slotName": "default", "slotContent": [dash_order_card]}},
+)
+
+dash_section_title = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "margin": "0px 16px",
+    },
+    children=[
+        text("أحدث الطلبات", "text-base", TEXT, "700"),
+        text("عرض الكل ←", "text-xs", BLUE_DARK, "600"),
+    ],
+    events=run("click", "router.push('/vendor/orders')"),
+)
+
+dash_tree = vendor_shell(
+    [
+        vendor_header("لوحة البائع"),
+        page(
+            [
+                vendor_profile,
+                dash_actions,
+                wallet_card,
+                fulfillment,
+                review_banners,
+                dash_section_title,
+                div(styles={"margin": "0px 16px"}, children=[dash_orders]),
+            ]
+        ),
+    ],
+    active="dashboard",
+)
+
+dash_script = """import { computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { vendorOrders, kycStatus, setVendorOrderStatus } from "@app/store.js"
+
+export default function setup() {
+	const recentOrders = computed(() =>
+		vendorOrders.slice(0, 3).map((order) => ({ ...order, totalLabel: formatPrice(order.total) }))
+	)
+	const kycLabel = computed(() => {
+		if (kycStatus.value === 'approved') return 'تم توثيق المتجر بنجاح'
+		if (kycStatus.value === 'rejected') return 'تم رفض التوثيق - يرجى تحديث المستندات'
+		return 'الهوية قيد المراجعة'
+	})
+	function acceptOrder(id) { setVendorOrderStatus(id, 'preparing') }
+	function rejectOrder(id) { setVendorOrderStatus(id, 'rejected') }
+	return { recentOrders, kycLabel, acceptOrder, rejectOrder }
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_dashboard_page.json",
+    dash_tree,
+    dash_script,
+    "Vendor Dashboard",
+    "/vendor/dashboard",
+    "لوحة البائع",
+)
+
+
+# ========================================================= Products
+prod_stats = div(
+    styles={
+        "display": "grid",
+        "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("{{ totalCount }}", "text-xl", BLUE_DARK, "700"),
+                text("إجمالي المنتجات", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("{{ activeCount }}", "text-xl", GREEN, "700"),
+                text("منتجات نشطة", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("{{ outCount }}", "text-xl", ORANGE, "700"),
+                text("نفد المخزون", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("{{ rejectedCount }}", "text-xl", RED, "700"),
+                text("منتجات مرفوضة", "text-2xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+prod_search = div(
+    styles={"margin": "0px 16px"},
+    children=[
+        block(
+            "TextInput",
+            props={
+                "placeholder": "ابحث بالاسم أو SKU أو رقم الباركود...",
+                "modelValue": {"$type": "variable", "name": "search"},
+            },
+            styles={"width": "100%"},
+        )
+    ],
+)
+
+prod_filters = chip_row(
+    [
+        chip("الكل ({{ totalCount }})", "filter === 'all'", "filter.value = 'all'"),
+        chip(
+            "نشطة ({{ activeCount }})", "filter === 'active'", "filter.value = 'active'"
+        ),
+        chip("منخفض المخزون", "filter === 'low'", "filter.value = 'low'"),
+        chip(
+            "مرفوضة ({{ rejectedCount }})",
+            "filter === 'rejected'",
+            "filter.value = 'rejected'",
+        ),
+    ]
+)
+
+prod_add = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": BLUE_DARK,
+                "borderRadius": "8px",
+                "padding": "9px 14px",
+            },
+            children=[
+                icon("lucide-plus", WHITE, {"fontSize": "17px"}),
+                text("إضافة منتج جديد", "text-xs", WHITE, "700"),
+            ],
+            events=run("click", "router.push('/vendor/add-product')"),
+        ),
+        text("{{ items.length }} منتج معروض", "text-xs", MUTED),
+    ],
+)
+
+prod_status_color = "{{ dataItem.status === 'active' ? '#E8F5E9' : dataItem.status === 'rejected' ? '#FFEBEE' : dataItem.status === 'draft' ? '#ECEFF1' : '#FFF3E0' }}"
+prod_status_text = "{{ dataItem.status === 'active' ? '#2E7D32' : dataItem.status === 'rejected' ? '#C62828' : dataItem.status === 'draft' ? '#757575' : '#E65100' }}"
+prod_status_label = "{{ dataItem.status === 'active' ? 'نشط' : dataItem.status === 'rejected' ? 'مرفوض' : dataItem.status === 'draft' ? 'مسودة' : 'قيد المراجعة' }}"
+
+prod_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "12px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "gap": "10px", "alignItems": "flex-start"},
+            children=[
+                div(
+                    styles={
+                        "width": "58px",
+                        "height": "58px",
+                        "borderRadius": "10px",
+                        "backgroundColor": "{{ dataItem.tone }}",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "flexShrink": "0",
+                    },
+                    children=[
+                        icon("{{ dataItem.icon }}", "#546E7A", {"fontSize": "26px"})
+                    ],
+                ),
+                div(
+                    styles={
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "flex": "1",
+                    },
+                    children=[
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "6px",
+                            },
+                            children=[
+                                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                                div(
+                                    styles={
+                                        "backgroundColor": prod_status_color,
+                                        "borderRadius": "4px",
+                                        "padding": "2px 6px",
+                                    },
+                                    children=[
+                                        text(
+                                            prod_status_label,
+                                            "text-2xs",
+                                            prod_status_text,
+                                            "700",
+                                        )
+                                    ],
+                                ),
+                            ],
+                        ),
+                        text("SKU: {{ dataItem.sku }}", "text-2xs", MUTED),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "10px",
+                            },
+                            children=[
+                                text(
+                                    "{{ dataItem.priceLabel }} ر.ي",
+                                    "text-sm",
+                                    BLUE_DARK,
+                                    "700",
+                                ),
+                                text(
+                                    "المخزون: {{ dataItem.stock }}", "text-2xs", MUTED
+                                ),
+                            ],
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "borderTop": "1px solid " + BORDER,
+                "paddingTop": "8px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                    children=[
+                        text("{{ dataItem.views }} مشاهدة", "text-2xs", MUTED),
+                        text("{{ dataItem.orders }} طلب", "text-2xs", MUTED),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "gap": "6px"},
+                    children=[
+                        div(
+                            styles={
+                                "border": "1px solid " + BORDER,
+                                "borderRadius": "7px",
+                                "padding": "6px 10px",
+                            },
+                            children=[text("تحرير", "text-xs", BLUE_DARK, "700")],
+                            events=run("click", "router.push('/vendor/add-product')"),
+                        ),
+                        div(
+                            styles={
+                                "backgroundColor": "#E3F2FD",
+                                "borderRadius": "7px",
+                                "padding": "6px 10px",
+                            },
+                            children=[
+                                text(
+                                    "{{ dataItem.status === 'active' ? 'إدارة' : 'تفعيل' }}",
+                                    "text-xs",
+                                    BLUE_DARK,
+                                    "700",
+                                )
+                            ],
+                            events=run("click", "activate(dataItem.id)"),
+                        ),
+                    ],
+                ),
+            ],
+        ),
+    ],
+)
+
+prod_list = block(
+    "Repeater",
+    props={
+        "data": "{{ items }}",
+        "dataKey": "id",
+        "emptyStateMessage": "لا توجد منتجات مطابقة للبحث أو الفلتر",
+    },
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    slots={"default": {"slotName": "default", "slotContent": [prod_card]}},
+)
+
+prod_tree = vendor_shell(
+    [
+        vendor_header("إدارة المنتجات"),
+        page(
+            [
+                prod_stats,
+                prod_search,
+                prod_filters,
+                prod_add,
+                div(styles={"margin": "0px 16px"}, children=[prod_list]),
+            ]
+        ),
+    ],
+    active="products",
+)
+
+prod_script = """import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { vendorProducts, setVendorProductStatus } from "@app/store.js"
+
+export default function setup() {
+	const search = ref("")
+	const filter = ref("all")
+	const totalCount = computed(() => vendorProducts.length)
+	const activeCount = computed(() => vendorProducts.filter((p) => p.status === 'active').length)
+	const outCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 0).length)
+	const rejectedCount = computed(() => vendorProducts.filter((p) => p.status === 'rejected').length)
+
+	const items = computed(() => {
+		let list = vendorProducts
+		const query = search.value.trim()
+		if (query) list = list.filter((p) => p.name.includes(query) || (p.sku || '').includes(query))
+		if (filter.value === 'active') list = list.filter((p) => p.status === 'active')
+		if (filter.value === 'rejected') list = list.filter((p) => p.status === 'rejected')
+		if (filter.value === 'low') list = list.filter((p) => Number(p.stock) <= 20)
+		return list.map((p) => ({ ...p, priceLabel: formatPrice(p.price) }))
+	})
+
+	function activate(id) { setVendorProductStatus(id, 'active') }
+
+	return { search, filter, totalCount, activeCount, outCount, rejectedCount, items, activate }
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_products_page.json",
+    prod_tree,
+    prod_script,
+    "Vendor Products",
+    "/vendor/products",
+    "منتجات المتجر",
+)
+
+
+# ========================================================= Vendor orders
+orders_alert = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "backgroundColor": "#FFEBEE",
+        "borderRadius": "12px",
+        "padding": "12px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "9px"},
+            children=[
+                icon("lucide-alarm-clock", RED, {"fontSize": "22px"}),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+                    children=[
+                        text("لديك 2 طلب جديد بحاجة للرد", "text-sm", "#B71C1C", "700"),
+                        text(
+                            "يرجى الرد خلال 30 دقيقة لتجنب إلغاء الطلب", "text-2xs", RED
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "backgroundColor": WHITE,
+                "borderRadius": "8px",
+                "padding": "7px 10px",
+            },
+            children=[text("عرض الطلبات", "text-xs", RED, "700")],
+            events=run("click", "filter.value = 'new'"),
+        ),
+    ],
+)
+
+ord_filters = chip_row(
+    [
+        chip("الكل (320)", "filter === 'all'", "filter.value = 'all'"),
+        chip("جديدة ({{ newCount }})", "filter === 'new'", "filter.value = 'new'"),
+        chip("قيد التجهيز", "filter === 'preparing'", "filter.value = 'preparing'"),
+        chip("تم الشحن", "filter === 'shipped'", "filter.value = 'shipped'"),
+        chip("تم التوصيل", "filter === 'delivered'", "filter.value = 'delivered'"),
+    ]
+)
+
+ord_status_bg = "{{ dataItem.status === 'new' ? '#E3F2FD' : dataItem.status === 'preparing' ? '#FFF3E0' : dataItem.status === 'shipped' ? '#E8F5E9' : '#ECEFF1' }}"
+ord_status_fg = "{{ dataItem.status === 'new' ? '#1976D2' : dataItem.status === 'preparing' ? '#E65100' : dataItem.status === 'shipped' ? '#2E7D32' : '#757575' }}"
+ord_status_label = "{{ dataItem.status === 'new' ? 'طلب جديد' : dataItem.status === 'preparing' ? 'قيد التجهيز' : dataItem.status === 'shipped' ? 'تم الشحن' : dataItem.status === 'delivered' ? 'تم التسليم' : 'مرفوض' }}"
+
+ord_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "9px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "12px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    children=[
+                        text("#{{ dataItem.id }}", "text-sm", TEXT, "700"),
+                        div(
+                            styles={
+                                "backgroundColor": ord_status_bg,
+                                "borderRadius": "4px",
+                                "padding": "2px 7px",
+                            },
+                            children=[
+                                text(ord_status_label, "text-2xs", ord_status_fg, "700")
+                            ],
+                        ),
+                    ],
+                ),
+                text("{{ dataItem.time }}", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("{{ dataItem.customer }}", "text-xs", TEXT, "700"),
+                text("{{ dataItem.city }}", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "backgroundColor": BG,
+                "borderRadius": "8px",
+                "padding": "8px",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "8px",
+            },
+            children=[
+                icon("lucide-package", MUTED, {"fontSize": "17px"}),
+                div(
+                    styles={
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px",
+                        "flex": "1",
+                    },
+                    children=[
+                        text("{{ dataItem.product }}", "text-xs", TEXT, "600"),
+                        text("{{ dataItem.phone }}", "text-2xs", MUTED),
+                    ],
+                ),
+                text("{{ dataItem.totalLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "gap": "8px"},
+            children=[
+                div(
+                    styles={
+                        "flex": "1",
+                        "border": "1px solid " + BORDER,
+                        "borderRadius": "8px",
+                        "padding": "9px",
+                        "textAlign": "center",
+                    },
+                    children=[text("رفض الطلب", "text-xs", RED, "700")],
+                    events=run("click", "reject(dataItem.id)"),
+                    visibility="{{ dataItem.status === 'new' }}",
+                ),
+                div(
+                    styles={
+                        "flex": "1",
+                        "backgroundColor": BLUE_DARK,
+                        "borderRadius": "8px",
+                        "padding": "9px",
+                        "textAlign": "center",
+                    },
+                    children=[text("قبول الطلب", "text-xs", WHITE, "700")],
+                    events=run("click", "accept(dataItem.id)"),
+                    visibility="{{ dataItem.status === 'new' }}",
+                ),
+                div(
+                    styles={
+                        "width": "100%",
+                        "backgroundColor": BLUE_DARK,
+                        "borderRadius": "8px",
+                        "padding": "9px",
+                        "textAlign": "center",
+                    },
+                    children=[text("تجهيز وطباعة الفاتورة", "text-xs", WHITE, "700")],
+                    events=run("click", "ship(dataItem.id)"),
+                    visibility="{{ dataItem.status === 'preparing' }}",
+                ),
+                div(
+                    styles={
+                        "width": "100%",
+                        "backgroundColor": "#E8F5E9",
+                        "borderRadius": "8px",
+                        "padding": "9px",
+                        "textAlign": "center",
+                    },
+                    children=[text("تتبع الشحنة", "text-xs", GREEN, "700")],
+                    visibility="{{ dataItem.status === 'shipped' }}",
+                ),
+                div(
+                    styles={
+                        "width": "100%",
+                        "backgroundColor": BG,
+                        "borderRadius": "8px",
+                        "padding": "9px",
+                        "textAlign": "center",
+                    },
+                    children=[text("عرض التفاصيل", "text-xs", MUTED, "700")],
+                    visibility="{{ dataItem.status === 'delivered' || dataItem.status === 'rejected' }}",
+                ),
+            ],
+        ),
+    ],
+)
+
+ord_list = block(
+    "Repeater",
+    props={
+        "data": "{{ items }}",
+        "dataKey": "id",
+        "emptyStateMessage": "لا توجد طلبات في هذا التصنيف",
+    },
+    styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
+    slots={"default": {"slotName": "default", "slotContent": [ord_card]}},
+)
+
+ord_tree = vendor_shell(
+    [
+        vendor_header("إدارة الطلبات"),
+        page(
+            [
+                orders_alert,
+                ord_filters,
+                div(styles={"margin": "0px 16px"}, children=[ord_list]),
+            ]
+        ),
+    ],
+    active="orders",
+)
+
+ord_script = """import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { vendorOrders, setVendorOrderStatus } from "@app/store.js"
+
+export default function setup() {
+	const filter = ref("all")
+	const newCount = computed(() => vendorOrders.filter((o) => o.status === 'new').length)
+	const items = computed(() => {
+		let list = vendorOrders
+		if (filter.value !== 'all') list = list.filter((o) => o.status === filter.value)
+		return list.map((o) => ({ ...o, totalLabel: formatPrice(o.total) }))
+	})
+	function accept(id) { setVendorOrderStatus(id, 'preparing') }
+	function reject(id) { setVendorOrderStatus(id, 'rejected') }
+	function ship(id) { setVendorOrderStatus(id, 'shipped') }
+	return { filter, newCount, items, accept, reject, ship }
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_orders_page.json",
+    ord_tree,
+    ord_script,
+    "Vendor Orders",
+    "/vendor/orders",
+    "طلبات المتجر",
+)
+
+
+# ========================================================= Add product
+steps = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "4px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "5px",
+                "flex": "1",
+            },
+            children=[
+                div(
+                    styles={
+                        "width": "22px",
+                        "height": "22px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": BLUE_DARK,
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[text("1", "text-2xs", WHITE, "700")],
+                ),
+                text("الأساسية", "text-2xs", BLUE_DARK, "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "5px",
+                "flex": "1",
+            },
+            children=[
+                div(
+                    styles={
+                        "width": "22px",
+                        "height": "22px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": "#E0E0E0",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[text("2", "text-2xs", MUTED, "700")],
+                ),
+                text("السعر والمخزون", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "5px",
+                "flex": "1",
+            },
+            children=[
+                div(
+                    styles={
+                        "width": "22px",
+                        "height": "22px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": "#E0E0E0",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[text("3", "text-2xs", MUTED, "700")],
+                ),
+                text("الوسائط", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "5px",
+                "flex": "1",
+            },
+            children=[
+                div(
+                    styles={
+                        "width": "22px",
+                        "height": "22px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": "#E0E0E0",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[text("4", "text-2xs", MUTED, "700")],
+                ),
+                text("الشحن", "text-2xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+add_basic = card(
+    [
+        text("١. المعلومات الأساسية", "text-sm", TEXT, "700"),
+        field(
+            "اسم المنتج",
+            "name",
+            "مثال: سامسونج جالاكسي S24 Ultra Titanium",
+            None,
+            "lucide-language",
+        ),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                block(
+                    "Select",
+                    props={
+                        "placeholder": "الفئة الرئيسية",
+                        "modelValue": {"$type": "variable", "name": "category"},
+                        "options": [
+                            {"label": "إلكترونيات", "value": "إلكترونيات"},
+                            {"label": "أزياء", "value": "أزياء"},
+                            {"label": "عناية وبشرة", "value": "عناية وبشرة"},
+                            {"label": "منتجات منزلية", "value": "منتجات منزلية"},
+                        ],
+                    },
+                ),
+                block(
+                    "Select",
+                    props={
+                        "placeholder": "الفئة الفرعية",
+                        "modelValue": {"$type": "variable", "name": "subcategory"},
+                        "options": [
+                            {"label": "هواتف ذكية", "value": "هواتف ذكية"},
+                            {"label": "سماعات", "value": "سماعات"},
+                            {"label": "طاقة شمسية", "value": "طاقة شمسية"},
+                            {"label": "أجهزة منزلية", "value": "أجهزة منزلية"},
+                        ],
+                    },
+                ),
+            ],
+        ),
+        field("العلامة التجارية", "brand", "Samsung", None, "lucide-tag"),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+            children=[
+                text("وصف المنتج", "text-sm", TEXT, "700"),
+                block(
+                    "Textarea",
+                    props={
+                        "placeholder": "اشرح مميزات المنتج ومواصفاته...",
+                        "modelValue": {"$type": "variable", "name": "description"},
+                        "rows": 3,
+                    },
+                    styles={"width": "100%"},
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "flexWrap": "wrap",
+            },
+            children=[
+                text("كلمات مفتاحية:", "text-2xs", MUTED),
+                text(
+                    "الأصلي ×",
+                    "text-2xs",
+                    BLUE_DARK,
+                    styles={
+                        "backgroundColor": "#E3F2FD",
+                        "borderRadius": "9999px",
+                        "padding": "3px 8px",
+                    },
+                ),
+                text(
+                    "ضمان سنة ×",
+                    "text-2xs",
+                    BLUE_DARK,
+                    styles={
+                        "backgroundColor": "#E3F2FD",
+                        "borderRadius": "9999px",
+                        "padding": "3px 8px",
+                    },
+                ),
+            ],
+        ),
+    ]
+)
+
+add_pricing = card(
+    [
+        text("٢. السعر والمخزون", "text-sm", TEXT, "700"),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                field("سعر البيع (ر.ي)", "price", "150000", "number"),
+                field("السعر قبل الخصم", "oldPrice", "190000", "number"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "backgroundColor": "#FFF3E0",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+            },
+            children=[
+                text("خصم تلقائي", "text-xs", "#E65100", "600"),
+                text("{{ discountLabel }}", "text-sm", "#E65100", "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                field("SKU", "sku", "SAM-S24U-512-TI"),
+                field("رقم الباركود", "barcode", "8806095321045"),
+            ],
+        ),
+        field("الكمية المتوفرة", "stock", "15", "number"),
+    ]
+)
+
+add_media = card(
+    [
+        text("٣. صور المنتج", "text-sm", TEXT, "700"),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "gap": "5px",
+                "border": "1px dashed " + BORDER,
+                "borderRadius": "12px",
+                "padding": "24px 12px",
+            },
+            children=[
+                icon("lucide-image-plus", BLUE_DARK, {"fontSize": "30px"}),
+                text("اسحب صور المنتج هنا أو اضغط للرفع", "text-sm", TEXT, "700"),
+                text(
+                    "JPG, PNG أو WEBP • حتى 1080×1080 • 5 صور كحد أقصى",
+                    "text-2xs",
+                    MUTED,
+                ),
+                div(
+                    styles={
+                        "backgroundColor": BLUE_DARK,
+                        "borderRadius": "8px",
+                        "padding": "7px 12px",
+                    },
+                    children=[text("اختيار صور", "text-xs", WHITE, "700")],
+                ),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "gap": "8px"},
+            children=[
+                div(
+                    styles={
+                        "width": "56px",
+                        "height": "56px",
+                        "borderRadius": "8px",
+                        "backgroundColor": "#ECEFF1",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[icon("lucide-image", MUTED, {"fontSize": "22px"})],
+                )
+                for _ in range(3)
+            ],
+        ),
+    ]
+)
+
+add_shipping = card(
+    [
+        text("٤. الشحن والتغليف", "text-sm", TEXT, "700"),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                field("الوزن (كجم)", "weight", "0.45", "number"),
+                field("الأبعاد (سم)", "dimensions", "3 × 9 × 18"),
+            ],
+        ),
+        block(
+            "Checkbox",
+            props={
+                "label": "هذه المادة قابلة للكسر (Fragile) - تحتاج تغليفاً خاصاً",
+                "modelValue": {"$type": "variable", "name": "fragile"},
+                "size": "sm",
+            },
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "flex-start",
+                "gap": "8px",
+                "backgroundColor": "#E8F5E9",
+                "borderRadius": "8px",
+                "padding": "9px",
+            },
+            children=[
+                icon("lucide-shield-check", GREEN, {"fontSize": "17px"}),
+                text(
+                    "سيتم فحص المنتج تلقائياً قبل النشر للتأكد من مطابقته لمعايير سوق اليمن",
+                    "text-2xs",
+                    "#2E7D32",
+                    styles={"lineHeight": "1.6"},
+                ),
+            ],
+        ),
+    ]
+)
+
+add_actions = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        wide_button("إرسال المنتج للمراجعة", "submitProduct()", "green"),
+        wide_button("حفظ كمسودة", "saveDraft()", outline=True),
+        text(
+            "{{ errorMessage }}",
+            "text-xs",
+            RED,
+            styles={"textAlign": "center"},
+            bid="add-error",
+        ),
+    ],
+)
+
+add_tree = vendor_shell(
+    [
+        vendor_header("إضافة منتج"),
+        page(
+            [steps, add_basic, add_pricing, add_media, add_shipping, add_actions],
+            "760px",
+        ),
+    ],
+    active="products",
+)
+
+add_script = """import { ref, computed } from "vue"
+import { addVendorProduct } from "@app/store.js"
+
+export default function setup({ router }) {
+	const name = ref("")
+	const category = ref("إلكترونيات")
+	const subcategory = ref("هواتف ذكية")
+	const brand = ref("")
+	const description = ref("")
+	const price = ref("")
+	const oldPrice = ref("")
+	const sku = ref("")
+	const barcode = ref("")
+	const stock = ref("")
+	const weight = ref("")
+	const dimensions = ref("")
+	const fragile = ref(false)
+	const errorMessage = ref("")
+
+	const discountLabel = computed(() => {
+		const p = Number(price.value || 0)
+		const o = Number(oldPrice.value || 0)
+		if (!p || !o || o <= p) return "لا يوجد خصم"
+		return "%" + Math.round(((o - p) / o) * 100) + " خصم"
+	})
+
+	function collect(status) {
+		return {
+			name: name.value.trim() || "منتج جديد",
+			category: category.value,
+			subcategory: subcategory.value,
+			brand: brand.value,
+			description: description.value,
+			price: Number(price.value || 0),
+			oldPrice: Number(oldPrice.value || 0),
+			sku: sku.value || "SKU-" + String(Date.now()).slice(-6),
+			barcode: barcode.value,
+			stock: Number(stock.value || 0),
+			weight: weight.value,
+			dimensions: dimensions.value,
+			fragile: fragile.value,
+			status: status,
+		}
+	}
+
+	function submitProduct() {
+		if (!name.value.trim()) {
+			errorMessage.value = "يرجى إدخال اسم المنتج"
+			return
+		}
+		if (Number(price.value || 0) <= 0) {
+			errorMessage.value = "يرجى إدخال سعر صحيح"
+			return
+		}
+		addVendorProduct(collect("pending"))
+		router.push("/vendor/products")
+	}
+
+	function saveDraft() {
+		addVendorProduct(collect("draft"))
+		router.push("/vendor/products")
+	}
+
+	return {
+		name, category, subcategory, brand, description, price, oldPrice, sku,
+		barcode, stock, weight, dimensions, fragile, errorMessage, discountLabel,
+		submitProduct, saveDraft,
+	}
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_add_page.json",
+    add_tree,
+    add_script,
+    "Vendor Add Product",
+    "/vendor/add-product",
+    "إضافة منتج",
+)
+
+
+# ========================================================= Product approval
+approval_stats = div(
+    styles={
+        "display": "grid",
+        "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("5", "text-xl", ORANGE, "700"),
+                text("بانتظار المراجعة", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("18", "text-xl", GREEN, "700"),
+                text("تمت الموافقة", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("2", "text-xl", RED, "700"),
+                text("مرفوضة", "text-2xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+approval_filters = chip_row(
+    [
+        chip("الكل (4)", "filter === 'all'", "filter.value = 'all'"),
+        chip(
+            "إلكترونيات (2)", "filter === 'electronics'", "filter.value = 'electronics'"
+        ),
+        chip("أزياء (2)", "filter === 'fashion'", "filter.value = 'fashion'"),
+        chip("تمت المراجعة", "filter === 'done'", "filter.value = 'done'"),
+    ]
+)
+
+approval_current = card(
+    [
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "8px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                    children=[
+                        icon("lucide-shield-check", BLUE_DARK, {"fontSize": "20px"}),
+                        text("مراجعة المنتج", "text-sm", TEXT, "700"),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "5px"},
+                    children=[
+                        icon("lucide-clock", ORANGE, {"fontSize": "15px"}),
+                        text("مدة المراجعة 6 دقائق", "text-2xs", ORANGE, "700"),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "gap": "10px", "alignItems": "flex-start"},
+            children=[
+                div(
+                    styles={
+                        "width": "62px",
+                        "height": "62px",
+                        "borderRadius": "10px",
+                        "backgroundColor": "{{ activeItem.tone }}",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "flexShrink": "0",
+                    },
+                    children=[
+                        icon("{{ activeItem.icon }}", "#546E7A", {"fontSize": "28px"})
+                    ],
+                ),
+                div(
+                    styles={
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "flex": "1",
+                    },
+                    children=[
+                        text("{{ activeItem.name }}", "text-sm", TEXT, "700"),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "5px",
+                            },
+                            children=[
+                                icon("lucide-store", MUTED, {"fontSize": "13px"}),
+                                text("{{ activeItem.vendor }}", "text-2xs", MUTED),
+                            ],
+                        ),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "5px",
+                            },
+                            children=[
+                                text("SKU: {{ activeItem.sku }}", "text-2xs", MUTED),
+                                text(
+                                    "{{ activeItem.priceLabel }} ر.ي",
+                                    "text-xs",
+                                    BLUE_DARK,
+                                    "700",
+                                ),
+                            ],
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+                "gap": "6px",
+            },
+            children=[
+                div(
+                    styles={
+                        "backgroundColor": "#F5F5F5",
+                        "borderRadius": "8px",
+                        "height": "60px",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[icon("lucide-image", MUTED, {"fontSize": "22px"})],
+                )
+                for _ in range(4)
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+            children=[
+                block(
+                    "Checkbox",
+                    props={
+                        "label": "المواصفات المذكورة مطابقة للمنتج",
+                        "modelValue": {"$type": "variable", "name": "checkSpecs"},
+                        "size": "sm",
+                    },
+                ),
+                block(
+                    "Checkbox",
+                    props={
+                        "label": "الصور واضحة وغير مقلدة",
+                        "modelValue": {"$type": "variable", "name": "checkImages"},
+                        "size": "sm",
+                    },
+                ),
+                block(
+                    "Checkbox",
+                    props={
+                        "label": "رقم IMEI / المسلسل غير مستخدم",
+                        "modelValue": {"$type": "variable", "name": "checkSerial"},
+                        "size": "sm",
+                    },
+                ),
+                block(
+                    "Checkbox",
+                    props={
+                        "label": "السعر معقول ولا يخالف التسعير المحلي",
+                        "modelValue": {"$type": "variable", "name": "checkPrice"},
+                        "size": "sm",
+                    },
+                ),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            children=[
+                text("ملاحظات المراجعة", "text-sm", TEXT, "700"),
+                block(
+                    "Textarea",
+                    props={
+                        "placeholder": "اكتب أي ملاحظة للبائع...",
+                        "modelValue": {"$type": "variable", "name": "note"},
+                        "rows": 2,
+                    },
+                    styles={"width": "100%"},
+                ),
+            ],
+        ),
+        wide_button("اعتماد المنتج ونشره", "approve()", "green"),
+        div(
+            styles={"display": "flex", "gap": "8px"},
+            children=[
+                wide_button("رفض المنتج", "reject()", "red"),
+                wide_button("طلب تعديل", "requestEdit()", "orange"),
+            ],
+        ),
+    ]
+)
+
+approval_empty = div(
+    styles={
+        "backgroundColor": "#E8F5E9",
+        "borderRadius": "12px",
+        "padding": "24px 16px",
+        "textAlign": "center",
+        "margin": "0px 16px",
+    },
+    children=[
+        icon("lucide-circle-check", GREEN, {"fontSize": "40px"}),
+        text("تمت مراجعة كل المنتجات", "text-sm", "#2E7D32", "700"),
+    ],
+    visibility="{{ !activeItem }}",
+)
+
+queue_card = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "9px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "10px",
+        "padding": "10px",
+    },
+    children=[
+        div(
+            styles={
+                "width": "40px",
+                "height": "40px",
+                "borderRadius": "8px",
+                "backgroundColor": "{{ dataItem.tone }}",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": "0",
+            },
+            children=[icon("{{ dataItem.icon }}", "#546E7A", {"fontSize": "20px"})],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "2px",
+                "flex": "1",
+            },
+            children=[
+                text("{{ dataItem.name }}", "text-xs", TEXT, "700"),
+                text(
+                    "{{ dataItem.vendor }} • {{ dataItem.priceLabel }} ر.ي",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "backgroundColor": "#E3F2FD",
+                "borderRadius": "7px",
+                "padding": "6px 9px",
+            },
+            children=[text("مراجعة", "text-xs", BLUE_DARK, "700")],
+            events=run("click", "selectItem(dataItem.id)"),
+        ),
+    ],
+)
+
+queue_list = block(
+    "Repeater",
+    props={
+        "data": "{{ queue }}",
+        "dataKey": "id",
+        "emptyStateMessage": "لا توجد منتجات في قائمة الانتظار",
+    },
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    slots={"default": {"slotName": "default", "slotContent": [queue_card]}},
+)
+
+approval_tree = vendor_shell(
+    [
+        vendor_header("مراجعة المنتجات"),
+        page(
+            [
+                approval_stats,
+                approval_filters,
+                div(visibility="{{ !!activeItem }}", children=[approval_current]),
+                approval_empty,
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "space-between",
+                        "margin": "0px 16px",
+                    },
+                    children=[
+                        text("قائمة الانتظار", "text-sm", TEXT, "700"),
+                        text("{{ queue.length }} منتج", "text-2xs", MUTED),
+                    ],
+                ),
+                div(styles={"margin": "0px 16px"}, children=[queue_list]),
+            ]
+        ),
+    ],
+    active="approval",
+)
+
+approval_script = """import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { approvalQueue, decideApproval } from "@app/store.js"
+
+export default function setup() {
+	const filter = ref("all")
+	const current = ref(0)
+	const checkSpecs = ref(true)
+	const checkImages = ref(true)
+	const checkSerial = ref(true)
+	const checkPrice = ref(true)
+	const note = ref("")
+
+	const queue = computed(() =>
+		approvalQueue
+			.filter((item) => (filter.value === 'done' ? item.status !== 'pending' : item.status === 'pending'))
+			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
+	)
+	const activeItem = computed(() => queue.value[Math.min(current.value, queue.value.length - 1)] || null)
+
+	function decide(decision) {
+		if (!activeItem.value) return
+		decideApproval(activeItem.value.id, decision)
+		note.value = ""
+		if (current.value >= queue.value.length - 1) current.value = 0
+	}
+	function approve() { decide('approved') }
+	function reject() { decide('rejected') }
+	function requestEdit() { decide('needs_edit') }
+	function selectItem(id) {
+		const index = queue.value.findIndex((item) => item.id === id)
+		if (index >= 0) current.value = index
+	}
+
+	return {
+		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
+		queue, activeItem, approve, reject, requestEdit, selectItem,
+	}
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_approval_page.json",
+    approval_tree,
+    approval_script,
+    "Product Approval",
+    "/vendor/approval",
+    "مراجعة المنتجات",
+)
+
+
+# ========================================================= KYC verification
+kyc_status_badge = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "margin": "0px 16px",
+        "backgroundColor": "{{ kycStatus === 'approved' ? '#E8F5E9' : kycStatus === 'rejected' ? '#FFEBEE' : '#FFF3E0' }}",
+        "borderRadius": "10px",
+        "padding": "10px 12px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon(
+                    "lucide-badge-check",
+                    "{{ kycStatus === 'approved' ? '#2E7D32' : kycStatus === 'rejected' ? '#C62828' : '#E65100' }}",
+                    {"fontSize": "20px"},
+                ),
+                text(
+                    "{{ kycLabel }}",
+                    "text-sm",
+                    "{{ kycStatus === 'approved' ? '#2E7D32' : kycStatus === 'rejected' ? '#C62828' : '#E65100' }}",
+                    "700",
+                ),
+            ],
+        ),
+        div(
+            styles={"padding": "0px"},
+            children=[text("قيد المراجعة", "text-2xs", MUTED)],
+            visibility="{{ kycStatus === 'pending' }}",
+        ),
+    ],
+)
+
+kyc_stats = div(
+    styles={
+        "display": "grid",
+        "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("94.8%", "text-lg", GREEN, "700"),
+                text("مطابقة البيانات", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("14", "text-lg", BLUE_DARK, "700"),
+                text("مستند مرفق", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "12px",
+                "padding": "12px",
+            },
+            children=[
+                text("3", "text-lg", ORANGE, "700"),
+                text("ملاحظات", "text-2xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+kyc_store_card = card(
+    [
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+            children=[
+                icon("lucide-store", BLUE_DARK, {"fontSize": "22px"}),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+                    children=[
+                        text("متجر محمد للإلكترونيات", "text-sm", TEXT, "700"),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "6px",
+                            },
+                            children=[
+                                div(
+                                    styles={
+                                        "backgroundColor": "#FFF3E0",
+                                        "borderRadius": "9999px",
+                                        "padding": "2px 7px",
+                                    },
+                                    children=[
+                                        text("جديد", "text-2xs", "#E65100", "700")
+                                    ],
+                                ),
+                                text("تأسس 10-42-2025", "text-2xs", MUTED),
+                            ],
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "backgroundColor": BG,
+                "borderRadius": "10px",
+                "padding": "10px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "justifyContent": "space-between"},
+                    children=[
+                        text("اسم المالك", "text-xs", MUTED),
+                        text("علي حسن بدر", "text-xs", TEXT, "700"),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "justifyContent": "space-between"},
+                    children=[
+                        text("رقم الهاتف", "text-xs", MUTED),
+                        text(
+                            "+967 772 345 678",
+                            "text-xs",
+                            TEXT,
+                            "700",
+                            styles={"direction": "ltr"},
+                        ),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "justifyContent": "space-between"},
+                    children=[
+                        text("المحافظة / المديرية", "text-xs", MUTED),
+                        text("حضرموت / المكلا", "text-xs", TEXT, "700"),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "justifyContent": "space-between"},
+                    children=[
+                        text("رقم السجل التجاري", "text-xs", MUTED),
+                        text(
+                            "4421/2023",
+                            "text-xs",
+                            TEXT,
+                            "700",
+                            styles={"direction": "ltr"},
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+            children=[
+                text("بيانات المالك في السجل التجاري", "text-sm", TEXT, "700"),
+                div(
+                    styles={
+                        "backgroundColor": WHITE,
+                        "border": "1px solid " + BORDER,
+                        "borderRadius": "8px",
+                        "padding": "9px",
+                    },
+                    children=[text("علي حسن بدر • 1234567890", "text-xs", TEXT, "600")],
+                ),
+                div(
+                    styles={
+                        "backgroundColor": WHITE,
+                        "border": "1px solid " + BORDER,
+                        "borderRadius": "8px",
+                        "padding": "9px",
+                    },
+                    children=[
+                        text("رخصة الكهرباء (Qeb) • 0772345678", "text-xs", TEXT, "600")
+                    ],
+                ),
+            ],
+        ),
+    ]
+)
+
+kyc_docs = card(
+    [
+        text("الوثائق والمستندات (4)", "text-sm", TEXT, "700"),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+                    children=[
+                        div(
+                            styles={
+                                "height": "96px",
+                                "borderRadius": "8px",
+                                "backgroundColor": "#ECEFF1",
+                                "display": "flex",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                            },
+                            children=[
+                                icon("lucide-id-card", MUTED, {"fontSize": "30px"})
+                            ],
+                        ),
+                        text("الهوية الوطنية (الوجه الخلفي)", "text-2xs", TEXT, "600"),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "4px",
+                            },
+                            children=[
+                                icon(
+                                    "lucide-circle-check", GREEN, {"fontSize": "13px"}
+                                ),
+                                text("سارية حتى 2028", "text-2xs", GREEN),
+                            ],
+                        ),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+                    children=[
+                        div(
+                            styles={
+                                "height": "96px",
+                                "borderRadius": "8px",
+                                "backgroundColor": "#ECEFF1",
+                                "display": "flex",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                            },
+                            children=[
+                                icon("lucide-id-card", MUTED, {"fontSize": "30px"})
+                            ],
+                        ),
+                        text("الهوية الوطنية (الوجه الأمامي)", "text-2xs", TEXT, "600"),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "4px",
+                            },
+                            children=[
+                                icon(
+                                    "lucide-shield-check",
+                                    BLUE_DARK,
+                                    {"fontSize": "13px"},
+                                ),
+                                text("موثق 100%", "text-2xs", BLUE_DARK),
+                            ],
+                        ),
+                    ],
+                ),
+            ],
+        ),
+    ]
+)
+
+kyc_checks = card(
+    [
+        text("قائمة التحقق الإلزامية", "text-sm", TEXT, "700"),
+        block(
+            "Checkbox",
+            props={
+                "label": "تحقق من الأم الربيعي خلال آخر 6 أشهر",
+                "modelValue": {"$type": "variable", "name": "c1"},
+                "size": "sm",
+            },
+        ),
+        block(
+            "Checkbox",
+            props={
+                "label": "صور واضحة للواجهة والسجل التجاري",
+                "modelValue": {"$type": "variable", "name": "c2"},
+                "size": "sm",
+            },
+        ),
+        block(
+            "Checkbox",
+            props={
+                "label": "خلو من العلامات والمنتجات المحظورة",
+                "modelValue": {"$type": "variable", "name": "c3"},
+                "size": "sm",
+            },
+        ),
+        block(
+            "Checkbox",
+            props={
+                "label": "مطابقة للمحفظة ووزارة الصناعة والتجارة",
+                "modelValue": {"$type": "variable", "name": "c4"},
+                "size": "sm",
+            },
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+            children=[
+                text("ملاحظات المراجع", "text-xs", TEXT, "700"),
+                block(
+                    "Textarea",
+                    props={
+                        "placeholder": "أدخل ملاحظاتك حول المستندات...",
+                        "modelValue": {"$type": "variable", "name": "kycNote"},
+                        "rows": 2,
+                    },
+                    styles={"width": "100%"},
+                ),
+            ],
+        ),
+        wide_button("اعتماد وتوثيق المتجر", "approveKyc()", "green"),
+        div(
+            styles={"display": "flex", "gap": "8px"},
+            children=[
+                wide_button("رفض التوثيق", "rejectKyc()", "red"),
+                wide_button("طلب معلومات إضافية", "requestInfo()", outline=True),
+            ],
+        ),
+    ]
+)
+
+violation_row = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "9px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "9px",
+        "padding": "9px",
+    },
+    children=[
+        icon("lucide-file-warning", ORANGE, {"fontSize": "18px"}),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "2px",
+                "flex": "1",
+            },
+            children=[
+                text("{{ dataItem.title }}", "text-xs", TEXT, "700"),
+                text("{{ dataItem.detail }}", "text-2xs", MUTED),
+            ],
+        ),
+        text("مراجعة ←", "text-2xs", BLUE_DARK, "700"),
+    ],
+)
+
+violations = block(
+    "Repeater",
+    props={
+        "data": "{{ violations }}",
+        "dataKey": "id",
+        "emptyStateMessage": "لا توجد بلاغات",
+    },
+    styles={"display": "flex", "flexDirection": "column", "gap": "7px"},
+    slots={"default": {"slotName": "default", "slotContent": [violation_row]}},
+)
+
+kyc_tree = vendor_shell(
+    [
+        vendor_header("توثيق الهوية"),
+        page(
+            [
+                kyc_status_badge,
+                kyc_stats,
+                kyc_store_card,
+                kyc_docs,
+                kyc_checks,
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "space-between",
+                        "margin": "0px 16px",
+                    },
+                    children=[
+                        text("قائمة البلاغات في الانتظار (2)", "text-sm", TEXT, "700")
+                    ],
+                ),
+                div(styles={"margin": "0px 16px"}, children=[violations]),
+            ],
+            "820px",
+        ),
+    ],
+    active="kyc",
+)
+
+kyc_script = """import { computed, ref } from "vue"
+import { kycStatus, setKycStatus } from "@app/store.js"
+
+export default function setup() {
+	const c1 = ref(true)
+	const c2 = ref(true)
+	const c3 = ref(true)
+	const c4 = ref(true)
+	const kycNote = ref("")
+	const kycLabel = computed(() => {
+		if (kycStatus.value === 'approved') return 'تم توثيق المتجر رسمياً'
+		if (kycStatus.value === 'rejected') return 'تم رفض طلب التوثيق'
+		return 'الهوية قيد المراجعة'
+	})
+	const violations = [
+		{ id: 1, title: 'بلاغ تاجر: بيع منتجات مقلدة', detail: 'تمت المراجعة • تم إغلاق البلاغ' },
+		{ id: 2, title: 'شكوى مشتري: تأخر في التوصيل', detail: 'بانتظار رد البائع • 3 أيام' },
+	]
+	function approveKyc() { setKycStatus('approved') }
+	function rejectKyc() { setKycStatus('rejected') }
+	function requestInfo() { setKycStatus('pending') }
+	return { c1, c2, c3, c4, kycNote, kycStatus, kycLabel, violations, approveKyc, rejectKyc, requestInfo }
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_kyc_page.json",
+    kyc_tree,
+    kyc_script,
+    "KYC Review",
+    "/vendor/kyc",
+    "توثيق الهوية",
+)
+
+print("vendor suite pages json written")

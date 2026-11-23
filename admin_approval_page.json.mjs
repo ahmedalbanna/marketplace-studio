@@ -1,0 +1,38 @@
+import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { adminApprovalQueue, decideAdminApproval } from "@app/store.js"
+
+export default function setup() {
+	const filter = ref("pending")
+	const currentId = ref("AA-1")
+	const note = ref("")
+	const resultMessage = ref("")
+	const pendingCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'pending').length)
+	const allCount = computed(() => adminApprovalQueue.length)
+	const queue = computed(() =>
+		adminApprovalQueue
+			.filter((x) => {
+				if (filter.value === 'done') return x.status !== 'pending'
+				if (filter.value === 'all') return true
+				return x.status === 'pending' && x.category === filter.value
+			})
+			.map((x) => ({ ...x, priceLabel: formatPrice(x.price) }))
+	)
+	const active = computed(() => adminApprovalQueue.find((x) => x.id === currentId.value) || queue.value[0] || null)
+	const priceLabel = computed(() => active.value ? formatPrice(active.value.price) : "0")
+	const oldLabel = computed(() => active.value && active.value.oldPrice ? formatPrice(active.value.oldPrice) + " ر.ي" : "لا يوجد")
+
+	function selectCase(id) {
+		currentId.value = id
+		resultMessage.value = ""
+	}
+	function decide(status) {
+		if (!active.value) return
+		decideAdminApproval(active.value.id, status)
+		resultMessage.value = status === 'approved' ? 'تم اعتماد المنتج وطرحه في السوق' : status === 'rejected' ? 'تم رفض المنتج وإشعار التاجر' : 'تم طلب تعديل السعر أو المواصفات'
+	}
+	function approve() { decide('approved') }
+	function reject() { decide('rejected') }
+	function requestEdit() { decide('needs_edit') }
+	return { filter, currentId, note, resultMessage, pendingCount, allCount, queue, active, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
+}

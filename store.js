@@ -1,0 +1,236 @@
+import { reactive, computed, ref } from "vue"
+
+const STORAGE_KEY = "souq_marketplace_state_v1"
+
+function loadState() {
+	try {
+		const raw = localStorage.getItem(STORAGE_KEY)
+		if (raw) return JSON.parse(raw) || {}
+	} catch (error) {
+		// Storage may be unavailable; fall back to in-memory state.
+	}
+	return {}
+}
+
+const saved = loadState()
+
+export const cart = reactive(Array.isArray(saved.cart) ? saved.cart : [])
+export const wishlist = reactive(Array.isArray(saved.wishlist) ? saved.wishlist : [])
+export const orders = reactive(Array.isArray(saved.orders) ? saved.orders : [])
+export const address = ref(saved.address || null)
+export const points = ref(Number(saved.points || 0))
+
+const seedVendorProducts = [
+	{ id: 'vp-1', name: 'سامسونج جالاكسي S24 Ultra', sku: 'SAM-S24U-512-TI', price: 150000, oldPrice: 190000, stock: 15, status: 'active', icon: 'lucide-smartphone', tone: '#E3F2FD', views: 1240, orders: 6 },
+	{ id: 'vp-2', name: 'غطاء سيليكون لآيفون 15', sku: 'CS-SIL-01', price: 5000, stock: 0, status: 'rejected', icon: 'lucide-smartphone', tone: '#ECEFF1', views: 860, orders: 1 },
+	{ id: 'vp-3', name: 'محول طاقة شمسية 3.5KW', sku: 'SOL-3.5-KW', price: 185000, stock: 8, status: 'active', icon: 'lucide-sun', tone: '#FFF8E1', views: 512, orders: 3 },
+	{ id: 'vp-4', name: 'باور بنك 30,000mAh', sku: 'PB-30K-YEM', price: 24500, stock: 25, status: 'active', icon: 'lucide-battery-charging', tone: '#E8F5E9', views: 430, orders: 9 },
+]
+
+const seedVendorOrders = [
+	{ id: 'ORD-001', customer: 'أحمد محمد الكبسي', city: 'صنعاء', product: 'سامسونج جالاكسي S24 Ultra (512GB)', total: 302500, status: 'new', time: '12 دقيقة', phone: '+967 771 234 567' },
+	{ id: 'ORD-002', customer: 'خالد عبدالله', city: 'عدن', product: 'آيفون 13 برو (256GB)', total: 150000, status: 'preparing', time: '45 دقيقة', phone: '+967 733 456 789', cod: true },
+	{ id: 'ORD-003', customer: 'منى أحمد', city: 'تعز', product: 'باور بنك 65W', total: 89000, status: 'shipped', time: 'ساعتان', phone: '+967 712 345 678', tracking: 'TRK-88902-YE' },
+	{ id: 'ORD-004', customer: 'سالم بدر', city: 'الحديدة', product: 'عطر عود يمني فاخر', total: 90000, status: 'delivered', time: 'أمس', phone: '+967 777 888 999' },
+]
+
+const seedApprovalQueue = [
+	{ id: 'AP-1', name: 'آيفون 15 Pro Max 256GB', sku: 'IP15PM-256-YE', price: 450000, vendor: 'متجر محمد للإلكترونيات', tone: '#E3F2FD', icon: 'lucide-smartphone', status: 'pending' },
+	{ id: 'AP-2', name: 'شاحن GaN 65W سريع', sku: 'GAN-65W-C', price: 18500, vendor: 'طاقة صنعاء', tone: '#FFF3E0', icon: 'lucide-battery-charging', status: 'pending' },
+]
+
+export const vendorProducts = reactive(Array.isArray(saved.vendorProducts) ? saved.vendorProducts : seedVendorProducts)
+export const vendorOrders = reactive(Array.isArray(saved.vendorOrders) ? saved.vendorOrders : seedVendorOrders)
+export const approvalQueue = reactive(Array.isArray(saved.approvalQueue) ? saved.approvalQueue : seedApprovalQueue)
+export const kycStatus = ref(saved.kycStatus || 'pending')
+
+const seedDisputes = [
+	{ id: 'DISP-004', order: 'ORD-2024-0001', product: 'سامسونج جالاكسي S24 Ultra 256GB', buyer: 'أحمد محمد الكبسي', vendor: 'متجر محمد للإلكترونيات', amount: 302500, reason: 'Product Damaged', status: 'open', time: 'منذ 3 أيام', city: 'صنعاء', detail: 'استلمت الطلب بعد 4 أيام من الموعد المتوقع. عند فتح العلبة وجدت خدشاً واضحاً على الشاشة وقطع غيار غير مكتملة.', resolution: 'refund', tracking: 'TRK-889021' },
+	{ id: 'DISP-003', order: 'ORD-2024-0009', product: 'عباية نسائية مطرزة', buyer: 'منى أحمد', vendor: 'أزياء صنعاء', amount: 37500, reason: 'Not As Described', status: 'open', time: 'منذ يوم', city: 'تعز', detail: 'المنتج مختلف عن الصور المعروضة في الحجم واللون.', resolution: 'partial', tracking: 'TRK-771204' },
+	{ id: 'DISP-002', order: 'ORD-2024-0011', product: 'عطر عود يمني فاخر', buyer: 'خالد عبدالله', vendor: 'دار العود', amount: 24500, reason: 'Delayed Delivery', status: 'resolved', time: 'منذ أسبوع', city: 'عدن', detail: 'تأخر في التوصيل لمدة أسبوع كامل.', resolution: 'refund', tracking: 'TRK-552190' },
+]
+
+const seedAdminKyc = [
+	{ id: 'KY-1', store: 'متجر علي للتجارة والإلكترونيات', owner: 'علي حسن باوزير', phone: '+967 772 345 678', city: 'حضرموت - المكلا', license: '4421/م/2023', bank: 'بنك الكريمي الإسلامي', date: '20 يناير 2024', docs: 4, status: 'pending' },
+	{ id: 'KY-2', store: 'سما عدن للعطور والبخور الدوعني', owner: 'فاطمة ناصر السقاف', phone: '+967 733 112 233', city: 'عدن - كريتر', license: '7781/م/2023', bank: 'بنك التضامن الإسلامي', date: '21 يناير 2024', docs: 3, status: 'pending' },
+	{ id: 'KY-3', store: 'مؤسسة بن شهاب للوازم المنزلية', owner: 'عادل أحمد شهاب', phone: '+967 711 445 566', city: 'صنعاء - التحرير', license: '9012/م/2023', bank: 'بنك اليمن والكويت', date: '21 يناير 2024', docs: 4, status: 'pending' },
+]
+
+const seedAdminApprovals = [
+	{ id: 'AA-1', name: 'آيفون 15 برو ماكس 256GB تيتانيوم', sku: 'APL-IP15PM-256', price: 450000, oldPrice: 490000, vendor: 'متجر محمد للإلكترونيات', city: 'صنعاء', category: 'electronics', stock: 10, tone: '#E3F2FD', icon: 'lucide-smartphone', status: 'pending' },
+	{ id: 'AA-2', name: 'منظومة ألواح شمسية 600W مونوكريستالين', sku: 'SOL-600-Mono', price: 185000, oldPrice: 210000, vendor: 'مؤسسة سبأ للطاقة المتجددة', city: 'ذمار', category: 'energy', stock: 24, tone: '#FFF8E1', icon: 'lucide-sun', status: 'pending' },
+	{ id: 'AA-3', name: 'عسل سدر دوعني ملكي 1 كجم', sku: 'HNY-DOAN-1KG', price: 75000, oldPrice: 0, vendor: 'مناحل وادي دوعن الملكية', city: 'حضرموت', category: 'food', stock: 40, tone: '#FFF3E0', icon: 'lucide-utensils', status: 'pending' },
+	{ id: 'AA-4', name: 'شاحن جداري GaN 65W بتقنية PD', sku: 'GAN-65W-PD', price: 19500, oldPrice: 25000, vendor: 'المحترف تك', city: 'عدن', category: 'energy', stock: 60, tone: '#E8F5E9', icon: 'lucide-battery-charging', status: 'pending' },
+	{ id: 'AA-5', name: 'عباية تراثية مطرزة باليد', sku: 'ABA-TRD-01', price: 55000, oldPrice: 70000, vendor: 'أزياء صنعاء', city: 'صنعاء', category: 'fashion', stock: 18, tone: '#F3E5F5', icon: 'lucide-shirt', status: 'pending' },
+]
+
+export const disputes = reactive(Array.isArray(saved.disputes) ? saved.disputes : seedDisputes)
+export const adminKycQueue = reactive(Array.isArray(saved.adminKycQueue) ? saved.adminKycQueue : seedAdminKyc)
+export const adminApprovalQueue = reactive(Array.isArray(saved.adminApprovalQueue) ? saved.adminApprovalQueue : seedAdminApprovals)
+
+function persist() {
+	try {
+		localStorage.setItem(
+			STORAGE_KEY,
+			JSON.stringify({
+				cart: cart.slice(),
+				wishlist: wishlist.slice(),
+				orders: orders.slice(),
+				address: address.value,
+				points: points.value,
+				vendorProducts: vendorProducts.slice(),
+				vendorOrders: vendorOrders.slice(),
+				approvalQueue: approvalQueue.slice(),
+				kycStatus: kycStatus.value,
+				disputes: disputes.slice(),
+				adminKycQueue: adminKycQueue.slice(),
+				adminApprovalQueue: adminApprovalQueue.slice(),
+			})
+		)
+	} catch (error) {
+		// Keep in-memory state when storage is unavailable.
+	}
+}
+
+export const cartCount = computed(() => cart.reduce((total, item) => total + Number(item.qty || 0), 0))
+export const cartTotal = computed(() =>
+	cart.reduce((total, item) => total + Number(item.price || 0) * Number(item.qty || 0), 0)
+)
+export const wishlistCount = computed(() => wishlist.length)
+
+export function addToCart(product) {
+	if (!product || !product.id) return
+	const existing = cart.find((item) => item.id === product.id)
+	if (existing) {
+		existing.qty = Number(existing.qty || 0) + 1
+	} else {
+		cart.push({
+			id: product.id,
+			name: product.name,
+			price: Number(product.price || 0),
+			icon: product.icon,
+			tone: product.tone,
+			vendor: product.vendor,
+			qty: 1,
+		})
+	}
+	persist()
+}
+
+export function setQty(id, qty) {
+	const item = cart.find((entry) => entry.id === id)
+	if (!item) return
+	item.qty = Math.max(1, Math.min(99, Number(qty) || 1))
+	persist()
+}
+
+export function removeFromCart(id) {
+	const index = cart.findIndex((entry) => entry.id === id)
+	if (index >= 0) cart.splice(index, 1)
+	persist()
+}
+
+export function toggleWishlist(id) {
+	const index = wishlist.indexOf(id)
+	if (index >= 0) wishlist.splice(index, 1)
+	else wishlist.push(id)
+	persist()
+}
+
+export function isWishlisted(id) {
+	return wishlist.includes(id)
+}
+
+export function saveAddress(data) {
+	address.value = { ...data }
+	persist()
+}
+
+export function awardPoints(amount) {
+	points.value += Number(amount || 0)
+	persist()
+}
+
+export function addVendorProduct(data) {
+	vendorProducts.unshift({
+		id: 'vp-' + Date.now(),
+		status: 'pending',
+		icon: 'lucide-package',
+		tone: '#E3F2FD',
+		views: 0,
+		orders: 0,
+		...data,
+	})
+	persist()
+}
+
+export function setVendorProductStatus(id, status) {
+	const item = vendorProducts.find((entry) => entry.id === id)
+	if (item) item.status = status
+	persist()
+}
+
+export function setVendorOrderStatus(id, status) {
+	const order = vendorOrders.find((entry) => entry.id === id)
+	if (order) order.status = status
+	persist()
+}
+
+export function decideApproval(id, decision) {
+	const item = approvalQueue.find((entry) => entry.id === id)
+	if (item) item.status = decision
+	persist()
+}
+
+export function setKycStatus(status) {
+	kycStatus.value = status
+	persist()
+}
+
+export function addDispute(data) {
+	const created = {
+		id: 'DISP-' + String(Date.now()).slice(-5),
+		status: 'open',
+		time: 'الآن',
+		...data,
+	}
+	disputes.unshift(created)
+	persist()
+	return created
+}
+
+export function resolveDispute(id, decision, note) {
+	const item = disputes.find((entry) => entry.id === id)
+	if (item) {
+		item.status = decision
+		if (note) item.resolutionNote = note
+	}
+	persist()
+}
+
+export function decideAdminKyc(id, decision) {
+	const item = adminKycQueue.find((entry) => entry.id === id)
+	if (item) item.status = decision
+	persist()
+}
+
+export function decideAdminApproval(id, decision) {
+	const item = adminApprovalQueue.find((entry) => entry.id === id)
+	if (item) item.status = decision
+	persist()
+}
+
+export function placeOrder() {
+	if (!cart.length) return null
+	const order = {
+		id: "SOQ-" + String(Date.now()).slice(-6),
+		date: new Date().toLocaleDateString("en-GB"),
+		items: cart.slice(),
+		total: cartTotal.value,
+		status: "جاري التجهيز",
+	}
+	orders.unshift(order)
+	cart.splice(0, cart.length)
+	persist()
+	return order
+}

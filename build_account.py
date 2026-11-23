@@ -1,0 +1,2138 @@
+from common import *
+
+
+def mobile_header(title):
+    return div(
+        styles={
+            "display": "none",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "padding": "12px 16px",
+            "minHeight": "56px",
+            "gap": "8px",
+            "borderBottom": "1px solid " + BORDER,
+        },
+        mobile={"display": "flex"},
+        children=[
+            div(
+                styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                children=[
+                    div(
+                        styles={
+                            "display": "flex",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "width": "28px",
+                            "height": "28px",
+                        },
+                        children=[
+                            icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})
+                        ],
+                        events=run("click", "router.back()"),
+                    ),
+                    text(title, "text-lg", TEXT, "700"),
+                ],
+            ),
+            div(
+                styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                children=[
+                    div(
+                        styles={
+                            "display": "flex",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "width": "28px",
+                            "height": "28px",
+                        },
+                        children=[
+                            icon("lucide-user-round", TEXT, {"fontSize": "21px"})
+                        ],
+                        events=run("click", "router.push('/login')"),
+                    ),
+                    div(
+                        styles={
+                            "display": "flex",
+                            "alignItems": "center",
+                            "justifyContent": "center",
+                            "width": "28px",
+                            "height": "28px",
+                        },
+                        children=[
+                            icon("lucide-shopping-bag", TEXT, {"fontSize": "21px"})
+                        ],
+                        events=run("click", "router.push('/cart')"),
+                    ),
+                ],
+            ),
+        ],
+    )
+
+
+# ---------------------------------------------------------------- helpers
+def card(children, margin="16px 16px 0px", padding="14px", mobile_margin="16px"):
+    return div(
+        styles={
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "12px",
+            "backgroundColor": WHITE,
+            "border": "1px solid " + BORDER,
+            "borderRadius": "14px",
+            "padding": padding,
+            "margin": margin,
+        },
+        mobile={"margin": mobile_margin},
+        children=children,
+    )
+
+
+def page_intro(title, subtitle, icon_name="lucide-user-round", tone="#E3F2FD"):
+    return div(
+        styles={
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "12px",
+            "backgroundColor": tone,
+            "borderRadius": "14px",
+            "padding": "14px",
+            "margin": "16px 16px 0px",
+        },
+        mobile={"margin": "16px", "borderRadius": "12px"},
+        children=[
+            div(
+                styles={
+                    "width": "44px",
+                    "height": "44px",
+                    "borderRadius": "12px",
+                    "backgroundColor": WHITE,
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "flexShrink": "0",
+                },
+                children=[icon(icon_name, BLUE_DARK, {"fontSize": "24px"})],
+            ),
+            div(
+                styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+                children=[
+                    text(title, "text-lg", TEXT, "700", "h1"),
+                    text(subtitle, "text-xs", MUTED),
+                ],
+            ),
+        ],
+    )
+
+
+def labelled_input(
+    label,
+    variable,
+    placeholder,
+    icon_name=None,
+    input_type="text",
+    hint=None,
+    align="right",
+):
+    props = {
+        "placeholder": placeholder,
+        "modelValue": {"$type": "variable", "name": variable},
+    }
+    if input_type != "text":
+        props["type"] = input_type
+    inner = [
+        block("TextInput", props=props, styles={"width": "100%", "flex": "1"}),
+    ]
+    row_styles = {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "8px",
+        "backgroundColor": "#F5F5F5",
+        "borderRadius": "10px",
+        "padding": "0px 10px",
+        "minHeight": "48px",
+    }
+    if align == "left":
+        row_styles["direction"] = "ltr"
+        inner[0]["baseStyles"]["textAlign"] = "left"
+    if icon_name:
+        inner.insert(0, icon(icon_name, MUTED, {"fontSize": "20px"}))
+    kids = [
+        text(label, "text-sm", TEXT, "700"),
+        div(styles=row_styles, children=inner),
+    ]
+    if hint:
+        kids.append(text(hint, "text-2xs", MUTED))
+    return div(
+        styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+        children=kids,
+    )
+
+
+def wide_button(label, script, theme="blue", outline=False):
+    return block(
+        "Button",
+        props={
+            "label": label,
+            "variant": "outline" if outline else "solid",
+            "theme": theme,
+            "size": "md",
+        },
+        styles={"width": "100%", "minHeight": "48px"},
+        events=run("click", script),
+    )
+
+
+def inline_button(label, script, color=BLUE_DARK):
+    return div(
+        styles={"padding": "6px 2px"},
+        children=[text(label, "text-sm", color, "700")],
+        events=run("click", script),
+    )
+
+
+def error_line(expr):
+    return div(
+        styles={
+            "backgroundColor": "#FFEBEE",
+            "borderRadius": "8px",
+            "padding": "8px 10px",
+        },
+        mobile={"margin": "0px 16px"},
+        children=[text(expr, "text-xs", RED, "600")],
+        visibility=expr,
+    )
+
+
+def form_body(children):
+    return div(
+        styles={
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "14px",
+            "width": "100%",
+            "maxWidth": "560px",
+            "margin": "0px auto",
+            "padding": "0px 40px 28px",
+        },
+        mobile={"padding": "0px 0px 28px"},
+        children=children,
+    )
+
+
+# ========================================================= Login
+login_trust = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px",
+        "backgroundColor": "#EEF5FF",
+        "borderRadius": "16px",
+        "padding": "16px",
+        "margin": "16px 16px 0px",
+    },
+    mobile={"margin": "16px", "borderRadius": "12px"},
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "12px"},
+            children=[
+                div(
+                    styles={
+                        "width": "50px",
+                        "height": "50px",
+                        "borderRadius": "12px",
+                        "backgroundColor": BLUE_DARK,
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "flexShrink": "0",
+                    },
+                    children=[icon("lucide-lock-keyhole", WHITE, {"fontSize": "26px"})],
+                ),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+                    children=[
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "8px",
+                            },
+                            children=[
+                                div(
+                                    styles={
+                                        "backgroundColor": GREEN,
+                                        "borderRadius": "9999px",
+                                        "padding": "2px 8px",
+                                    },
+                                    children=[text("موثوق", "text-2xs", WHITE, "700")],
+                                ),
+                                text("بوابة التسوّق الآمنة", "text-2xs", MUTED, "600"),
+                            ],
+                        ),
+                        text("تسجيل الدخول", "text-xl", TEXT, "700", "h2"),
+                        text(
+                            "مرحباً بك مجدداً في سوق اليمن، يرجى إدخال بياناتك للمتابعة والوصول لطلباتك",
+                            "text-xs",
+                            MUTED,
+                            tag="p",
+                            styles={"lineHeight": "1.7"},
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "8px",
+                "backgroundColor": "#E8F5E9",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    children=[
+                        icon("lucide-shield-check", GREEN, {"fontSize": "17px"}),
+                        text(
+                            "ضمان محلي معتمد في كافة المحافظات",
+                            "text-xs",
+                            "#1B5E20",
+                            "600",
+                        ),
+                    ],
+                ),
+                text("صنعاء • عدن • تعز", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
+phone_field = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("رقم الهاتف المحمول", "text-sm", TEXT, "700"),
+                text("(يمن موبايل، يو، سبأفون، واي)", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "10px",
+                "minHeight": "52px",
+                "overflow": "hidden",
+            },
+            children=[
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "5px",
+                        "padding": "0px 10px",
+                        "backgroundColor": BG,
+                        "height": "52px",
+                        "direction": "ltr",
+                    },
+                    children=[
+                        text("+967", "text-sm", TEXT, "700"),
+                        icon("lucide-chevron-down", MUTED, {"fontSize": "14px"}),
+                    ],
+                ),
+                block(
+                    "TextInput",
+                    props={
+                        "type": "tel",
+                        "placeholder": "77XXXXXXX",
+                        "modelValue": {"$type": "variable", "name": "phone"},
+                    },
+                    styles={"flex": "1", "textAlign": "left", "direction": "ltr"},
+                ),
+                icon(
+                    "lucide-phone",
+                    MUTED,
+                    {"fontSize": "20px"},
+                ),
+            ],
+        ),
+        text("أدخل رقم الهاتف المكون من 9 أرقام بدون الصفر الدولي", "text-2xs", MUTED),
+    ],
+)
+
+password_field = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("كلمة المرور", "text-sm", TEXT, "700"),
+                text("مشفرة بالكامل", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "8px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "10px",
+                "padding": "0px 10px",
+                "minHeight": "52px",
+            },
+            children=[
+                icon("lucide-lock", MUTED, {"fontSize": "20px"}),
+                block(
+                    "TextInput",
+                    props={
+                        "type": "{{ showPassword ? 'text' : 'password' }}",
+                        "placeholder": "••••••••",
+                        "modelValue": {"$type": "variable", "name": "password"},
+                    },
+                    styles={"flex": "1"},
+                ),
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "width": "34px",
+                        "height": "34px",
+                    },
+                    children=[
+                        icon(
+                            "{{ showPassword ? 'lucide-eye-off' : 'lucide-eye' }}",
+                            MUTED,
+                            {"fontSize": "20px"},
+                        )
+                    ],
+                    events=run("click", "showPassword.value = !showPassword.value"),
+                ),
+            ],
+        ),
+    ],
+)
+
+login_form = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "14px",
+        "padding": "16px",
+        "margin": "0px 16px",
+    },
+    mobile={"margin": "0px 16px"},
+    children=[
+        phone_field,
+        password_field,
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "8px",
+            },
+            children=[
+                block(
+                    "Checkbox",
+                    props={
+                        "label": "تذكرني على هذا الجهاز",
+                        "modelValue": {"$type": "variable", "name": "remember"},
+                        "size": "sm",
+                    },
+                ),
+                inline_button("نسيت كلمة المرور؟", "forgotPassword()"),
+            ],
+        ),
+        error_line("{{ errorMessage }}"),
+        wide_button("تسجيل الدخول", "submitLogin()"),
+    ],
+)
+
+login_separator = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "10px",
+        "margin": "18px 16px 10px",
+    },
+    children=[
+        div(styles={"flex": "1", "height": "1px", "backgroundColor": BORDER}),
+        text("أو تسجيل الدخول السريع عبر", "text-xs", MUTED),
+        div(styles={"flex": "1", "height": "1px", "backgroundColor": BORDER}),
+    ],
+)
+
+quick_login = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "10px",
+                "backgroundColor": "#2E7D32",
+                "borderRadius": "10px",
+                "padding": "12px 14px",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                    children=[
+                        icon("lucide-message-circle", WHITE, {"fontSize": "22px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                            },
+                            children=[
+                                text(
+                                    "الدخول بضغطة زر عبر WhatsApp",
+                                    "text-sm",
+                                    WHITE,
+                                    "700",
+                                ),
+                                text(
+                                    "استلام رمز التحقق الفوري OTP",
+                                    "text-2xs",
+                                    "#C8E6C9",
+                                ),
+                            ],
+                        ),
+                    ],
+                ),
+                icon("lucide-chevron-left", WHITE, {"fontSize": "18px"}),
+            ],
+            events=run("click", "router.push('/otp')"),
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "gap": "8px",
+                "backgroundColor": WHITE,
+                "border": "1px solid " + BORDER,
+                "borderRadius": "10px",
+                "padding": "12px",
+            },
+            children=[
+                icon("lucide-message-square", MUTED, {"fontSize": "19px"}),
+                text("الدخول برمز تحقق لمرة واحدة (SMS)", "text-sm", TEXT, "600"),
+            ],
+            events=run("click", "router.push('/otp')"),
+        ),
+    ],
+)
+
+register_promo = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "gap": "8px",
+        "textAlign": "center",
+        "backgroundColor": BG,
+        "borderRadius": "14px",
+        "padding": "16px",
+        "margin": "20px 16px 0px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+            children=[
+                icon("lucide-user-plus", BLUE_DARK, {"fontSize": "20px"}),
+                text("جديد في سوق اليمن؟", "text-base", TEXT, "700"),
+            ],
+        ),
+        text(
+            "انضم إلى أكبر شبكة تجارية يمنية للبيع والشراء والتوصيل بين جميع المحافظات بكل سهولة وأمان.",
+            "text-xs",
+            MUTED,
+            tag="p",
+            styles={"lineHeight": "1.7"},
+        ),
+        block(
+            "Button",
+            props={
+                "label": "إنشاء حساب جديد",
+                "variant": "outline",
+                "theme": "blue",
+                "size": "md",
+            },
+            styles={"width": "100%"},
+            events=run("click", "router.push('/register')"),
+        ),
+    ],
+)
+
+login_footer = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "gap": "4px",
+        "textAlign": "center",
+        "margin": "20px 16px 0px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+            children=[
+                icon("lucide-badge-check", GREEN, {"fontSize": "17px"}),
+                text(
+                    "منصة تجارية يمنية آمنة ومحمية بضمان سوق اليمن",
+                    "text-xs",
+                    "#2E7D32",
+                    "700",
+                ),
+            ],
+        ),
+        text(
+            "جميع المعاملات والمدفوعات محمية بنظام الحجز المالي حتى استلام وفحص البضاعة بنجاح",
+            "text-2xs",
+            MUTED,
+            tag="p",
+            styles={"lineHeight": "1.7"},
+        ),
+    ],
+)
+
+login_tree = phone_shell(
+    [
+        mobile_header("تسجيل الدخول"),
+        login_trust,
+        form_body(
+            [
+                login_form,
+                login_separator,
+                quick_login,
+                register_promo,
+                login_footer,
+            ]
+        ),
+    ],
+    active="home",
+)
+
+login_script = """import { ref } from "vue"
+import { cartCount } from "@app/store.js"
+
+export default function setup({ router }) {
+	const phone = ref("")
+	const password = ref("")
+	const remember = ref(true)
+	const showPassword = ref(false)
+	const errorMessage = ref("")
+
+	function submitLogin() {
+		const digits = phone.value.replace(/\\D/g, "")
+		if (digits.length < 9) {
+			errorMessage.value = "يرجى إدخال رقم هاتف يمني صحيح (مثلاً: 771234567)"
+			return
+		}
+		if (!password.value) {
+			errorMessage.value = "يرجى إدخال كلمة المرور"
+			return
+		}
+		errorMessage.value = ""
+		router.push("/otp")
+	}
+
+	function forgotPassword() {
+		errorMessage.value = "سيتم إرسال رمز استعادة كلمة المرور عبر رسالة SMS إلى رقم هاتفك المسجل."
+	}
+
+	return { phone, password, remember, showPassword, errorMessage, submitLogin, forgotPassword, cartCount }
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\login_page.json",
+    login_tree,
+    login_script,
+    "Login",
+    "/login",
+    "تسجيل الدخول",
+)
+
+
+# ========================================================= OTP verification
+otp_hero = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "textAlign": "center",
+        "gap": "8px",
+        "margin": "24px 16px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "width": "76px",
+                "height": "76px",
+                "borderRadius": "9999px",
+                "backgroundColor": "#E3F2FD",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "position": "relative",
+            },
+            children=[
+                icon("lucide-message-circle", BLUE_DARK, {"fontSize": "36px"}),
+                div(
+                    styles={
+                        "position": "absolute",
+                        "bottom": "-2px",
+                        "left": "-2px",
+                        "width": "26px",
+                        "height": "26px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": GREEN,
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[icon("lucide-shield-check", WHITE, {"fontSize": "14px"})],
+                ),
+            ],
+        ),
+        text("رمز التحقق (OTP)", "text-xl", TEXT, "700", "h2", {"marginTop": "6px"}),
+        text(
+            "تم إرسال رمز التحقق المكون من 6 أرقام عبر رسالة SMS إلى رقم هاتفك:",
+            "text-sm",
+            MUTED,
+            tag="p",
+            styles={"lineHeight": "1.7"},
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "10px",
+                "backgroundColor": "#ECEFF1",
+                "borderRadius": "9999px",
+                "padding": "7px 14px",
+                "marginTop": "4px",
+            },
+            children=[
+                icon("lucide-smartphone", BLUE_DARK, {"fontSize": "17px"}),
+                text(
+                    "+967 771 234 567",
+                    "text-sm",
+                    TEXT,
+                    "700",
+                    styles={"direction": "ltr"},
+                ),
+                inline_button("تعديل", "router.push('/login')"),
+            ],
+        ),
+    ],
+)
+
+otp_cells = []
+for i in range(1, 7):
+    otp_cells.append(
+        div(
+            styles={
+                "backgroundColor": "#F5F5F5",
+                "borderRadius": "10px",
+                "minHeight": "56px",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+            },
+            children=[
+                block(
+                    "TextInput",
+                    props={
+                        "placeholder": "•",
+                        "modelValue": {"$type": "variable", "name": f"d{i}"},
+                    },
+                    styles={"width": "100%", "textAlign": "center", "fontSize": "20px"},
+                )
+            ],
+        )
+    )
+
+otp_box = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "14px",
+        "padding": "16px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("أدخل الأرقام بالترتيب:", "text-sm", MUTED, "600"),
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "4px"},
+                    children=[
+                        icon("lucide-lock", GREEN, {"fontSize": "14px"}),
+                        text("اتصال مشفر وآمن", "text-2xs", GREEN, "700"),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(6, minmax(0,1fr))",
+                "gap": "6px",
+                "direction": "ltr",
+            },
+            children=otp_cells,
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "5px"},
+                    children=[
+                        icon("lucide-info", ORANGE, {"fontSize": "15px"}),
+                        text("{{ otpHint }}", "text-xs", MUTED),
+                    ],
+                ),
+                inline_button("لصق تلقائي", "fillDemo()"),
+            ],
+        ),
+    ],
+)
+
+otp_verify = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "margin": "16px",
+    },
+    children=[
+        wide_button("تحقق وتأكيد الدخول", "verifyOtp()"),
+        error_line("{{ errorMessage }}"),
+    ],
+)
+
+otp_resend = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "gap": "8px",
+        "backgroundColor": BG,
+        "borderRadius": "14px",
+        "padding": "16px",
+        "margin": "0px 16px",
+        "textAlign": "center",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+            children=[
+                icon("lucide-refresh-cw", MUTED, {"fontSize": "18px"}),
+                text("لم تستلم الرمز بعد؟", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "8px",
+                "backgroundColor": "#ECEFF1",
+                "borderRadius": "9999px",
+                "padding": "6px 14px",
+            },
+            children=[
+                icon("lucide-clock", BLUE_DARK, {"fontSize": "16px"}),
+                text("إعادة إرسال الرمز بعد {{ seconds }} ثانية", "text-xs", MUTED),
+            ],
+            visibility="{{ seconds > 0 }}",
+        ),
+        inline_button("إعادة إرسال الرمز الآن", "resendCode()"),
+        text("أو الاستلام عبر القنوات البديلة السريعة:", "text-2xs", MUTED),
+        div(
+            styles={"display": "flex", "gap": "8px", "width": "100%"},
+            children=[
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "gap": "6px",
+                        "flex": "1",
+                        "backgroundColor": WHITE,
+                        "border": "1px solid " + BORDER,
+                        "borderRadius": "8px",
+                        "padding": "10px 6px",
+                    },
+                    children=[
+                        icon("lucide-message-circle", GREEN, {"fontSize": "16px"}),
+                        text("رسالة واتساب", "text-xs", TEXT, "600"),
+                    ],
+                ),
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "gap": "6px",
+                        "flex": "1",
+                        "backgroundColor": WHITE,
+                        "border": "1px solid " + BORDER,
+                        "borderRadius": "8px",
+                        "padding": "10px 6px",
+                    },
+                    children=[
+                        icon("lucide-phone", BLUE_DARK, {"fontSize": "16px"}),
+                        text("مكالمة صوتية", "text-xs", TEXT, "600"),
+                    ],
+                ),
+            ],
+        ),
+    ],
+)
+
+otp_support = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": "6px",
+        "margin": "18px 16px 0px",
+    },
+    children=[
+        icon("lucide-headset", GREEN, {"fontSize": "17px"}),
+        text("خدمة عملاء سوق اليمن متوفرة على مدار الساعة للمساعدة", "text-xs", MUTED),
+    ],
+)
+
+otp_tree = phone_shell(
+    [
+        mobile_header("تحقق رمز الدخول"),
+        otp_hero,
+        form_body([otp_box, otp_verify, otp_resend, otp_support]),
+    ],
+    active="home",
+)
+
+otp_script = """import { ref, computed, onMounted, onUnmounted } from "vue"
+import { cartCount } from "@app/store.js"
+
+export default function setup({ router }) {
+	const d1 = ref("")
+	const d2 = ref("")
+	const d3 = ref("")
+	const d4 = ref("")
+	const d5 = ref("")
+	const d6 = ref("")
+	const seconds = ref(59)
+	const errorMessage = ref("")
+	const cells = [d1, d2, d3, d4, d5, d6]
+
+	const code = computed(() => cells.map((cell) => cell.value).join(""))
+	const otpHint = computed(() => {
+		const remaining = 6 - code.value.length
+		return remaining > 0 ? "تبقى " + remaining + " أرقام لاكتمال الرمز" : "اكتمل الرمز بالكامل"
+	})
+
+	let timer = null
+	onMounted(() => {
+		timer = setInterval(() => {
+			if (seconds.value > 0) seconds.value -= 1
+		}, 1000)
+	})
+	onUnmounted(() => {
+		if (timer) clearInterval(timer)
+	})
+
+	function fillDemo() {
+		"482915".split("").forEach((digit, index) => {
+			cells[index].value = digit
+		})
+		errorMessage.value = ""
+	}
+
+	function resendCode() {
+		seconds.value = 59
+	}
+
+	function verifyOtp() {
+		if (code.value.length < 6) {
+			errorMessage.value = "يرجى إدخال الرمز المكون من 6 أرقام أو استخدام اللصق التلقائي"
+			return
+		}
+		errorMessage.value = ""
+		router.push("/home")
+	}
+
+	return {
+		d1, d2, d3, d4, d5, d6, seconds, otpHint, errorMessage,
+		fillDemo, resendCode, verifyOtp, cartCount,
+	}
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\otp_page.json",
+    otp_tree,
+    otp_script,
+    "OTP Verification",
+    "/otp",
+    "رمز التحقق",
+)
+
+
+# ========================================================= Register
+register_banner = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "8px",
+        "margin": "16px 16px 0px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": "#ECEFF1",
+                "borderRadius": "9999px",
+                "padding": "5px 10px",
+            },
+            children=[
+                icon("lucide-shield-check", BLUE_DARK, {"fontSize": "15px"}),
+                text("تسوق آمن وموثوق ١٠٠٪", "text-2xs", TEXT, "600"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "5px"},
+            children=[
+                div(
+                    styles={
+                        "width": "6px",
+                        "height": "6px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": GREEN,
+                    }
+                ),
+                text("سيرفرات صنعاء وعدن متصلة", "text-2xs", GREEN, "600"),
+            ],
+        ),
+    ],
+)
+
+register_intro = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "6px",
+        "margin": "14px 16px 0px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+            children=[
+                div(
+                    styles={
+                        "width": "40px",
+                        "height": "40px",
+                        "borderRadius": "10px",
+                        "backgroundColor": "#E3F2FD",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[
+                        icon("lucide-user-plus", BLUE_DARK, {"fontSize": "22px"})
+                    ],
+                ),
+                text("إنشاء حساب جديد", "text-xl", TEXT, "700", "h2"),
+            ],
+        ),
+        text(
+            "انضم إلى مجتمع سوق اليمن للبيع والشراء الآمن في جميع المحافظات والمدن اليمنية.",
+            "text-sm",
+            MUTED,
+            tag="p",
+            styles={"lineHeight": "1.7"},
+        ),
+    ],
+)
+
+carrier_chips = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "6px",
+        "flexWrap": "wrap",
+    },
+    children=[
+        text("الشبكات المدعومة:", "text-2xs", MUTED),
+        text(
+            "يمن موبايل (77)",
+            "text-2xs",
+            MUTED,
+            styles={
+                "backgroundColor": BG,
+                "borderRadius": "9999px",
+                "padding": "2px 7px",
+            },
+        ),
+        text(
+            "يو YOU (73)",
+            "text-2xs",
+            MUTED,
+            styles={
+                "backgroundColor": BG,
+                "borderRadius": "9999px",
+                "padding": "2px 7px",
+            },
+        ),
+        text(
+            "سبأفون (71)",
+            "text-2xs",
+            MUTED,
+            styles={
+                "backgroundColor": BG,
+                "borderRadius": "9999px",
+                "padding": "2px 7px",
+            },
+        ),
+    ],
+)
+
+strength = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "6px",
+        "backgroundColor": "#F5F5F5",
+        "borderRadius": "8px",
+        "padding": "10px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("قوة كلمة المرور:", "text-2xs", MUTED),
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "4px"},
+                    children=[
+                        icon("lucide-shield-check", GREEN, {"fontSize": "14px"}),
+                        text("قوية ومحمية", "text-2xs", GREEN, "700"),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(4, minmax(0,1fr))",
+                "gap": "5px",
+            },
+            children=[
+                div(
+                    styles={
+                        "height": "6px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": "{{ password.length >= "
+                        + str(i * 2)
+                        + " ? '#4CAF50' : '#E0E0E0' }}",
+                    }
+                )
+                for i in range(1, 5)
+            ],
+        ),
+        div(
+            styles={"display": "flex", "gap": "12px"},
+            children=[
+                text("٨ أحرف على الأقل", "text-2xs", GREEN),
+                text("أرقام ورموز خاصة", "text-2xs", GREEN),
+            ],
+        ),
+    ],
+)
+
+register_form = card(
+    [
+        labelled_input(
+            "الاسم الكامل", "fullName", "أدخل اسمك الثلاثي أو الرباعي", "lucide-badge"
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+            children=[
+                text("رقم الهاتف", "text-sm", TEXT, "700"),
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "8px",
+                        "backgroundColor": "#F5F5F5",
+                        "borderRadius": "10px",
+                        "padding": "0px 10px",
+                        "minHeight": "48px",
+                        "direction": "ltr",
+                    },
+                    children=[
+                        div(
+                            styles={
+                                "display": "flex",
+                                "alignItems": "center",
+                                "gap": "5px",
+                            },
+                            children=[
+                                text("+967", "text-sm", TEXT, "700"),
+                                icon(
+                                    "lucide-chevron-down", MUTED, {"fontSize": "14px"}
+                                ),
+                            ],
+                        ),
+                        block(
+                            "TextInput",
+                            props={
+                                "type": "tel",
+                                "placeholder": "77XXXXXXX",
+                                "modelValue": {"$type": "variable", "name": "phone"},
+                            },
+                            styles={"flex": "1", "textAlign": "left"},
+                        ),
+                    ],
+                ),
+                carrier_chips,
+            ],
+        ),
+        labelled_input(
+            "كلمة المرور", "password", "••••••••", "lucide-lock", "password"
+        ),
+        strength,
+        labelled_input(
+            "تأكيد كلمة المرور",
+            "confirmPassword",
+            "••••••••",
+            "lucide-lock-keyhole",
+            "password",
+            "كلمتا المرور متطابقتان تماماً",
+        ),
+        block(
+            "Checkbox",
+            props={
+                "label": "أوافق على شروط الاستخدام وسياسة الخصوصية الضامنة لمنصة سوق اليمن",
+                "modelValue": {"$type": "variable", "name": "terms"},
+                "size": "sm",
+            },
+        ),
+        error_line("{{ errorMessage }}"),
+        wide_button("إنشاء حساب", "submitRegister()"),
+        text(
+            "بياناتك مشفرة ومحمية وفق معايير التجارة الرقمية",
+            "text-2xs",
+            MUTED,
+            styles={"textAlign": "center"},
+        ),
+    ],
+    margin="0px 16px",
+)
+
+register_login_card = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "backgroundColor": BG,
+        "borderRadius": "12px",
+        "padding": "12px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+            children=[
+                div(
+                    styles={
+                        "width": "36px",
+                        "height": "36px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": WHITE,
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[icon("lucide-log-in", BLUE_DARK, {"fontSize": "18px"})],
+                ),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    children=[
+                        text("لديك حساب بالفعل؟", "text-sm", TEXT, "700"),
+                        text("سجّل دخولك لمتابعة إعلاناتك وطلباتك", "text-2xs", MUTED),
+                    ],
+                ),
+            ],
+        ),
+        inline_button("تسجيل الدخول", "router.push('/login')"),
+    ],
+)
+
+register_tree = phone_shell(
+    [
+        mobile_header("إنشاء حساب"),
+        register_banner,
+        register_intro,
+        form_body([register_form, register_login_card]),
+    ],
+    active="home",
+)
+
+register_script = """import { ref } from "vue"
+import { cartCount } from "@app/store.js"
+
+export default function setup({ router }) {
+	const fullName = ref("")
+	const phone = ref("")
+	const password = ref("")
+	const confirmPassword = ref("")
+	const terms = ref(true)
+	const errorMessage = ref("")
+
+	function submitRegister() {
+		if (!fullName.value.trim()) {
+			errorMessage.value = "يرجى إدخال الاسم الكامل"
+			return
+		}
+		if (phone.value.replace(/\\D/g, "").length < 9) {
+			errorMessage.value = "يرجى إدخال رقم هاتف يمني صحيح"
+			return
+		}
+		if (password.value.length < 8) {
+			errorMessage.value = "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
+			return
+		}
+		if (password.value !== confirmPassword.value) {
+			errorMessage.value = "كلمتا المرور غير متطابقتان"
+			return
+		}
+		if (!terms.value) {
+			errorMessage.value = "يرجى الموافقة على الشروط والسياسة للمتابعة"
+			return
+		}
+		errorMessage.value = ""
+		router.push("/otp")
+	}
+
+	return {
+		fullName, phone, password, confirmPassword, terms, errorMessage,
+		submitRegister, cartCount,
+	}
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\register_page.json",
+    register_tree,
+    register_script,
+    "Register",
+    "/register",
+    "إنشاء حساب",
+)
+
+
+# ========================================================= Address form
+address_type_row = div(
+    styles={
+        "display": "grid",
+        "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
+        "gap": "8px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "gap": "6px",
+                "minHeight": "76px",
+                "borderRadius": "10px",
+                "backgroundColor": "{{ addressType === '"
+                + key
+                + "' ? '#1976D2' : '#FFFFFF' }}",
+                "border": "1px solid {{ addressType === '"
+                + key
+                + "' ? '#1976D2' : '#E0E0E0' }}",
+            },
+            children=[
+                icon(
+                    ic,
+                    "{{ addressType === '" + key + "' ? '#FFFFFF' : '#757575' }}",
+                    {"fontSize": "22px"},
+                ),
+                text(
+                    label,
+                    "text-xs",
+                    "{{ addressType === '" + key + "' ? '#FFFFFF' : '#212121' }}",
+                    "700",
+                ),
+            ],
+            events=run("click", f"addressType.value = '{key}'"),
+        )
+        for key, label, ic in [
+            ("home", "المنزل", "lucide-house"),
+            ("work", "العمل", "lucide-briefcase"),
+            ("other", "أخرى", "lucide-map-pin"),
+        ]
+    ],
+)
+
+address_type_card = card(
+    [
+        text("نوع العنوان والتصنيف", "text-sm", TEXT, "700"),
+        address_type_row,
+    ]
+)
+
+recipient_card = card(
+    [
+        text("بيانات المستلم", "text-sm", TEXT, "700"),
+        labelled_input(
+            "اسم المستلم الثلاثي",
+            "recipientName",
+            "أحمد محمد الكبسي",
+            "lucide-user-round",
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+            children=[
+                text("رقم هاتف المستلم (واتساب للتوصيل)", "text-sm", TEXT, "700"),
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "8px",
+                        "backgroundColor": "#F5F5F5",
+                        "borderRadius": "10px",
+                        "padding": "0px 10px",
+                        "minHeight": "48px",
+                        "direction": "ltr",
+                    },
+                    children=[
+                        text("+967", "text-sm", TEXT, "700"),
+                        block(
+                            "TextInput",
+                            props={
+                                "type": "tel",
+                                "placeholder": "771234567",
+                                "modelValue": {
+                                    "$type": "variable",
+                                    "name": "recipientPhone",
+                                },
+                            },
+                            styles={"flex": "1", "textAlign": "left"},
+                        ),
+                    ],
+                ),
+                text(
+                    "سنرسل رسالة تأكيد عبر الواتساب فور انطلاق المندوب",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+    ]
+)
+
+location_card = card(
+    [
+        text("الموقع والمديرية", "text-sm", TEXT, "700"),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                block(
+                    "Select",
+                    props={
+                        "placeholder": "المحافظة",
+                        "modelValue": {"$type": "variable", "name": "city"},
+                        "options": [
+                            {"label": "صنعاء", "value": "صنعاء"},
+                            {"label": "عدن", "value": "عدن"},
+                            {"label": "تعز", "value": "تعز"},
+                            {"label": "الحديدة", "value": "الحديدة"},
+                            {"label": "إب", "value": "إب"},
+                        ],
+                    },
+                ),
+                block(
+                    "Select",
+                    props={
+                        "placeholder": "المديرية",
+                        "modelValue": {"$type": "variable", "name": "district"},
+                        "options": [
+                            {"label": "صنعاء القديمة", "value": "صنعاء القديمة"},
+                            {"label": "حدة", "value": "حدة"},
+                            {"label": "السبعين", "value": "السبعين"},
+                            {"label": "التحرير", "value": "التحرير"},
+                        ],
+                    },
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": "#E3F2FD",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+            },
+            children=[
+                icon("lucide-navigation", BLUE_DARK, {"fontSize": "16px"}),
+                text(
+                    "تغطية توصيل سريعة خلال 24 ساعة • نطاق صنعاء القديمة - صنعاء الجديدة",
+                    "text-2xs",
+                    BLUE_DARK,
+                    "600",
+                ),
+            ],
+        ),
+    ]
+)
+
+details_card = card(
+    [
+        text("اسم الشارع / الحي", "text-sm", TEXT, "700"),
+        labelled_input("الشارع أو الحي", "street", "شارع الزبيري", "lucide-signpost"),
+        labelled_input(
+            "تفاصيل المبنى والشقة",
+            "building",
+            "مبنى 15 - الطابق الثاني - شقة 4",
+            "lucide-building-2",
+        ),
+        labelled_input(
+            "أقرب معلم مميز", "landmark", "بالتقريب من جامع الصالح", "lucide-map-pin"
+        ),
+    ]
+)
+
+address_default = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "10px 14px",
+        "margin": "0px 16px",
+    },
+    children=[
+        block(
+            "Checkbox",
+            props={
+                "label": "تعيين كعنوان افتراضي لطلبات التوصيل والشحن",
+                "modelValue": {"$type": "variable", "name": "isDefault"},
+                "size": "sm",
+            },
+            styles={"flex": "1"},
+        ),
+    ],
+)
+
+address_actions = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        wide_button("حفظ العنوان والمتابعة", "saveDeliveryAddress()"),
+        wide_button("إلغاء والعودة", "router.back()", outline=True),
+        error_line("{{ errorMessage }}"),
+    ],
+)
+
+address_tree = phone_shell(
+    [
+        mobile_header("إضافة عنوان توصيل"),
+        page_intro(
+            "إضافة عنوان توصيل جديد",
+            "يرجى التأكد من الدقة لضمان وصول سريع",
+            "lucide-map-pin",
+            "#E8F5E9",
+        ),
+        form_body(
+            [
+                address_type_card,
+                recipient_card,
+                location_card,
+                details_card,
+                address_default,
+                address_actions,
+            ]
+        ),
+    ],
+    active="cart",
+)
+
+address_script = """import { ref } from "vue"
+import { cartCount, address, saveAddress } from "@app/store.js"
+
+export default function setup({ router }) {
+	const addressType = ref("home")
+	const recipientName = ref("")
+	const recipientPhone = ref("")
+	const city = ref("صنعاء")
+	const district = ref("صنعاء القديمة")
+	const street = ref("")
+	const building = ref("")
+	const landmark = ref("")
+	const isDefault = ref(true)
+	const errorMessage = ref("")
+
+	const existing = address.value
+	if (existing) {
+		addressType.value = existing.addressType || "home"
+		recipientName.value = existing.recipientName || ""
+		recipientPhone.value = existing.recipientPhone || ""
+		city.value = existing.city || "صنعاء"
+		district.value = existing.district || "صنعاء القديمة"
+		street.value = existing.street || ""
+		building.value = existing.building || ""
+		landmark.value = existing.landmark || ""
+		isDefault.value = existing.isDefault !== false
+	}
+
+	function saveDeliveryAddress() {
+		if (!recipientName.value.trim()) {
+			errorMessage.value = "يرجى إدخال اسم المستلم"
+			return
+		}
+		if (recipientPhone.value.replace(/\\D/g, "").length < 9) {
+			errorMessage.value = "يرجى إدخال رقم هاتف صحيح للمستلم"
+			return
+		}
+		if (!street.value.trim()) {
+			errorMessage.value = "يرجى إدخال اسم الشارع أو الحي"
+			return
+		}
+		saveAddress({
+			addressType: addressType.value,
+			recipientName: recipientName.value,
+			recipientPhone: recipientPhone.value,
+			city: city.value,
+			district: district.value,
+			street: street.value,
+			building: building.value,
+			landmark: landmark.value,
+			isDefault: isDefault.value,
+		})
+		errorMessage.value = ""
+		router.push("/checkout")
+	}
+
+	return {
+		addressType, recipientName, recipientPhone, city, district, street,
+		building, landmark, isDefault, errorMessage, saveDeliveryAddress, cartCount,
+	}
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\address_page.json",
+    address_tree,
+    address_script,
+    "Address Form",
+    "/address",
+    "عنوان التوصيل",
+)
+
+
+# ========================================================= Review form
+review_banner = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "12px",
+        "padding": "12px",
+        "margin": "16px 16px 0px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+            children=[
+                icon("lucide-pen-line", BLUE_DARK, {"fontSize": "22px"}),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    children=[
+                        text("كتابة تقييم ومراجعة المنتج", "text-sm", TEXT, "700"),
+                        text(
+                            "كونك جزءاً من مجتمع تسوق موثوق في اليمن", "text-2xs", MUTED
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "backgroundColor": "#E8F5E9",
+                "borderRadius": "9999px",
+                "padding": "4px 8px",
+                "flexShrink": "0",
+            },
+            children=[text("مكافأة 50 نقطة", "text-2xs", "#2E7D32", "700")],
+        ),
+    ],
+)
+
+review_product = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "12px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "12px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "width": "62px",
+                "height": "62px",
+                "borderRadius": "10px",
+                "backgroundColor": "{{ product.tone }}",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": "0",
+            },
+            children=[icon("{{ product.icon }}", "#546E7A", {"fontSize": "30px"})],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px",
+                "flex": "1",
+            },
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    children=[
+                        text("طلب YM-98421#", "text-2xs", MUTED),
+                        icon("lucide-badge-check", GREEN, {"fontSize": "13px"}),
+                        text("شراء موثق", "text-2xs", GREEN, "700"),
+                    ],
+                ),
+                text("{{ product.name }}", "text-sm", TEXT, "700"),
+                text("{{ product.vendor }}", "text-2xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+review_rating_card = card(
+    [
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "gap": "4px",
+            },
+            children=[
+                text("التقييم العام", "text-base", TEXT, "700"),
+                text("اضغط على النجوم للتقييم", "text-2xs", MUTED),
+            ],
+        ),
+        block(
+            "Rating",
+            props={
+                "modelValue": {"$type": "variable", "name": "rating"},
+                "max": 5,
+                "size": "lg",
+            },
+            styles={"alignSelf": "center"},
+        ),
+        div(
+            styles={
+                "alignSelf": "center",
+                "backgroundColor": "#FFF3E0",
+                "borderRadius": "9999px",
+                "padding": "4px 12px",
+            },
+            children=[text("{{ ratingLabel }}", "text-sm", "#E65100", "700")],
+        ),
+    ]
+)
+
+review_tags_card = card(
+    [
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("نقاط أعجابك", "text-sm", TEXT, "700"),
+                text("اختر ما ينطبق", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexWrap": "wrap", "gap": "8px"},
+            children=[
+                div(
+                    styles={
+                        "borderRadius": "9999px",
+                        "padding": "7px 12px",
+                        "backgroundColor": "{{ tagActive('"
+                        + tag
+                        + "') ? '#1976D2' : '#F5F5F5' }}",
+                        "color": "{{ tagActive('"
+                        + tag
+                        + "') ? '#FFFFFF' : '#757575' }}",
+                        "fontWeight": "600",
+                    },
+                    children=[
+                        text(
+                            tag,
+                            "text-xs",
+                            "{{ tagActive('" + tag + "') ? '#FFFFFF' : '#757575' }}",
+                            "600",
+                        )
+                    ],
+                    events=run("click", f"toggleTag('{tag}')"),
+                )
+                for tag in [
+                    "مطابق للوصف",
+                    "تغليف ممتاز",
+                    "توصيل سريع",
+                    "جودة عالية",
+                    "سعر مناسب",
+                ]
+            ],
+        ),
+    ]
+)
+
+review_text_card = card(
+    [
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("رأيك في المنتج وتجربة الاستخدام", "text-sm", TEXT, "700"),
+                text("{{ reviewText.length }} / 500", "text-2xs", MUTED),
+            ],
+        ),
+        block(
+            "Textarea",
+            props={
+                "placeholder": "مثلاً: منتج ممتاز وأصلي 100%، التغليف كان محكماً ووصل بسرعة...",
+                "modelValue": {"$type": "variable", "name": "reviewText"},
+                "rows": 5,
+            },
+            styles={"width": "100%"},
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "5px"},
+            children=[
+                icon("lucide-shield-check", GREEN, {"fontSize": "14px"}),
+                text("مراجعتك ستشهر باسمك لتساعد بقية المتسوقين", "text-2xs", MUTED),
+            ],
+        ),
+    ]
+)
+
+photo_tile = div(
+    styles={
+        "position": "relative",
+        "width": "78px",
+        "height": "78px",
+        "borderRadius": "10px",
+        "backgroundColor": "#ECEFF1",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": "0",
+    },
+    children=[
+        icon("lucide-image", "#78909C", {"fontSize": "26px"}),
+        div(
+            styles={
+                "position": "absolute",
+                "top": "-6px",
+                "left": "-6px",
+                "width": "22px",
+                "height": "22px",
+                "borderRadius": "9999px",
+                "backgroundColor": "#212121",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+            },
+            children=[icon("lucide-x", WHITE, {"fontSize": "13px"})],
+            events=run("click", "removePhoto(dataItem.id)"),
+        ),
+    ],
+)
+
+photo_repeater = block(
+    "Repeater",
+    props={"data": "{{ photos }}", "dataKey": "id", "emptyStateMessage": ""},
+    styles={"display": "flex", "gap": "8px"},
+    slots={"default": {"slotName": "default", "slotContent": [photo_tile]}},
+)
+
+review_photos_card = card(
+    [
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("إضافة صور أو فيديو المنتج (اختياري)", "text-sm", TEXT, "700"),
+                text("ساعد الآخرين برؤية تفاصيل الاستخدام الواقعية", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                photo_repeater,
+                div(
+                    styles={
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "gap": "4px",
+                        "width": "78px",
+                        "height": "78px",
+                        "borderRadius": "10px",
+                        "border": "1px dashed " + BORDER,
+                        "backgroundColor": WHITE,
+                        "flexShrink": "0",
+                    },
+                    children=[
+                        icon("lucide-camera", BLUE_DARK, {"fontSize": "22px"}),
+                        text("الصور والفيديو", "text-2xs", BLUE_DARK, "600"),
+                        text("حتى 5 صور", "text-2xs", MUTED),
+                    ],
+                    events=run("click", "addPhoto()"),
+                ),
+            ],
+        ),
+    ]
+)
+
+recommend_row = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "12px 14px",
+        "margin": "0px 16px",
+    },
+    children=[
+        icon("lucide-thumbs-up", GREEN, {"fontSize": "22px"}),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "2px",
+                "flex": "1",
+            },
+            children=[
+                text("هل تنصح بهذا المنتج للآخرين؟", "text-sm", TEXT, "700"),
+                text("توصيتك تظهر ككلمة ثقة في الصفحة الرئيسية", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "width": "46px",
+                "height": "26px",
+                "borderRadius": "9999px",
+                "backgroundColor": "{{ recommend ? '#4CAF50' : '#E0E0E0' }}",
+                "display": "flex",
+                "alignItems": "center",
+                "padding": "3px",
+                "justifyContent": "{{ recommend ? 'flex-end' : 'flex-start' }}",
+            },
+            children=[
+                div(
+                    styles={
+                        "width": "20px",
+                        "height": "20px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": WHITE,
+                    }
+                )
+            ],
+            events=run("click", "recommend.value = !recommend.value"),
+        ),
+    ],
+)
+
+review_actions = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "margin": "0px 16px",
+    },
+    children=[
+        wide_button("إرسال التقييم", "submitReview()", "green"),
+        wide_button("إلغاء وتعديل لاحقاً", "router.back()", outline=True),
+        error_line("{{ errorMessage }}"),
+        text(
+            "رصيدك الحالي: {{ points }} نقطة",
+            "text-2xs",
+            MUTED,
+            styles={"textAlign": "center"},
+        ),
+    ],
+)
+
+review_tree = phone_shell(
+    [
+        mobile_header("تقييم المنتج"),
+        review_banner,
+        form_body(
+            [
+                review_product,
+                review_rating_card,
+                review_tags_card,
+                review_text_card,
+                review_photos_card,
+                recommend_row,
+                review_actions,
+            ]
+        ),
+    ],
+    active="home",
+)
+
+review_script = """import { ref, computed } from "vue"
+import { products, formatPrice } from "@app/data.js"
+import { cartCount, points, awardPoints } from "@app/store.js"
+
+export default function setup({ route, router }) {
+	const id = route.params?.id || "s24-ultra"
+	const product = products.find((item) => item.id === id) || products[0]
+
+	const rating = ref(5)
+	const reviewText = ref("")
+	const tags = ref([])
+	const photos = ref([
+		{ id: 1, label: "صورة 1" },
+		{ id: 2, label: "صورة 2" },
+	])
+	const recommend = ref(true)
+	const errorMessage = ref("")
+
+	const ratingLabel = computed(() => {
+		const labels = ["ضعيف", "مقبول", "جيد", "جيد جداً", "ممتاز جداً"]
+		return labels[Math.max(0, Math.min(4, rating.value - 1))] + " (" + rating.value + "/5)"
+	})
+
+	function tagActive(label) {
+		return tags.value.includes(label)
+	}
+
+	function toggleTag(label) {
+		const index = tags.value.indexOf(label)
+		if (index >= 0) tags.value.splice(index, 1)
+		else tags.value.push(label)
+	}
+
+	function addPhoto() {
+		if (photos.value.length >= 5) return
+		photos.value.push({ id: Date.now(), label: "صورة جديدة" })
+	}
+
+	function removePhoto(id) {
+		const index = photos.value.findIndex((photo) => photo.id === id)
+		if (index >= 0) photos.value.splice(index, 1)
+	}
+
+	function submitReview() {
+		if (!reviewText.value.trim()) {
+			errorMessage.value = "يرجى كتابة رأيك قبل إرسال التقييم"
+			return
+		}
+		awardPoints(50)
+		errorMessage.value = ""
+		router.push("/orders")
+	}
+
+	return {
+		product, formatPrice, rating, ratingLabel, reviewText, tags, photos,
+		recommend, errorMessage, tagActive, toggleTag, addPhoto, removePhoto,
+		submitReview, cartCount, points,
+	}
+}
+"""
+write_page(
+    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\review_page.json",
+    review_tree,
+    review_script,
+    "Review Form",
+    "/review/:id",
+    "تقييم المنتج",
+)
+
+print("account pages json written")
