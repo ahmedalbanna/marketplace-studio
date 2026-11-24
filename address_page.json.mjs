@@ -1,8 +1,11 @@
-import { ref } from "vue"
-import { cartCount, address, saveAddress } from "@app/store.js"
+
+import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { cartCount, cartTotal, address, saveAddress } from "@app/store.js"
 
 export default function setup({ router }) {
 	const addressType = ref("home")
+	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
 	const recipientName = ref("")
 	const recipientPhone = ref("")
 	const city = ref("صنعاء")
@@ -56,6 +59,7 @@ export default function setup({ router }) {
 
 	return {
 		addressType, recipientName, recipientPhone, city, district, street,
-		building, landmark, isDefault, errorMessage, saveDeliveryAddress, cartCount,
+		building, landmark, isDefault, errorMessage, totalLabel,
+		saveDeliveryAddress, cartCount,
 	}
 }

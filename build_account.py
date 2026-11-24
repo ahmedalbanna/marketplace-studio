@@ -1589,41 +1589,135 @@ address_actions = div(
         "gap": "8px",
         "margin": "0px 16px",
     },
+    mobile={"display": "none"},
     children=[
         wide_button("حفظ العنوان والمتابعة", "saveDeliveryAddress()"),
         wide_button("إلغاء والعودة", "router.back()", outline=True),
-        error_line("{{ errorMessage }}"),
     ],
+)
+
+address_save_bar = div(
+    styles={
+        "display": "none",
+        "alignItems": "center",
+        "gap": "12px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "12px",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+    },
+    mobile={"display": "flex"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("{{ totalLabel }}", "text-base", TEXT, "700"),
+                text("{{ cartCount }} منتجات", "text-2xs", MUTED),
+            ],
+        ),
+        block(
+            "Button",
+            props={"label": "حفظ العنوان", "variant": "solid", "theme": "blue", "size": "md"},
+            styles={"flex": "1"},
+            events=run("click", "saveDeliveryAddress()"),
+        ),
+    ],
+)
+
+address_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[
+        card(
+            [
+                text("ملخص الطلب", "text-base", TEXT, "700"),
+                div(
+                    styles={"display": "flex", "justifyContent": "space-between"},
+                    children=[
+                        text("المنتجات", "text-sm", MUTED),
+                        text("{{ cartCount }}", "text-sm", TEXT, "700"),
+                    ],
+                ),
+                div(
+                    styles={"display": "flex", "justifyContent": "space-between"},
+                    children=[
+                        text("الإجمالي", "text-sm", MUTED),
+                        text("{{ totalLabel }}", "text-base", BLUE_DARK, "700"),
+                    ],
+                ),
+                text(
+                    "بعد حفظ العنوان ستنتقل إلى خطوة الدفع",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+            margin="0px",
+        ),
+        card(
+            [
+                text("نصائح التوصيل", "text-base", TEXT, "700"),
+                text("• تأكد من اسم المستلم ورقم الواتساب", "text-xs", MUTED),
+                text("• أضف أقرب معلم لتسريع وصول المندوب", "text-xs", MUTED),
+                text("• يمكنك تعديل العنوان قبل تأكيد الطلب", "text-xs", MUTED),
+            ],
+            margin="0px 16px",
+        ),
+    ],
+)
+
+address_form = form_body(
+    [
+        error_line("{{ errorMessage }}"),
+        address_type_card,
+        recipient_card,
+        location_card,
+        details_card,
+        address_default,
+        address_actions,
+    ]
+)
+
+address_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "0px 0px 28px",
+    },
+    mobile={"flexDirection": "column", "gap": "0px"},
+    children=[address_form, address_sidebar],
 )
 
 address_tree = phone_shell(
-    [
-        mobile_header("إضافة عنوان توصيل"),
-        page_intro(
-            "إضافة عنوان توصيل جديد",
-            "يرجى التأكد من الدقة لضمان وصول سريع",
-            "lucide-map-pin",
-            "#E8F5E9",
-        ),
-        form_body(
-            [
-                address_type_card,
-                recipient_card,
-                location_card,
-                details_card,
-                address_default,
-                address_actions,
-            ]
-        ),
-    ],
+    [mobile_header("إضافة عنوان توصيل"), page_intro("إضافة عنوان توصيل جديد", "يرجى التأكد من الدقة لضمان وصول سريع", "lucide-map-pin", "#E8F5E9"), address_layout, address_save_bar],
     active="cart",
 )
 
-address_script = """import { ref } from "vue"
-import { cartCount, address, saveAddress } from "@app/store.js"
+address_script = """
+import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { cartCount, cartTotal, address, saveAddress } from "@app/store.js"
 
 export default function setup({ router }) {
 	const addressType = ref("home")
+	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
 	const recipientName = ref("")
 	const recipientPhone = ref("")
 	const city = ref("صنعاء")
@@ -1677,7 +1771,8 @@ export default function setup({ router }) {
 
 	return {
 		addressType, recipientName, recipientPhone, city, district, street,
-		building, landmark, isDefault, errorMessage, saveDeliveryAddress, cartCount,
+		building, landmark, isDefault, errorMessage, totalLabel,
+		saveDeliveryAddress, cartCount,
 	}
 }
 """
