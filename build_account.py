@@ -2129,35 +2129,109 @@ review_actions = div(
         "gap": "8px",
         "margin": "0px 16px",
     },
+    mobile={"display": "none"},
     children=[
         wide_button("إرسال التقييم", "submitReview()", "green"),
         wide_button("إلغاء وتعديل لاحقاً", "router.back()", outline=True),
-        error_line("{{ errorMessage }}"),
-        text(
-            "رصيدك الحالي: {{ points }} نقطة",
-            "text-2xs",
-            MUTED,
-            styles={"textAlign": "center"},
+    ],
+)
+
+review_submit_bar = div(
+    styles={
+        "display": "none",
+        "alignItems": "center",
+        "gap": "12px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "12px",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+    },
+    mobile={"display": "flex"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("+50 نقطة", "text-base", GREEN, "700"),
+                text("مكافأة التقييم", "text-2xs", MUTED),
+            ],
+        ),
+        block(
+            "Button",
+            props={"label": "إرسال التقييم", "variant": "solid", "theme": "green", "size": "md"},
+            styles={"flex": "1"},
+            events=run("click", "submitReview()"),
         ),
     ],
 )
 
-review_tree = phone_shell(
-    [
-        mobile_header("تقييم المنتج"),
-        review_banner,
-        form_body(
+review_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[
+        card(
             [
-                review_product,
-                review_rating_card,
-                review_tags_card,
-                review_text_card,
-                review_photos_card,
-                recommend_row,
-                review_actions,
-            ]
+                text("مكافأتك", "text-base", TEXT, "700"),
+                text("{{ points }}", "text-2xl", BLUE_DARK, "700"),
+                text("نقطة متاحة الآن • ستحصل على 50 نقطة بعد النشر", "text-2xs", MUTED),
+            ],
+            margin="0px",
+        ),
+        card(
+            [
+                text("كيف تكتب تقييماً مفيداً؟", "text-base", TEXT, "700"),
+                text("• اذكر مطابقة المنتج للوصف", "text-xs", MUTED),
+                text("• اشرح جودة التغليف وسرعة التوصيل", "text-xs", MUTED),
+                text("• أضف صوراً واقعية إن أمكن", "text-xs", MUTED),
+                text("• كن صادقاً ومختصراً", "text-xs", MUTED),
+            ],
+            margin="0px 16px",
         ),
     ],
+)
+
+review_form = form_body(
+    [
+        error_line("{{ errorMessage }}"),
+        review_product,
+        review_rating_card,
+        review_tags_card,
+        review_text_card,
+        review_photos_card,
+        recommend_row,
+        review_actions,
+    ]
+)
+
+review_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "0px 0px 28px",
+    },
+    mobile={"flexDirection": "column", "gap": "0px"},
+    children=[review_form, review_sidebar],
+)
+
+review_tree = phone_shell(
+    [mobile_header("تقييم المنتج"), review_banner, review_layout, review_submit_bar],
     active="home",
 )
 
