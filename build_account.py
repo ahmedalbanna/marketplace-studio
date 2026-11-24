@@ -622,20 +622,140 @@ login_footer = div(
     ],
 )
 
-login_tree = phone_shell(
+login_advantages = card(
     [
-        mobile_header("تسجيل الدخول"),
-        login_trust,
-        form_body(
-            [
-                login_form,
-                login_separator,
-                quick_login,
-                register_promo,
-                login_footer,
-            ]
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-sparkles", BLUE_DARK, {"fontSize": "18px"}),
+                text("لماذا سوق اليمن؟", "text-sm", TEXT, "700"),
+            ],
         ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "flex-start", "gap": "9px"},
+                    children=[
+                        icon(ic, GREEN, {"fontSize": "17px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                            },
+                            children=[
+                                text(title, "text-xs", TEXT, "700"),
+                                text(detail, "text-2xs", MUTED),
+                            ],
+                        ),
+                    ],
+                )
+                for ic, title, detail in [
+                    (
+                        "lucide-badge-check",
+                        "بائعون موثقون",
+                        "متاجر مراجعة في جميع المحافظات",
+                    ),
+                    (
+                        "lucide-wallet",
+                        "دفع محمي بالضمان",
+                        "المبلغ محجوز حتى فحص الطلب واستلامه",
+                    ),
+                    (
+                        "lucide-truck",
+                        "توصيل بين المحافظات",
+                        "تغطية صنعاء وعدن وتعز وبقية المحافظات",
+                    ),
+                    (
+                        "lucide-headset",
+                        "دعم بالعربية",
+                        "متابعة الطلبات والنزاعات دون تعقيد",
+                    ),
+                ]
+            ],
+        ),
+    ]
+)
+
+login_stats = card(
+    [
+        text("سوق اليمن بالأرقام", "text-sm", TEXT, "700"),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                div(
+                    styles={
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "gap": "2px",
+                        "backgroundColor": BG,
+                        "borderRadius": "10px",
+                        "padding": "10px",
+                    },
+                    children=[
+                        text(value, "text-sm", BLUE_DARK, "700"),
+                        text(label, "text-2xs", MUTED),
+                    ],
+                )
+                for value, label in [
+                    ("5K+", "تاجر نشط"),
+                    ("14", "محافظة"),
+                    ("98%", "طلبات مكتملة"),
+                ]
+            ],
+        ),
+    ]
+)
+
+login_form_column = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "flex": "1",
+        "minWidth": "0",
+    },
+    children=[login_form, login_separator, quick_login],
+)
+
+login_side_column = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "flex": "1",
+        "minWidth": "300px",
+    },
+    children=[
+        login_advantages,
+        login_stats,
+        register_promo,
+        login_footer,
     ],
+)
+
+login_layout = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1120px",
+        "margin": "0px auto",
+        "padding": "0px 40px 28px",
+    },
+    mobile={"flexDirection": "column", "padding": "0px 0px 28px"},
+    children=[login_form_column, login_side_column],
+)
+
+login_tree = phone_shell(
+    [mobile_header("تسجيل الدخول"), login_trust, login_layout],
     active="home",
 )
 
