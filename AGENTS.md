@@ -18,6 +18,8 @@ Pages preview at `https://albanna.albannatech.dpdns.org/dev/marketplace/...`.
 - Before any upload, confirm `frappectl -s marketplace auth whoami` reports
   `Administrator` with `read_only:false`. If not logged in, stop and ask the user to
   run `frappectl auth login https://albannaerp.com --writable`.
+- Local CLI credentials live in gitignored `.env`. Load them in a shell with
+  `set -a; . ./.env; set +a` before running `frappectl` commands; never commit the file.
 
 ## File layout
 
