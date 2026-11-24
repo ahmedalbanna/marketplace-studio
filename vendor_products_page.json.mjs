@@ -10,6 +10,14 @@ export default function setup() {
 	const outCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 0).length)
 	const rejectedCount = computed(() => vendorProducts.filter((p) => p.status === 'rejected').length)
 	const pendingApprovalCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const lowCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 20).length)
+	const totalViews = computed(() => vendorProducts.reduce((sum, p) => sum + Number(p.views || 0), 0).toLocaleString("en-US"))
+	const totalOrders = computed(() => vendorProducts.reduce((sum, p) => sum + Number(p.orders || 0), 0))
+	const conversionLabel = computed(() => {
+		const views = vendorProducts.reduce((sum, p) => sum + Number(p.views || 0), 0)
+		const orders = vendorProducts.reduce((sum, p) => sum + Number(p.orders || 0), 0)
+		return views ? Math.round((orders / views) * 100) + '%' : '0%'
+	})
 	const approvalBannerText = computed(() =>
 		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
 	)
@@ -31,6 +39,7 @@ export default function setup() {
 
 	return {
 		search, filter, totalCount, activeCount, outCount, rejectedCount,
+		lowCount, totalViews, totalOrders, conversionLabel,
 		pendingApprovalCount, approvalBannerText, items, activate,
 	}
 }

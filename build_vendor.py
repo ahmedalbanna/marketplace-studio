@@ -1091,7 +1091,7 @@ prod_filters = chip_row(
         chip(
             "نشطة ({{ activeCount }})", "filter === 'active'", "filter.value = 'active'"
         ),
-        chip("منخفض المخزون", "filter === 'low'", "filter.value = 'low'"),
+        chip("منخفض المخزون ({{ lowCount }})", "filter === 'low'", "filter.value = 'low'"),
         chip(
             "مرفوضة ({{ rejectedCount }})",
             "filter === 'rejected'",
@@ -1399,9 +1399,101 @@ prod_tips = div(
     ],
 )
 
+prod_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "20px 40px 0px",
+    },
+    mobile={"margin": "16px 16px 0px"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("إدارة منتجات المتجر", "text-base", BLUE_DARK, "700"),
+                text(
+                    "تابع المخزون والأسعار والاعتماد من لوحة واحدة",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-shield-alert", BLUE_DARK, {"fontSize": "15px"}),
+                text("{{ pendingApprovalCount }} بانتظار الاعتماد", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
 prod_main = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "12px", "flex": "1", "minWidth": "0"},
     children=[prod_search, prod_filters, prod_add, prod_table, prod_mobile_list],
+)
+
+prod_performance = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-chart-column", BLUE_DARK, {"fontSize": "18px"}),
+                text("أداء الكتالوج", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                div(
+                    styles={
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "gap": "2px",
+                        "backgroundColor": BG,
+                        "borderRadius": "10px",
+                        "padding": "10px",
+                    },
+                    children=[
+                        text(value, "text-sm", color, "700"),
+                        text(label, "text-2xs", MUTED),
+                    ],
+                )
+                for value, label, color in [
+                    ("{{ totalViews }}", "مشاهدة", BLUE_DARK),
+                    ("{{ totalOrders }}", "طلب", GREEN),
+                    ("{{ conversionLabel }}", "تحويل", ORANGE),
+                ]
+            ],
+        ),
+    ],
 )
 
 prod_sidebar = div(
@@ -1416,9 +1508,8 @@ prod_sidebar = div(
         "alignSelf": "flex-start",
     },
     mobile={"width": "100%", "position": "static"},
-    children=[prod_stats, prod_approval_card, prod_tips],
+    children=[prod_stats, prod_performance, prod_approval_card, prod_tips],
 )
-
 prod_layout = div(
     styles={
         "display": "flex",
@@ -1434,7 +1525,9 @@ prod_layout = div(
     children=[prod_main, prod_sidebar],
 )
 
-prod_tree = vendor_shell([vendor_header("إدارة المنتجات"), prod_layout], active="products")
+prod_tree = vendor_shell(
+    [vendor_header("إدارة المنتجات"), prod_intro, prod_layout], active="products"
+)
 
 prod_script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
@@ -1448,6 +1541,14 @@ export default function setup() {
 	const outCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 0).length)
 	const rejectedCount = computed(() => vendorProducts.filter((p) => p.status === 'rejected').length)
 	const pendingApprovalCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const lowCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 20).length)
+	const totalViews = computed(() => vendorProducts.reduce((sum, p) => sum + Number(p.views || 0), 0).toLocaleString("en-US"))
+	const totalOrders = computed(() => vendorProducts.reduce((sum, p) => sum + Number(p.orders || 0), 0))
+	const conversionLabel = computed(() => {
+		const views = vendorProducts.reduce((sum, p) => sum + Number(p.views || 0), 0)
+		const orders = vendorProducts.reduce((sum, p) => sum + Number(p.orders || 0), 0)
+		return views ? Math.round((orders / views) * 100) + '%' : '0%'
+	})
 	const approvalBannerText = computed(() =>
 		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
 	)
@@ -1469,6 +1570,7 @@ export default function setup() {
 
 	return {
 		search, filter, totalCount, activeCount, outCount, rejectedCount,
+		lowCount, totalViews, totalOrders, conversionLabel,
 		pendingApprovalCount, approvalBannerText, items, activate,
 	}
 }
