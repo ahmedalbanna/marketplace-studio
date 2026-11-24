@@ -2197,14 +2197,56 @@ write_page(
 )
 
 
+admin_kyc_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("مراجعة طلبات التوثيق", "text-base", BLUE_DARK, "700"),
+                text(
+                    "مراجعة المستندات والمطابقة البنكية قبل منح المتجر الصفة الرسمية",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-file-check", BLUE_DARK, {"fontSize": "15px"}),
+                text("{{ reviewPosition }}", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
 # =================================================================== Admin KYC
 admin_kyc_stats = div(
     styles={
         "display": "grid",
-        "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
+        "gridTemplateColumns": "repeat(4, minmax(0,1fr))",
         "gap": "8px",
         "margin": "0px 16px",
     },
+    mobile={"gridTemplateColumns": "repeat(2, minmax(0,1fr))"},
     children=[
         div(
             styles={
@@ -2564,6 +2606,7 @@ admin_kyc_current = card(
         div(
             visibility="{{ canDecide }}",
             styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            mobile={"display": "none"},
             children=[
                 wide_button("اعتماد وتوثيق التاجر رسمياً", "approve()", "green"),
                 div(
@@ -2641,18 +2684,103 @@ kyc_queue = block(
     slots={"default": {"slotName": "default", "slotContent": [kyc_queue_card]}},
 )
 
+admin_kyc_mobile_actions = div(
+    visibility="{{ canDecide }}",
+    styles={"display": "none"},
+    mobile={
+        "display": "flex",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+        "gap": "8px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "10px 12px",
+    },
+    children=[
+        block(
+            "Button",
+            props={
+                "label": "اعتماد",
+                "variant": "solid",
+                "theme": "green",
+                "size": "md",
+            },
+            styles={"flex": "1", "minHeight": "44px"},
+            events=run("click", "approve()"),
+        ),
+        block(
+            "Button",
+            props={
+                "label": "وثائق",
+                "variant": "outline",
+                "theme": "blue",
+                "size": "md",
+            },
+            styles={"flex": "1", "minHeight": "44px"},
+            events=run("click", "requestInfo()"),
+        ),
+        block(
+            "Button",
+            props={
+                "label": "رفض",
+                "variant": "outline",
+                "theme": "red",
+                "size": "md",
+            },
+            styles={"flex": "1", "minHeight": "44px"},
+            events=run("click", "reject()"),
+        ),
+    ],
+)
+
+admin_kyc_layout = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "16px",
+    },
+    mobile={"flexDirection": "column"},
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "flex": "2",
+                "minWidth": "0",
+            },
+            mobile={"order": "2"},
+            children=[
+                div(visibility="{{ !!active }}", children=[admin_kyc_current]),
+                admin_kyc_mobile_actions,
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "flex": "1",
+                "minWidth": "270px",
+            },
+            mobile={"order": "1"},
+            children=[
+                section_title("طلبات التوثيق", "{{ queue.length }} طلب"),
+                div(styles={"margin": "0px 16px"}, children=[kyc_queue]),
+            ],
+        ),
+    ],
+)
+
 admin_kyc_tree = admin_shell(
     [
         admin_header("التحقق والتوثيق"),
         page(
-            [
-                admin_kyc_stats,
-                admin_kyc_filters,
-                div(visibility="{{ !!active }}", children=[admin_kyc_current]),
-                section_title("طلبات التوثيق في الانتظار", "{{ queue.length }} طلب"),
-                div(styles={"margin": "0px 16px"}, children=[kyc_queue]),
-            ],
-            "820px",
+            [admin_kyc_intro, admin_kyc_stats, admin_kyc_filters, admin_kyc_layout],
+            "1180px",
         ),
     ],
     active="kyc",
@@ -2673,6 +2801,11 @@ export default function setup() {
 	const queue = computed(() => adminKycQueue.filter((x) => (filter.value === 'pending' ? x.status === 'pending' : filter.value === 'done' ? x.status !== 'pending' : true)))
 	const active = computed(() => adminKycQueue.find((x) => x.id === currentId.value) || queue.value[0] || null)
 	const canDecide = computed(() => active.value && active.value.status === 'pending')
+	const reviewPosition = computed(() => {
+		if (!active.value || !queue.value.length) return 'لا توجد طلبات للمراجعة'
+		const index = queue.value.findIndex((x) => x.id === active.value.id) + 1
+		return `طلب ${index} من ${queue.value.length} • ${pendingCount.value} بانتظار القرار`
+	})
 
 	function selectCase(id) {
 		currentId.value = id
@@ -2680,13 +2813,21 @@ export default function setup() {
 	}
 	function decide(status) {
 		if (!active.value) return
+		active.value.reviewNote = note.value
+		active.value.reviewReason = reason.value
 		decideAdminKyc(active.value.id, status)
 		resultMessage.value = status === 'approved' ? 'تم توثيق التاجر وإشعاره' : status === 'rejected' ? 'تم رفض الطلب وإرسال الأسباب' : 'تم طلب وثائق إضافية من التاجر'
+		note.value = ""
+		reason.value = ""
 	}
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestInfo() { decide('needs_info') }
-	return { filter, currentId, note, reason, resultMessage, pendingCount, approvedCount, rejectedCount, queue, active, canDecide, selectCase, approve, reject, requestInfo }
+	return {
+		filter, currentId, note, reason, resultMessage,
+		pendingCount, approvedCount, rejectedCount, reviewPosition,
+		queue, active, canDecide, selectCase, approve, reject, requestInfo,
+	}
 }
 """
 write_page(
