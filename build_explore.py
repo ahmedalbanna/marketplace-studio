@@ -18,8 +18,8 @@ HEADER = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("سوق اليمن", "text-lg", TEXT, "700"),
-                text("SOUQ YEMEN", "text-2xs", MUTED, "600"),
+                text("سوق اليمن", "text-xl", TEXT, "700"),
+                text("SOUQ YEMEN", "text-xs", MUTED, "600"),
             ],
         ),
         div(
@@ -90,7 +90,7 @@ for label, ic, color, expr in [
                 icon(ic, color, {"fontSize": "14px"}),
                 text(
                     label,
-                    "text-xs",
+                    "text-sm",
                     "{{ " + expr + " ? '#2196F3' : '#212121' }}",
                     "600",
                 ),
@@ -140,7 +140,7 @@ for cat_id, label, ic in side_cats:
                 ),
                 text(
                     label,
-                    "text-xs",
+                    "text-sm",
                     "{{ " + selected + " ? '#2196F3' : '#757575' }}",
                     "{{ " + selected + " ? '700' : '500' }}",
                     styles={"flex": "1", "whiteSpace": "nowrap"},
@@ -191,26 +191,26 @@ banner = div(
                 "borderRadius": "9999px",
                 "padding": "2px 8px",
             },
-            children=[text("تخفيضات الأسرع", "text-2xs", WHITE, "700")],
+            children=[text("تخفيضات الأسرع", "text-xs", WHITE, "700")],
         ),
         text(
             "عروض التكنولوجيا والأجهزة",
-            "text-lg",
+            "text-2xl",
             WHITE,
             "700",
             "h2",
-            {"lineHeight": "1.4"},
+            {"lineHeight": "1.3"},
         ),
-        text("خصم حتى 35% مع ضمان محلي معتمد", "text-xs", "#E3F2FD"),
-        text("تصفح الخصومات ←", "text-sm", "#A5D6A7", "700"),
+        text("خصم حتى 35% مع ضمان محلي معتمد", "text-sm", "#E3F2FD"),
+        text("تصفح الخصومات ←", "text-base", "#A5D6A7", "700"),
     ],
 )
 
 
 def section_head(label, action=None):
-    kids = [text(label, "text-base", TEXT, "700")]
+    kids = [text(label, "text-lg", TEXT, "600")]
     if action:
-        kids.append(text(action, "text-xs", BLUE_DARK, "600"))
+        kids.append(text(action, "text-sm", BLUE_DARK, "600"))
     return div(
         styles={
             "display": "flex",
@@ -245,7 +245,7 @@ subcat_card = div(
         ),
         text(
             "{{ dataItem.label }}",
-            "text-xs",
+            "text-sm",
             "{{ subCategory === dataItem.label ? '#2196F3' : '#212121' }}",
             "{{ subCategory === dataItem.label ? '700' : '600' }}",
         ),
@@ -302,8 +302,8 @@ store_card = div(
                 "flex": "1",
             },
             children=[
-                text("{{ dataItem.name }}", "text-xs", TEXT, "700"),
-                text("تقييم {{ dataItem.rating }} ★", "text-2xs", MUTED),
+                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                text("تقييم {{ dataItem.rating }} ★", "text-xs", MUTED),
             ],
         ),
     ],
@@ -379,26 +379,26 @@ product_card = div(
             children=[
                 text(
                     "{{ dataItem.name }}",
-                    "text-xs",
+                    "text-sm",
                     TEXT,
-                    "700",
-                    styles={"minHeight": "32px"},
+                    "600",
+                    styles={"minHeight": "36px", "lineHeight": "1.4"},
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "4px"},
                     children=[
                         icon("lucide-star", ORANGE, {"fontSize": "12px"}),
-                        text("{{ dataItem.rating }}", "text-2xs", MUTED),
+                        text("{{ dataItem.rating }}", "text-xs", MUTED),
                     ],
                 ),
-                text("{{ dataItem.priceLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
+                text("{{ dataItem.priceLabel }} ر.ي", "text-base", BLUE_DARK, "700"),
                 block(
                     "Button",
                     props={
                         "label": "أضف للسلة",
                         "variant": "solid",
                         "theme": "blue",
-                        "size": "xs",
+                        "size": "sm",
                     },
                     events=runstop("click.stop", "addToCart(dataItem)"),
                 ),
@@ -438,7 +438,7 @@ tip = div(
         icon("lucide-lightbulb", BLUE_DARK, {"fontSize": "22px"}),
         text(
             "هل تبحث عن متجر بعملة محددة؟ ابحث عن متجر موثق واطلب توصيلاً سريعاً لمنطقتك.",
-            "text-xs",
+            "text-sm",
             "#0D47A1",
         ),
     ],
