@@ -265,8 +265,8 @@ def chip(label, expr, script):
             "padding": "0px 12px",
             "borderRadius": "9999px",
             "flexShrink": "0",
-            "backgroundColor": "{{ " + expr + " ? '#1976D2' : '#FFFFFF' }}",
-            "border": "1px solid {{ " + expr + " ? '#1976D2' : '#E0E0E0' }}",
+            "backgroundColor": "{{ " + expr + " ? '#2196F3' : '#FFFFFF' }}",
+            "border": "1px solid {{ " + expr + " ? '#2196F3' : '#E0E0E0' }}",
         },
         children=[
             text(label, "text-xs", "{{ " + expr + " ? '#FFFFFF' : '#757575' }}", "600")
@@ -921,7 +921,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\admin_dashboard_page.json",
+    r"/home/ahmed/marketplace-studio/admin_dashboard_page.json",
     admin_dash_tree,
     admin_dash_script,
     "Admin Dashboard",
@@ -1182,7 +1182,7 @@ def resolution_card(title, desc, value, badge=None):
             "alignItems": "center",
             "gap": "9px",
             "backgroundColor": "{{ " + selected + " ? '#E3F2FD' : '#FFFFFF' }}",
-            "border": "1px solid {{ " + selected + " ? '#1976D2' : '#E0E0E0' }}",
+            "border": "1px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
             "borderRadius": "10px",
             "padding": "11px",
         },
@@ -1194,8 +1194,8 @@ def resolution_card(title, desc, value, badge=None):
                     "borderRadius": "9999px",
                     "border": "2px solid {{ "
                     + selected
-                    + " ? '#1976D2' : '#BDBDBD' }}",
-                    "backgroundColor": "{{ " + selected + " ? '#1976D2' : '#FFFFFF' }}",
+                    + " ? '#2196F3' : '#BDBDBD' }}",
+                    "backgroundColor": "{{ " + selected + " ? '#2196F3' : '#FFFFFF' }}",
                     "display": "flex",
                     "alignItems": "center",
                     "justifyContent": "center",
@@ -1332,7 +1332,7 @@ export default function setup({ router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\dispute_form_page.json",
+    r"/home/ahmed/marketplace-studio/dispute_form_page.json",
     dispute_form_tree,
     dispute_form_script,
     "Dispute Form",
@@ -1357,10 +1357,10 @@ case_switcher = div(
                 "gap": "2px",
                 "flexShrink": "0",
                 "minWidth": "150px",
-                "backgroundColor": "{{ active.id === dataItem.id ? '#1976D2' : '#FFFFFF' }}",
+                "backgroundColor": "{{ active.id === dataItem.id ? '#2196F3' : '#FFFFFF' }}",
                 "borderRadius": "10px",
                 "padding": "9px 11px",
-                "border": "1px solid {{ active.id === dataItem.id ? '#1976D2' : '#E0E0E0' }}",
+                "border": "1px solid {{ active.id === dataItem.id ? '#2196F3' : '#E0E0E0' }}",
             },
             children=[
                 text(
@@ -1435,7 +1435,7 @@ case_header = card(
                                 text(
                                     "{{ active.status === 'open' ? 'قيد التحكيم' : 'تم التسوية' }}",
                                     "text-2xs",
-                                    "{{ active.status === 'open' ? '#1976D2' : '#2E7D32' }}",
+                                    "{{ active.status === 'open' ? '#2196F3' : '#2E7D32' }}",
                                     "700",
                                 )
                             ],
@@ -1788,7 +1788,7 @@ case_options = card(
                         + "' ? '#E3F2FD' : '#FFFFFF' }}",
                         "border": "1px solid {{ decision === '"
                         + value
-                        + "' ? '#1976D2' : '#E0E0E0' }}",
+                        + "' ? '#2196F3' : '#E0E0E0' }}",
                         "borderRadius": "10px",
                         "padding": "10px",
                     },
@@ -1800,7 +1800,7 @@ case_options = card(
                                 "borderRadius": "9999px",
                                 "border": "2px solid {{ decision === '"
                                 + value
-                                + "' ? '#1976D2' : '#BDBDBD' }}",
+                                + "' ? '#2196F3' : '#BDBDBD' }}",
                                 "flexShrink": "0",
                                 "display": "flex",
                                 "alignItems": "center",
@@ -1918,7 +1918,7 @@ export default function setup({ route, router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\dispute_resolution_page.json",
+    r"/home/ahmed/marketplace-studio/dispute_resolution_page.json",
     dispute_resolution_tree,
     dispute_resolution_script,
     "Dispute Resolution",
@@ -2411,7 +2411,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\admin_kyc_page.json",
+    r"/home/ahmed/marketplace-studio/admin_kyc_page.json",
     admin_kyc_tree,
     admin_kyc_script,
     "Admin KYC Review",
@@ -2779,7 +2779,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\admin_approval_page.json",
+    r"/home/ahmed/marketplace-studio/admin_approval_page.json",
     admin_approval_tree,
     admin_approval_script,
     "Admin Product Approval",

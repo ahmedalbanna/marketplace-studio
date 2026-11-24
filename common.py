@@ -3,7 +3,7 @@ from pathlib import Path
 
 _counter = 0
 BLUE = "#2196F3"
-BLUE_DARK = "#1976D2"
+BLUE_DARK = "#2196F3"
 GREEN = "#4CAF50"
 ORANGE = "#FF9800"
 RED = "#F44336"
@@ -35,6 +35,9 @@ def block(
     block_name=None,
     visibility=None,
 ):
+    if name == "Repeater":
+        props = dict(props or {})
+        props.setdefault("emptyStateMessage", "لا توجد بيانات لعرضها حالياً")
     b = {
         "componentName": name,
         "componentId": bid or nid(name.lower()),

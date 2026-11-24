@@ -10,15 +10,23 @@ export default function setup({ router }) {
 		if (!saved) return "لم تقم بإضافة عنوان توصيل بعد"
 		return [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
 	})
-	const addressPhone = computed(() =>
-		address.value ? "+967 " + (address.value.recipientPhone || "") : "أضف عنواناً لضمان وصول طلبك"
-	)
+	const formError = ref("")
+	const addressPhone = computed(() => {
+		if (formError.value) return formError.value
+		return address.value ? "+967 " + (address.value.recipientPhone || "") : "أضف عنواناً لضمان وصول طلبك"
+	})
 	const addressAction = computed(() => (address.value ? "تغيير" : "إضافة"))
 
 	function confirmOrder() {
+		if (!address.value) {
+			formError.value = "يرجى إضافة عنوان توصيل قبل تأكيد الطلب"
+			router.push("/address")
+			return
+		}
+		formError.value = ""
 		const order = placeOrder()
 		if (order) router.push("/orders")
 	}
 
-	return { payment, cartCount, totalLabel, addressLabel, addressPhone, addressAction, confirmOrder }
+	return { payment, cartCount, totalLabel, addressLabel, addressPhone, addressAction, formError, confirmOrder }
 }

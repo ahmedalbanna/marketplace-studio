@@ -85,7 +85,7 @@ def runstop(event, script):
 
 
 BLUE = "#2196F3"
-BLUE_DARK = "#1976D2"
+BLUE_DARK = "#2196F3"
 GREEN = "#4CAF50"
 ORANGE = "#FF9800"
 RED = "#F44336"

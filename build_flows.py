@@ -97,12 +97,12 @@ def filter_chip(label, expr, setter):
             "borderRadius": "9999px",
             "border": "1px solid " + BORDER,
             "backgroundColor": "{{ " + expr + " ? '#E3F2FD' : '#FFFFFF' }}",
-            "color": "{{ " + expr + " ? '#1976D2' : '#757575' }}",
+            "color": "{{ " + expr + " ? '#2196F3' : '#757575' }}",
             "flexShrink": "0",
             "fontWeight": "600",
         },
         children=[
-            text(label, "text-xs", "{{ " + expr + " ? '#1976D2' : '#757575' }}", "600")
+            text(label, "text-xs", "{{ " + expr + " ? '#2196F3' : '#757575' }}", "600")
         ],
         events=run("click", setter),
     )
@@ -302,7 +302,8 @@ cat_banner = div(
 )
 
 cat_search = div(
-    styles={"padding": "16px 0px 8px"},
+    styles={"display": "none", "padding": "16px 0px 8px"},
+    mobile={"display": "block"},
     children=[
         block(
             "TextInput",
@@ -402,7 +403,7 @@ export default function setup({ route, router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\category_page.json",
+    r"/home/ahmed/marketplace-studio/category_page.json",
     cat_tree,
     cat_script,
     "Category",
@@ -457,7 +458,7 @@ export default function setup({ router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\wishlist_page.json",
+    r"/home/ahmed/marketplace-studio/wishlist_page.json",
     wish_tree,
     wish_script,
     "Wishlist",
@@ -712,7 +713,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\orders_page.json",
+    r"/home/ahmed/marketplace-studio/orders_page.json",
     orders_tree,
     orders_script,
     "Orders",
@@ -841,7 +842,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_page.json",
+    r"/home/ahmed/marketplace-studio/vendor_page.json",
     vendor_tree,
     vendor_script,
     "Vendor Apply",

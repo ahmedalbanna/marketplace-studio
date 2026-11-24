@@ -265,8 +265,8 @@ def chip(label, expr, script):
             "padding": "0px 12px",
             "borderRadius": "9999px",
             "flexShrink": "0",
-            "backgroundColor": "{{ " + expr + " ? '#1976D2' : '#FFFFFF' }}",
-            "border": "1px solid {{ " + expr + " ? '#1976D2' : '#E0E0E0' }}",
+            "backgroundColor": "{{ " + expr + " ? '#2196F3' : '#FFFFFF' }}",
+            "border": "1px solid {{ " + expr + " ? '#2196F3' : '#E0E0E0' }}",
         },
         children=[
             text(label, "text-xs", "{{ " + expr + " ? '#FFFFFF' : '#757575' }}", "600")
@@ -813,7 +813,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_dashboard_page.json",
+    r"/home/ahmed/marketplace-studio/vendor_dashboard_page.json",
     dash_tree,
     dash_script,
     "Vendor Dashboard",
@@ -1145,7 +1145,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_products_page.json",
+    r"/home/ahmed/marketplace-studio/vendor_products_page.json",
     prod_tree,
     prod_script,
     "Vendor Products",
@@ -1205,7 +1205,7 @@ ord_filters = chip_row(
 )
 
 ord_status_bg = "{{ dataItem.status === 'new' ? '#E3F2FD' : dataItem.status === 'preparing' ? '#FFF3E0' : dataItem.status === 'shipped' ? '#E8F5E9' : '#ECEFF1' }}"
-ord_status_fg = "{{ dataItem.status === 'new' ? '#1976D2' : dataItem.status === 'preparing' ? '#E65100' : dataItem.status === 'shipped' ? '#2E7D32' : '#757575' }}"
+ord_status_fg = "{{ dataItem.status === 'new' ? '#2196F3' : dataItem.status === 'preparing' ? '#E65100' : dataItem.status === 'shipped' ? '#2E7D32' : '#757575' }}"
 ord_status_label = "{{ dataItem.status === 'new' ? 'طلب جديد' : dataItem.status === 'preparing' ? 'قيد التجهيز' : dataItem.status === 'shipped' ? 'تم الشحن' : dataItem.status === 'delivered' ? 'تم التسليم' : 'مرفوض' }}"
 
 ord_card = div(
@@ -1392,7 +1392,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_orders_page.json",
+    r"/home/ahmed/marketplace-studio/vendor_orders_page.json",
     ord_tree,
     ord_script,
     "Vendor Orders",
@@ -1842,7 +1842,7 @@ export default function setup({ router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_add_page.json",
+    r"/home/ahmed/marketplace-studio/vendor_add_page.json",
     add_tree,
     add_script,
     "Vendor Add Product",
@@ -2237,7 +2237,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_approval_page.json",
+    r"/home/ahmed/marketplace-studio/vendor_approval_page.json",
     approval_tree,
     approval_script,
     "Product Approval",
@@ -2369,7 +2369,7 @@ kyc_store_card = card(
                                         text("جديد", "text-2xs", "#E65100", "700")
                                     ],
                                 ),
-                                text("تأسس 10-42-2025", "text-2xs", MUTED),
+                                text("تأسس 4 أكتوبر 2025", "text-2xs", MUTED),
                             ],
                         ),
                     ],
@@ -2692,7 +2692,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\vendor_kyc_page.json",
+    r"/home/ahmed/marketplace-studio/vendor_kyc_page.json",
     kyc_tree,
     kyc_script,
     "KYC Review",

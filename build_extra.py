@@ -252,7 +252,7 @@ store_script = """export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\store_page.json",
+    r"/home/ahmed/marketplace-studio/store_page.json",
     store_tree,
     store_script,
     "Store",
@@ -311,7 +311,7 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid {{ payment === 'wallet' ? '#1976D2' : '#E0E0E0' }}",
+                "border": "1px solid {{ payment === 'wallet' ? '#2196F3' : '#E0E0E0' }}",
                 "borderRadius": "10px",
                 "backgroundColor": "{{ payment === 'wallet' ? '#E3F2FD' : '#FFFFFF' }}",
                 "padding": "12px",
@@ -321,7 +321,7 @@ payment = div(
                 text("المحفظة الإلكترونية", "text-sm", TEXT, "700"),
                 icon(
                     "lucide-circle-check",
-                    "{{ payment === 'wallet' ? '#1976D2' : 'transparent' }}",
+                    "{{ payment === 'wallet' ? '#2196F3' : 'transparent' }}",
                     {"fontSize": "18px"},
                 ),
             ],
@@ -332,7 +332,7 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid {{ payment === 'cod' ? '#1976D2' : '#E0E0E0' }}",
+                "border": "1px solid {{ payment === 'cod' ? '#2196F3' : '#E0E0E0' }}",
                 "borderRadius": "10px",
                 "backgroundColor": "{{ payment === 'cod' ? '#E3F2FD' : '#FFFFFF' }}",
                 "padding": "12px",
@@ -466,21 +466,29 @@ export default function setup({ router }) {
 		if (!saved) return "لم تقم بإضافة عنوان توصيل بعد"
 		return [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
 	})
-	const addressPhone = computed(() =>
-		address.value ? "+967 " + (address.value.recipientPhone || "") : "أضف عنواناً لضمان وصول طلبك"
-	)
+	const formError = ref("")
+	const addressPhone = computed(() => {
+		if (formError.value) return formError.value
+		return address.value ? "+967 " + (address.value.recipientPhone || "") : "أضف عنواناً لضمان وصول طلبك"
+	})
 	const addressAction = computed(() => (address.value ? "تغيير" : "إضافة"))
 
 	function confirmOrder() {
+		if (!address.value) {
+			formError.value = "يرجى إضافة عنوان توصيل قبل تأكيد الطلب"
+			router.push("/address")
+			return
+		}
+		formError.value = ""
 		const order = placeOrder()
 		if (order) router.push("/orders")
 	}
 
-	return { payment, cartCount, totalLabel, addressLabel, addressPhone, addressAction, confirmOrder }
+	return { payment, cartCount, totalLabel, addressLabel, addressPhone, addressAction, formError, confirmOrder }
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\checkout_page.json",
+    r"/home/ahmed/marketplace-studio/checkout_page.json",
     checkout_tree,
     checkout_script,
     "Checkout",

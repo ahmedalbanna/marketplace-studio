@@ -152,15 +152,30 @@ export function awardPoints(amount) {
 }
 
 export function addVendorProduct(data) {
-	vendorProducts.unshift({
-		id: 'vp-' + Date.now(),
+	const id = 'vp-' + Date.now()
+	const product = {
+		id,
 		status: 'pending',
 		icon: 'lucide-package',
 		tone: '#E3F2FD',
 		views: 0,
 		orders: 0,
 		...data,
-	})
+	}
+	vendorProducts.unshift(product)
+	if (product.status === 'pending') {
+		approvalQueue.unshift({
+			id: 'AP-' + String(Date.now()).slice(-6),
+			name: product.name,
+			sku: product.sku,
+			price: Number(product.price || 0),
+			vendor: product.vendor || 'متجر محمد للإلكترونيات',
+			tone: product.tone,
+			icon: product.icon,
+			status: 'pending',
+			sourceId: id,
+		})
+	}
 	persist()
 }
 
@@ -179,6 +194,8 @@ export function setVendorOrderStatus(id, status) {
 export function decideApproval(id, decision) {
 	const item = approvalQueue.find((entry) => entry.id === id)
 	if (item) item.status = decision
+	const linked = vendorProducts.find((entry) => entry.id === item?.sourceId)
+	if (linked) linked.status = decision
 	persist()
 }
 

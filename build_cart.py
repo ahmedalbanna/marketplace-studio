@@ -143,6 +143,7 @@ items = block(
 )
 
 shipping_note = div(
+    visibility="{{ cartCount > 0 }}",
     styles={
         "display": "flex",
         "alignItems": "center",
@@ -171,6 +172,7 @@ def summary_row(label, value, color=TEXT, weight="600"):
 
 
 summary = div(
+    visibility="{{ cartCount > 0 }}",
     styles={
         "display": "flex",
         "flexDirection": "column",
@@ -196,6 +198,7 @@ summary = div(
 )
 
 pay = div(
+    visibility="{{ cartCount > 0 }}",
     styles={
         "display": "flex",
         "flexDirection": "column",
@@ -237,6 +240,24 @@ pay = div(
     ],
 )
 
+empty_cta = div(
+    visibility="{{ cartCount === 0 }}",
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "padding": "18px",
+        "marginTop": "16px",
+    },
+    events=run("click", "router.push('/explore')"),
+    children=[
+        block(
+            "Button",
+            props={"label": "تصفح المنتجات", "variant": "solid", "theme": "blue", "size": "md"},
+        )
+    ],
+)
+
 content = div(
     styles={
         "display": "flex",
@@ -247,10 +268,11 @@ content = div(
         "margin": "0px auto",
     },
     mobile={"padding": "16px", "maxWidth": "none"},
-    children=[items, shipping_note, summary, pay],
+    children=[items, shipping_note, summary, pay, empty_cta],
 )
 
 bottom = div(
+    visibility="{{ cartCount > 0 }}",
     styles={
         "display": "flex",
         "alignItems": "center",
@@ -307,7 +329,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\cart_page.json",
+    r"/home/ahmed/marketplace-studio/cart_page.json",
     tree,
     script,
     "Cart",

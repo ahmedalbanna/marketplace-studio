@@ -671,7 +671,7 @@ export default function setup({ router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\login_page.json",
+    r"/home/ahmed/marketplace-studio/login_page.json",
     login_tree,
     login_script,
     "Login",
@@ -1009,7 +1009,7 @@ export default function setup({ router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\otp_page.json",
+    r"/home/ahmed/marketplace-studio/otp_page.json",
     otp_tree,
     otp_script,
     "OTP Verification",
@@ -1368,7 +1368,7 @@ export default function setup({ router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\register_page.json",
+    r"/home/ahmed/marketplace-studio/register_page.json",
     register_tree,
     register_script,
     "Register",
@@ -1396,10 +1396,10 @@ address_type_row = div(
                 "borderRadius": "10px",
                 "backgroundColor": "{{ addressType === '"
                 + key
-                + "' ? '#1976D2' : '#FFFFFF' }}",
+                + "' ? '#2196F3' : '#FFFFFF' }}",
                 "border": "1px solid {{ addressType === '"
                 + key
-                + "' ? '#1976D2' : '#E0E0E0' }}",
+                + "' ? '#2196F3' : '#E0E0E0' }}",
             },
             children=[
                 icon(
@@ -1682,7 +1682,7 @@ export default function setup({ router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\address_page.json",
+    r"/home/ahmed/marketplace-studio/address_page.json",
     address_tree,
     address_script,
     "Address Form",
@@ -1836,7 +1836,7 @@ review_tags_card = card(
                         "padding": "7px 12px",
                         "backgroundColor": "{{ tagActive('"
                         + tag
-                        + "') ? '#1976D2' : '#F5F5F5' }}",
+                        + "') ? '#2196F3' : '#F5F5F5' }}",
                         "color": "{{ tagActive('"
                         + tag
                         + "') ? '#FFFFFF' : '#757575' }}",
@@ -2127,7 +2127,7 @@ export default function setup({ route, router }) {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\review_page.json",
+    r"/home/ahmed/marketplace-studio/review_page.json",
     review_tree,
     review_script,
     "Review Form",

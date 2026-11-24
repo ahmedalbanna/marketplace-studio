@@ -636,7 +636,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\product_page.json",
+    r"/home/ahmed/marketplace-studio/product_page.json",
     tree,
     product_script,
     "Product Details",

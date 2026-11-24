@@ -78,7 +78,7 @@ export const stores = [
 		id: "madina",
 		name: "متجر المدينة",
 		rating: "4.9",
-		tone: "#1976D2",
+		tone: "#2196F3",
 		letter: "م",
 		category: "إلكترونيات",
 		subcategories: ["أجهزة لوحية", "كاميرات مراقبة"],

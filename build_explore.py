@@ -62,7 +62,7 @@ search_box = block(
     },
 )
 search_row = div(
-    styles={"display": "flex", "gap": "8px", "padding": "8px 0px 12px"},
+    styles={"display": "none", "gap": "8px", "padding": "8px 0px 12px"},
     mobile={"display": "flex", "padding": "0px 16px 10px"},
     children=[scan_btn, search_box],
 )
@@ -83,7 +83,7 @@ for label, ic, color, expr in [
                 "padding": "0px 10px",
                 "borderRadius": "9999px",
                 "backgroundColor": "{{ " + expr + " ? '#E3F2FD' : '#FFFFFF' }}",
-                "border": "1px solid {{ " + expr + " ? '#1976D2' : '#E0E0E0' }}",
+                "border": "1px solid {{ " + expr + " ? '#2196F3' : '#E0E0E0' }}",
                 "flexShrink": 0,
             },
             children=[
@@ -91,7 +91,7 @@ for label, ic, color, expr in [
                 text(
                     label,
                     "text-xs",
-                    "{{ " + expr + " ? '#1976D2' : '#212121' }}",
+                    "{{ " + expr + " ? '#2196F3' : '#212121' }}",
                     "600",
                 ),
             ],
@@ -135,13 +135,13 @@ for cat_id, label, ic in side_cats:
             children=[
                 icon(
                     ic,
-                    "{{ " + selected + " ? '#1976D2' : '#757575' }}",
+                    "{{ " + selected + " ? '#2196F3' : '#757575' }}",
                     {"fontSize": "20px"},
                 ),
                 text(
                     label,
                     "text-xs",
-                    "{{ " + selected + " ? '#1976D2' : '#757575' }}",
+                    "{{ " + selected + " ? '#2196F3' : '#757575' }}",
                     "{{ " + selected + " ? '700' : '500' }}",
                     styles={"flex": "1", "whiteSpace": "nowrap"},
                 ),
@@ -230,7 +230,7 @@ subcat_card = div(
                 "height": "76px",
                 "borderRadius": "12px",
                 "backgroundColor": "{{ dataItem.tone }}",
-                "border": "2px solid {{ subCategory === dataItem.label ? '#1976D2' : 'transparent' }}",
+                "border": "2px solid {{ subCategory === dataItem.label ? '#2196F3' : 'transparent' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -246,7 +246,7 @@ subcat_card = div(
         text(
             "{{ dataItem.label }}",
             "text-xs",
-            "{{ subCategory === dataItem.label ? '#1976D2' : '#212121' }}",
+            "{{ subCategory === dataItem.label ? '#2196F3' : '#212121' }}",
             "{{ subCategory === dataItem.label ? '700' : '600' }}",
         ),
     ],
@@ -409,7 +409,11 @@ product_card = div(
 )
 product_grid = block(
     "Repeater",
-    props={"data": "{{ items }}", "dataKey": "id"},
+    props={
+        "data": "{{ items }}",
+        "dataKey": "id",
+        "emptyStateMessage": "لا توجد منتجات مطابقة لبحثك",
+    },
     styles={
         "display": "grid",
         "gridTemplateColumns": "repeat(4, minmax(0,1fr))",
@@ -561,7 +565,7 @@ export default function setup() {
 }
 """
 write_page(
-    r"C:\Users\ahmed\AppData\Local\Temp\opencode\marketplace\explore_page.json",
+    r"/home/ahmed/marketplace-studio/explore_page.json",
     tree,
     script,
     "Explore",
