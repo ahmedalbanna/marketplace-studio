@@ -404,3 +404,9 @@ export function placeOrder() {
 	persist()
 	return order
 }
+
+export function reorderOrder(id) {
+	const order = orders.find((entry) => entry.id === id)
+	if (!order) return
+	order.items.forEach((item) => addToCart(item, item.qty))
+}

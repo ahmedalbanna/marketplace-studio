@@ -623,11 +623,13 @@ write_page(
 # =========================================================
 order_status = div(
     styles={
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "{{ dataItem.statusBg }}",
         "borderRadius": "4px",
         "padding": "3px 8px",
     },
-    children=[text("{{ dataItem.status }}", "text-xs", BLUE_DARK, "700")],
+    children=[
+        text("{{ dataItem.status }}", "text-xs", "{{ dataItem.statusColor }}", "700")
+    ],
 )
 
 order_item_row = div(
@@ -728,13 +730,26 @@ order_card = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "8px",
-                "backgroundColor": "#E8F5E9",
+                "backgroundColor": "{{ dataItem.statusBg }}",
                 "borderRadius": "8px",
                 "padding": "8px 10px",
             },
             children=[
-                icon("lucide-truck", GREEN, {"fontSize": "16px"}),
-                text("جاري تجهيز طلبك • سيصلك قريباً", "text-xs", "#1B5E20", "600"),
+                icon("lucide-truck", "{{ dataItem.statusColor }}", {"fontSize": "16px"}),
+                text("{{ dataItem.statusNote }}", "text-xs", "{{ dataItem.statusColor }}", "600"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "14px"},
+            children=[
+                div(
+                    children=[text("إعادة الطلب ←", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "reorderOrder(dataItem.id)"),
+                ),
+                div(
+                    children=[text("فتح نزاع", "text-xs", RED, "700")],
+                    events=run("click", "router.push('/dispute/new')"),
+                ),
             ],
         ),
     ],
@@ -743,124 +758,182 @@ order_card = div(
 orders_list = block(
     "Repeater",
     props={
-        "data": "{{ orders }}",
+        "data": "{{ displayedOrders }}",
         "dataKey": "id",
-        "emptyStateMessage": "لا توجد طلبات بعد. ابدأ التسوق من الرئيسية.",
+        "emptyStateMessage": "لا توجد طلبات في هذا التصنيف",
     },
     styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
     slots={"default": {"slotName": "default", "slotContent": [order_card]}},
 )
 
+orders_header = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+    children=[
+        text("طلباتي", "text-xl", TEXT, "700", "h1"),
+        text("تابع حالة طلباتك من متاجر اليمن", "text-xs", MUTED),
+    ],
+)
+
+orders_filters = div(
+    styles={"display": "flex", "gap": "8px", "overflowX": "auto", "padding": "4px 0px 12px"},
+    children=[
+        filter_chip("الكل ({{ allCount }})", "filter === 'all'", "filter.value = 'all'"),
+        filter_chip("قيد التجهيز", "filter === 'preparing'", "filter.value = 'preparing'"),
+        filter_chip("تم التسليم", "filter === 'delivered'", "filter.value = 'delivered'"),
+    ],
+)
+
+review_card = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "10px",
+        "padding": "10px 12px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-pen-line", BLUE_DARK, {"fontSize": "18px"}),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    children=[
+                        text("استلمت طلبك؟ شاركنا رأيك", "text-sm", TEXT, "700"),
+                        text("احصل على 50 نقطة عند كتابة تقييم", "text-2xs", MUTED),
+                    ],
+                ),
+            ],
+        ),
+        text("اكتب تقييماً ←", "text-xs", BLUE_DARK, "700"),
+    ],
+    events=run("click", "openReview()"),
+)
+
+dispute_card = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "backgroundColor": "#FFF3E0",
+        "borderRadius": "10px",
+        "padding": "10px 12px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-scale", "#E65100", {"fontSize": "18px"}),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    children=[
+                        text("لديك مشكلة في طلبك؟", "text-sm", TEXT, "700"),
+                        text("افتح نزاعاً واطلب تحكيماً من المنصة", "text-2xs", MUTED),
+                    ],
+                ),
+            ],
+        ),
+        text("فتح نزاع ←", "text-xs", "#E65100", "700"),
+    ],
+    events=run("click", "openDispute()"),
+)
+
+points_card = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "12px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("{{ points }}", "text-xl", BLUE_DARK, "700"),
+                text("نقاط المكافآت", "text-2xs", MUTED),
+            ],
+        ),
+        icon("lucide-gift", BLUE_DARK, {"fontSize": "24px"}),
+    ],
+)
+
+orders_sidebar = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "width": "320px", "flexShrink": 0},
+    mobile={"width": "100%"},
+    children=[review_card, dispute_card, points_card],
+)
+
+orders_main = div(
+    styles={"display": "flex", "flexDirection": "column", "flex": "1", "minWidth": "0"},
+    children=[orders_header, orders_filters, orders_list],
+)
+
 orders_content = div(
     styles={
         "display": "flex",
-        "flexDirection": "column",
-        "maxWidth": "760px",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "maxWidth": "1180px",
         "width": "100%",
         "margin": "0px auto",
         "padding": "20px 40px 24px",
     },
-    mobile={"padding": "16px"},
-    children=[
-        div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
-            children=[
-                text("طلباتي", "text-xl", TEXT, "700", "h1"),
-                text("تابع حالة طلباتك من متاجر اليمن", "text-xs", MUTED),
-            ],
-        ),
-        div(
-            styles={
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "space-between",
-                "gap": "10px",
-                "backgroundColor": "#E3F2FD",
-                "borderRadius": "10px",
-                "padding": "10px 12px",
-            },
-            children=[
-                div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "8px"},
-                    children=[
-                        icon("lucide-pen-line", BLUE_DARK, {"fontSize": "18px"}),
-                        div(
-                            styles={
-                                "display": "flex",
-                                "flexDirection": "column",
-                                "gap": "2px",
-                            },
-                            children=[
-                                text(
-                                    "استلمت طلبك؟ شاركنا رأيك", "text-sm", TEXT, "700"
-                                ),
-                                text(
-                                    "احصل على 50 نقطة عند كتابة تقييم",
-                                    "text-2xs",
-                                    MUTED,
-                                ),
-                            ],
-                        ),
-                    ],
-                ),
-                text("اكتب تقييماً ←", "text-xs", BLUE_DARK, "700"),
-            ],
-            events=run("click", "router.push('/review/s24-ultra')"),
-        ),
-        div(
-            styles={
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "space-between",
-                "gap": "10px",
-                "backgroundColor": "#FFF3E0",
-                "borderRadius": "10px",
-                "padding": "10px 12px",
-            },
-            children=[
-                div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "8px"},
-                    children=[
-                        icon("lucide-scale", "#E65100", {"fontSize": "18px"}),
-                        div(
-                            styles={
-                                "display": "flex",
-                                "flexDirection": "column",
-                                "gap": "2px",
-                            },
-                            children=[
-                                text("لديك مشكلة في طلبك؟", "text-sm", TEXT, "700"),
-                                text(
-                                    "افتح نزاعاً واطلب تحكيماً من المنصة",
-                                    "text-2xs",
-                                    MUTED,
-                                ),
-                            ],
-                        ),
-                    ],
-                ),
-                text("فتح نزاع ←", "text-xs", "#E65100", "700"),
-            ],
-            events=run("click", "router.push('/dispute/new')"),
-        ),
-        orders_list,
-    ],
+    mobile={"flexDirection": "column", "padding": "16px"},
+    children=[orders_sidebar, orders_main],
 )
 
 orders_tree = phone_shell(
     [mobile_header("طلباتي", back=False), orders_content], active="store"
 )
 
-orders_script = """import { formatPrice } from "@app/data.js"
-import { orders, cartCount } from "@app/store.js"
+orders_script = """import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { orders, cartCount, points, reorderOrder } from "@app/store.js"
 
-export default function setup() {
-	const displayOrders = orders.map((order) => ({
-		...order,
-		total: formatPrice(order.total),
-		items: order.items.map((item) => ({ ...item, price: formatPrice(item.price) })),
-	}))
-	return { orders: displayOrders, cartCount }
+export default function setup({ router }) {
+	const filter = ref("all")
+	const allCount = computed(() => orders.length)
+	const preparingCount = computed(() => orders.filter((order) => order.status === 'جاري التجهيز').length)
+	const deliveredCount = computed(() => orders.filter((order) => order.status === 'تم التسليم').length)
+	const displayedOrders = computed(() =>
+		orders
+			.map((order) => {
+				const preparing = order.status === 'جاري التجهيز'
+				return {
+					...order,
+					total: formatPrice(order.total),
+					items: order.items.map((item) => ({ ...item, price: formatPrice(item.price) })),
+					statusColor: preparing ? '#E65100' : '#2E7D32',
+					statusBg: preparing ? '#FFF3E0' : '#E8F5E9',
+					statusNote: preparing ? 'جاري تجهيز طلبك • سيصلك قريباً' : 'تم تسليم الطلب • شكراً لتسوقك',
+				}
+			})
+			.filter((order) => {
+				if (filter.value === 'preparing') return order.status === 'جاري التجهيز'
+				if (filter.value === 'delivered') return order.status === 'تم التسليم'
+				return true
+			})
+	)
+	const reviewProductId = computed(() => orders[0]?.items?.[0]?.id || 's24-ultra')
+
+	function openReview() {
+		router.push('/review/' + reviewProductId.value)
+	}
+	function openDispute() {
+		router.push('/dispute/new')
+	}
+
+	return {
+		filter, allCount, preparingCount, deliveredCount, displayedOrders,
+		cartCount, points, reorderOrder, openReview, openDispute,
+	}
 }
 """
 write_page(
