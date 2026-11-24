@@ -105,7 +105,13 @@ for ic, label, tone, script in [
         )
     )
 action_grid = div(
-    styles={"display": "flex", "gap": "8px", "padding": "18px 16px"}, children=actions
+    styles={"display": "flex", "gap": "8px", "padding": "18px 16px"},
+    mobile={
+        "display": "grid",
+        "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
+        "gap": "12px 8px",
+    },
+    children=actions,
 )
 
 vendor_portal = div(
