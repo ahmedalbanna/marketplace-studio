@@ -2415,6 +2415,22 @@ add_checklist = div(
     },
     children=[
         text("جاهزية المنتج", "text-sm", TEXT, "700"),
+        div(
+            styles={"display": "flex", "gap": "5px"},
+            children=[
+                div(
+                    styles={
+                        "flex": "1",
+                        "height": "6px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": "{{ readyCount >= "
+                        + str(i)
+                        + " ? '#4CAF50' : '#E0E0E0' }}",
+                    }
+                )
+                for i in range(1, 6)
+            ],
+        ),
         text("{{ nameReady ? '✓' : '○' }} اسم المنتج", "text-xs", "{{ nameReady ? '#2E7D32' : '#757575' }}"),
         text("{{ priceReady ? '✓' : '○' }} السعر", "text-xs", "{{ priceReady ? '#2E7D32' : '#757575' }}"),
         text("{{ skuReady ? '✓' : '○' }} رمز SKU", "text-xs", "{{ skuReady ? '#2E7D32' : '#757575' }}"),
@@ -2482,6 +2498,48 @@ add_main = div(
     ],
 )
 
+add_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "20px 40px 0px",
+    },
+    mobile={"margin": "16px 16px 0px"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("إضافة منتج جديد", "text-base", BLUE_DARK, "700"),
+                text(
+                    "أكمل البيانات أدناه ثم أرسل المنتج لمراجعة المنصة",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-circle-check", BLUE_DARK, {"fontSize": "15px"}),
+                text("{{ readyCount }} / 5 مكتمل", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
 add_layout = div(
     styles={
         "display": "flex",
@@ -2498,7 +2556,7 @@ add_layout = div(
 )
 
 add_tree = vendor_shell(
-    [vendor_header("إضافة منتج"), add_layout, add_submit_bar],
+    [vendor_header("إضافة منتج"), add_intro, add_layout, add_submit_bar],
     active="products",
 )
 
@@ -2570,12 +2628,25 @@ export default function setup({ router }) {
 	}
 
 	function submitProduct() {
+		errorMessage.value = ""
 		if (!name.value.trim()) {
 			errorMessage.value = "يرجى إدخال اسم المنتج"
 			return
 		}
 		if (Number(price.value || 0) <= 0) {
 			errorMessage.value = "يرجى إدخال سعر صحيح"
+			return
+		}
+		if (!sku.value.trim()) {
+			errorMessage.value = "يرجى إدخال رمز SKU"
+			return
+		}
+		if (Number(stock.value || 0) <= 0) {
+			errorMessage.value = "يرجى إدخال كمية متوفرة صحيحة"
+			return
+		}
+		if (!photos.value.length) {
+			errorMessage.value = "يرجى إضافة صورة واحدة على الأقل"
 			return
 		}
 		addVendorProduct(collect("pending_admin"))

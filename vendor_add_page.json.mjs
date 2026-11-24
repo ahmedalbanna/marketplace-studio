@@ -66,12 +66,25 @@ export default function setup({ router }) {
 	}
 
 	function submitProduct() {
+		errorMessage.value = ""
 		if (!name.value.trim()) {
 			errorMessage.value = "يرجى إدخال اسم المنتج"
 			return
 		}
 		if (Number(price.value || 0) <= 0) {
 			errorMessage.value = "يرجى إدخال سعر صحيح"
+			return
+		}
+		if (!sku.value.trim()) {
+			errorMessage.value = "يرجى إدخال رمز SKU"
+			return
+		}
+		if (Number(stock.value || 0) <= 0) {
+			errorMessage.value = "يرجى إدخال كمية متوفرة صحيحة"
+			return
+		}
+		if (!photos.value.length) {
+			errorMessage.value = "يرجى إضافة صورة واحدة على الأقل"
 			return
 		}
 		addVendorProduct(collect("pending_admin"))
