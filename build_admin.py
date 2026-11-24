@@ -2052,7 +2052,7 @@ case_statement = card(
                 ),
             ],
         ),
-        text("مرفقات: صورة العلبة • صورة الخدش • رقم IMEI", "text-2xs", MUTED),
+        text("{{ evidenceLabel }}", "text-2xs", MUTED),
     ]
 )
 
@@ -2201,12 +2201,12 @@ case_options = card(
                     (
                         "refund",
                         "استرداد كامل للمبلغ",
-                        "إطلاق 302,500 ر.ي للمشتري وإغلاق القضية",
+                        "إطلاق {{ priceLabel }} ر.ي للمشتري وإغلاق القضية",
                     ),
                     (
                         "partial",
                         "استرداد جزئي (50%)",
-                        "إرجاع نصف المبلغ مع الاحتفاظ بالمنتج",
+                        "إرجاع {{ halfLabel }} ر.ي مع الاحتفاظ بالمنتج",
                     ),
                     ("vendor", "صالح البائع", "إطلاق المبلغ للبائع ورفض الشكوى"),
                     ("custom", "تسوية مخصصة", "إدخال مبلغ التسوية يدوياً في الملاحظات"),
@@ -2233,6 +2233,181 @@ case_options = card(
     ]
 )
 
+case_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("غرفة تسوية النزاعات", "text-base", BLUE_DARK, "700"),
+                text(
+                    "مراجعة الأدلة وردود المتاجر وإصدار القرار النهائي",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-gavel", BLUE_DARK, {"fontSize": "15px"}),
+                text(
+                    "{{ openCount }} مفتوحة • {{ resolvedCount }} مسواة",
+                    "text-xs",
+                    BLUE_DARK,
+                    "700",
+                ),
+            ],
+        ),
+    ],
+)
+
+case_result = card(
+    [
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-circle-check", GREEN, {"fontSize": "19px"}),
+                text("تمت تسوية القضية", "text-sm", GREEN, "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "backgroundColor": BG,
+                "borderRadius": "9px",
+                "padding": "9px",
+            },
+            children=[
+                text("القرار المعتمد", "text-2xs", MUTED),
+                text(
+                    "{{ active.resolutionLabel || 'تمت التسوية' }}",
+                    "text-xs",
+                    TEXT,
+                    "700",
+                ),
+            ],
+        ),
+        div(
+            visibility="{{ !!active.resolutionNote }}",
+            children=[
+                text(
+                    "{{ active.resolutionNote }}",
+                    "text-2xs",
+                    MUTED,
+                    styles={"lineHeight": "1.6"},
+                )
+            ],
+        ),
+        text("أُغلقت القضية وتم تنفيذ التسوية", "text-2xs", GREEN, "700"),
+    ]
+)
+
+case_mobile_actions = div(
+    visibility="{{ canResolve }}",
+    styles={"display": "none"},
+    mobile={
+        "display": "flex",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "10px 12px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("{{ priceLabel }} ر.ي", "text-xs", BLUE_DARK, "700"),
+                text("مبلغ النزاع", "text-2xs", MUTED),
+            ],
+        ),
+        block(
+            "Button",
+            props={
+                "label": "إتمام التحكيم",
+                "variant": "solid",
+                "theme": "blue",
+                "size": "md",
+            },
+            styles={"flex": "1"},
+            events=run("click", "resolve()"),
+        ),
+    ],
+)
+
+case_layout = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "16px",
+    },
+    mobile={"flexDirection": "column"},
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "flex": "2",
+                "minWidth": "0",
+            },
+            mobile={"order": "1"},
+            children=[
+                case_header,
+                case_timeline,
+                case_statement,
+                case_response,
+                case_expert,
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "flex": "1",
+                "minWidth": "300px",
+                "position": "sticky",
+                "top": "16px",
+                "alignSelf": "flex-start",
+            },
+            mobile={"order": "2", "position": "static"},
+            children=[
+                div(visibility="{{ canResolve }}", children=[case_options]),
+                div(
+                    visibility="{{ !canResolve }}",
+                    children=[case_result],
+                ),
+                case_mobile_actions,
+            ],
+        ),
+    ],
+)
+
 dispute_resolution_tree = admin_shell(
     [
         admin_header("غرفة التحكيم"),
@@ -2240,14 +2415,10 @@ dispute_resolution_tree = admin_shell(
             [
                 section_title("قضايا التحكيم", "{{ caseList.length }} قضية"),
                 case_repeater,
-                case_header,
-                case_timeline,
-                case_statement,
-                case_response,
-                case_expert,
-                case_options,
+                case_intro,
+                case_layout,
             ],
-            "820px",
+            "1180px",
         ),
     ],
     active="disputes",
@@ -2262,6 +2433,18 @@ export default function setup({ route, router }) {
 	const currentId = ref(route.params?.id || (disputes[0] && disputes[0].id))
 	const active = computed(() => disputes.find((d) => d.id === currentId.value) || disputes[0])
 	const priceLabel = computed(() => active.value ? formatPrice(active.value.amount) : "0")
+	const halfLabel = computed(() => active.value ? formatPrice(Math.round(Number(active.value.amount || 0) / 2)) : "0")
+	const openCount = computed(() => disputes.filter((x) => x.status === 'open').length)
+	const resolvedCount = computed(() => disputes.filter((x) => x.status !== 'open').length)
+	const canResolve = computed(() => !!active.value && active.value.status === 'open')
+	const evidenceLabel = computed(() => {
+		const labels = ["صورة العلبة", "صورة الخدش", "رقم IMEI", "إيصال الاستلام", "تقرير الفحص"]
+		const evidence = active.value?.evidence
+		if (Array.isArray(evidence) && evidence.length) {
+			return evidence.map((i) => labels[i] || `مرفق ${i + 1}`).join(" • ")
+		}
+		return "صورة العلبة • صورة الخدش • رقم IMEI"
+	})
 	const decision = ref("refund")
 	const note = ref("")
 	const resultMessage = ref("")
@@ -2272,11 +2455,24 @@ export default function setup({ route, router }) {
 		router.push("/admin/disputes/" + id)
 	}
 	function resolve() {
-		if (!active.value) return
+		if (!active.value || !canResolve.value) return
+		const labels = {
+			refund: "استرداد كامل للمبلغ",
+			partial: "استرداد جزئي (50%)",
+			vendor: "صالح البائع",
+			custom: "تسوية مخصصة",
+		}
+		active.value.resolution = decision.value
+		active.value.resolutionLabel = labels[decision.value]
 		resolveDispute(active.value.id, "resolved", note.value.trim())
-		resultMessage.value = "تم إتمام التحكيم وإطلاق المبلغ بنجاح"
+		resultMessage.value = "تم إتمام التحكيم: " + labels[decision.value]
+		note.value = ""
 	}
-	return { caseList, currentId, active, priceLabel, decision, note, resultMessage, selectCase, resolve }
+	return {
+		caseList, currentId, active, priceLabel, halfLabel,
+		openCount, resolvedCount, canResolve, evidenceLabel,
+		decision, note, resultMessage, selectCase, resolve,
+	}
 }
 """
 write_page(
