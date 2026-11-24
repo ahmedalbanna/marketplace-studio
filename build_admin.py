@@ -982,9 +982,7 @@ dispute_order = card(
             },
             children=[
                 text("رقم الطلب", "text-2xs", MUTED),
-                text(
-                    "ORD-2024-0001", "text-xs", TEXT, "700", styles={"direction": "ltr"}
-                ),
+                text("{{ disputeOrder.id }}", "text-xs", TEXT, "700", styles={"direction": "ltr"}),
             ],
         ),
         div(
@@ -1001,14 +999,14 @@ dispute_order = card(
                         "width": "54px",
                         "height": "54px",
                         "borderRadius": "9px",
-                        "backgroundColor": "#E3F2FD",
+                        "backgroundColor": "{{ disputeOrder.tone }}",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("lucide-smartphone", "#546E7A", {"fontSize": "26px"})
+                        icon("{{ disputeOrder.icon }}", "#546E7A", {"fontSize": "26px"})
                     ],
                 ),
                 div(
@@ -1019,25 +1017,22 @@ dispute_order = card(
                         "flex": "1",
                     },
                     children=[
-                        text("سامسونج جالاكسي S24 Ultra 256GB", "text-xs", TEXT, "700"),
+                        text("{{ disputeOrder.product }}", "text-xs", TEXT, "700"),
                         div(
-                            styles={
-                                "display": "flex",
-                                "alignItems": "center",
-                                "gap": "5px",
-                            },
+                            styles={"display": "flex", "alignItems": "center", "gap": "5px"},
                             children=[
                                 icon("lucide-store", MUTED, {"fontSize": "13px"}),
-                                text("متجر محمد للإلكترونيات", "text-2xs", MUTED),
+                                text("{{ disputeOrder.vendor }}", "text-2xs", MUTED),
                             ],
                         ),
-                        text("14 أكتوبر 2024 • صنعاء", "text-2xs", MUTED),
+                        text("{{ disputeOrder.date }} • صنعاء", "text-2xs", MUTED),
                     ],
                 ),
-                text("302,500 ر.ي", "text-sm", BLUE_DARK, "700"),
+                text("{{ disputeOrder.amountLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
             ],
         ),
-    ]
+    ],
+    margin="0px",
 )
 
 dispute_reason = card(
@@ -1269,10 +1264,10 @@ dispute_actions = div(
         "gap": "8px",
         "margin": "0px 16px",
     },
+    mobile={"display": "none"},
     children=[
         wide_button("إرسال طلب النزاع للتحكيم", "submitDispute()", "blue"),
         wide_button("إلغاء والعودة لطلباتي", "router.push('/orders')", outline=True),
-        text("{{ errorMessage }}", "text-xs", RED, styles={"textAlign": "center"}),
         text(
             "بإرسال الطلب فإنك توافق على شروط التحكيم في سوق اليمن",
             "text-2xs",
@@ -1282,27 +1277,117 @@ dispute_actions = div(
     ],
 )
 
-dispute_form_tree = phone_shell(
-    [
-        simple_header("نزاع جديد"),
-        page(
-            [
-                dispute_intro,
-                dispute_order,
-                dispute_reason,
-                dispute_detail,
-                dispute_evidence,
-                dispute_resolution,
-                dispute_actions,
+dispute_error = div(
+    styles={
+        "display": "flex",
+        "backgroundColor": "#FFEBEE",
+        "borderRadius": "8px",
+        "padding": "8px 10px",
+        "margin": "0px 16px",
+    },
+    children=[text("{{ errorMessage }}", "text-xs", RED, "600")],
+    visibility="{{ errorMessage }}",
+)
+
+dispute_submit_bar = div(
+    styles={
+        "display": "none",
+        "alignItems": "center",
+        "gap": "12px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "12px",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+    },
+    mobile={"display": "flex"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("خلال 24 ساعة", "text-xs", GREEN, "700"),
+                text("مراجعة التحكيم", "text-2xs", MUTED),
             ],
-            "720px",
+        ),
+        block(
+            "Button",
+            props={"label": "إرسال النزاع", "variant": "solid", "theme": "blue", "size": "md"},
+            styles={"flex": "1"},
+            events=run("click", "submitDispute()"),
         ),
     ],
+)
+
+dispute_timeline = card(
+    [
+        text("خطوات التحكيم", "text-base", TEXT, "700"),
+        text("1 • استلام الطلب ومراجعة الأدلة", "text-xs", MUTED),
+        text("2 • إشعار المتجر بالشكوى", "text-xs", MUTED),
+        text("3 • إصدار قرار التحكيم", "text-xs", MUTED),
+        text("4 • تنفيذ القرار وإغلاق النزاع", "text-xs", MUTED),
+    ],
+    margin="0px 16px",
+)
+
+dispute_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[dispute_order, dispute_timeline],
+)
+
+dispute_form_column = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "flex": "1",
+        "minWidth": "0",
+    },
+    children=[
+        dispute_error,
+        dispute_reason,
+        dispute_detail,
+        dispute_evidence,
+        dispute_resolution,
+        dispute_actions,
+    ],
+)
+
+dispute_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "0px 0px 28px",
+    },
+    mobile={"flexDirection": "column-reverse", "gap": "0px"},
+    children=[dispute_form_column, dispute_sidebar],
+)
+
+dispute_form_tree = phone_shell(
+    [simple_header("نزاع جديد"), dispute_intro, dispute_layout, dispute_submit_bar],
     active=None,
 )
 
 dispute_form_script = """import { ref, computed } from "vue"
-import { addDispute } from "@app/store.js"
+import { formatPrice } from "@app/data.js"
+import { orders, addDispute } from "@app/store.js"
 
 export default function setup({ router }) {
 	const reason = ref("Product Damaged")
@@ -1310,6 +1395,31 @@ export default function setup({ router }) {
 	const resolution = ref("refund")
 	const errorMessage = ref("")
 	const charCount = computed(() => detail.value.length)
+	const disputeOrder = computed(() => {
+		const latest = orders[0]
+		if (latest) {
+			return {
+				id: latest.id,
+				product: latest.items?.[0]?.name || "منتج الطلب",
+				vendor: latest.items?.[0]?.vendor || "متجر اليمن",
+				date: latest.date,
+				amount: latest.total,
+				amountLabel: formatPrice(latest.total),
+				icon: latest.items?.[0]?.icon || "lucide-package",
+				tone: latest.items?.[0]?.tone || "#E3F2FD",
+			}
+		}
+		return {
+			id: "ORD-2024-0001",
+			product: "سامسونج جالاكسي S24 Ultra 256GB",
+			vendor: "متجر محمد للإلكترونيات",
+			date: "14 أكتوبر 2024",
+			amount: 302500,
+			amountLabel: formatPrice(302500),
+			icon: "lucide-smartphone",
+			tone: "#E3F2FD",
+		}
+	})
 
 	function submitDispute() {
 		if (detail.value.trim().length < 10) {
@@ -1317,12 +1427,13 @@ export default function setup({ router }) {
 			return
 		}
 		const labels = { refund: "استرداد كامل المبلغ", replace: "استبدال المنتج", partial: "استرداد جزئي" }
+		const order = disputeOrder.value
 		const created = addDispute({
-			order: "ORD-2024-0001",
-			product: "سامسونج جالاكسي S24 Ultra 256GB",
+			order: order.id,
+			product: order.product,
 			buyer: "أحمد محمد الكبسي",
-			vendor: "متجر محمد للإلكترونيات",
-			amount: 302500,
+			vendor: order.vendor,
+			amount: order.amount,
 			city: "صنعاء",
 			reason: reason.value,
 			detail: detail.value.trim(),
@@ -1333,7 +1444,7 @@ export default function setup({ router }) {
 		router.push("/admin/disputes/" + created.id)
 	}
 
-	return { reason, detail, resolution, errorMessage, charCount, submitDispute }
+	return { reason, detail, resolution, errorMessage, charCount, disputeOrder, submitDispute }
 }
 """
 write_page(
