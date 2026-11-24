@@ -1401,7 +1401,7 @@ orders_alert = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
                     children=[
-                        text("لديك 2 طلب جديد بحاجة للرد", "text-sm", "#B71C1C", "700"),
+                        text("{{ alertText }}", "text-sm", "#B71C1C", "700"),
                         text(
                             "يرجى الرد خلال 30 دقيقة لتجنب إلغاء الطلب", "text-2xs", RED
                         ),
@@ -1423,11 +1423,11 @@ orders_alert = div(
 
 ord_filters = chip_row(
     [
-        chip("الكل (320)", "filter === 'all'", "filter.value = 'all'"),
+        chip("الكل ({{ allCount }})", "filter === 'all'", "filter.value = 'all'"),
         chip("جديدة ({{ newCount }})", "filter === 'new'", "filter.value = 'new'"),
-        chip("قيد التجهيز", "filter === 'preparing'", "filter.value = 'preparing'"),
-        chip("تم الشحن", "filter === 'shipped'", "filter.value = 'shipped'"),
-        chip("تم التوصيل", "filter === 'delivered'", "filter.value = 'delivered'"),
+        chip("قيد التجهيز ({{ preparingCount }})", "filter === 'preparing'", "filter.value = 'preparing'"),
+        chip("تم الشحن ({{ shippedCount }})", "filter === 'shipped'", "filter.value = 'shipped'"),
+        chip("تم التوصيل ({{ deliveredCount }})", "filter === 'delivered'", "filter.value = 'delivered'"),
     ]
 )
 
@@ -1586,19 +1586,99 @@ ord_list = block(
     slots={"default": {"slotName": "default", "slotContent": [ord_card]}},
 )
 
-ord_tree = vendor_shell(
-    [
-        vendor_header("إدارة الطلبات"),
-        page(
-            [
-                orders_alert,
-                ord_filters,
-                div(styles={"margin": "0px 16px"}, children=[ord_list]),
-            ]
+ord_summary_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "14px",
+        "padding": "14px",
+    },
+    children=[
+        text("ملخص الطلبات", "text-sm", TEXT, "700"),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("طلبات جديدة", "text-xs", MUTED), text("{{ newCount }}", "text-sm", BLUE_DARK, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("قيد التجهيز", "text-xs", MUTED), text("{{ preparingCount }}", "text-sm", ORANGE, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("تم الشحن", "text-xs", MUTED), text("{{ shippedCount }}", "text-sm", GREEN, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("تم التسليم", "text-xs", MUTED), text("{{ deliveredCount }}", "text-sm", MUTED, "700")],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "justifyContent": "space-between",
+                "borderTop": "1px solid " + BORDER,
+                "paddingTop": "10px",
+            },
+            children=[text("إجمالي المبيعات", "text-xs", MUTED), text("{{ salesLabel }} ر.ي", "text-sm", BLUE_DARK, "700")],
         ),
     ],
-    active="orders",
 )
+
+ord_tips = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        text("نصائح الاستجابة", "text-sm", BLUE_DARK, "700"),
+        text("• ردّ على الطلبات الجديدة خلال 30 دقيقة", "text-xs", MUTED),
+        text("• حدّث حالة الطلب بعد تجهيزه", "text-xs", MUTED),
+        text("• احتفظ برقم التتبع للشحنات", "text-xs", MUTED),
+    ],
+)
+
+ord_main = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "flex": "1", "minWidth": "0"},
+    children=[orders_alert, ord_filters, div(styles={"margin": "0px 16px"}, children=[ord_list])],
+)
+
+ord_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[ord_summary_card, ord_tips],
+)
+
+ord_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "20px 40px 28px",
+    },
+    mobile={"flexDirection": "column", "padding": "16px"},
+    children=[ord_main, ord_sidebar],
+)
+
+ord_tree = vendor_shell([vendor_header("إدارة الطلبات"), ord_layout], active="orders")
 
 ord_script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
@@ -1606,7 +1686,13 @@ import { vendorOrders, setVendorOrderStatus } from "@app/store.js"
 
 export default function setup() {
 	const filter = ref("all")
+	const allCount = computed(() => vendorOrders.length)
 	const newCount = computed(() => vendorOrders.filter((o) => o.status === 'new').length)
+	const preparingCount = computed(() => vendorOrders.filter((o) => o.status === 'preparing').length)
+	const shippedCount = computed(() => vendorOrders.filter((o) => o.status === 'shipped').length)
+	const deliveredCount = computed(() => vendorOrders.filter((o) => o.status === 'delivered').length)
+	const salesLabel = computed(() => formatPrice(vendorOrders.reduce((sum, o) => sum + Number(o.total || 0), 0)))
+	const alertText = computed(() => newCount.value ? 'لديك ' + newCount.value + ' طلب جديد بحاجة للرد' : 'لا توجد طلبات جديدة بحاجة للرد')
 	const items = computed(() => {
 		let list = vendorOrders
 		if (filter.value !== 'all') list = list.filter((o) => o.status === filter.value)
@@ -1615,7 +1701,10 @@ export default function setup() {
 	function accept(id) { setVendorOrderStatus(id, 'preparing') }
 	function reject(id) { setVendorOrderStatus(id, 'rejected') }
 	function ship(id) { setVendorOrderStatus(id, 'shipped') }
-	return { filter, newCount, items, accept, reject, ship }
+	return {
+		filter, allCount, newCount, preparingCount, shippedCount, deliveredCount,
+		salesLabel, alertText, items, accept, reject, ship,
+	}
 }
 """
 write_page(
