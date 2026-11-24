@@ -2354,7 +2354,7 @@ approval_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("5", "text-xl", ORANGE, "700"),
+                text("{{ pendingCount }}", "text-xl", ORANGE, "700"),
                 text("بانتظار المراجعة", "text-2xs", MUTED),
             ],
         ),
@@ -2370,7 +2370,7 @@ approval_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("18", "text-xl", GREEN, "700"),
+                text("{{ approvedCount }}", "text-xl", GREEN, "700"),
                 text("تمت الموافقة", "text-2xs", MUTED),
             ],
         ),
@@ -2386,7 +2386,7 @@ approval_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("2", "text-xl", RED, "700"),
+                text("{{ rejectedCount }}", "text-xl", RED, "700"),
                 text("مرفوضة", "text-2xs", MUTED),
             ],
         ),
@@ -2395,11 +2395,9 @@ approval_stats = div(
 
 approval_filters = chip_row(
     [
-        chip("الكل (4)", "filter === 'all'", "filter.value = 'all'"),
-        chip(
-            "إلكترونيات (2)", "filter === 'electronics'", "filter.value = 'electronics'"
-        ),
-        chip("أزياء (2)", "filter === 'fashion'", "filter.value = 'fashion'"),
+        chip("الكل ({{ allCount }})", "filter === 'all'", "filter.value = 'all'"),
+        chip("إلكترونيات ({{ electronicsCount }})", "filter === 'electronics'", "filter.value = 'electronics'"),
+        chip("أزياء ({{ fashionCount }})", "filter === 'fashion'", "filter.value = 'fashion'"),
         chip("تمت المراجعة", "filter === 'done'", "filter.value = 'done'"),
     ]
 )
@@ -2620,52 +2618,83 @@ queue_card = div(
         ),
         div(
             styles={
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "{{ dataItem.statusBg }}",
                 "borderRadius": "7px",
                 "padding": "6px 9px",
             },
-            children=[text("مراجعة", "text-xs", BLUE_DARK, "700")],
-            events=run("click", "selectItem(dataItem.id)"),
+            children=[
+                text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.statusColor }}", "700")
+            ],
         ),
     ],
 )
 
-queue_list = block(
-    "Repeater",
-    props={
-        "data": "{{ queue }}",
-        "dataKey": "id",
-        "emptyStateMessage": "لا توجد منتجات في قائمة الانتظار",
+queue_head = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
     },
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
-    slots={"default": {"slotName": "default", "slotContent": [queue_card]}},
+    children=[
+        text("قائمة التقديمات", "text-sm", TEXT, "700"),
+        text("{{ queue.length }} منتج", "text-2xs", MUTED),
+    ],
+)
+
+approval_main = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "flex": "1", "minWidth": "0"},
+    children=[
+        div(visibility="{{ !!activeItem }}", children=[approval_current]),
+        approval_empty,
+    ],
+)
+
+approval_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "340px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[
+        approval_stats,
+        approval_filters,
+        queue_head,
+        block(
+            "Repeater",
+            props={
+                "data": "{{ queue }}",
+                "dataKey": "id",
+                "emptyStateMessage": "لا توجد منتجات في قائمة الانتظار",
+            },
+            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            slots={"default": {"slotName": "default", "slotContent": [queue_card]}},
+        ),
+    ],
+)
+
+approval_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "20px 40px 28px",
+    },
+    mobile={"flexDirection": "column-reverse", "padding": "16px"},
+    children=[approval_main, approval_sidebar],
 )
 
 approval_tree = vendor_shell(
-    [
-        vendor_header("مراجعة المنتجات"),
-        page(
-            [
-                approval_stats,
-                approval_filters,
-                div(visibility="{{ !!activeItem }}", children=[approval_current]),
-                approval_empty,
-                div(
-                    styles={
-                        "display": "flex",
-                        "alignItems": "center",
-                        "justifyContent": "space-between",
-                        "margin": "0px 16px",
-                    },
-                    children=[
-                        text("قائمة الانتظار", "text-sm", TEXT, "700"),
-                        text("{{ queue.length }} منتج", "text-2xs", MUTED),
-                    ],
-                ),
-                div(styles={"margin": "0px 16px"}, children=[queue_list]),
-            ]
-        ),
-    ],
+    [vendor_header("مراجعة المنتجات"), approval_layout],
     active="approval",
 )
 
@@ -2681,11 +2710,32 @@ export default function setup() {
 	const checkSerial = ref(true)
 	const checkPrice = ref(true)
 	const note = ref("")
+	const statusMap = {
+		pending: ["قيد مراجعة المنصة", "#E3F2FD", "#2196F3"],
+		approved: ["موافقة المنصة", "#E8F5E9", "#2E7D32"],
+		rejected: ["مرفوض", "#FFEBEE", "#C62828"],
+		needs_edit: ["يحتاج تعديل", "#FFF3E0", "#E65100"],
+	}
+	const allCount = computed(() => approvalQueue.length)
+	const pendingCount = computed(() => approvalQueue.filter((item) => item.status === 'pending').length)
+	const approvedCount = computed(() => approvalQueue.filter((item) => item.status === 'approved').length)
+	const rejectedCount = computed(() => approvalQueue.filter((item) => item.status === 'rejected' || item.status === 'needs_edit').length)
+	const electronicsCount = computed(() => approvalQueue.filter((item) => item.category === 'electronics').length)
+	const fashionCount = computed(() => approvalQueue.filter((item) => item.category === 'fashion').length)
 
 	const queue = computed(() =>
 		approvalQueue
-			.filter((item) => (filter.value === 'done' ? item.status !== 'pending' : item.status === 'pending'))
-			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
+			.filter((item) => (filter.value === 'done' ? item.status !== 'pending' : filter.value === 'all' ? true : item.category === filter.value))
+			.map((item) => {
+				const status = statusMap[item.status] || statusMap.pending
+				return {
+					...item,
+					priceLabel: formatPrice(item.price),
+					statusLabel: status[0],
+					statusBg: status[1],
+					statusColor: status[2],
+				}
+			})
 	)
 	const activeItem = computed(() => queue.value[Math.min(current.value, queue.value.length - 1)] || null)
 	const canWithdraw = computed(() => activeItem.value && activeItem.value.status === 'pending')
@@ -2709,6 +2759,7 @@ export default function setup() {
 
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
+		allCount, pendingCount, approvedCount, rejectedCount, electronicsCount, fashionCount,
 		queue, activeItem, canWithdraw, statusLabel, withdraw, selectItem,
 	}
 }

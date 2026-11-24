@@ -10,11 +10,32 @@ export default function setup() {
 	const checkSerial = ref(true)
 	const checkPrice = ref(true)
 	const note = ref("")
+	const statusMap = {
+		pending: ["قيد مراجعة المنصة", "#E3F2FD", "#2196F3"],
+		approved: ["موافقة المنصة", "#E8F5E9", "#2E7D32"],
+		rejected: ["مرفوض", "#FFEBEE", "#C62828"],
+		needs_edit: ["يحتاج تعديل", "#FFF3E0", "#E65100"],
+	}
+	const allCount = computed(() => approvalQueue.length)
+	const pendingCount = computed(() => approvalQueue.filter((item) => item.status === 'pending').length)
+	const approvedCount = computed(() => approvalQueue.filter((item) => item.status === 'approved').length)
+	const rejectedCount = computed(() => approvalQueue.filter((item) => item.status === 'rejected' || item.status === 'needs_edit').length)
+	const electronicsCount = computed(() => approvalQueue.filter((item) => item.category === 'electronics').length)
+	const fashionCount = computed(() => approvalQueue.filter((item) => item.category === 'fashion').length)
 
 	const queue = computed(() =>
 		approvalQueue
-			.filter((item) => (filter.value === 'done' ? item.status !== 'pending' : item.status === 'pending'))
-			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
+			.filter((item) => (filter.value === 'done' ? item.status !== 'pending' : filter.value === 'all' ? true : item.category === filter.value))
+			.map((item) => {
+				const status = statusMap[item.status] || statusMap.pending
+				return {
+					...item,
+					priceLabel: formatPrice(item.price),
+					statusLabel: status[0],
+					statusBg: status[1],
+					statusColor: status[2],
+				}
+			})
 	)
 	const activeItem = computed(() => queue.value[Math.min(current.value, queue.value.length - 1)] || null)
 	const canWithdraw = computed(() => activeItem.value && activeItem.value.status === 'pending')
@@ -38,6 +59,7 @@ export default function setup() {
 
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
+		allCount, pendingCount, approvedCount, rejectedCount, electronicsCount, fashionCount,
 		queue, activeItem, canWithdraw, statusLabel, withdraw, selectItem,
 	}
 }
