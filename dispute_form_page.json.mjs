@@ -6,8 +6,10 @@ export default function setup({ router }) {
 	const reason = ref("Product Damaged")
 	const detail = ref("")
 	const resolution = ref("refund")
+	const evidence = ref([])
 	const errorMessage = ref("")
 	const charCount = computed(() => detail.value.length)
+	const evidenceCount = computed(() => evidence.value.length)
 	const disputeOrder = computed(() => {
 		const latest = orders[0]
 		if (latest) {
@@ -34,9 +36,22 @@ export default function setup({ router }) {
 		}
 	})
 
+	function toggleEvidence(index) {
+		if (evidence.value.includes(index)) {
+			evidence.value = evidence.value.filter((i) => i !== index)
+		} else if (evidence.value.length < 5) {
+			evidence.value = [...evidence.value, index]
+		}
+	}
+
 	function submitDispute() {
+		errorMessage.value = ""
 		if (detail.value.trim().length < 10) {
 			errorMessage.value = "يرجى كتابة تفاصيل المشكلة بوضوح (10 أحرف على الأقل)"
+			return
+		}
+		if (!evidence.value.length) {
+			errorMessage.value = "يرجى إرفاق دليل صوري واحد على الأقل"
 			return
 		}
 		const labels = { refund: "استرداد كامل المبلغ", replace: "استبدال المنتج", partial: "استرداد جزئي" }
@@ -52,10 +67,14 @@ export default function setup({ router }) {
 			detail: detail.value.trim(),
 			resolution: resolution.value,
 			resolutionLabel: labels[resolution.value] || "استرداد كامل المبلغ",
+			evidence: evidence.value.slice(),
 			tracking: "TRK-889021",
 		})
 		router.push("/admin/disputes/" + created.id)
 	}
 
-	return { reason, detail, resolution, errorMessage, charCount, disputeOrder, submitDispute }
+	return {
+		reason, detail, resolution, evidence, errorMessage,
+		charCount, evidenceCount, disputeOrder, toggleEvidence, submitDispute,
+	}
 }

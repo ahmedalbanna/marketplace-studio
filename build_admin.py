@@ -1246,7 +1246,7 @@ dispute_detail = card(
             "Textarea",
             props={
                 "placeholder": "اشرح ما حدث بالتفصيل...",
-                "modelValue": {"$type": "variable", "name": "detail"},
+                "maxlength": 250,
                 "rows": 5,
             },
             styles={"width": "100%"},
@@ -1265,53 +1265,73 @@ dispute_evidence = card(
             },
             children=[
                 text("الصور والأدلة *", "text-sm", TEXT, "700"),
-                text("من 0 إلى 5 صور", "text-2xs", MUTED),
+                text("{{ evidenceCount }} / 5 صور", "text-2xs", MUTED),
             ],
         ),
         div(
-            styles={"display": "flex", "gap": "8px"},
+            styles={"display": "flex", "gap": "8px", "flexWrap": "wrap"},
             children=[
                 div(
                     styles={
                         "width": "62px",
                         "height": "62px",
                         "borderRadius": "9px",
-                        "backgroundColor": "#ECEFF1",
+                        "backgroundColor": "{{ evidence.includes("
+                        + str(i)
+                        + ") ? '#E3F2FD' : '#F5F5F5' }}",
+                        "border": "2px solid {{ evidence.includes("
+                        + str(i)
+                        + ") ? '#2196F3' : 'transparent' }}",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
-                    },
-                    children=[icon("lucide-image-plus", MUTED, {"fontSize": "22px"})],
-                ),
-                div(
-                    styles={
-                        "width": "62px",
-                        "height": "62px",
-                        "borderRadius": "9px",
-                        "backgroundColor": "#FFF3E0",
-                        "display": "flex",
-                        "alignItems": "center",
-                        "justifyContent": "center",
-                    },
-                    children=[icon("lucide-package", ORANGE, {"fontSize": "22px"})],
-                ),
-                div(
-                    styles={
-                        "width": "62px",
-                        "height": "62px",
-                        "borderRadius": "9px",
-                        "backgroundColor": "#E3F2FD",
-                        "display": "flex",
-                        "alignItems": "center",
-                        "justifyContent": "center",
+                        "position": "relative",
                     },
                     children=[
-                        icon("lucide-smartphone", BLUE_DARK, {"fontSize": "22px"})
+                        icon(
+                            ic,
+                            "{{ evidence.includes("
+                            + str(i)
+                            + ") ? '#1565C0' : '#757575' }}",
+                            {"fontSize": "22px"},
+                        ),
+                        div(
+                            visibility="{{ evidence.includes("
+                            + str(i)
+                            + ") ? 'visible' : 'hidden' }}",
+                            styles={
+                                "position": "absolute",
+                                "top": "-5px",
+                                "left": "-5px",
+                                "width": "18px",
+                                "height": "18px",
+                                "borderRadius": "9999px",
+                                "backgroundColor": "#2196F3",
+                                "display": "flex",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                            },
+                            children=[icon("lucide-check", WHITE, {"fontSize": "12px"})],
+                        ),
                     ],
-                ),
+                    events=run("click", f"toggleEvidence({i})"),
+                )
+                for i, ic in enumerate(
+                    [
+                        "lucide-image-plus",
+                        "lucide-package",
+                        "lucide-smartphone",
+                        "lucide-receipt-text",
+                        "lucide-shield-check",
+                    ]
+                )
             ],
         ),
-        text("JPG, PNG أو WEBP • حتى 5MB للصورة", "text-2xs", MUTED),
+        text(
+            "اضغط على صورة لإضافتها كدليل • JPG, PNG أو WEBP حتى 5MB",
+            "text-2xs",
+            MUTED,
+        ),
     ]
 )
 
@@ -1398,7 +1418,7 @@ dispute_resolution = card(
         text("الحل المطلوب من التحكيم *", "text-sm", TEXT, "700"),
         resolution_card(
             "استرداد كامل المبلغ",
-            "إرجاع 302,500 ر.ي إلى محفظتك بعد إثبات الضرر",
+            "إرجاع {{ disputeOrder.amountLabel }} ر.ي إلى محفظتك بعد إثبات الضرر",
             "refund",
             "الأكثر طلباً",
         ),
@@ -1485,6 +1505,51 @@ dispute_timeline = card(
     ],
     margin="0px 16px",
 )
+dispute_policy = card(
+    [
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-scale", BLUE_DARK, {"fontSize": "18px"}),
+                text("قواعد التحكيم", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "8px"},
+            children=[
+                icon("lucide-clock", BLUE_DARK, {"fontSize": "15px"}),
+                text(
+                    "يصدر القرار خلال 24 ساعة من اكتمال الأدلة",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "8px"},
+            children=[
+                icon("lucide-image", BLUE_DARK, {"fontSize": "15px"}),
+                text(
+                    "مطلوب دليل صوري واحد على الأقل لبدء المراجعة",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "8px"},
+            children=[
+                icon("lucide-shield-check", GREEN, {"fontSize": "15px"}),
+                text(
+                    "مبلغ الطلب محجوز حتى تنفيذ القرار نهائياً",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+    ],
+    margin="0px 16px",
+)
 
 dispute_sidebar = div(
     styles={
@@ -1498,7 +1563,11 @@ dispute_sidebar = div(
         "alignSelf": "flex-start",
     },
     mobile={"width": "100%", "position": "static"},
-    children=[dispute_order, dispute_timeline],
+    children=[
+        dispute_order,
+        dispute_timeline,
+        div(mobile={"display": "none"}, children=[dispute_policy]),
+    ],
 )
 
 dispute_form_column = div(
@@ -1547,8 +1616,10 @@ export default function setup({ router }) {
 	const reason = ref("Product Damaged")
 	const detail = ref("")
 	const resolution = ref("refund")
+	const evidence = ref([])
 	const errorMessage = ref("")
 	const charCount = computed(() => detail.value.length)
+	const evidenceCount = computed(() => evidence.value.length)
 	const disputeOrder = computed(() => {
 		const latest = orders[0]
 		if (latest) {
@@ -1575,9 +1646,22 @@ export default function setup({ router }) {
 		}
 	})
 
+	function toggleEvidence(index) {
+		if (evidence.value.includes(index)) {
+			evidence.value = evidence.value.filter((i) => i !== index)
+		} else if (evidence.value.length < 5) {
+			evidence.value = [...evidence.value, index]
+		}
+	}
+
 	function submitDispute() {
+		errorMessage.value = ""
 		if (detail.value.trim().length < 10) {
 			errorMessage.value = "يرجى كتابة تفاصيل المشكلة بوضوح (10 أحرف على الأقل)"
+			return
+		}
+		if (!evidence.value.length) {
+			errorMessage.value = "يرجى إرفاق دليل صوري واحد على الأقل"
 			return
 		}
 		const labels = { refund: "استرداد كامل المبلغ", replace: "استبدال المنتج", partial: "استرداد جزئي" }
@@ -1593,12 +1677,16 @@ export default function setup({ router }) {
 			detail: detail.value.trim(),
 			resolution: resolution.value,
 			resolutionLabel: labels[resolution.value] || "استرداد كامل المبلغ",
+			evidence: evidence.value.slice(),
 			tracking: "TRK-889021",
 		})
 		router.push("/admin/disputes/" + created.id)
 	}
 
-	return { reason, detail, resolution, errorMessage, charCount, disputeOrder, submitDispute }
+	return {
+		reason, detail, resolution, evidence, errorMessage,
+		charCount, evidenceCount, disputeOrder, toggleEvidence, submitDispute,
+	}
 }
 """
 write_page(
