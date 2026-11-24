@@ -318,7 +318,7 @@ payment = div(
             },
             children=[
                 icon("lucide-wallet", BLUE_DARK, {"fontSize": "20px"}),
-                text("المحفظة الإلكترونية", "text-sm", TEXT, "700"),
+                text("المحفظة الإلكترونية", "text-sm", TEXT, "700", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
                     "{{ payment === 'wallet' ? '#2196F3' : 'transparent' }}",
@@ -339,11 +339,62 @@ payment = div(
             },
             children=[
                 icon("lucide-banknote", MUTED, {"fontSize": "20px"}),
-                text("الدفع عند الاستلام", "text-sm", TEXT, "600"),
+                text("الدفع عند الاستلام", "text-sm", TEXT, "600", styles={"flex": "1"}),
+                icon(
+                    "lucide-circle-check",
+                    "{{ payment === 'cod' ? '#2196F3' : 'transparent' }}",
+                    {"fontSize": "18px"},
+                ),
             ],
             events=run("click", "payment.value = 'cod'"),
         ),
     ],
+)
+
+checkout_item_row = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "8px",
+        "padding": "6px 0px",
+        "borderBottom": "1px solid " + BORDER,
+    },
+    children=[
+        div(
+            styles={
+                "width": "36px",
+                "height": "36px",
+                "borderRadius": "8px",
+                "backgroundColor": "{{ dataItem.tone }}",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": 0,
+            },
+            children=[
+                block(
+                    "Icon",
+                    props={"icon": "{{ dataItem.icon }}"},
+                    styles={"color": "#546E7A", "fontSize": "18px"},
+                )
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1"},
+            children=[
+                text("{{ dataItem.name }}", "text-xs", TEXT, "700"),
+                text("الكمية {{ dataItem.qty }}", "text-2xs", MUTED),
+            ],
+        ),
+        text("{{ dataItem.lineTotal }} ر.ي", "text-xs", BLUE_DARK, "700"),
+    ],
+)
+
+checkout_items = block(
+    "Repeater",
+    props={"data": "{{ checkoutItems }}", "dataKey": "id", "emptyStateMessage": ""},
+    styles={"display": "flex", "flexDirection": "column", "marginBottom": "8px"},
+    slots={"default": {"slotName": "default", "slotContent": [checkout_item_row]}},
 )
 
 summary = div(
@@ -351,13 +402,13 @@ summary = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "6px",
-        "margin": "16px",
         "border": "1px solid " + BORDER,
         "borderRadius": "12px",
         "padding": "14px",
     },
     children=[
         text("ملخص الطلب", "text-base", TEXT, "700"),
+        checkout_items,
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
             children=[
@@ -408,23 +459,19 @@ success = div(
 
 place = div(
     styles={
-        "display": "flex",
+        "display": "none",
         "alignItems": "center",
         "gap": "12px",
         "backgroundColor": WHITE,
         "borderTop": "1px solid " + BORDER,
         "padding": "12px",
-        "position": "sticky",
-        "bottom": "0",
-        "zIndex": "10",
-    },
-    mobile={
         "position": "fixed",
         "left": "0",
         "right": "0",
         "bottom": "67px",
         "zIndex": "9",
     },
+    mobile={"display": "flex"},
     children=[
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
@@ -451,16 +498,71 @@ place = div(
     ],
 )
 
-checkout_tree = phone_shell(
-    [checkout_header, address, payment, summary, success, place], action_bar=True
+checkout_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "340px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[
+        summary,
+        success,
+        div(
+            styles={"display": "flex", "marginTop": "4px"},
+            mobile={"display": "none"},
+            children=[
+                block(
+                    "Button",
+                    props={"label": "تأكيد الطلب", "variant": "solid", "theme": "blue", "size": "md"},
+                    styles={"width": "100%"},
+                    events=run("click", "confirmOrder()"),
+                )
+            ],
+        ),
+    ],
 )
+
+checkout_main = div(
+    styles={"display": "flex", "flexDirection": "column", "flex": "1", "minWidth": "0"},
+    children=[address, payment],
+)
+
+checkout_content = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "24px 0px",
+    },
+    mobile={"flexDirection": "column-reverse", "gap": "0px", "padding": "0px", "maxWidth": "none"},
+    children=[checkout_sidebar, checkout_main],
+)
+
+checkout_tree = phone_shell([checkout_header, checkout_content, place], action_bar=True)
+
 checkout_script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { cartCount, cartTotal, address, placeOrder } from "@app/store.js"
+import { cart, cartCount, cartTotal, address, placeOrder } from "@app/store.js"
 
 export default function setup({ router }) {
 	const payment = ref("wallet")
 	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
+	const checkoutItems = computed(() =>
+		cart.map((item) => ({
+			...item,
+			lineTotal: formatPrice(Number(item.price || 0) * Number(item.qty || 0)),
+		}))
+	)
 	const addressLabel = computed(() => {
 		const saved = address.value
 		if (!saved) return "لم تقم بإضافة عنوان توصيل بعد"
@@ -484,7 +586,10 @@ export default function setup({ router }) {
 		if (order) router.push("/orders")
 	}
 
-	return { payment, cartCount, totalLabel, addressLabel, addressPhone, addressAction, formError, confirmOrder }
+	return {
+		payment, cartCount, totalLabel, checkoutItems, addressLabel,
+		addressPhone, addressAction, formError, confirmOrder,
+	}
 }
 """
 write_page(
