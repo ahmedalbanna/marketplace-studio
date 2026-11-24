@@ -359,7 +359,7 @@ def section_title(label, action=None, sub=None, action_route=None):
             div(
                 styles={"padding": "4px 2px"},
                 children=[text(action, "text-sm", BLUE_DARK, "600")],
-                events=run("click", action_route) if action_route else None,
+                events=run("click", "router.push('%s')" % action_route) if action_route else None,
             )
         )
     return div(
