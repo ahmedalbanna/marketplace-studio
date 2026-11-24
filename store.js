@@ -177,6 +177,11 @@ export function removeFromCart(id) {
 	persist()
 }
 
+export function clearCart() {
+	cart.splice(0, cart.length)
+	persist()
+}
+
 export function toggleWishlist(id) {
 	const index = wishlist.indexOf(id)
 	if (index >= 0) wishlist.splice(index, 1)

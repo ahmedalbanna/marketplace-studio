@@ -136,7 +136,7 @@ items = block(
     props={
         "data": "{{ items }}",
         "dataKey": "id",
-        "emptyStateMessage": "سلتك فارغة. تصفح المنتجات وأضف ما يعجبك.",
+        "emptyStateMessage": "",
     },
     styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
     slots={"default": {"slotName": "default", "slotContent": [cart_card]}},
@@ -212,85 +212,165 @@ pay = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid " + BLUE_DARK,
+                "border": "1px solid {{ payment === 'wallet' ? '#2196F3' : '#E0E0E0' }}",
                 "borderRadius": "10px",
                 "padding": "12px",
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "{{ payment === 'wallet' ? '#E3F2FD' : '#FFFFFF' }}",
             },
             children=[
                 icon("lucide-wallet", BLUE_DARK, {"fontSize": "20px"}),
-                text("المحفظة الإلكترونية", "text-sm", TEXT, "700"),
-                icon("lucide-circle-check", BLUE_DARK, {"fontSize": "18px"}),
+                text("المحفظة الإلكترونية", "text-sm", TEXT, "700", styles={"flex": "1"}),
+                div(
+                    visibility="{{ payment === 'wallet' }}",
+                    children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "18px"})],
+                ),
             ],
+            events=run("click", "payment.value = 'wallet'"),
         ),
         div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid " + BORDER,
+                "border": "1px solid {{ payment === 'cod' ? '#2196F3' : '#E0E0E0' }}",
                 "borderRadius": "10px",
                 "padding": "12px",
+                "backgroundColor": "{{ payment === 'cod' ? '#E3F2FD' : '#FFFFFF' }}",
             },
             children=[
                 icon("lucide-banknote", MUTED, {"fontSize": "20px"}),
-                text("الدفع عند الاستلام", "text-sm", TEXT, "600"),
+                text("الدفع عند الاستلام", "text-sm", TEXT, "600", styles={"flex": "1"}),
+                div(
+                    visibility="{{ payment === 'cod' }}",
+                    children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "18px"})],
+                ),
+            ],
+            events=run("click", "payment.value = 'cod'"),
+        ),
+        div(
+            styles={"display": "flex", "marginTop": "14px"},
+            mobile={"display": "none"},
+            children=[
+                block(
+                    "Button",
+                    props={"label": "إتمام الطلب", "variant": "solid", "theme": "blue", "size": "md"},
+                    styles={"width": "100%"},
+                    events=run("click", "router.push('/checkout')"),
+                )
             ],
         ),
     ],
 )
 
-empty_cta = div(
+empty_state = div(
     visibility="{{ cartCount === 0 }}",
     styles={
         "display": "flex",
+        "flexDirection": "column",
         "alignItems": "center",
-        "justifyContent": "center",
-        "padding": "18px",
-        "marginTop": "16px",
+        "gap": "12px",
+        "padding": "64px 0px",
     },
-    events=run("click", "router.push('/explore')"),
     children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "width": "64px",
+                "height": "64px",
+                "borderRadius": "9999px",
+                "backgroundColor": BG,
+            },
+            children=[icon("lucide-shopping-cart", LIGHT, {"fontSize": "28px"})],
+        ),
+        text("سلتك فارغة", "text-base", TEXT, "700"),
+        text("ابدأ بالتصفح وأضف منتجاتك المفضلة إلى السلة", "text-sm", MUTED),
         block(
             "Button",
             props={"label": "تصفح المنتجات", "variant": "solid", "theme": "blue", "size": "md"},
-        )
+            events=run("click", "router.push('/explore')"),
+        ),
     ],
+)
+
+items_header = div(
+    visibility="{{ cartCount > 0 }}",
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "gap": "8px",
+        "marginBottom": "12px",
+    },
+    children=[
+        text("عناصر السلة ({{ cartCount }})", "text-base", TEXT, "700"),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "12px"},
+            children=[
+                div(
+                    children=[text("متابعة التسوق ←", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "router.push('/explore')"),
+                ),
+                div(
+                    children=[text("إفراغ السلة", "text-xs", RED, "700")],
+                    events=run("click", "clearCart()"),
+                ),
+            ],
+        ),
+    ],
+)
+
+items_column = div(
+    styles={"display": "flex", "flexDirection": "column", "flex": "1", "minWidth": "0"},
+    children=[items_header, items, shipping_note, empty_state],
+)
+
+sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[summary, pay],
 )
 
 content = div(
     styles={
         "display": "flex",
-        "flexDirection": "column",
-        "padding": "16px 0px",
-        "maxWidth": "900px",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
         "width": "100%",
+        "maxWidth": "1180px",
         "margin": "0px auto",
+        "padding": "24px 0px",
     },
-    mobile={"padding": "16px", "maxWidth": "none"},
-    children=[items, shipping_note, summary, pay, empty_cta],
+    mobile={"flexDirection": "column-reverse", "gap": "0px", "padding": "16px", "maxWidth": "none"},
+    children=[sidebar, items_column],
 )
 
 bottom = div(
     visibility="{{ cartCount > 0 }}",
     styles={
-        "display": "flex",
+        "display": "none",
         "alignItems": "center",
         "gap": "12px",
         "backgroundColor": WHITE,
         "borderTop": "1px solid " + BORDER,
         "padding": "12px",
-        "position": "sticky",
-        "bottom": "0",
-        "zIndex": "10",
-    },
-    mobile={
         "position": "fixed",
         "left": "0",
         "right": "0",
         "bottom": "67px",
         "zIndex": "9",
     },
+    mobile={"display": "flex"},
     children=[
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
@@ -315,17 +395,18 @@ bottom = div(
 
 tree = phone_shell([HEADER, content, bottom], active="cart", action_bar=True)
 
-script = """import { computed } from "vue"
+script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { cart, cartCount, cartTotal, setQty, removeFromCart } from "@app/store.js"
+import { cart, cartCount, cartTotal, setQty, removeFromCart, clearCart } from "@app/store.js"
 
 export default function setup() {
+	const payment = ref("wallet")
 	const items = computed(() =>
 		cart.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
 	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
 
-	return { items, cartCount, totalLabel, setQty, removeFromCart }
+	return { payment, items, cartCount, totalLabel, setQty, removeFromCart, clearCart }
 }
 """
 write_page(
