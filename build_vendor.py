@@ -2625,6 +2625,7 @@ queue_card = div(
             children=[
                 text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.statusColor }}", "700")
             ],
+            events=run("click", "selectItem(dataItem.id)"),
         ),
     ],
 )
