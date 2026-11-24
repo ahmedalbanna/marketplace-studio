@@ -9,8 +9,10 @@ export default function setup() {
 	const preparingCount = computed(() => vendorOrders.filter((o) => o.status === 'preparing').length)
 	const shippedCount = computed(() => vendorOrders.filter((o) => o.status === 'shipped').length)
 	const deliveredCount = computed(() => vendorOrders.filter((o) => o.status === 'delivered').length)
-	const salesLabel = computed(() => formatPrice(vendorOrders.reduce((sum, o) => sum + Number(o.total || 0), 0)))
-	const alertText = computed(() => newCount.value ? 'لديك ' + newCount.value + ' طلب جديد بحاجة للرد' : 'لا توجد طلبات جديدة بحاجة للرد')
+	const rejectedCount = computed(() => vendorOrders.filter((o) => o.status === 'rejected').length)
+	const activeSales = computed(() => vendorOrders.filter((o) => o.status !== 'rejected').reduce((sum, o) => sum + Number(o.total || 0), 0))
+	const salesLabel = computed(() => formatPrice(activeSales.value))
+	const avgOrderLabel = computed(() => formatPrice(Math.round(activeSales.value / Math.max(vendorOrders.filter((o) => o.status !== 'rejected').length, 1))))
 	const items = computed(() => {
 		let list = vendorOrders
 		if (filter.value !== 'all') list = list.filter((o) => o.status === filter.value)
@@ -21,6 +23,7 @@ export default function setup() {
 	function ship(id) { setVendorOrderStatus(id, 'shipped') }
 	return {
 		filter, allCount, newCount, preparingCount, shippedCount, deliveredCount,
-		salesLabel, alertText, items, accept, reject, ship,
+		rejectedCount, salesLabel, avgOrderLabel, alertText,
+		items, accept, reject, ship,
 	}
 }

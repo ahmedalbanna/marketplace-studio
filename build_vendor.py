@@ -1709,6 +1709,18 @@ ord_card = div(
                     children=[
                         text("{{ dataItem.product }}", "text-xs", TEXT, "600"),
                         text("{{ dataItem.phone }}", "text-2xs", MUTED),
+                        div(
+                            visibility="{{ dataItem.status === 'shipped' }}",
+                            children=[
+                                text(
+                                    "رقم التتبع: {{ dataItem.tracking }}",
+                                    "text-2xs",
+                                    GREEN,
+                                    "700",
+                                    styles={"direction": "ltr"},
+                                )
+                            ],
+                        ),
                     ],
                 ),
                 text("{{ dataItem.totalLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
@@ -1820,6 +1832,14 @@ ord_summary_card = div(
             children=[text("تم التسليم", "text-xs", MUTED), text("{{ deliveredCount }}", "text-sm", MUTED, "700")],
         ),
         div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("مرفوضة", "text-xs", MUTED), text("{{ rejectedCount }}", "text-sm", RED, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("متوسط الطلب", "text-xs", MUTED), text("{{ avgOrderLabel }} ر.ي", "text-sm", BLUE_DARK, "700")],
+        ),
+        div(
             styles={
                 "display": "flex",
                 "justifyContent": "space-between",
@@ -1845,6 +1865,48 @@ ord_tips = div(
         text("• ردّ على الطلبات الجديدة خلال 30 دقيقة", "text-xs", MUTED),
         text("• حدّث حالة الطلب بعد تجهيزه", "text-xs", MUTED),
         text("• احتفظ برقم التتبع للشحنات", "text-xs", MUTED),
+    ],
+)
+
+ord_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "20px 40px 0px",
+    },
+    mobile={"margin": "16px 16px 0px"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("إدارة طلبات المتجر", "text-base", BLUE_DARK, "700"),
+                text(
+                    "استقبل الطلبات، حدّث الحالات، وتابع الشحنات من مكان واحد",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-bell", BLUE_DARK, {"fontSize": "15px"}),
+                text("{{ newCount }} طلبات تنتظر الرد", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
     ],
 )
 
@@ -1883,7 +1945,9 @@ ord_layout = div(
     children=[ord_main, ord_sidebar],
 )
 
-ord_tree = vendor_shell([vendor_header("إدارة الطلبات"), ord_layout], active="orders")
+ord_tree = vendor_shell(
+    [vendor_header("إدارة الطلبات"), ord_intro, ord_layout], active="orders"
+)
 
 ord_script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
@@ -1896,8 +1960,10 @@ export default function setup() {
 	const preparingCount = computed(() => vendorOrders.filter((o) => o.status === 'preparing').length)
 	const shippedCount = computed(() => vendorOrders.filter((o) => o.status === 'shipped').length)
 	const deliveredCount = computed(() => vendorOrders.filter((o) => o.status === 'delivered').length)
-	const salesLabel = computed(() => formatPrice(vendorOrders.reduce((sum, o) => sum + Number(o.total || 0), 0)))
-	const alertText = computed(() => newCount.value ? 'لديك ' + newCount.value + ' طلب جديد بحاجة للرد' : 'لا توجد طلبات جديدة بحاجة للرد')
+	const rejectedCount = computed(() => vendorOrders.filter((o) => o.status === 'rejected').length)
+	const activeSales = computed(() => vendorOrders.filter((o) => o.status !== 'rejected').reduce((sum, o) => sum + Number(o.total || 0), 0))
+	const salesLabel = computed(() => formatPrice(activeSales.value))
+	const avgOrderLabel = computed(() => formatPrice(Math.round(activeSales.value / Math.max(vendorOrders.filter((o) => o.status !== 'rejected').length, 1))))
 	const items = computed(() => {
 		let list = vendorOrders
 		if (filter.value !== 'all') list = list.filter((o) => o.status === filter.value)
@@ -1908,7 +1974,8 @@ export default function setup() {
 	function ship(id) { setVendorOrderStatus(id, 'shipped') }
 	return {
 		filter, allCount, newCount, preparingCount, shippedCount, deliveredCount,
-		salesLabel, alertText, items, accept, reject, ship,
+		rejectedCount, salesLabel, avgOrderLabel, alertText,
+		items, accept, reject, ship,
 	}
 }
 """
