@@ -97,6 +97,33 @@ def icon(name, color=TEXT, styles=None):
 def run(event, script):
     return {event: {"action": "Run Script", "event": event, "script": script}}
 
+def reset_demo_button():
+    return div(
+        styles={
+            "position": "fixed",
+            "left": "16px",
+            "bottom": "16px",
+            "zIndex": "30",
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "6px",
+            "padding": "7px 10px",
+            "borderRadius": "9999px",
+            "backgroundColor": WHITE,
+            "border": "1px solid " + BORDER,
+        },
+        mobile={"left": "12px", "bottom": "96px", "padding": "6px 8px"},
+        children=[
+            icon("lucide-rotate-ccw", MUTED, {"fontSize": "15px"}),
+            text("إعادة تعيين", "text-2xs", MUTED, "700"),
+        ],
+        events=run(
+            "click",
+            "localStorage.removeItem('souq_marketplace_state_v1'); location.reload()",
+        ),
+    )
+
+
 
 def phone_shell(children, active=None, action_bar=False):
     root = block(
@@ -305,7 +332,7 @@ def phone_shell(children, active=None, action_bar=False):
         ],
     )
 
-    phone["children"] = [desktop_bar] + children + [desktop_footer, nav]
+    phone["children"] = [desktop_bar] + children + [desktop_footer, nav, reset_demo_button()]
     root["children"] = [phone]
     return [root]
 

@@ -149,7 +149,7 @@ def vendor_shell(children, active=None):
             text("مركز البائعين • دعم 24/7", "text-xs", MUTED),
         ],
     )
-    phone["children"] = [desktop_bar] + children + [footer, nav]
+    phone["children"] = [desktop_bar] + children + [footer, nav, reset_demo_button()]
     root["children"] = [phone]
     return [root]
 
@@ -2065,26 +2065,32 @@ approval_current = card(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            visibility="{{ canDecide }}",
+            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
             children=[
-                text("ملاحظات المراجعة", "text-sm", TEXT, "700"),
-                block(
-                    "Textarea",
-                    props={
-                        "placeholder": "اكتب أي ملاحظة للبائع...",
-                        "modelValue": {"$type": "variable", "name": "note"},
-                        "rows": 2,
-                    },
-                    styles={"width": "100%"},
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+                    children=[
+                        text("ملاحظات المراجعة", "text-sm", TEXT, "700"),
+                        block(
+                            "Textarea",
+                            props={
+                                "placeholder": "اكتب أي ملاحظة للبائع...",
+                                "modelValue": {"$type": "variable", "name": "note"},
+                                "rows": 2,
+                            },
+                            styles={"width": "100%"},
+                        ),
+                    ],
                 ),
-            ],
-        ),
-        wide_button("اعتماد المنتج ونشره", "approve()", "green"),
-        div(
-            styles={"display": "flex", "gap": "8px"},
-            children=[
-                wide_button("رفض المنتج", "reject()", "red"),
-                wide_button("طلب تعديل", "requestEdit()", "orange"),
+                wide_button("اعتماد المنتج ونشره", "approve()", "green"),
+                div(
+                    styles={"display": "flex", "gap": "8px"},
+                    children=[
+                        wide_button("رفض المنتج", "reject()", "red"),
+                        wide_button("طلب تعديل", "requestEdit()", "orange"),
+                    ],
+                ),
             ],
         ),
     ]
@@ -2215,6 +2221,7 @@ export default function setup() {
 			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
 	const activeItem = computed(() => queue.value[Math.min(current.value, queue.value.length - 1)] || null)
+	const canDecide = computed(() => activeItem.value && activeItem.value.status === 'pending')
 
 	function decide(decision) {
 		if (!activeItem.value) return
@@ -2232,7 +2239,7 @@ export default function setup() {
 
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
-		queue, activeItem, approve, reject, requestEdit, selectItem,
+		queue, activeItem, canDecide, approve, reject, requestEdit, selectItem,
 	}
 }
 """

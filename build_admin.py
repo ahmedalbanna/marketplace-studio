@@ -150,7 +150,7 @@ def admin_shell(children, active=None):
             text("support@souqyemen.ye • v3.4.1", "text-xs", MUTED),
         ],
     )
-    phone["children"] = [desktop_bar] + children + [footer, nav]
+    phone["children"] = [desktop_bar] + children + [footer, nav, reset_demo_button()]
     root["children"] = [phone]
     return [root]
 
@@ -460,7 +460,7 @@ dash_stats = div(
                         text("98%", "text-2xs", GREEN, "700"),
                     ],
                 ),
-                text("45", "text-xl", TEXT, "700"),
+                text("{{ shipmentsCount }}", "text-xl", TEXT, "700"),
                 text("شحنات قيد المعالجة", "text-2xs", MUTED),
             ],
         ),
@@ -603,7 +603,7 @@ revenue_card = card(
                     },
                     children=[
                         text("إجمالي التداول (GMV)", "text-2xs", MUTED),
-                        text("50,000,000 ر.ي", "text-sm", BLUE_DARK, "700"),
+                        text("{{ gmvLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
                     ],
                 ),
                 div(
@@ -614,7 +614,7 @@ revenue_card = card(
                     },
                     children=[
                         text("صافي عمولة المنصة", "text-2xs", MUTED),
-                        text("5,000,000 ر.ي", "text-sm", GREEN, "700"),
+                        text("{{ commissionLabel }} ر.ي", "text-sm", GREEN, "700"),
                     ],
                 ),
             ],
@@ -911,13 +911,18 @@ admin_dash_tree = admin_shell(
 )
 
 admin_dash_script = """import { computed } from "vue"
-import { adminKycQueue, adminApprovalQueue, disputes } from "@app/store.js"
+import { formatPrice } from "@app/data.js"
+import { orders, adminKycQueue, adminApprovalQueue, disputes } from "@app/store.js"
 
 export default function setup() {
 	const kycCount = computed(() => adminKycQueue.filter((x) => x.status === 'pending').length)
 	const productCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'pending').length)
 	const disputeCount = computed(() => disputes.filter((x) => x.status === 'open').length)
-	return { kycCount, productCount, disputeCount }
+	const shipmentsCount = computed(() => orders.filter((x) => x.status === 'جاري التجهيز').length)
+	const gmv = computed(() => orders.reduce((sum, x) => sum + Number(x.total || 0), 0))
+	const gmvLabel = computed(() => formatPrice(gmv.value))
+	const commissionLabel = computed(() => formatPrice(Math.round(gmv.value * 0.1)))
+	return { kycCount, productCount, disputeCount, shipmentsCount, gmvLabel, commissionLabel }
 }
 """
 write_page(
@@ -2291,12 +2296,18 @@ admin_kyc_current = card(
             },
             styles={"width": "100%"},
         ),
-        wide_button("اعتماد وتوثيق التاجر رسمياً", "approve()", "green"),
         div(
-            styles={"display": "flex", "gap": "8px"},
+            visibility="{{ canDecide }}",
+            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
             children=[
-                wide_button("رفض الطلب", "reject()", "red"),
-                wide_button("طلب وثائق إضافية", "requestInfo()", outline=True),
+                wide_button("اعتماد وتوثيق التاجر رسمياً", "approve()", "green"),
+                div(
+                    styles={"display": "flex", "gap": "8px"},
+                    children=[
+                        wide_button("رفض الطلب", "reject()", "red"),
+                        wide_button("طلب وثائق إضافية", "requestInfo()", outline=True),
+                    ],
+                ),
             ],
         ),
         text("{{ resultMessage }}", "text-xs", GREEN, styles={"textAlign": "center"}),
@@ -2394,6 +2405,7 @@ export default function setup() {
 	const pendingCount = computed(() => adminKycQueue.filter((x) => x.status === 'pending').length)
 	const queue = computed(() => adminKycQueue.filter((x) => (filter.value === 'pending' ? x.status === 'pending' : filter.value === 'done' ? x.status !== 'pending' : true)))
 	const active = computed(() => adminKycQueue.find((x) => x.id === currentId.value) || queue.value[0] || null)
+	const canDecide = computed(() => active.value && active.value.status === 'pending')
 
 	function selectCase(id) {
 		currentId.value = id
@@ -2407,7 +2419,7 @@ export default function setup() {
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestInfo() { decide('needs_info') }
-	return { filter, currentId, note, reason, resultMessage, pendingCount, queue, active, selectCase, approve, reject, requestInfo }
+	return { filter, currentId, note, reason, resultMessage, pendingCount, queue, active, canDecide, selectCase, approve, reject, requestInfo }
 }
 """
 write_page(

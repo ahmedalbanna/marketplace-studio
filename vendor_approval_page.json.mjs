@@ -17,6 +17,7 @@ export default function setup() {
 			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
 	const activeItem = computed(() => queue.value[Math.min(current.value, queue.value.length - 1)] || null)
+	const canDecide = computed(() => activeItem.value && activeItem.value.status === 'pending')
 
 	function decide(decision) {
 		if (!activeItem.value) return
@@ -34,6 +35,6 @@ export default function setup() {
 
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
-		queue, activeItem, approve, reject, requestEdit, selectItem,
+		queue, activeItem, canDecide, approve, reject, requestEdit, selectItem,
 	}
 }

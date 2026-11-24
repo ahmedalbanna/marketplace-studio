@@ -10,6 +10,7 @@ export default function setup() {
 	const pendingCount = computed(() => adminKycQueue.filter((x) => x.status === 'pending').length)
 	const queue = computed(() => adminKycQueue.filter((x) => (filter.value === 'pending' ? x.status === 'pending' : filter.value === 'done' ? x.status !== 'pending' : true)))
 	const active = computed(() => adminKycQueue.find((x) => x.id === currentId.value) || queue.value[0] || null)
+	const canDecide = computed(() => active.value && active.value.status === 'pending')
 
 	function selectCase(id) {
 		currentId.value = id
@@ -23,5 +24,5 @@ export default function setup() {
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestInfo() { decide('needs_info') }
-	return { filter, currentId, note, reason, resultMessage, pendingCount, queue, active, selectCase, approve, reject, requestInfo }
+	return { filter, currentId, note, reason, resultMessage, pendingCount, queue, active, canDecide, selectCase, approve, reject, requestInfo }
 }
