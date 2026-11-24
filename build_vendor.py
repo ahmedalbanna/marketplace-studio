@@ -1031,7 +1031,7 @@ prod_status_label = "{{ dataItem.status === 'active' ? 'نشط' : dataItem.statu
 
 prod_card = div(
     styles={
-        "display": "flex",
+        "display": "none",
         "flexDirection": "column",
         "gap": "8px",
         "backgroundColor": WHITE,
@@ -1039,6 +1039,7 @@ prod_card = div(
         "borderRadius": "12px",
         "padding": "12px",
     },
+    mobile={"display": "flex"},
     children=[
         div(
             styles={"display": "flex", "gap": "10px", "alignItems": "flex-start"},
@@ -1166,32 +1167,172 @@ prod_card = div(
     ],
 )
 
-prod_list = block(
+prod_mobile_list = block(
     "Repeater",
     props={
         "data": "{{ items }}",
         "dataKey": "id",
         "emptyStateMessage": "لا توجد منتجات مطابقة للبحث أو الفلتر",
     },
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    styles={"display": "none"},
+    mobile={"display": "flex", "flexDirection": "column", "gap": "8px"},
     slots={"default": {"slotName": "default", "slotContent": [prod_card]}},
 )
 
-prod_tree = vendor_shell(
-    [
-        vendor_header("إدارة المنتجات"),
-        page(
-            [
-                prod_stats,
-                prod_search,
-                prod_filters,
-                prod_add,
-                div(styles={"margin": "0px 16px"}, children=[prod_list]),
-            ]
+prod_row = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "12px",
+        "padding": "10px 12px",
+        "borderBottom": "1px solid " + BORDER,
+    },
+    mobile={"display": "none"},
+    children=[
+        div(
+            styles={
+                "width": "48px",
+                "height": "48px",
+                "borderRadius": "8px",
+                "backgroundColor": "{{ dataItem.tone }}",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": 0,
+            },
+            children=[icon("{{ dataItem.icon }}", "#546E7A", {"fontSize": "22px"})],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"},
+            children=[
+                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                text("SKU: {{ dataItem.sku }}", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": prod_status_color,
+                "borderRadius": "4px",
+                "padding": "3px 8px",
+            },
+            children=[text(prod_status_label, "text-2xs", prod_status_text, "700")],
+        ),
+        div(
+            styles={"width": "110px", "textAlign": "center"},
+            children=[text("{{ dataItem.priceLabel }} ر.ي", "text-xs", BLUE_DARK, "700")],
+        ),
+        div(
+            styles={"width": "90px", "textAlign": "center"},
+            children=[text("المخزون: {{ dataItem.stock }}", "text-2xs", MUTED)],
+        ),
+        div(
+            styles={"width": "120px", "textAlign": "center"},
+            children=[text("{{ dataItem.views }} مشاهدة • {{ dataItem.orders }} طلب", "text-2xs", MUTED)],
+        ),
+        div(
+            styles={"display": "flex", "gap": "6px"},
+            children=[
+                div(
+                    styles={"border": "1px solid " + BORDER, "borderRadius": "7px", "padding": "6px 10px"},
+                    children=[text("تحرير", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "router.push('/vendor/add-product')"),
+                ),
+                div(
+                    visibility="{{ dataItem.status === 'approved' || dataItem.status === 'active' }}",
+                    styles={"backgroundColor": "#E3F2FD", "borderRadius": "7px", "padding": "6px 10px"},
+                    children=[text("تفعيل", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "activate(dataItem.id)"),
+                ),
+            ],
         ),
     ],
-    active="products",
 )
+
+prod_table = block(
+    "Repeater",
+    props={
+        "data": "{{ items }}",
+        "dataKey": "id",
+        "emptyStateMessage": "لا توجد منتجات مطابقة للبحث أو الفلتر",
+    },
+    styles={"display": "flex", "flexDirection": "column", "border": "1px solid " + BORDER, "borderRadius": "12px", "backgroundColor": WHITE},
+    mobile={"display": "none"},
+    slots={"default": {"slotName": "default", "slotContent": [prod_row]}},
+)
+
+prod_approval_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": "#FFF3E0",
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        icon("lucide-shield-alert", ORANGE, {"fontSize": "22px"}),
+        text("{{ approvalBannerText }}", "text-sm", TEXT, "700"),
+        text("المنتجات المرسلة تظهر في قائمة اعتماد المنصة", "text-2xs", MUTED),
+    ],
+)
+
+prod_tips = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        text("نصائح المنتجات", "text-sm", TEXT, "700"),
+        text("• استخدم SKU فريد لكل منتج", "text-xs", MUTED),
+        text("• حدّث المخزون بشكل دوري", "text-xs", MUTED),
+        text("• المنتجات المعتمدة فقط يمكن تفعيلها", "text-xs", MUTED),
+    ],
+)
+
+prod_main = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "flex": "1", "minWidth": "0"},
+    children=[prod_search, prod_filters, prod_add, prod_table, prod_mobile_list],
+)
+
+prod_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[prod_stats, prod_approval_card, prod_tips],
+)
+
+prod_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "20px 40px 28px",
+    },
+    mobile={"flexDirection": "column-reverse", "padding": "16px"},
+    children=[prod_main, prod_sidebar],
+)
+
+prod_tree = vendor_shell([vendor_header("إدارة المنتجات"), prod_layout], active="products")
 
 prod_script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
@@ -1204,6 +1345,10 @@ export default function setup() {
 	const activeCount = computed(() => vendorProducts.filter((p) => p.status === 'active').length)
 	const outCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 0).length)
 	const rejectedCount = computed(() => vendorProducts.filter((p) => p.status === 'rejected').length)
+	const pendingApprovalCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const approvalBannerText = computed(() =>
+		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
+	)
 
 	const items = computed(() => {
 		let list = vendorProducts
@@ -1220,7 +1365,10 @@ export default function setup() {
 		if (item && (item.status === 'approved' || item.status === 'active')) setVendorProductStatus(id, 'active')
 	}
 
-	return { search, filter, totalCount, activeCount, outCount, rejectedCount, items, activate }
+	return {
+		search, filter, totalCount, activeCount, outCount, rejectedCount,
+		pendingApprovalCount, approvalBannerText, items, activate,
+	}
 }
 """
 write_page(

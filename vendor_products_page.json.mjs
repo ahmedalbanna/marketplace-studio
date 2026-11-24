@@ -9,6 +9,10 @@ export default function setup() {
 	const activeCount = computed(() => vendorProducts.filter((p) => p.status === 'active').length)
 	const outCount = computed(() => vendorProducts.filter((p) => Number(p.stock) <= 0).length)
 	const rejectedCount = computed(() => vendorProducts.filter((p) => p.status === 'rejected').length)
+	const pendingApprovalCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const approvalBannerText = computed(() =>
+		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
+	)
 
 	const items = computed(() => {
 		let list = vendorProducts
@@ -25,5 +29,8 @@ export default function setup() {
 		if (item && (item.status === 'approved' || item.status === 'active')) setVendorProductStatus(id, 'active')
 	}
 
-	return { search, filter, totalCount, activeCount, outCount, rejectedCount, items, activate }
+	return {
+		search, filter, totalCount, activeCount, outCount, rejectedCount,
+		pendingApprovalCount, approvalBannerText, items, activate,
+	}
 }
