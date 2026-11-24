@@ -29,6 +29,7 @@ export const wishlist = reactive(Array.isArray(saved.wishlist) ? saved.wishlist 
 export const orders = reactive(Array.isArray(saved.orders) ? saved.orders : [])
 export const address = ref(saved.address || null)
 export const points = ref(Number(saved.points || 0))
+export const reviews = reactive(Array.isArray(saved.reviews) ? saved.reviews : [])
 
 const seedVendorProducts = [
 	{ id: 'vp-1', name: 'سامسونج جالاكسي S24 Ultra', sku: 'SAM-S24U-512-TI', price: 150000, oldPrice: 190000, stock: 15, status: 'active', icon: 'lucide-smartphone', tone: '#E3F2FD', views: 1240, orders: 6 },
@@ -83,6 +84,28 @@ for (const product of publishedProducts) {
 	if (!products.some((entry) => entry.id === product.id)) products.push({ ...product })
 }
 
+for (const product of products) {
+	if (product.baseReviews === undefined) {
+		product.baseReviews = Number(product.reviews || 0)
+		product.baseRating = Number(product.rating || 0)
+	}
+}
+
+function applyProductReviews() {
+	for (const product of products) {
+		const own = reviews.filter((review) => review.productId === product.id)
+		const baseCount = Number(product.baseReviews || 0)
+		const baseRating = Number(product.baseRating || 0)
+		const added = own.reduce((sum, review) => sum + Number(review.rating || 0), 0)
+		product.reviews = baseCount + own.length
+		product.rating = own.length
+			? Math.round(((baseRating * baseCount + added) / (baseCount + own.length)) * 10) / 10
+			: baseRating
+	}
+}
+
+applyProductReviews()
+
 function persist() {
 	try {
 		localStorage.setItem(
@@ -101,6 +124,7 @@ function persist() {
 				adminKycQueue: adminKycQueue.slice(),
 				adminApprovalQueue: adminApprovalQueue.slice(),
 				publishedProducts: publishedProducts.slice(),
+				reviews: reviews.slice(),
 			})
 		)
 	} catch (error) {
@@ -165,6 +189,28 @@ export function saveAddress(data) {
 export function awardPoints(amount) {
 	points.value += Number(amount || 0)
 	persist()
+}
+
+export function addReview(data) {
+	if (!data?.productId) return null
+	const product = products.find((entry) => entry.id === data.productId)
+	if (!product) return null
+	const tags = Array.isArray(data.tags) ? data.tags.slice() : []
+	const review = {
+		id: 'REV-' + String(Date.now()).slice(-6),
+		productId: data.productId,
+		rating: Number(data.rating || 0),
+		text: String(data.text || '').trim(),
+		tags,
+		tagLabels: tags.join(' • '),
+		recommend: Boolean(data.recommend),
+		photos: Array.isArray(data.photos) ? data.photos.slice() : [],
+		date: new Date().toLocaleDateString('en-GB'),
+	}
+	reviews.unshift(review)
+	applyProductReviews()
+	persist()
+	return review
 }
 
 export function addVendorProduct(data) {
@@ -282,6 +328,8 @@ function publishApprovedProduct(source) {
 		oldPrice,
 		rating: 5,
 		reviews: 0,
+		baseRating: 5,
+		baseReviews: 0,
 		vendor: source.vendor || 'متجر محمد للإلكترونيات',
 		verified: true,
 		icon: source.icon || 'lucide-package',

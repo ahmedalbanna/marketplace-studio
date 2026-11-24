@@ -143,7 +143,7 @@ vendor_line = div(
     children=[
         text("سامسونج", "text-sm", GREEN, "700"),
         icon("lucide-badge-check", GREEN, {"fontSize": "14px"}),
-        text("• 23 تقييم (4.9 ★)", "text-xs", MUTED),
+        text("• {{ product.reviews }} تقييم ({{ product.rating }} ★)", "text-xs", MUTED),
     ],
 )
 
@@ -506,6 +506,70 @@ related_cards = [
     ),
     related_card("ساعة سامسونج Galaxy Watch", "89,000 ر.ي", "lucide-watch", "#E8F5E9"),
 ]
+saved_review_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "5px",
+        "border": "1px solid " + BORDER,
+        "borderRadius": "10px",
+        "padding": "10px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+            },
+            children=[
+                text("★ {{ dataItem.rating }}/5", "text-sm", ORANGE, "700"),
+                text("{{ dataItem.date }}", "text-2xs", MUTED),
+            ],
+        ),
+        text(
+            "{{ dataItem.text }}",
+            "text-xs",
+            TEXT,
+            tag="p",
+            styles={"lineHeight": "1.6"},
+        ),
+        div(
+            visibility="{{ !!dataItem.tagLabels }}",
+            children=[
+                text("{{ dataItem.tagLabels }}", "text-2xs", BLUE_DARK, "700")
+            ],
+        ),
+    ],
+)
+
+saved_reviews = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "marginTop": "18px",
+    },
+    children=[
+        text("تقييمات المتسوقين", "text-base", TEXT, "700"),
+        block(
+            "Repeater",
+            props={
+                "data": "{{ savedReviews }}",
+                "dataKey": "id",
+                "emptyStateMessage": "لا توجد تقييمات محفوظة بعد",
+            },
+            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            slots={
+                "default": {
+                    "slotName": "default",
+                    "slotContent": [saved_review_card],
+                }
+            },
+        ),
+    ],
+)
+
 related = div(
     styles={
         "display": "flex",
@@ -552,6 +616,7 @@ content = div(
         quantity,
         info_tiles,
         description,
+        saved_reviews,
         related,
     ],
 )
@@ -627,12 +692,15 @@ bottom = div(
 
 tree = phone_shell([HEADER, floating, image_area, content, bottom], action_bar=True)
 
-product_script = """import { products } from "@app/data.js"
-import { cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
+product_script = """import { computed } from "vue"
+import { products } from "@app/data.js"
+import { reviews, cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
 
-export default function setup() {
-	const product = products.find((item) => item.id === "s24-ultra") || products[0]
-	return { product, cartCount, addToCart, toggleWishlist, isWishlisted }
+export default function setup({ route }) {
+	const id = route.query?.id || "s24-ultra"
+	const product = products.find((item) => item.id === id) || products[0]
+	const savedReviews = computed(() => reviews.filter((review) => review.productId === product.id))
+	return { product, savedReviews, cartCount, addToCart, toggleWishlist, isWishlisted }
 }
 """
 write_page(

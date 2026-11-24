@@ -2068,7 +2068,7 @@ review_tree = phone_shell(
 
 review_script = """import { ref, computed } from "vue"
 import { products, formatPrice } from "@app/data.js"
-import { cartCount, points, awardPoints } from "@app/store.js"
+import { cartCount, points, awardPoints, addReview } from "@app/store.js"
 
 export default function setup({ route, router }) {
 	const id = route.params?.id || "s24-ultra"
@@ -2114,9 +2114,21 @@ export default function setup({ route, router }) {
 			errorMessage.value = "يرجى كتابة رأيك قبل إرسال التقييم"
 			return
 		}
+		const saved = addReview({
+			productId: product.id,
+			rating: rating.value,
+			text: reviewText.value,
+			tags: tags.value,
+			recommend: recommend.value,
+			photos: photos.value.map((photo) => photo.label),
+		})
+		if (!saved) {
+			errorMessage.value = "تعذر حفظ التقييم لهذا المنتج"
+			return
+		}
 		awardPoints(50)
 		errorMessage.value = ""
-		router.push("/orders")
+		router.push("/product?id=" + product.id)
 	}
 
 	return {
