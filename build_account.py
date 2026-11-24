@@ -1063,12 +1063,100 @@ otp_support = div(
     ],
 )
 
-otp_tree = phone_shell(
+otp_tips = card(
     [
-        mobile_header("تحقق رمز الدخول"),
-        otp_hero,
-        form_body([otp_box, otp_verify, otp_resend, otp_support]),
-    ],
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-shield-check", GREEN, {"fontSize": "18px"}),
+                text("نصائح إتمام التحقق", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "flex-start", "gap": "9px"},
+                    children=[
+                        icon(ic, BLUE_DARK, {"fontSize": "17px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                            },
+                            children=[
+                                text(title, "text-xs", TEXT, "700"),
+                                text(detail, "text-2xs", MUTED),
+                            ],
+                        ),
+                    ],
+                )
+                for ic, title, detail in [
+                    (
+                        "lucide-message-square",
+                        "تحقق من رسائل SMS",
+                        "الرمز يصل خلال دقائق من رقم سوق اليمن",
+                    ),
+                    (
+                        "lucide-clipboard-check",
+                        "لصق تلقائي للتجربة",
+                        "استخدم زر لصق تلقائي لملء الرمز التجريبي",
+                    ),
+                    (
+                        "lucide-lock-keyhole",
+                        "لا تشارك الرمز",
+                        "لن يطلب سوق اليمن الرمز عبر الهاتف أو الواتساب",
+                    ),
+                    (
+                        "lucide-clock",
+                        "الرمز مؤقت",
+                        "يمكن إعادة إرسال رمز جديد بعد انتهاء العد التنازلي",
+                    ),
+                ]
+            ],
+        ),
+    ]
+)
+
+otp_main = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "flex": "1",
+        "minWidth": "0",
+    },
+    children=[otp_hero, otp_box, otp_verify],
+)
+
+otp_side = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "flex": "1",
+        "minWidth": "300px",
+    },
+    children=[otp_tips, otp_resend, otp_support],
+)
+
+otp_layout = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1120px",
+        "margin": "0px auto",
+        "padding": "0px 40px 28px",
+    },
+    mobile={"flexDirection": "column", "padding": "0px 0px 28px"},
+    children=[otp_main, otp_side],
+)
+
+otp_tree = phone_shell(
+    [mobile_header("تحقق رمز الدخول"), otp_layout],
     active="home",
 )
 
