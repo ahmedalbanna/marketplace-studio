@@ -52,7 +52,7 @@ export default function setup({ router }) {
 			errorMessage.value = "يرجى إدخال سعر صحيح"
 			return
 		}
-		addVendorProduct(collect("pending"))
+		addVendorProduct(collect("pending_admin"))
 		router.push("/vendor/products")
 	}
 

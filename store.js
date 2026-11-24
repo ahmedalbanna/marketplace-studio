@@ -2,6 +2,14 @@ import { products } from "@app/data.js"
 
 import { reactive, computed, ref } from "vue"
 
+const CATEGORY_IDS = {
+	'إلكترونيات': 'electronics',
+	'أزياء': 'fashion',
+	'عناية وبشرة': 'beauty',
+	'منتجات منزلية': 'home',
+	'بن ومشروبات': 'coffee',
+}
+
 const STORAGE_KEY = "souq_marketplace_state_v1"
 
 function loadState() {
@@ -161,44 +169,47 @@ export function awardPoints(amount) {
 
 export function addVendorProduct(data) {
 	const id = 'vp-' + Date.now()
+	const status = data.status === 'draft' ? 'draft' : 'pending_admin'
 	const product = {
 		id,
-		status: 'pending_admin',
 		icon: 'lucide-package',
 		tone: '#E3F2FD',
 		views: 0,
 		orders: 0,
 		...data,
+		status,
 	}
 	vendorProducts.unshift(product)
-	const stamp = String(Date.now()).slice(-6)
-	approvalQueue.unshift({
-		id: 'AP-' + stamp,
-		name: product.name,
-		sku: product.sku,
-		price: Number(product.price || 0),
-		vendor: product.vendor || 'متجر محمد للإلكترونيات',
-		tone: product.tone,
-		icon: product.icon,
-		status: 'pending',
-		sourceId: id,
-	})
-	adminApprovalQueue.unshift({
-		id: 'AA-' + stamp,
-		name: product.name,
-		sku: product.sku,
-		price: Number(product.price || 0),
-		oldPrice: Number(product.oldPrice || 0),
-		vendor: product.vendor || 'متجر محمد للإلكترونيات',
-		city: 'صنعاء',
-		category: product.category || 'electronics',
-		stock: Number(product.stock || 0),
-		tone: product.tone,
-		icon: product.icon,
-		status: 'pending',
-		sourceId: id,
-		submittedByVendor: true,
-	})
+	if (status === 'pending_admin') {
+		const stamp = String(Date.now()).slice(-6)
+		approvalQueue.unshift({
+			id: 'AP-' + stamp,
+			name: product.name,
+			sku: product.sku,
+			price: Number(product.price || 0),
+			vendor: product.vendor || 'متجر محمد للإلكترونيات',
+			tone: product.tone,
+			icon: product.icon,
+			status: 'pending',
+			sourceId: id,
+		})
+		adminApprovalQueue.unshift({
+			id: 'AA-' + stamp,
+			name: product.name,
+			sku: product.sku,
+			price: Number(product.price || 0),
+			oldPrice: Number(product.oldPrice || 0),
+			vendor: product.vendor || 'متجر محمد للإلكترونيات',
+			city: 'صنعاء',
+			category: CATEGORY_IDS[product.category] || product.category || 'electronics',
+			stock: Number(product.stock || 0),
+			tone: product.tone,
+			icon: product.icon,
+			status: 'pending',
+			sourceId: id,
+			submittedByVendor: true,
+		})
+	}
 	persist()
 }
 
