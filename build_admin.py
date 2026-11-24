@@ -1969,7 +1969,7 @@ admin_kyc_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("14", "text-xl", GREEN, "700"),
+                text("{{ approvedCount }}", "text-xl", GREEN, "700"),
                 text("اعتمدوا اليوم", "text-2xs", MUTED),
             ],
         ),
@@ -1985,8 +1985,8 @@ admin_kyc_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("2", "text-xl", RED, "700"),
-                text("مرفوضة لنقص البيانات", "text-2xs", MUTED),
+                text("{{ rejectedCount }}", "text-xl", RED, "700"),
+                text("مرفوضة / تحتاج بيانات", "text-2xs", MUTED),
             ],
         ),
         div(
@@ -2403,6 +2403,8 @@ export default function setup() {
 	const reason = ref("")
 	const resultMessage = ref("")
 	const pendingCount = computed(() => adminKycQueue.filter((x) => x.status === 'pending').length)
+	const approvedCount = computed(() => adminKycQueue.filter((x) => x.status === 'approved').length)
+	const rejectedCount = computed(() => adminKycQueue.filter((x) => x.status === 'rejected' || x.status === 'needs_info').length)
 	const queue = computed(() => adminKycQueue.filter((x) => (filter.value === 'pending' ? x.status === 'pending' : filter.value === 'done' ? x.status !== 'pending' : true)))
 	const active = computed(() => adminKycQueue.find((x) => x.id === currentId.value) || queue.value[0] || null)
 	const canDecide = computed(() => active.value && active.value.status === 'pending')
@@ -2419,7 +2421,7 @@ export default function setup() {
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestInfo() { decide('needs_info') }
-	return { filter, currentId, note, reason, resultMessage, pendingCount, queue, active, canDecide, selectCase, approve, reject, requestInfo }
+	return { filter, currentId, note, reason, resultMessage, pendingCount, approvedCount, rejectedCount, queue, active, canDecide, selectCase, approve, reject, requestInfo }
 }
 """
 write_page(
@@ -2469,7 +2471,7 @@ admin_appr_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("18", "text-xl", GREEN, "700"),
+                text("{{ approvedCount }}", "text-xl", GREEN, "700"),
                 text("اعتُمِدت اليوم", "text-2xs", MUTED),
             ],
         ),
@@ -2485,7 +2487,7 @@ admin_appr_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("2", "text-xl", RED, "700"),
+                text("{{ revisedCount }}", "text-xl", RED, "700"),
                 text("مرفوضة / تعديل", "text-2xs", MUTED),
             ],
         ),
@@ -2767,7 +2769,8 @@ export default function setup() {
 	const note = ref("")
 	const resultMessage = ref("")
 	const pendingCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'pending').length)
-	const allCount = computed(() => adminApprovalQueue.length)
+	const approvedCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'approved').length)
+	const revisedCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'rejected' || x.status === 'needs_edit').length)
 	const queue = computed(() =>
 		adminApprovalQueue
 			.filter((x) => {
@@ -2794,7 +2797,7 @@ export default function setup() {
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestEdit() { decide('needs_edit') }
-	return { filter, currentId, note, resultMessage, pendingCount, allCount, queue, active, canDecide, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
+	return { filter, currentId, note, resultMessage, pendingCount, allCount, approvedCount, revisedCount, queue, active, canDecide, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
 }
 """
 write_page(

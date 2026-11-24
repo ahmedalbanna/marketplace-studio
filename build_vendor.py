@@ -645,7 +645,7 @@ review_banners = div(
                             },
                             children=[
                                 text("منتجات بانتظار المراجعة", "text-xs", TEXT, "700"),
-                                text("5 منتجات تحتاج موافقتك", "text-2xs", MUTED),
+                                text("{{ approvalBannerText }}", "text-2xs", MUTED),
                             ],
                         ),
                     ],
@@ -796,11 +796,15 @@ dash_tree = vendor_shell(
 
 dash_script = """import { computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { vendorOrders, kycStatus, setVendorOrderStatus } from "@app/store.js"
+import { vendorProducts, vendorOrders, kycStatus, setVendorOrderStatus } from "@app/store.js"
 
 export default function setup() {
 	const recentOrders = computed(() =>
 		vendorOrders.slice(0, 3).map((order) => ({ ...order, totalLabel: formatPrice(order.total) }))
+	)
+	const pendingApprovalCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const approvalBannerText = computed(() =>
+		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
 	)
 	const kycLabel = computed(() => {
 		if (kycStatus.value === 'approved') return 'تم توثيق المتجر بنجاح'
@@ -811,7 +815,7 @@ export default function setup() {
 	})
 	function acceptOrder(id) { setVendorOrderStatus(id, 'preparing') }
 	function rejectOrder(id) { setVendorOrderStatus(id, 'rejected') }
-	return { recentOrders, kycLabel, acceptOrder, rejectOrder }
+	return { recentOrders, pendingApprovalCount, approvalBannerText, kycLabel, acceptOrder, rejectOrder }
 }
 """
 write_page(
