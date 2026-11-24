@@ -1246,6 +1246,7 @@ dispute_detail = card(
             "Textarea",
             props={
                 "placeholder": "اشرح ما حدث بالتفصيل...",
+                "modelValue": {"$type": "variable", "name": "detail"},
                 "rows": 5,
             },
             styles={"width": "100%"},
