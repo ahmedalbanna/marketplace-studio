@@ -15,6 +15,10 @@ export default function setup({ router }) {
 	const weight = ref("")
 	const dimensions = ref("")
 	const fragile = ref(false)
+	const photos = ref([
+		{ id: 1, label: "صورة 1" },
+		{ id: 2, label: "صورة 2" },
+	])
 	const errorMessage = ref("")
 
 	const discountLabel = computed(() => {
@@ -23,6 +27,23 @@ export default function setup({ router }) {
 		if (!p || !o || o <= p) return "لا يوجد خصم"
 		return "%" + Math.round(((o - p) / o) * 100) + " خصم"
 	})
+	const nameReady = computed(() => !!name.value.trim())
+	const priceReady = computed(() => Number(price.value || 0) > 0)
+	const skuReady = computed(() => !!sku.value.trim())
+	const stockReady = computed(() => Number(stock.value || 0) > 0)
+	const photosReady = computed(() => photos.value.length > 0)
+	const readyCount = computed(() => [
+		nameReady.value, priceReady.value, skuReady.value, stockReady.value, photosReady.value,
+	].filter(Boolean).length)
+
+	function addPhoto() {
+		if (photos.value.length >= 5) return
+		photos.value.push({ id: Date.now(), label: "صورة جديدة" })
+	}
+	function removePhoto(id) {
+		const index = photos.value.findIndex((photo) => photo.id === id)
+		if (index >= 0) photos.value.splice(index, 1)
+	}
 
 	function collect(status) {
 		return {
@@ -39,6 +60,7 @@ export default function setup({ router }) {
 			weight: weight.value,
 			dimensions: dimensions.value,
 			fragile: fragile.value,
+			photos: photos.value.map((photo) => photo.label),
 			status: status,
 		}
 	}
@@ -63,7 +85,8 @@ export default function setup({ router }) {
 
 	return {
 		name, category, subcategory, brand, description, price, oldPrice, sku,
-		barcode, stock, weight, dimensions, fragile, errorMessage, discountLabel,
-		submitProduct, saveDraft,
+		barcode, stock, weight, dimensions, fragile, photos, errorMessage, discountLabel,
+		nameReady, priceReady, skuReady, stockReady, photosReady, readyCount,
+		addPhoto, removePhoto, submitProduct, saveDraft,
 	}
 }

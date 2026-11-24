@@ -1960,6 +1960,39 @@ add_pricing = card(
     ]
 )
 
+photo_tile = div(
+    styles={
+        "position": "relative",
+        "width": "56px",
+        "height": "56px",
+        "borderRadius": "8px",
+        "backgroundColor": "#ECEFF1",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+    },
+    children=[
+        icon("lucide-image", MUTED, {"fontSize": "22px"}),
+        div(
+            styles={
+                "position": "absolute",
+                "top": "-6px",
+                "left": "-6px",
+                "width": "20px",
+                "height": "20px",
+                "borderRadius": "9999px",
+                "backgroundColor": "#212121",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+            },
+            children=[icon("lucide-x", WHITE, {"fontSize": "12px"})],
+            events=run("click", "removePhoto(dataItem.id)"),
+        ),
+    ],
+)
+
 add_media = card(
     [
         text("٣. صور المنتج", "text-sm", TEXT, "700"),
@@ -1974,9 +2007,10 @@ add_media = card(
                 "borderRadius": "12px",
                 "padding": "24px 12px",
             },
+            events=run("click", "addPhoto()"),
             children=[
                 icon("lucide-image-plus", BLUE_DARK, {"fontSize": "30px"}),
-                text("اسحب صور المنتج هنا أو اضغط للرفع", "text-sm", TEXT, "700"),
+                text("اضغط لإضافة صورة", "text-sm", TEXT, "700"),
                 text(
                     "JPG, PNG أو WEBP • حتى 1080×1080 • 5 صور كحد أقصى",
                     "text-2xs",
@@ -1992,23 +2026,11 @@ add_media = card(
                 ),
             ],
         ),
-        div(
+        block(
+            "Repeater",
+            props={"data": "{{ photos }}", "dataKey": "id", "emptyStateMessage": ""},
             styles={"display": "flex", "gap": "8px"},
-            children=[
-                div(
-                    styles={
-                        "width": "56px",
-                        "height": "56px",
-                        "borderRadius": "8px",
-                        "backgroundColor": "#ECEFF1",
-                        "display": "flex",
-                        "alignItems": "center",
-                        "justifyContent": "center",
-                    },
-                    children=[icon("lucide-image", MUTED, {"fontSize": "22px"})],
-                )
-                for _ in range(3)
-            ],
+            slots={"default": {"slotName": "default", "slotContent": [photo_tile]}},
         ),
     ]
 )
@@ -2057,6 +2079,18 @@ add_shipping = card(
     ]
 )
 
+add_error = div(
+    styles={
+        "display": "flex",
+        "backgroundColor": "#FFEBEE",
+        "borderRadius": "8px",
+        "padding": "8px 10px",
+        "margin": "0px 16px",
+    },
+    children=[text("{{ errorMessage }}", "text-xs", RED, "600")],
+    visibility="{{ errorMessage }}",
+)
+
 add_actions = div(
     styles={
         "display": "flex",
@@ -2064,27 +2098,135 @@ add_actions = div(
         "gap": "8px",
         "margin": "0px 16px",
     },
+    mobile={"display": "none"},
     children=[
         wide_button("إرسال المنتج للمراجعة", "submitProduct()", "green"),
         wide_button("حفظ كمسودة", "saveDraft()", outline=True),
-        text(
-            "{{ errorMessage }}",
-            "text-xs",
-            RED,
-            styles={"textAlign": "center"},
-            bid="add-error",
+    ],
+)
+
+add_submit_bar = div(
+    styles={
+        "display": "none",
+        "alignItems": "center",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "12px",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+    },
+    mobile={"display": "flex"},
+    children=[
+        text("{{ readyCount }} / 5 مكتمل", "text-xs", MUTED),
+        block(
+            "Button",
+            props={"label": "إرسال للمراجعة", "variant": "solid", "theme": "green", "size": "md"},
+            styles={"flex": "1"},
+            events=run("click", "submitProduct()"),
         ),
     ],
 )
 
-add_tree = vendor_shell(
-    [
-        vendor_header("إضافة منتج"),
-        page(
-            [steps, add_basic, add_pricing, add_media, add_shipping, add_actions],
-            "760px",
+add_checklist = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "14px",
+        "padding": "14px",
+    },
+    children=[
+        text("جاهزية المنتج", "text-sm", TEXT, "700"),
+        text("{{ nameReady ? '✓' : '○' }} اسم المنتج", "text-xs", "{{ nameReady ? '#2E7D32' : '#757575' }}"),
+        text("{{ priceReady ? '✓' : '○' }} السعر", "text-xs", "{{ priceReady ? '#2E7D32' : '#757575' }}"),
+        text("{{ skuReady ? '✓' : '○' }} رمز SKU", "text-xs", "{{ skuReady ? '#2E7D32' : '#757575' }}"),
+        text("{{ stockReady ? '✓' : '○' }} المخزون", "text-xs", "{{ stockReady ? '#2E7D32' : '#757575' }}"),
+        text("{{ photosReady ? '✓' : '○' }} الصور", "text-xs", "{{ photosReady ? '#2E7D32' : '#757575' }}"),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "borderTop": "1px solid " + BORDER,
+                "paddingTop": "10px",
+            },
+            children=[
+                text("النتيجة", "text-xs", MUTED),
+                text("{{ readyCount }} / 5", "text-sm", BLUE_DARK, "700"),
+            ],
         ),
     ],
+)
+
+add_review_note = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": "#E8F5E9",
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        icon("lucide-shield-check", GREEN, {"fontSize": "22px"}),
+        text("ماذا يحدث بعد الإرسال؟", "text-sm", "#1B5E20", "700"),
+        text("• يراجع المنصة المنتج قبل النشر", "text-xs", "#2E7D32"),
+        text("• تصلك حالة الاعتماد في لوحة المنتجات", "text-xs", "#2E7D32"),
+        text("• المنتجات المعتمدة فقط يمكن تفعيلها", "text-xs", "#2E7D32"),
+    ],
+)
+
+add_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[add_checklist, add_review_note],
+)
+
+add_main = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "flex": "1", "minWidth": "0"},
+    children=[
+        add_error,
+        steps,
+        add_basic,
+        add_pricing,
+        add_media,
+        add_shipping,
+        add_actions,
+    ],
+)
+
+add_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "20px 40px 28px",
+    },
+    mobile={"flexDirection": "column", "padding": "16px"},
+    children=[add_main, add_sidebar],
+)
+
+add_tree = vendor_shell(
+    [vendor_header("إضافة منتج"), add_layout, add_submit_bar],
     active="products",
 )
 
@@ -2105,6 +2247,10 @@ export default function setup({ router }) {
 	const weight = ref("")
 	const dimensions = ref("")
 	const fragile = ref(false)
+	const photos = ref([
+		{ id: 1, label: "صورة 1" },
+		{ id: 2, label: "صورة 2" },
+	])
 	const errorMessage = ref("")
 
 	const discountLabel = computed(() => {
@@ -2113,6 +2259,23 @@ export default function setup({ router }) {
 		if (!p || !o || o <= p) return "لا يوجد خصم"
 		return "%" + Math.round(((o - p) / o) * 100) + " خصم"
 	})
+	const nameReady = computed(() => !!name.value.trim())
+	const priceReady = computed(() => Number(price.value || 0) > 0)
+	const skuReady = computed(() => !!sku.value.trim())
+	const stockReady = computed(() => Number(stock.value || 0) > 0)
+	const photosReady = computed(() => photos.value.length > 0)
+	const readyCount = computed(() => [
+		nameReady.value, priceReady.value, skuReady.value, stockReady.value, photosReady.value,
+	].filter(Boolean).length)
+
+	function addPhoto() {
+		if (photos.value.length >= 5) return
+		photos.value.push({ id: Date.now(), label: "صورة جديدة" })
+	}
+	function removePhoto(id) {
+		const index = photos.value.findIndex((photo) => photo.id === id)
+		if (index >= 0) photos.value.splice(index, 1)
+	}
 
 	function collect(status) {
 		return {
@@ -2129,6 +2292,7 @@ export default function setup({ router }) {
 			weight: weight.value,
 			dimensions: dimensions.value,
 			fragile: fragile.value,
+			photos: photos.value.map((photo) => photo.label),
 			status: status,
 		}
 	}
@@ -2153,8 +2317,9 @@ export default function setup({ router }) {
 
 	return {
 		name, category, subcategory, brand, description, price, oldPrice, sku,
-		barcode, stock, weight, dimensions, fragile, errorMessage, discountLabel,
-		submitProduct, saveDraft,
+		barcode, stock, weight, dimensions, fragile, photos, errorMessage, discountLabel,
+		nameReady, priceReady, skuReady, stockReady, photosReady, readyCount,
+		addPhoto, removePhoto, submitProduct, saveDraft,
 	}
 }
 """
