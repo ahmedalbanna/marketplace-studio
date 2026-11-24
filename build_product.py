@@ -743,7 +743,7 @@ export default function setup({ route }) {
 	const selectedColor = ref("#212121")
 	const selectedSize = ref("256GB")
 	const qty = ref(1)
-	const activeImage = ref(2)
+	const activeImage = ref(0)
 	const cartFeedback = ref("")
 	const colorNames = {
 		'#212121': 'أسود',
