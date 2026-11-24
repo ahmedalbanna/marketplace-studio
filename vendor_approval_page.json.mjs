@@ -46,6 +46,11 @@ export default function setup() {
 		if (status === 'needs_edit') return 'تطلب المنصة تعديل المنتج'
 		return 'قيد مراجعة المنصة'
 	})
+	const reviewPosition = computed(() => {
+		if (!activeItem.value || !queue.value.length) return 'لا توجد منتجات للمراجعة'
+		const index = queue.value.findIndex((item) => item.id === activeItem.value.id) + 1
+		return 'منتج ' + index + ' من ' + queue.value.length
+	})
 
 	function withdraw() {
 		if (!activeItem.value) return
@@ -60,6 +65,6 @@ export default function setup() {
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
 		allCount, pendingCount, approvedCount, rejectedCount, electronicsCount, fashionCount,
-		queue, activeItem, canWithdraw, statusLabel, withdraw, selectItem,
+		queue, activeItem, canWithdraw, statusLabel, reviewPosition, withdraw, selectItem,
 	}
 }

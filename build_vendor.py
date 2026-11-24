@@ -2985,11 +2985,76 @@ queue_head = div(
     ],
 )
 
+approval_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "20px 40px 0px",
+    },
+    mobile={"margin": "16px 16px 0px"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("متابعة اعتماد المنتجات", "text-base", BLUE_DARK, "700"),
+                text(
+                    "تابع طلبات المراجعة وقرارات المنصة لمنتجات متجرك",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-hourglass", BLUE_DARK, {"fontSize": "15px"}),
+                text("{{ reviewPosition }} • {{ pendingCount }} قيد المراجعة", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
 approval_main = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "12px", "flex": "1", "minWidth": "0"},
     children=[
         div(visibility="{{ !!activeItem }}", children=[approval_current]),
         approval_empty,
+    ],
+)
+
+approval_help = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": "#FFF3E0",
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-info", ORANGE, {"fontSize": "18px"}),
+                text("نصائح المراجعة", "text-sm", TEXT, "700"),
+            ],
+        ),
+        text("• تأكد من مطابقة الصور للمواصفات", "text-xs", MUTED),
+        text("• لا تسحب المنتج قبل ظهور قرار المنصة", "text-xs", MUTED),
+        text("• المنتجات المعتمدة تظهر تلقائياً في المتجر", "text-xs", MUTED),
     ],
 )
 
@@ -3008,6 +3073,7 @@ approval_sidebar = div(
     children=[
         approval_stats,
         approval_filters,
+        approval_help,
         queue_head,
         block(
             "Repeater",
@@ -3038,7 +3104,7 @@ approval_layout = div(
 )
 
 approval_tree = vendor_shell(
-    [vendor_header("مراجعة المنتجات"), approval_layout],
+    [vendor_header("مراجعة المنتجات"), approval_intro, approval_layout],
     active="approval",
 )
 
@@ -3090,6 +3156,11 @@ export default function setup() {
 		if (status === 'needs_edit') return 'تطلب المنصة تعديل المنتج'
 		return 'قيد مراجعة المنصة'
 	})
+	const reviewPosition = computed(() => {
+		if (!activeItem.value || !queue.value.length) return 'لا توجد منتجات للمراجعة'
+		const index = queue.value.findIndex((item) => item.id === activeItem.value.id) + 1
+		return 'منتج ' + index + ' من ' + queue.value.length
+	})
 
 	function withdraw() {
 		if (!activeItem.value) return
@@ -3104,7 +3175,7 @@ export default function setup() {
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
 		allCount, pendingCount, approvedCount, rejectedCount, electronicsCount, fashionCount,
-		queue, activeItem, canWithdraw, statusLabel, withdraw, selectItem,
+		queue, activeItem, canWithdraw, statusLabel, reviewPosition, withdraw, selectItem,
 	}
 }
 """
