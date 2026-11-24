@@ -1068,6 +1068,7 @@ prod_card = div(
                             events=run("click", "router.push('/vendor/add-product')"),
                         ),
                         div(
+                            visibility="{{ dataItem.status === 'approved' || dataItem.status === 'active' }}",
                             styles={
                                 "backgroundColor": "#E3F2FD",
                                 "borderRadius": "7px",
@@ -1139,7 +1140,10 @@ export default function setup() {
 		return list.map((p) => ({ ...p, priceLabel: formatPrice(p.price) }))
 	})
 
-	function activate(id) { setVendorProductStatus(id, 'active') }
+	function activate(id) {
+		const item = vendorProducts.find((entry) => entry.id === id)
+		if (item && (item.status === 'approved' || item.status === 'active')) setVendorProductStatus(id, 'active')
+	}
 
 	return { search, filter, totalCount, activeCount, outCount, rejectedCount, items, activate }
 }
@@ -2065,32 +2069,17 @@ approval_current = card(
             ],
         ),
         div(
-            visibility="{{ canDecide }}",
-            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            styles={
+                "backgroundColor": "#E3F2FD",
+                "borderRadius": "8px",
+                "padding": "10px",
+            },
+            children=[text("{{ statusLabel }}", "text-xs", BLUE_DARK, "700")],
+        ),
+        div(
+            visibility="{{ canWithdraw }}",
             children=[
-                div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
-                    children=[
-                        text("ملاحظات المراجعة", "text-sm", TEXT, "700"),
-                        block(
-                            "Textarea",
-                            props={
-                                "placeholder": "اكتب أي ملاحظة للبائع...",
-                                "modelValue": {"$type": "variable", "name": "note"},
-                                "rows": 2,
-                            },
-                            styles={"width": "100%"},
-                        ),
-                    ],
-                ),
-                wide_button("اعتماد المنتج ونشره", "approve()", "green"),
-                div(
-                    styles={"display": "flex", "gap": "8px"},
-                    children=[
-                        wide_button("رفض المنتج", "reject()", "red"),
-                        wide_button("طلب تعديل", "requestEdit()", "orange"),
-                    ],
-                ),
+                wide_button("سحب التقديم من المراجعة", "withdraw()", "red"),
             ],
         ),
     ]
@@ -2204,7 +2193,7 @@ approval_tree = vendor_shell(
 
 approval_script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { approvalQueue, decideApproval } from "@app/store.js"
+import { approvalQueue, withdrawVendorProduct } from "@app/store.js"
 
 export default function setup() {
 	const filter = ref("all")
@@ -2221,17 +2210,20 @@ export default function setup() {
 			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
 	const activeItem = computed(() => queue.value[Math.min(current.value, queue.value.length - 1)] || null)
-	const canDecide = computed(() => activeItem.value && activeItem.value.status === 'pending')
+	const canWithdraw = computed(() => activeItem.value && activeItem.value.status === 'pending')
+	const statusLabel = computed(() => {
+		const status = activeItem.value?.status
+		if (status === 'approved') return 'تمت موافقة المنصة - المنتج جاهز للنشر'
+		if (status === 'rejected') return 'تم رفض المنتج من المنصة'
+		if (status === 'needs_edit') return 'تطلب المنصة تعديل المنتج'
+		return 'قيد مراجعة المنصة'
+	})
 
-	function decide(decision) {
+	function withdraw() {
 		if (!activeItem.value) return
-		decideApproval(activeItem.value.id, decision)
-		note.value = ""
-		if (current.value >= queue.value.length - 1) current.value = 0
+		withdrawVendorProduct(activeItem.value.id)
+		current.value = 0
 	}
-	function approve() { decide('approved') }
-	function reject() { decide('rejected') }
-	function requestEdit() { decide('needs_edit') }
 	function selectItem(id) {
 		const index = queue.value.findIndex((item) => item.id === id)
 		if (index >= 0) current.value = index
@@ -2239,7 +2231,7 @@ export default function setup() {
 
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
-		queue, activeItem, canDecide, approve, reject, requestEdit, selectItem,
+		queue, activeItem, canWithdraw, statusLabel, withdraw, selectItem,
 	}
 }
 """

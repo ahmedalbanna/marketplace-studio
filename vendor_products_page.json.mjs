@@ -20,7 +20,10 @@ export default function setup() {
 		return list.map((p) => ({ ...p, priceLabel: formatPrice(p.price) }))
 	})
 
-	function activate(id) { setVendorProductStatus(id, 'active') }
+	function activate(id) {
+		const item = vendorProducts.find((entry) => entry.id === id)
+		if (item && (item.status === 'approved' || item.status === 'active')) setVendorProductStatus(id, 'active')
+	}
 
 	return { search, filter, totalCount, activeCount, outCount, rejectedCount, items, activate }
 }

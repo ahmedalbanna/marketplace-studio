@@ -1,6 +1,6 @@
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { approvalQueue, decideApproval } from "@app/store.js"
+import { approvalQueue, withdrawVendorProduct } from "@app/store.js"
 
 export default function setup() {
 	const filter = ref("all")
@@ -17,17 +17,20 @@ export default function setup() {
 			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
 	const activeItem = computed(() => queue.value[Math.min(current.value, queue.value.length - 1)] || null)
-	const canDecide = computed(() => activeItem.value && activeItem.value.status === 'pending')
+	const canWithdraw = computed(() => activeItem.value && activeItem.value.status === 'pending')
+	const statusLabel = computed(() => {
+		const status = activeItem.value?.status
+		if (status === 'approved') return 'تمت موافقة المنصة - المنتج جاهز للنشر'
+		if (status === 'rejected') return 'تم رفض المنتج من المنصة'
+		if (status === 'needs_edit') return 'تطلب المنصة تعديل المنتج'
+		return 'قيد مراجعة المنصة'
+	})
 
-	function decide(decision) {
+	function withdraw() {
 		if (!activeItem.value) return
-		decideApproval(activeItem.value.id, decision)
-		note.value = ""
-		if (current.value >= queue.value.length - 1) current.value = 0
+		withdrawVendorProduct(activeItem.value.id)
+		current.value = 0
 	}
-	function approve() { decide('approved') }
-	function reject() { decide('rejected') }
-	function requestEdit() { decide('needs_edit') }
 	function selectItem(id) {
 		const index = queue.value.findIndex((item) => item.id === id)
 		if (index >= 0) current.value = index
@@ -35,6 +38,6 @@ export default function setup() {
 
 	return {
 		filter, current, checkSpecs, checkImages, checkSerial, checkPrice, note,
-		queue, activeItem, canDecide, approve, reject, requestEdit, selectItem,
+		queue, activeItem, canWithdraw, statusLabel, withdraw, selectItem,
 	}
 }

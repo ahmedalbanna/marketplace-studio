@@ -1,3 +1,5 @@
+import { products } from "@app/data.js"
+
 import { reactive, computed, ref } from "vue"
 
 const STORAGE_KEY = "souq_marketplace_state_v1"
@@ -68,6 +70,11 @@ export const disputes = reactive(Array.isArray(saved.disputes) ? saved.disputes 
 export const adminKycQueue = reactive(Array.isArray(saved.adminKycQueue) ? saved.adminKycQueue : seedAdminKyc)
 export const adminApprovalQueue = reactive(Array.isArray(saved.adminApprovalQueue) ? saved.adminApprovalQueue : seedAdminApprovals)
 
+export const publishedProducts = reactive(Array.isArray(saved.publishedProducts) ? saved.publishedProducts : [])
+for (const product of publishedProducts) {
+	if (!products.some((entry) => entry.id === product.id)) products.push({ ...product })
+}
+
 function persist() {
 	try {
 		localStorage.setItem(
@@ -85,6 +92,7 @@ function persist() {
 				disputes: disputes.slice(),
 				adminKycQueue: adminKycQueue.slice(),
 				adminApprovalQueue: adminApprovalQueue.slice(),
+				publishedProducts: publishedProducts.slice(),
 			})
 		)
 	} catch (error) {
@@ -155,7 +163,7 @@ export function addVendorProduct(data) {
 	const id = 'vp-' + Date.now()
 	const product = {
 		id,
-		status: 'pending',
+		status: 'pending_admin',
 		icon: 'lucide-package',
 		tone: '#E3F2FD',
 		views: 0,
@@ -163,19 +171,34 @@ export function addVendorProduct(data) {
 		...data,
 	}
 	vendorProducts.unshift(product)
-	if (product.status === 'pending') {
-		approvalQueue.unshift({
-			id: 'AP-' + String(Date.now()).slice(-6),
-			name: product.name,
-			sku: product.sku,
-			price: Number(product.price || 0),
-			vendor: product.vendor || 'متجر محمد للإلكترونيات',
-			tone: product.tone,
-			icon: product.icon,
-			status: 'pending',
-			sourceId: id,
-		})
-	}
+	const stamp = String(Date.now()).slice(-6)
+	approvalQueue.unshift({
+		id: 'AP-' + stamp,
+		name: product.name,
+		sku: product.sku,
+		price: Number(product.price || 0),
+		vendor: product.vendor || 'متجر محمد للإلكترونيات',
+		tone: product.tone,
+		icon: product.icon,
+		status: 'pending',
+		sourceId: id,
+	})
+	adminApprovalQueue.unshift({
+		id: 'AA-' + stamp,
+		name: product.name,
+		sku: product.sku,
+		price: Number(product.price || 0),
+		oldPrice: Number(product.oldPrice || 0),
+		vendor: product.vendor || 'متجر محمد للإلكترونيات',
+		city: 'صنعاء',
+		category: product.category || 'electronics',
+		stock: Number(product.stock || 0),
+		tone: product.tone,
+		icon: product.icon,
+		status: 'pending',
+		sourceId: id,
+		submittedByVendor: true,
+	})
 	persist()
 }
 
@@ -191,11 +214,14 @@ export function setVendorOrderStatus(id, status) {
 	persist()
 }
 
-export function decideApproval(id, decision) {
-	const item = approvalQueue.find((entry) => entry.id === id)
-	if (item) item.status = decision
-	const linked = vendorProducts.find((entry) => entry.id === item?.sourceId)
-	if (linked) linked.status = decision
+export function withdrawVendorProduct(id) {
+	const item = vendorProducts.find((entry) => entry.id === id)
+	if (!item) return
+	item.status = 'withdrawn'
+	const mirrorIndex = approvalQueue.findIndex((entry) => entry.sourceId === id)
+	if (mirrorIndex >= 0) approvalQueue.splice(mirrorIndex, 1)
+	const adminIndex = adminApprovalQueue.findIndex((entry) => entry.sourceId === id)
+	if (adminIndex >= 0) adminApprovalQueue.splice(adminIndex, 1)
 	persist()
 }
 
@@ -231,9 +257,42 @@ export function decideAdminKyc(id, decision) {
 	persist()
 }
 
+function publishApprovedProduct(source) {
+	if (!source || products.some((entry) => entry.id === source.id)) return
+	const price = Number(source.price || 0)
+	const oldPrice = Number(source.oldPrice || 0)
+	const discount = oldPrice > price ? Math.round((1 - price / oldPrice) * 100) + '%' : '0%'
+	const published = {
+		id: source.id,
+		name: source.name,
+		category: source.category || 'إلكترونيات',
+		subcategory: source.subcategory || 'عام',
+		price,
+		oldPrice,
+		rating: 5,
+		reviews: 0,
+		vendor: source.vendor || 'متجر محمد للإلكترونيات',
+		verified: true,
+		icon: source.icon || 'lucide-package',
+		tone: source.tone || '#E3F2FD',
+		discount,
+		freeShipping: false,
+	}
+	products.push(published)
+	publishedProducts.push({ ...published })
+}
+
 export function decideAdminApproval(id, decision) {
 	const item = adminApprovalQueue.find((entry) => entry.id === id)
-	if (item) item.status = decision
+	if (!item) return
+	item.status = decision
+	if (item.sourceId) {
+		const linked = vendorProducts.find((entry) => entry.id === item.sourceId)
+		if (linked) linked.status = decision === 'approved' ? 'approved' : decision === 'needs_edit' ? 'needs_edit' : 'rejected'
+		const mirror = approvalQueue.find((entry) => entry.sourceId === item.sourceId)
+		if (mirror) mirror.status = decision
+		if (decision === 'approved' && linked) publishApprovedProduct(linked)
+	}
 	persist()
 }
 
