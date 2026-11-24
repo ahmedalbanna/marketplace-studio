@@ -415,32 +415,177 @@ write_page(
 # =========================================================
 # Wishlist page
 # =========================================================
-wish_intro = div(
-    styles={"padding": "16px 0px 4px"},
+wish_header = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "justifyContent": "space-between",
+        "gap": "16px",
+        "padding": "16px 40px 8px",
+    },
+    mobile={"padding": "16px 16px 8px", "flexDirection": "column", "gap": "8px"},
     children=[
-        text("منتجاتك المفضلة", "text-xl", TEXT, "700", "h1"),
-        text("احفظ منتجاتك هنا وعد إليها وقت ما تشتري", "text-xs", MUTED),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            children=[
+                text("منتجاتك المفضلة", "text-xl", TEXT, "700", "h1"),
+                text("{{ items.length }} منتجات محفوظة", "text-xs", MUTED),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "14px"},
+            children=[
+                div(
+                    children=[text("متابعة التسوق ←", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "router.push('/explore')"),
+                ),
+                div(
+                    children=[text("إضافة الكل للسلة", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "addAllToCart()"),
+                ),
+                div(
+                    children=[text("إفراغ المفضلة", "text-xs", RED, "700")],
+                    events=run("click", "clearWishlist()"),
+                ),
+            ],
+        ),
     ],
 )
 
-wish_grid = div(
-    styles={"padding": "8px 40px 24px"},
-    mobile={"padding": "8px 0px 24px"},
+wish_row = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "12px",
+        "padding": "12px 0px",
+        "borderBottom": "1px solid " + BORDER,
+    },
+    mobile={"display": "none"},
     children=[
-        product_grid(
-            data="{{ items }}",
-            empty="لم تحفظ أي منتجات بعد. اضغط على القلب في أي منتج.",
-        )
+        div(
+            styles={
+                "width": "76px",
+                "height": "76px",
+                "borderRadius": "10px",
+                "backgroundColor": "{{ dataItem.tone }}",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": 0,
+            },
+            children=[
+                block(
+                    "Icon",
+                    props={"icon": "{{ dataItem.icon }}"},
+                    styles={"color": "#546E7A", "fontSize": "34px"},
+                )
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "4px", "flex": "1"},
+            children=[
+                text("{{ dataItem.category }}", "text-2xs", MUTED),
+                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                text(
+                    "★ {{ dataItem.rating }} ({{ dataItem.reviews }})",
+                    "text-xs",
+                    MUTED,
+                ),
+                text("{{ dataItem.vendor }}", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "4px", "minWidth": "120px"},
+            children=[
+                text("{{ dataItem.priceLabel }} ر.ي", "text-base", BLUE_DARK, "700"),
+                text("شامل الضريبة", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                block(
+                    "Button",
+                    props={"label": "أضف للسلة", "variant": "solid", "theme": "blue", "size": "xs"},
+                    events=runstop("click.stop", "addToCart(dataItem)"),
+                ),
+                div(
+                    styles={
+                        "width": "32px",
+                        "height": "32px",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[icon("lucide-trash-2", RED, {"fontSize": "18px"})],
+                    events=runstop("click.stop", "toggleWishlist(dataItem.id)"),
+                ),
+            ],
+        ),
+    ],
+)
+
+wish_rows = block(
+    "Repeater",
+    props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": ""},
+    styles={"display": "flex", "flexDirection": "column", "padding": "0px 40px"},
+    slots={"default": {"slotName": "default", "slotContent": [wish_row]}},
+)
+
+wish_mobile_grid = div(
+    styles={"display": "none", "padding": "8px 16px 24px"},
+    mobile={"display": "flex"},
+    children=[
+        product_grid(data="{{ items }}", cols=2, mobile_cols=2, empty="")
+    ],
+)
+
+wish_empty = div(
+    visibility="{{ items.length === 0 }}",
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "gap": "12px",
+        "padding": "64px 16px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "width": "64px",
+                "height": "64px",
+                "borderRadius": "9999px",
+                "backgroundColor": BG,
+            },
+            children=[icon("lucide-heart", LIGHT, {"fontSize": "28px"})],
+        ),
+        text("لا توجد منتجات مفضلة", "text-base", TEXT, "700"),
+        text("اضغط على القلب في أي منتج لحفظه هنا", "text-sm", MUTED),
+        block(
+            "Button",
+            props={"label": "تصفح المنتجات", "variant": "solid", "theme": "blue", "size": "md"},
+            events=run("click", "router.push('/explore')"),
+        ),
     ],
 )
 
 wish_tree = phone_shell(
-    [mobile_header("المفضلة", back=False), wish_intro, wish_grid], active="home"
+    [
+        mobile_header("المفضلة", back=False),
+        wish_header,
+        wish_rows,
+        wish_mobile_grid,
+        wish_empty,
+    ],
+    active="home",
 )
 
 wish_script = """import { computed } from "vue"
 import { products, formatPrice } from "@app/data.js"
-import { wishlist, cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
+import { wishlist, cartCount, addToCart, toggleWishlist, isWishlisted, clearWishlist } from "@app/store.js"
 
 export default function setup({ router }) {
 	const items = computed(() =>
@@ -451,10 +596,16 @@ export default function setup({ router }) {
 	)
 
 	function openProduct(product) {
-		router.push("/product")
+		router.push("/product?id=" + product.id)
+	}
+	function addAllToCart() {
+		items.value.forEach((product) => addToCart(product))
 	}
 
-	return { items, cartCount, addToCart, toggleWishlist, isWishlisted, openProduct }
+	return {
+		items, cartCount, addToCart, toggleWishlist, isWishlisted,
+		openProduct, addAllToCart, clearWishlist,
+	}
 }
 """
 write_page(

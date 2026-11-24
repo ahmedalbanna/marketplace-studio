@@ -1,6 +1,6 @@
 import { computed } from "vue"
 import { products, formatPrice } from "@app/data.js"
-import { wishlist, cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
+import { wishlist, cartCount, addToCart, toggleWishlist, isWishlisted, clearWishlist } from "@app/store.js"
 
 export default function setup({ router }) {
 	const items = computed(() =>
@@ -11,8 +11,14 @@ export default function setup({ router }) {
 	)
 
 	function openProduct(product) {
-		router.push("/product")
+		router.push("/product?id=" + product.id)
+	}
+	function addAllToCart() {
+		items.value.forEach((product) => addToCart(product))
 	}
 
-	return { items, cartCount, addToCart, toggleWishlist, isWishlisted, openProduct }
+	return {
+		items, cartCount, addToCart, toggleWishlist, isWishlisted,
+		openProduct, addAllToCart, clearWishlist,
+	}
 }

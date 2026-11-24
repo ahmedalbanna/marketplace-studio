@@ -189,6 +189,11 @@ export function toggleWishlist(id) {
 	persist()
 }
 
+export function clearWishlist() {
+	wishlist.splice(0, wishlist.length)
+	persist()
+}
+
 export function isWishlisted(id) {
 	return wishlist.includes(id)
 }
