@@ -13,6 +13,7 @@ export default function setup() {
 	const activeSales = computed(() => vendorOrders.filter((o) => o.status !== 'rejected').reduce((sum, o) => sum + Number(o.total || 0), 0))
 	const salesLabel = computed(() => formatPrice(activeSales.value))
 	const avgOrderLabel = computed(() => formatPrice(Math.round(activeSales.value / Math.max(vendorOrders.filter((o) => o.status !== 'rejected').length, 1))))
+	const alertText = computed(() => newCount.value ? 'لديك ' + newCount.value + ' طلب جديد بحاجة للرد' : 'لا توجد طلبات جديدة بحاجة للرد')
 	const items = computed(() => {
 		let list = vendorOrders
 		if (filter.value !== 'all') list = list.filter((o) => o.status === filter.value)
