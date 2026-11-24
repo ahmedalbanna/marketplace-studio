@@ -1246,7 +1246,6 @@ dispute_detail = card(
             "Textarea",
             props={
                 "placeholder": "اشرح ما حدث بالتفصيل...",
-                "maxlength": 250,
                 "rows": 5,
             },
             styles={"width": "100%"},
@@ -1658,6 +1657,10 @@ export default function setup({ router }) {
 		errorMessage.value = ""
 		if (detail.value.trim().length < 10) {
 			errorMessage.value = "يرجى كتابة تفاصيل المشكلة بوضوح (10 أحرف على الأقل)"
+			return
+		}
+		if (detail.value.trim().length > 250) {
+			errorMessage.value = "يجب ألا تتجاوز التفاصيل 250 حرفاً"
 			return
 		}
 		if (!evidence.value.length) {

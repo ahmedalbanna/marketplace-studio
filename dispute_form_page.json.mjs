@@ -50,6 +50,10 @@ export default function setup({ router }) {
 			errorMessage.value = "يرجى كتابة تفاصيل المشكلة بوضوح (10 أحرف على الأقل)"
 			return
 		}
+		if (detail.value.trim().length > 250) {
+			errorMessage.value = "يجب ألا تتجاوز التفاصيل 250 حرفاً"
+			return
+		}
 		if (!evidence.value.length) {
 			errorMessage.value = "يرجى إرفاق دليل صوري واحد على الأقل"
 			return
