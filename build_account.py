@@ -1885,7 +1885,7 @@ location_card = card(
             children=[
                 icon("lucide-navigation", BLUE_DARK, {"fontSize": "16px"}),
                 text(
-                    "تغطية توصيل سريعة خلال 24 ساعة • نطاق صنعاء القديمة - صنعاء الجديدة",
+                    "{{ coverageLabel }}",
                     "text-2xs",
                     BLUE_DARK,
                     "600",
@@ -1981,6 +1981,58 @@ address_save_bar = div(
     ],
 )
 
+address_preview = card(
+    [
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-map-pin", BLUE_DARK, {"fontSize": "18px"}),
+                text("معاينة العنوان", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "backgroundColor": BG,
+                "borderRadius": "10px",
+                "padding": "10px",
+            },
+            children=[
+                text(
+                    "{{ recipientName || 'اسم المستلم' }}",
+                    "text-xs",
+                    TEXT,
+                    "700",
+                ),
+                text(
+                    "{{ recipientPhone ? '+967 ' + recipientPhone : 'رقم الهاتف' }}",
+                    "text-2xs",
+                    MUTED,
+                    styles={"direction": "ltr"},
+                ),
+                text(
+                    "{{ street || 'الشارع أو الحي' }} • {{ building || 'تفاصيل المبنى' }}",
+                    "text-2xs",
+                    MUTED,
+                ),
+                text(
+                    "{{ city }}، {{ district }} • {{ landmark || 'بدون معلم' }}",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        text(
+            "تظهر هذه المعاينة للبائع ومندوب التوصيل بعد الحفظ",
+            "text-2xs",
+            MUTED,
+        ),
+    ],
+    margin="0px",
+)
+
 address_sidebar = div(
     styles={
         "display": "flex",
@@ -1994,21 +2046,36 @@ address_sidebar = div(
     },
     mobile={"width": "100%", "position": "static"},
     children=[
+        address_preview,
         card(
             [
                 text("ملخص الطلب", "text-base", TEXT, "700"),
                 div(
-                    styles={"display": "flex", "justifyContent": "space-between"},
+                    visibility="{{ cartCount > 0 }}",
+                    styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
                     children=[
-                        text("المنتجات", "text-sm", MUTED),
-                        text("{{ cartCount }}", "text-sm", TEXT, "700"),
+                        div(
+                            styles={"display": "flex", "justifyContent": "space-between"},
+                            children=[
+                                text("المنتجات", "text-sm", MUTED),
+                                text("{{ cartCount }}", "text-sm", TEXT, "700"),
+                            ],
+                        ),
+                        div(
+                            styles={"display": "flex", "justifyContent": "space-between"},
+                            children=[
+                                text("الإجمالي", "text-sm", MUTED),
+                                text("{{ totalLabel }}", "text-base", BLUE_DARK, "700"),
+                            ],
+                        ),
                     ],
                 ),
                 div(
-                    styles={"display": "flex", "justifyContent": "space-between"},
+                    visibility="{{ cartCount === 0 }}",
+                    styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
                     children=[
-                        text("الإجمالي", "text-sm", MUTED),
-                        text("{{ totalLabel }}", "text-base", BLUE_DARK, "700"),
+                        text("سلتك فارغة حالياً", "text-xs", MUTED),
+                        inline_button("تصفح المنتجات", "router.push('/explore')"),
                     ],
                 ),
                 text(
@@ -2080,6 +2147,16 @@ export default function setup({ router }) {
 	const landmark = ref("")
 	const isDefault = ref(true)
 	const errorMessage = ref("")
+	const coverageLabel = computed(() => {
+		const areas = {
+			"صنعاء": "صنعاء القديمة - صنعاء الجديدة",
+			"عدن": "كريتر - المنصورة",
+			"تعز": "المظفر - القاهرة",
+			"الحديدة": "الميناء - الجامعة",
+			"إب": "المركز - الجبلة",
+		}
+		return "تغطية توصيل سريعة خلال 24 ساعة • نطاق " + (areas[city.value] || city.value)
+	})
 
 	const existing = address.value
 	if (existing) {
@@ -2124,7 +2201,7 @@ export default function setup({ router }) {
 
 	return {
 		addressType, recipientName, recipientPhone, city, district, street,
-		building, landmark, isDefault, errorMessage, totalLabel,
+		building, landmark, isDefault, errorMessage, totalLabel, coverageLabel,
 		saveDeliveryAddress, cartCount,
 	}
 }

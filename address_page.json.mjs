@@ -15,6 +15,16 @@ export default function setup({ router }) {
 	const landmark = ref("")
 	const isDefault = ref(true)
 	const errorMessage = ref("")
+	const coverageLabel = computed(() => {
+		const areas = {
+			"صنعاء": "صنعاء القديمة - صنعاء الجديدة",
+			"عدن": "كريتر - المنصورة",
+			"تعز": "المظفر - القاهرة",
+			"الحديدة": "الميناء - الجامعة",
+			"إب": "المركز - الجبلة",
+		}
+		return "تغطية توصيل سريعة خلال 24 ساعة • نطاق " + (areas[city.value] || city.value)
+	})
 
 	const existing = address.value
 	if (existing) {
@@ -59,7 +69,7 @@ export default function setup({ router }) {
 
 	return {
 		addressType, recipientName, recipientPhone, city, district, street,
-		building, landmark, isDefault, errorMessage, totalLabel,
+		building, landmark, isDefault, errorMessage, totalLabel, coverageLabel,
 		saveDeliveryAddress, cartCount,
 	}
 }
