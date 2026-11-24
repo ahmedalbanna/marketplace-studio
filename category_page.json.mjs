@@ -5,6 +5,7 @@ import { cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.j
 export default function setup({ route, router }) {
 	const id = route.params?.id || ""
 	const category = computed(() => categories.find((item) => item.id === id) || categories[0])
+	const activeCategory = computed(() => category.value.id)
 	const search = ref("")
 	const sort = ref("recommended")
 	const freeOnly = ref(false)
@@ -26,11 +27,11 @@ export default function setup({ route, router }) {
 	})
 
 	function openProduct(product) {
-		router.push("/product")
+		router.push("/product?id=" + product.id)
 	}
 
 	return {
-		category, search, sort, freeOnly, verifiedOnly, items,
+		category, activeCategory, search, sort, freeOnly, verifiedOnly, items,
 		cartCount, addToCart, toggleWishlist, isWishlisted, openProduct,
 	}
 }

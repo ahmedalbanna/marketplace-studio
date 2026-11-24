@@ -302,8 +302,8 @@ cat_banner = div(
 )
 
 cat_search = div(
-    styles={"display": "none", "padding": "16px 0px 8px"},
-    mobile={"display": "block"},
+    styles={"display": "block", "padding": "16px 0px 8px"},
+    mobile={"padding": "16px 16px 8px"},
     children=[
         block(
             "TextInput",
@@ -313,6 +313,79 @@ cat_search = div(
             },
             styles={"width": "100%"},
         )
+    ],
+)
+
+cat_nav_items = [
+    ("all", "الكل", "lucide-layout-grid"),
+    ("electronics", "إلكترونيات", "lucide-smartphone"),
+    ("fashion", "أزياء", "lucide-shirt"),
+    ("beauty", "عناية وبشرة", "lucide-sparkles"),
+    ("home", "منتجات منزلية", "lucide-house"),
+    ("coffee", "بن ومشروبات", "lucide-coffee"),
+]
+
+cat_sidebar_items = []
+for cid, label, ic in cat_nav_items:
+    selected = "activeCategory === '" + cid + "'"
+    cat_sidebar_items.append(
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "9px",
+                "padding": "10px 12px",
+                "borderRadius": "10px",
+                "backgroundColor": "{{ " + selected + " ? '#E3F2FD' : '#FFFFFF' }}",
+                "border": "1px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
+            },
+            children=[
+                icon(ic, "{{ " + selected + " ? '#2196F3' : '#757575' }}", {"fontSize": "18px"}),
+                text(label, "text-sm", "{{ " + selected + " ? '#2196F3' : '#212121' }}", "700"),
+            ],
+            events=run("click", "router.push('/category/" + cid + "')"),
+        )
+    )
+
+cat_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "width": "220px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+    },
+    mobile={"display": "none"},
+    children=[text("التصنيفات", "text-base", TEXT, "700")] + cat_sidebar_items,
+)
+
+cat_mobile_nav = div(
+    styles={"display": "none"},
+    mobile={
+        "display": "flex",
+        "gap": "8px",
+        "overflowX": "auto",
+        "padding": "0px 16px 8px",
+    },
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "height": "34px",
+                "padding": "0px 10px",
+                "borderRadius": "9999px",
+                "border": "1px solid {{ activeCategory === '" + cid + "' ? '#2196F3' : '#E0E0E0' }}",
+                "backgroundColor": "{{ activeCategory === '" + cid + "' ? '#E3F2FD' : '#FFFFFF' }}",
+                "flexShrink": 0,
+            },
+            children=[text(label, "text-xs", TEXT, "600")],
+            events=run("click", "router.push('/category/" + cid + "')"),
+        )
+        for cid, label, _ in cat_nav_items
     ],
 )
 
@@ -350,20 +423,27 @@ cat_count = div(
     ],
 )
 
-cat_content = div(
-    styles={
-        "display": "flex",
-        "flexDirection": "column",
-        "padding": "0px 40px 24px",
-        "width": "100%",
-    },
-    mobile={"padding": "0px 0px 24px"},
-    children=[cat_banner, cat_search, cat_filters, cat_count, product_grid()],
+cat_main = div(
+    styles={"display": "flex", "flexDirection": "column", "flex": "1", "minWidth": "0"},
+    children=[cat_banner, cat_search, cat_mobile_nav, cat_filters, cat_count, product_grid()],
 )
 
-cat_tree = phone_shell(
-    [mobile_header("{{ category.label }}"), cat_content], active="explore"
+cat_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "0px 0px 28px",
+    },
+    mobile={"flexDirection": "column", "padding": "0px"},
+    children=[cat_main, cat_sidebar],
 )
+
+cat_tree = phone_shell([mobile_header("{{ category.label }}"), cat_layout], active="explore")
 
 cat_script = """import { ref, computed } from "vue"
 import { products, categories, formatPrice } from "@app/data.js"
@@ -372,6 +452,7 @@ import { cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.j
 export default function setup({ route, router }) {
 	const id = route.params?.id || ""
 	const category = computed(() => categories.find((item) => item.id === id) || categories[0])
+	const activeCategory = computed(() => category.value.id)
 	const search = ref("")
 	const sort = ref("recommended")
 	const freeOnly = ref(false)
@@ -393,11 +474,11 @@ export default function setup({ route, router }) {
 	})
 
 	function openProduct(product) {
-		router.push("/product")
+		router.push("/product?id=" + product.id)
 	}
 
 	return {
-		category, search, sort, freeOnly, verifiedOnly, items,
+		category, activeCategory, search, sort, freeOnly, verifiedOnly, items,
 		cartCount, addToCart, toggleWishlist, isWishlisted, openProduct,
 	}
 }
