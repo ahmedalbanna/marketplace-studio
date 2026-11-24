@@ -1369,7 +1369,7 @@ strength = div(
                     styles={"display": "flex", "alignItems": "center", "gap": "4px"},
                     children=[
                         icon("lucide-shield-check", GREEN, {"fontSize": "14px"}),
-                        text("قوية ومحمية", "text-2xs", GREEN, "700"),
+                        text("{{ strengthLabel }}", "text-2xs", GREEN, "700"),
                     ],
                 ),
             ],
@@ -1385,8 +1385,8 @@ strength = div(
                     styles={
                         "height": "6px",
                         "borderRadius": "9999px",
-                        "backgroundColor": "{{ password.length >= "
-                        + str(i * 2)
+                        "backgroundColor": "{{ passwordScore >= "
+                        + str(i)
                         + " ? '#4CAF50' : '#E0E0E0' }}",
                     }
                 )
@@ -1461,7 +1461,7 @@ register_form = card(
             "••••••••",
             "lucide-lock-keyhole",
             "password",
-            "كلمتا المرور متطابقتان تماماً",
+            "{{ confirmHint }}",
         ),
         block(
             "Checkbox",
@@ -1523,17 +1523,143 @@ register_login_card = div(
     ],
 )
 
+register_benefits = card(
+    [
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-sparkles", BLUE_DARK, {"fontSize": "18px"}),
+                text("مزايا حساب سوق اليمن", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "flex-start", "gap": "9px"},
+                    children=[
+                        icon(ic, GREEN, {"fontSize": "17px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                            },
+                            children=[
+                                text(title, "text-xs", TEXT, "700"),
+                                text(detail, "text-2xs", MUTED),
+                            ],
+                        ),
+                    ],
+                )
+                for ic, title, detail in [
+                    (
+                        "lucide-badge-check",
+                        "متاجر موثقة",
+                        "تسوّق من بائعين مراجعين في كل محافظة",
+                    ),
+                    (
+                        "lucide-wallet",
+                        "حماية المبلغ",
+                        "الدفع محجوز حتى استلام الطلب وفحصه",
+                    ),
+                    (
+                        "lucide-truck",
+                        "تغطية واسعة",
+                        "توصيل بين صنعاء وعدن وتعز وكل المدن",
+                    ),
+                    (
+                        "lucide-headset",
+                        "متابعة مستمرة",
+                        "دعم الطلبات والنزاعات باللغة العربية",
+                    ),
+                ]
+            ],
+        ),
+    ]
+)
+
+register_steps = card(
+    [
+        text("بعد إنشاء الحساب", "text-sm", TEXT, "700"),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                    children=[
+                        div(
+                            styles={
+                                "width": "22px",
+                                "height": "22px",
+                                "borderRadius": "9999px",
+                                "backgroundColor": "#E3F2FD",
+                                "display": "flex",
+                                "alignItems": "center",
+                                "justifyContent": "center",
+                                "flexShrink": "0",
+                            },
+                            children=[text(str(i), "text-2xs", BLUE_DARK, "700")],
+                        ),
+                        text(label, "text-xs", TEXT, "700"),
+                    ],
+                )
+                for i, label in [
+                    (1, "تأكيد رقم الهاتف برمز التحقق"),
+                    (2, "إكمال بيانات العنوان والمحفظة"),
+                    (3, "ابدأ التسوق أو أنشئ متجرك"),
+                ]
+            ],
+        ),
+    ]
+)
+
+register_main = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "flex": "1",
+        "minWidth": "0",
+    },
+    children=[register_intro, register_form, register_login_card],
+)
+
+register_side = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "flex": "1",
+        "minWidth": "300px",
+    },
+    children=[register_benefits, register_steps],
+)
+
+register_layout = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1120px",
+        "margin": "0px auto",
+        "padding": "0px 40px 28px",
+    },
+    mobile={"flexDirection": "column", "padding": "0px 0px 28px"},
+    children=[register_main, register_side],
+)
+
 register_tree = phone_shell(
     [
         mobile_header("إنشاء حساب"),
         register_banner,
-        register_intro,
-        form_body([register_form, register_login_card]),
+        register_layout,
     ],
     active="home",
 )
 
-register_script = """import { ref } from "vue"
+register_script = """import { ref, computed } from "vue"
 import { cartCount } from "@app/store.js"
 
 export default function setup({ router }) {
@@ -1543,6 +1669,24 @@ export default function setup({ router }) {
 	const confirmPassword = ref("")
 	const terms = ref(true)
 	const errorMessage = ref("")
+	const passwordScore = computed(() => {
+		const value = password.value
+		let score = 0
+		if (value.length >= 8) score += 1
+		if (value.length >= 12) score += 1
+		if (/[0-9]/.test(value)) score += 1
+		if (/[^A-Za-z0-9]/.test(value)) score += 1
+		return score
+	})
+	const strengthLabel = computed(() => [
+		"أدخل كلمة المرور", "ضعيفة", "متوسطة", "قوية", "قوية جداً",
+	][passwordScore.value])
+	const confirmHint = computed(() => {
+		if (!confirmPassword.value) return "كلمتا المرور متطابقتان تماماً"
+		return password.value === confirmPassword.value
+			? "كلمتا المرور متطابقتان"
+			: "كلمتا المرور غير متطابقتان"
+	})
 
 	function submitRegister() {
 		if (!fullName.value.trim()) {
@@ -1571,6 +1715,7 @@ export default function setup({ router }) {
 
 	return {
 		fullName, phone, password, confirmPassword, terms, errorMessage,
+		passwordScore, strengthLabel, confirmHint,
 		submitRegister, cartCount,
 	}
 }
