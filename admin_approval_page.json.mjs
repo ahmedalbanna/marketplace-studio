@@ -8,6 +8,7 @@ export default function setup() {
 	const note = ref("")
 	const resultMessage = ref("")
 	const pendingCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'pending').length)
+	const allCount = computed(() => adminApprovalQueue.length)
 	const approvedCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'approved').length)
 	const revisedCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'rejected' || x.status === 'needs_edit').length)
 	const queue = computed(() =>
