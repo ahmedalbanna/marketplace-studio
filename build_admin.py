@@ -2840,6 +2840,47 @@ write_page(
 )
 
 
+admin_appr_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("مراجعة المنتجات الجديدة", "text-base", BLUE_DARK, "700"),
+                text(
+                    "فحص السعر والصور والامتثال قبل طرح المنتج في السوق",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-package-check", BLUE_DARK, {"fontSize": "15px"}),
+                text("{{ reviewPosition }}", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
 # =================================================================== Admin product approval
 admin_appr_stats = div(
     styles={
@@ -2904,11 +2945,25 @@ admin_appr_filters = chip_row(
     [
         chip("الكل ({{ allCount }})", "filter === 'all'", "filter.value = 'all'"),
         chip(
-            "إلكترونيات (2)", "filter === 'electronics'", "filter.value = 'electronics'"
+            "إلكترونيات ({{ electronicsCount }})",
+            "filter === 'electronics'",
+            "filter.value = 'electronics'",
         ),
-        chip("طاقة (2)", "filter === 'energy'", "filter.value = 'energy'"),
-        chip("غذاء (1)", "filter === 'food'", "filter.value = 'food'"),
-        chip("أزياء (1)", "filter === 'fashion'", "filter.value = 'fashion'"),
+        chip(
+            "طاقة ({{ energyCount }})",
+            "filter === 'energy'",
+            "filter.value = 'energy'",
+        ),
+        chip(
+            "غذاء ({{ foodCount }})",
+            "filter === 'food'",
+            "filter.value = 'food'",
+        ),
+        chip(
+            "أزياء ({{ fashionCount }})",
+            "filter === 'fashion'",
+            "filter.value = 'fashion'",
+        ),
         chip("تمت المراجعة", "filter === 'done'", "filter.value = 'done'"),
     ]
 )
@@ -3054,6 +3109,7 @@ admin_appr_current = card(
         div(
             visibility="{{ canDecide }}",
             styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            mobile={"display": "none"},
             children=[
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
@@ -3148,18 +3204,103 @@ admin_appr_queue = block(
     slots={"default": {"slotName": "default", "slotContent": [admin_appr_card]}},
 )
 
+admin_appr_mobile_actions = div(
+    visibility="{{ canDecide }}",
+    styles={"display": "none"},
+    mobile={
+        "display": "flex",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+        "gap": "8px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "10px 12px",
+    },
+    children=[
+        block(
+            "Button",
+            props={
+                "label": "اعتماد",
+                "variant": "solid",
+                "theme": "green",
+                "size": "md",
+            },
+            styles={"flex": "1", "minHeight": "44px"},
+            events=run("click", "approve()"),
+        ),
+        block(
+            "Button",
+            props={
+                "label": "تعديل",
+                "variant": "outline",
+                "theme": "orange",
+                "size": "md",
+            },
+            styles={"flex": "1", "minHeight": "44px"},
+            events=run("click", "requestEdit()"),
+        ),
+        block(
+            "Button",
+            props={
+                "label": "رفض",
+                "variant": "outline",
+                "theme": "red",
+                "size": "md",
+            },
+            styles={"flex": "1", "minHeight": "44px"},
+            events=run("click", "reject()"),
+        ),
+    ],
+)
+
+admin_appr_layout = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "16px",
+    },
+    mobile={"flexDirection": "column"},
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "flex": "2",
+                "minWidth": "0",
+            },
+            mobile={"order": "2"},
+            children=[
+                div(visibility="{{ !!active }}", children=[admin_appr_current]),
+                admin_appr_mobile_actions,
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "flex": "1",
+                "minWidth": "270px",
+            },
+            mobile={"order": "1"},
+            children=[
+                section_title("قائمة التدقيق", "{{ queue.length }} منتج"),
+                div(styles={"margin": "0px 16px"}, children=[admin_appr_queue]),
+            ],
+        ),
+    ],
+)
+
 admin_approval_tree = admin_shell(
     [
         admin_header("مراجعة المنتجات"),
         page(
-            [
-                admin_appr_stats,
-                admin_appr_filters,
-                div(visibility="{{ !!active }}", children=[admin_appr_current]),
-                section_title("قائمة التدقيق", "{{ queue.length }} منتج"),
-                div(styles={"margin": "0px 16px"}, children=[admin_appr_queue]),
-            ],
-            "820px",
+            [admin_appr_intro, admin_appr_stats, admin_appr_filters, admin_appr_layout],
+            "1180px",
         ),
     ],
     active="approval",
@@ -3178,6 +3319,11 @@ export default function setup() {
 	const allCount = computed(() => adminApprovalQueue.length)
 	const approvedCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'approved').length)
 	const revisedCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'rejected' || x.status === 'needs_edit').length)
+	const countCategory = (category) => adminApprovalQueue.filter((x) => x.status === 'pending' && x.category === category).length
+	const electronicsCount = computed(() => countCategory('electronics'))
+	const energyCount = computed(() => countCategory('energy'))
+	const foodCount = computed(() => countCategory('food'))
+	const fashionCount = computed(() => countCategory('fashion'))
 	const queue = computed(() =>
 		adminApprovalQueue
 			.filter((x) => {
@@ -3191,6 +3337,11 @@ export default function setup() {
 	const canDecide = computed(() => active.value && active.value.status === 'pending')
 	const priceLabel = computed(() => active.value ? formatPrice(active.value.price) : "0")
 	const oldLabel = computed(() => active.value && active.value.oldPrice ? formatPrice(active.value.oldPrice) + " ر.ي" : "لا يوجد")
+	const reviewPosition = computed(() => {
+		if (!active.value || !queue.value.length) return 'لا توجد منتجات للمراجعة'
+		const index = queue.value.findIndex((x) => x.id === active.value.id) + 1
+		return `منتج ${index} من ${queue.value.length} • ${pendingCount.value} بانتظار التدقيق`
+	})
 
 	function selectCase(id) {
 		currentId.value = id
@@ -3198,13 +3349,21 @@ export default function setup() {
 	}
 	function decide(status) {
 		if (!active.value) return
+		active.value.reviewNote = note.value
 		decideAdminApproval(active.value.id, status)
 		resultMessage.value = status === 'approved' ? 'تم اعتماد المنتج وطرحه في السوق' : status === 'rejected' ? 'تم رفض المنتج وإشعار التاجر' : 'تم طلب تعديل السعر أو المواصفات'
+		note.value = ""
 	}
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestEdit() { decide('needs_edit') }
-	return { filter, currentId, note, resultMessage, pendingCount, allCount, approvedCount, revisedCount, queue, active, canDecide, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
+	return {
+		filter, currentId, note, resultMessage,
+		pendingCount, allCount, approvedCount, revisedCount,
+		electronicsCount, energyCount, foodCount, fashionCount, reviewPosition,
+		queue, active, canDecide, priceLabel, oldLabel,
+		selectCase, approve, reject, requestEdit,
+	}
 }
 """
 write_page(
