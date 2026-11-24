@@ -9,7 +9,9 @@ export default function setup() {
 	const kycLabel = computed(() => {
 		if (kycStatus.value === 'approved') return 'تم توثيق المتجر بنجاح'
 		if (kycStatus.value === 'rejected') return 'تم رفض التوثيق - يرجى تحديث المستندات'
-		return 'الهوية قيد المراجعة'
+		if (kycStatus.value === 'needs_info') return 'تطلب المنصة معلومات إضافية'
+		if (kycStatus.value === 'pending_admin') return 'طلب التوثيق قيد مراجعة المنصة'
+		return 'لم يتم إرسال طلب التوثيق'
 	})
 	function acceptOrder(id) { setVendorOrderStatus(id, 'preparing') }
 	function rejectOrder(id) { setVendorOrderStatus(id, 'rejected') }

@@ -53,7 +53,7 @@ const seedApprovalQueue = [
 export const vendorProducts = reactive(Array.isArray(saved.vendorProducts) ? saved.vendorProducts : seedVendorProducts)
 export const vendorOrders = reactive(Array.isArray(saved.vendorOrders) ? saved.vendorOrders : seedVendorOrders)
 export const approvalQueue = reactive(Array.isArray(saved.approvalQueue) ? saved.approvalQueue : seedApprovalQueue)
-export const kycStatus = ref(saved.kycStatus || 'pending')
+export const kycStatus = ref(saved.kycStatus || 'draft')
 
 const seedDisputes = [
 	{ id: 'DISP-004', order: 'ORD-2024-0001', product: 'سامسونج جالاكسي S24 Ultra 256GB', buyer: 'أحمد محمد الكبسي', vendor: 'متجر محمد للإلكترونيات', amount: 302500, reason: 'Product Damaged', status: 'open', time: 'منذ 3 أيام', city: 'صنعاء', detail: 'استلمت الطلب بعد 4 أيام من الموعد المتوقع. عند فتح العلبة وجدت خدشاً واضحاً على الشاشة وقطع غيار غير مكتملة.', resolution: 'refund', tracking: 'TRK-889021' },
@@ -282,8 +282,22 @@ export function withdrawVendorProduct(id) {
 	persist()
 }
 
-export function setKycStatus(status) {
-	kycStatus.value = status
+export function submitVendorKyc(data = {}) {
+	kycStatus.value = 'pending_admin'
+	adminKycQueue.unshift({
+		id: 'KY-' + String(Date.now()).slice(-6),
+		store: data.store || 'متجر محمد للإلكترونيات',
+		owner: data.owner || 'أحمد محمد الكبسي',
+		phone: data.phone || '+967 771 234 567',
+		city: data.city || 'صنعاء',
+		license: data.license || '4421/م/2023',
+		bank: data.bank || 'بنك الكريمي الإسلامي',
+		date: new Date().toLocaleDateString('en-GB'),
+		docs: Number(data.docs || 4),
+		status: 'pending',
+		sourceId: 'vendor-kyc',
+		submittedByVendor: true,
+	})
 	persist()
 }
 
@@ -310,7 +324,11 @@ export function resolveDispute(id, decision, note) {
 
 export function decideAdminKyc(id, decision) {
 	const item = adminKycQueue.find((entry) => entry.id === id)
-	if (item) item.status = decision
+	if (!item) return
+	item.status = decision
+	if (item.sourceId === 'vendor-kyc') {
+		kycStatus.value = decision === 'approved' ? 'approved' : decision === 'rejected' ? 'rejected' : 'needs_info'
+	}
 	persist()
 }
 
