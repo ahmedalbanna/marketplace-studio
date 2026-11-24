@@ -1298,7 +1298,7 @@ dispute_evidence = card(
                         div(
                             visibility="{{ evidence.includes("
                             + str(i)
-                            + ") ? 'visible' : 'hidden' }}",
+                            + ") }}",
                             styles={
                                 "position": "absolute",
                                 "top": "-5px",
