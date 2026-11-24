@@ -2832,7 +2832,7 @@ kyc_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("94.8%", "text-lg", GREEN, "700"),
+                text("{{ notesCount }}", "text-lg", ORANGE, "700"),
                 text("مطابقة البيانات", "text-2xs", MUTED),
             ],
         ),
@@ -2988,7 +2988,7 @@ kyc_store_card = card(
 
 kyc_docs = card(
     [
-        text("الوثائق والمستندات (4)", "text-sm", TEXT, "700"),
+        text("الوثائق والمستندات ({{ docsCount }})", "text-sm", TEXT, "700"),
         div(
             styles={
                 "display": "grid",
@@ -3119,6 +3119,7 @@ kyc_checks = card(
         ),
         div(
             visibility="{{ canSubmitKyc }}",
+            mobile={"display": "none"},
             children=[
                 wide_button("إرسال طلب التوثيق للمنصة", "submitKyc()", "green"),
             ],
@@ -3166,32 +3167,112 @@ violations = block(
     slots={"default": {"slotName": "default", "slotContent": [violation_row]}},
 )
 
-kyc_tree = vendor_shell(
-    [
-        vendor_header("توثيق الهوية"),
-        page(
-            [
-                kyc_status_badge,
-                kyc_stats,
-                kyc_store_card,
-                kyc_docs,
-                kyc_checks,
-                div(
-                    styles={
-                        "display": "flex",
-                        "alignItems": "center",
-                        "justifyContent": "space-between",
-                        "margin": "0px 16px",
-                    },
-                    children=[
-                        text("قائمة البلاغات في الانتظار (2)", "text-sm", TEXT, "700")
-                    ],
-                ),
-                div(styles={"margin": "0px 16px"}, children=[violations]),
+kyc_submit_bar = div(
+    styles={
+        "display": "none",
+        "alignItems": "center",
+        "gap": "12px",
+        "backgroundColor": WHITE,
+        "borderTop": "1px solid " + BORDER,
+        "padding": "12px",
+        "position": "fixed",
+        "left": "0",
+        "right": "0",
+        "bottom": "67px",
+        "zIndex": "9",
+    },
+    mobile={"display": "flex"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("{{ docsCount }} / 4", "text-base", BLUE_DARK, "700"),
+                text("مستندات مكتملة", "text-2xs", MUTED),
             ],
-            "820px",
+        ),
+        block(
+            "Button",
+            props={"label": "إرسال الطلب", "variant": "solid", "theme": "green", "size": "md"},
+            styles={"flex": "1"},
+            events=run("click", "submitKyc()"),
         ),
     ],
+    visibility="{{ canSubmitKyc }}",
+)
+
+violations_head = div(
+    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
+    children=[
+        text("البلاغات في الانتظار", "text-sm", TEXT, "700"),
+        text("{{ violations.length }} بلاغ", "text-2xs", MUTED),
+    ],
+)
+
+kyc_guide = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        icon("lucide-shield-check", BLUE_DARK, {"fontSize": "22px"}),
+        text("كيف تسرّع التوثيق؟", "text-sm", BLUE_DARK, "700"),
+        text("• تأكد من مطابقة الاسم في السجل والهوية", "text-xs", MUTED),
+        text("• ارفع صوراً واضحة وغير مقتطعة", "text-xs", MUTED),
+        text("• حدّث بيانات البنك قبل الإرسال", "text-xs", MUTED),
+    ],
+)
+
+kyc_main = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "flex": "1", "minWidth": "0"},
+    children=[kyc_status_badge, kyc_store_card, kyc_docs, kyc_checks],
+)
+
+kyc_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[
+        kyc_stats,
+        violations_head,
+        block(
+            "Repeater",
+            props={"data": "{{ violations }}", "dataKey": "id", "emptyStateMessage": "لا توجد بلاغات"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "7px"},
+            slots={"default": {"slotName": "default", "slotContent": [violation_row]}},
+        ),
+        kyc_guide,
+    ],
+)
+
+kyc_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "20px 40px 28px",
+    },
+    mobile={"flexDirection": "column-reverse", "padding": "16px"},
+    children=[kyc_main, kyc_sidebar],
+)
+
+kyc_tree = vendor_shell(
+    [vendor_header("توثيق الهوية"), kyc_layout, kyc_submit_bar],
     active="kyc",
 )
 
@@ -3218,6 +3299,8 @@ export default function setup() {
 		if (kycStatus.value === 'rejected') return 'حدث المستندات ثم أعد إرسال الطلب'
 		return 'أكمل المستندات ثم أرسل الطلب للمنصة'
 	})
+	const docsCount = computed(() => [c1.value, c2.value, c3.value, c4.value].filter(Boolean).length)
+	const notesCount = computed(() => violations.length)
 	const canSubmitKyc = computed(() => kycStatus.value !== 'pending_admin' && kycStatus.value !== 'approved')
 	const violations = [
 		{ id: 1, title: 'بلاغ تاجر: بيع منتجات مقلدة', detail: 'تمت المراجعة • تم إغلاق البلاغ' },
@@ -3232,14 +3315,14 @@ export default function setup() {
 			city: 'صنعاء',
 			license: '4421/م/2023',
 			bank: 'بنك الكريمي الإسلامي',
-			docs: [c1.value, c2.value, c3.value, c4.value].filter(Boolean).length,
+			docs: docsCount.value,
 			note: kycNote.value,
 		})
 	}
 
 	return {
 		c1, c2, c3, c4, kycNote, kycStatus, kycLabel, kycStatusMessage,
-		canSubmitKyc, violations, submitKyc,
+		docsCount, notesCount, canSubmitKyc, violations, submitKyc,
 	}
 }
 """

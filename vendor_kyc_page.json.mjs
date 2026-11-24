@@ -21,6 +21,8 @@ export default function setup() {
 		if (kycStatus.value === 'rejected') return 'حدث المستندات ثم أعد إرسال الطلب'
 		return 'أكمل المستندات ثم أرسل الطلب للمنصة'
 	})
+	const docsCount = computed(() => [c1.value, c2.value, c3.value, c4.value].filter(Boolean).length)
+	const notesCount = computed(() => violations.length)
 	const canSubmitKyc = computed(() => kycStatus.value !== 'pending_admin' && kycStatus.value !== 'approved')
 	const violations = [
 		{ id: 1, title: 'بلاغ تاجر: بيع منتجات مقلدة', detail: 'تمت المراجعة • تم إغلاق البلاغ' },
@@ -35,13 +37,13 @@ export default function setup() {
 			city: 'صنعاء',
 			license: '4421/م/2023',
 			bank: 'بنك الكريمي الإسلامي',
-			docs: [c1.value, c2.value, c3.value, c4.value].filter(Boolean).length,
+			docs: docsCount.value,
 			note: kycNote.value,
 		})
 	}
 
 	return {
 		c1, c2, c3, c4, kycNote, kycStatus, kycLabel, kycStatusMessage,
-		canSubmitKyc, violations, submitKyc,
+		docsCount, notesCount, canSubmitKyc, violations, submitKyc,
 	}
 }
