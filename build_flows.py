@@ -1047,19 +1047,129 @@ def form_field(label, placeholder, variable):
     )
 
 
+vendor_error = div(
+    styles={
+        "backgroundColor": "#FFEBEE",
+        "borderRadius": "8px",
+        "padding": "8px 10px",
+    },
+    children=[text("{{ errorMessage }}", "text-xs", RED, "600")],
+    visibility="{{ errorMessage }}",
+)
+
+vendor_benefits = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "16px",
+        "padding": "18px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-sparkles", BLUE_DARK, {"fontSize": "18px"}),
+                text("لماذا تبيع في سوق اليمن؟", "text-base", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "flex-start", "gap": "9px"},
+                    children=[
+                        icon(ic, GREEN, {"fontSize": "17px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                            },
+                            children=[
+                                text(title, "text-xs", TEXT, "700"),
+                                text(detail, "text-2xs", MUTED),
+                            ],
+                        ),
+                    ],
+                )
+                for ic, title, detail in [
+                    (
+                        "lucide-users",
+                        "جمهور واسع",
+                        "مشترٍ من جميع المحافظات والمدن",
+                    ),
+                    (
+                        "lucide-layout-dashboard",
+                        "لوحة بائع كاملة",
+                        "منتجات وطلبات وشحنات في مكان واحد",
+                    ),
+                    (
+                        "lucide-badge-check",
+                        "مسار توثيق واضح",
+                        "KYC واعتماد المنتجات خطوة بخطوة",
+                    ),
+                    (
+                        "lucide-wallet",
+                        "تسويات موثوقة",
+                        "تحويلات بنكية محلية ومتابعة مالية",
+                    ),
+                ]
+            ],
+        ),
+    ],
+)
+
+vendor_steps = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "16px",
+        "padding": "18px",
+    },
+    children=[
+        text("ماذا يحدث بعد الطلب؟", "text-base", BLUE_DARK, "700"),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                text("1", "text-xs", BLUE_DARK, "700"),
+                text("مراجعة أولية خلال يومي عمل", "text-xs", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                text("2", "text-xs", BLUE_DARK, "700"),
+                text("توثيق الهوية والبنك عبر KYC", "text-xs", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                text("3", "text-xs", BLUE_DARK, "700"),
+                text("تفعيل المتجر وبدء إضافة المنتجات", "text-xs", TEXT, "700"),
+            ],
+        ),
+    ],
+)
+
 vendor_form = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
         "gap": "16px",
-        "maxWidth": "560px",
+        "maxWidth": "100%",
         "width": "100%",
-        "margin": "0px auto",
+        "margin": "0px",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
         "borderRadius": "16px",
         "padding": "20px",
-        "marginTop": "20px",
+        "marginTop": "0px",
     },
     mobile={"margin": "16px", "padding": "16px"},
     children=[
@@ -1075,6 +1185,7 @@ vendor_form = div(
         form_field("رقم الهاتف", "+967 7xx xxx xxx", "phone"),
         form_field("المدينة", "صنعاء / عدن / تعز...", "city"),
         form_field("نوع المنتجات", "إلكترونيات، أزياء، بن...", "category"),
+        vendor_error,
         block(
             "Button",
             props={
@@ -1106,7 +1217,23 @@ vendor_success = div(
     mobile={"margin": "24px 16px"},
     children=[
         icon("lucide-circle-check", GREEN, {"fontSize": "56px"}),
-        text("تم استلام طلبك!", "text-xl", "#1B5E20", "700", "h2"),
+        text("تم استلام طلبك من {{ storeName }}!", "text-xl", "#1B5E20", "700", "h2"),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "3px",
+                "backgroundColor": WHITE,
+                "borderRadius": "12px",
+                "padding": "12px",
+                "width": "100%",
+            },
+            children=[
+                text("{{ ownerName }} • {{ city }}", "text-xs", TEXT, "700"),
+                text("{{ phone }}", "text-2xs", MUTED, styles={"direction": "ltr"}),
+                text("{{ category }}", "text-2xs", MUTED),
+            ],
+        ),
         text("سنتواصل معك قريباً على رقم الهاتف الذي أدخلته.", "text-sm", "#2E7D32"),
         block(
             "Button",
@@ -1122,8 +1249,45 @@ vendor_success = div(
     visibility="{{ submitted }}",
 )
 
+vendor_form_column = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px",
+        "flex": "1",
+        "minWidth": "0",
+    },
+    children=[vendor_form],
+)
+
+vendor_side = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px",
+        "flex": "1",
+        "minWidth": "300px",
+    },
+    children=[vendor_benefits, vendor_steps],
+)
+
+vendor_apply_layout = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1120px",
+        "margin": "0px auto",
+        "padding": "20px 40px 28px",
+    },
+    mobile={"flexDirection": "column", "padding": "16px 0px 28px"},
+    visibility="{{ !submitted }}",
+    children=[vendor_form_column, vendor_side],
+)
+
 vendor_tree = phone_shell(
-    [mobile_header("كن شريكاً", back=False), vendor_form, vendor_success],
+    [mobile_header("كن شريكاً", back=False), vendor_apply_layout, vendor_success],
     active="store",
 )
 
@@ -1137,13 +1301,37 @@ export default function setup() {
 	const city = ref("")
 	const category = ref("")
 	const submitted = ref(false)
+	const errorMessage = ref("")
 
 	function submitApplication() {
-		if (!storeName.value || !phone.value) return
+		errorMessage.value = ""
+		if (!storeName.value.trim()) {
+			errorMessage.value = "يرجى إدخال اسم المتجر"
+			return
+		}
+		if (!ownerName.value.trim()) {
+			errorMessage.value = "يرجى إدخال اسم المالك"
+			return
+		}
+		if (phone.value.replace(/\\D/g, "").length < 9) {
+			errorMessage.value = "يرجى إدخال رقم هاتف صحيح"
+			return
+		}
+		if (!city.value.trim()) {
+			errorMessage.value = "يرجى إدخال المدينة"
+			return
+		}
+		if (!category.value.trim()) {
+			errorMessage.value = "يرجى تحديد نوع المنتجات"
+			return
+		}
 		submitted.value = true
 	}
 
-	return { storeName, ownerName, phone, city, category, submitted, submitApplication, cartCount }
+	return {
+		storeName, ownerName, phone, city, category,
+		submitted, errorMessage, submitApplication, cartCount,
+	}
 }
 """
 write_page(
