@@ -952,7 +952,7 @@ prod_add = div(
 
 prod_status_color = "{{ dataItem.status === 'active' ? '#E8F5E9' : dataItem.status === 'rejected' ? '#FFEBEE' : dataItem.status === 'draft' ? '#ECEFF1' : '#FFF3E0' }}"
 prod_status_text = "{{ dataItem.status === 'active' ? '#2E7D32' : dataItem.status === 'rejected' ? '#C62828' : dataItem.status === 'draft' ? '#757575' : '#E65100' }}"
-prod_status_label = "{{ dataItem.status === 'active' ? 'نشط' : dataItem.status === 'rejected' ? 'مرفوض' : dataItem.status === 'draft' ? 'مسودة' : 'قيد المراجعة' }}"
+prod_status_label = "{{ dataItem.status === 'active' ? 'نشط' : dataItem.status === 'approved' ? 'جاهز للنشر' : dataItem.status === 'needs_edit' ? 'يحتاج تعديل' : dataItem.status === 'withdrawn' ? 'مسحوب' : dataItem.status === 'rejected' ? 'مرفوض' : dataItem.status === 'draft' ? 'مسودة' : dataItem.status === 'pending_admin' ? 'قيد مراجعة المنصة' : 'قيد المراجعة' }}"
 
 prod_card = div(
     styles={
