@@ -445,7 +445,7 @@ wallet_card = div(
                 ),
             ],
         ),
-        text("15,420,000 ر.ي", "text-2xl", WHITE, "700"),
+        text("{{ salesLabel }} ر.ي", "text-2xl", WHITE, "700"),
         div(
             styles={
                 "display": "flex",
@@ -552,7 +552,7 @@ fulfillment = div(
                 div(
                     styles={"display": "flex", "alignItems": "baseline", "gap": "6px"},
                     children=[
-                        text("5", "text-xl", ORANGE, "700"),
+                        text("{{ newOrderCount }}", "text-xl", ORANGE, "700"),
                         text("بانتظار التنفيذ", "text-2xs", MUTED),
                     ],
                 ),
@@ -566,7 +566,7 @@ fulfillment = div(
                     },
                     children=[
                         icon("lucide-package", MUTED, {"fontSize": "15px"}),
-                        text("8 جاري التجهيز", "text-2xs", MUTED),
+                        text("{{ preparingCount }} جاري التجهيز", "text-2xs", MUTED),
                     ],
                 ),
             ],
@@ -592,7 +592,7 @@ fulfillment = div(
                 div(
                     styles={"display": "flex", "alignItems": "baseline", "gap": "6px"},
                     children=[
-                        text("295", "text-xl", GREEN, "700"),
+                        text("{{ deliveredCount }}", "text-xl", GREEN, "700"),
                         text("طلب مكتمل", "text-2xs", MUTED),
                     ],
                 ),
@@ -776,33 +776,98 @@ dash_section_title = div(
     events=run("click", "router.push('/vendor/orders')"),
 )
 
-dash_tree = vendor_shell(
-    [
-        vendor_header("لوحة البائع"),
-        page(
-            [
-                vendor_profile,
-                dash_actions,
-                wallet_card,
-                fulfillment,
-                review_banners,
-                dash_section_title,
-                div(styles={"margin": "0px 16px"}, children=[dash_orders]),
-            ]
+dash_status_card = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "14px",
+        "padding": "14px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-badge-check", BLUE_DARK, {"fontSize": "20px"}),
+                text("حالة التوثيق", "text-sm", TEXT, "700"),
+            ],
+        ),
+        text("{{ kycLabel }}", "text-xs", MUTED),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "borderTop": "1px solid " + BORDER,
+                "paddingTop": "10px",
+            },
+            children=[
+                text("نقاط المكافآت", "text-xs", MUTED),
+                text("{{ points }}", "text-sm", BLUE_DARK, "700"),
+            ],
         ),
     ],
-    active="dashboard",
 )
+
+dash_main = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "flex": "1", "minWidth": "0"},
+    children=[
+        dash_actions,
+        wallet_card,
+        fulfillment,
+        review_banners,
+        dash_section_title,
+        div(styles={"margin": "0px 16px"}, children=[dash_orders]),
+    ],
+)
+
+dash_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[vendor_profile, dash_status_card],
+)
+
+dash_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "20px 40px 28px",
+    },
+    mobile={"flexDirection": "column-reverse", "padding": "16px"},
+    children=[dash_main, dash_sidebar],
+)
+
+dash_tree = phone_shell([vendor_header("لوحة البائع"), dash_layout], active="dashboard")
 
 dash_script = """import { computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { vendorProducts, vendorOrders, kycStatus, setVendorOrderStatus } from "@app/store.js"
+import { vendorProducts, vendorOrders, kycStatus, points, setVendorOrderStatus } from "@app/store.js"
 
 export default function setup() {
 	const recentOrders = computed(() =>
 		vendorOrders.slice(0, 3).map((order) => ({ ...order, totalLabel: formatPrice(order.total) }))
 	)
 	const pendingApprovalCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const newOrderCount = computed(() => vendorOrders.filter((order) => order.status === 'new').length)
+	const preparingCount = computed(() => vendorOrders.filter((order) => order.status === 'preparing').length)
+	const deliveredCount = computed(() => vendorOrders.filter((order) => order.status === 'delivered').length)
+	const salesLabel = computed(() => formatPrice(vendorOrders.reduce((sum, order) => sum + Number(order.total || 0), 0)))
 	const approvalBannerText = computed(() =>
 		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
 	)
@@ -815,7 +880,11 @@ export default function setup() {
 	})
 	function acceptOrder(id) { setVendorOrderStatus(id, 'preparing') }
 	function rejectOrder(id) { setVendorOrderStatus(id, 'rejected') }
-	return { recentOrders, pendingApprovalCount, approvalBannerText, kycLabel, acceptOrder, rejectOrder }
+	return {
+		recentOrders, pendingApprovalCount, newOrderCount, preparingCount,
+		deliveredCount, salesLabel, approvalBannerText, kycLabel, points,
+		acceptOrder, rejectOrder,
+	}
 }
 """
 write_page(

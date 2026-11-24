@@ -1,12 +1,16 @@
 import { computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { vendorProducts, vendorOrders, kycStatus, setVendorOrderStatus } from "@app/store.js"
+import { vendorProducts, vendorOrders, kycStatus, points, setVendorOrderStatus } from "@app/store.js"
 
 export default function setup() {
 	const recentOrders = computed(() =>
 		vendorOrders.slice(0, 3).map((order) => ({ ...order, totalLabel: formatPrice(order.total) }))
 	)
 	const pendingApprovalCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const newOrderCount = computed(() => vendorOrders.filter((order) => order.status === 'new').length)
+	const preparingCount = computed(() => vendorOrders.filter((order) => order.status === 'preparing').length)
+	const deliveredCount = computed(() => vendorOrders.filter((order) => order.status === 'delivered').length)
+	const salesLabel = computed(() => formatPrice(vendorOrders.reduce((sum, order) => sum + Number(order.total || 0), 0)))
 	const approvalBannerText = computed(() =>
 		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
 	)
@@ -19,5 +23,9 @@ export default function setup() {
 	})
 	function acceptOrder(id) { setVendorOrderStatus(id, 'preparing') }
 	function rejectOrder(id) { setVendorOrderStatus(id, 'rejected') }
-	return { recentOrders, pendingApprovalCount, approvalBannerText, kycLabel, acceptOrder, rejectOrder }
+	return {
+		recentOrders, pendingApprovalCount, newOrderCount, preparingCount,
+		deliveredCount, salesLabel, approvalBannerText, kycLabel, points,
+		acceptOrder, rejectOrder,
+	}
 }
