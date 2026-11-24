@@ -30,11 +30,21 @@ Pages preview at `https://albanna.albannatech.dpdns.org/dev/marketplace/...`.
 | `make_updates.py` | Regenerates all `*_update.json` from `*_page.json` |
 | `make_store_file.py` / `make_file_doc.py` | Regenerate the shared App File upload payloads |
 | `validate.py` | Checks for duplicate block IDs and emits `*.json.mjs` files for syntax checks |
+| `verify.py` | Rebuilds all artifacts, checks page scripts with `node --check`, and fails if generated files drift |
 | `data.js` | Shared mock catalog — Studio App File `kp6obo2h98` |
 | `store.js` | Shared reactive state and actions — Studio App File `3lhariqsjt` |
 | `qa_*.png`, `shot_*.png` | Browser verification screenshots |
 
 ## Build and upload workflow
+
+Linux (this workspace):
+
+```bash
+python3 verify.py
+```
+
+This runs every `build_*.py`, regenerates the payloads, validates block IDs, checks
+scripts with `node --check`, and fails when generated files differ from HEAD.
 
 PowerShell, from this folder:
 

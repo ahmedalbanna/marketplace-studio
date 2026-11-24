@@ -2632,26 +2632,32 @@ admin_appr_current = card(
         check_row("خلو الوصف من التجاوزات", "لا روابط خارجية أو أرقام تواصل"),
         check_row("أصالة المواد البصرية", "صور واقعية غير منسوخة"),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+            visibility="{{ canDecide }}",
+            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
             children=[
-                text("إرسال تعليق للمتجر", "text-xs", TEXT, "700"),
-                block(
-                    "Textarea",
-                    props={
-                        "placeholder": "رسالة للبائع...",
-                        "modelValue": {"$type": "variable", "name": "note"},
-                        "rows": 2,
-                    },
-                    styles={"width": "100%"},
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+                    children=[
+                        text("إرسال تعليق للمتجر", "text-xs", TEXT, "700"),
+                        block(
+                            "Textarea",
+                            props={
+                                "placeholder": "رسالة للبائع...",
+                                "modelValue": {"$type": "variable", "name": "note"},
+                                "rows": 2,
+                            },
+                            styles={"width": "100%"},
+                        ),
+                    ],
                 ),
-            ],
-        ),
-        wide_button("اعتماد ونشر المنتج فوراً", "approve()", "green"),
-        div(
-            styles={"display": "flex", "gap": "8px"},
-            children=[
-                wide_button("طلب تعديل", "requestEdit()", "orange"),
-                wide_button("رفض مع إشعار التاجر", "reject()", "red"),
+                wide_button("اعتماد ونشر المنتج فوراً", "approve()", "green"),
+                div(
+                    styles={"display": "flex", "gap": "8px"},
+                    children=[
+                        wide_button("طلب تعديل", "requestEdit()", "orange"),
+                        wide_button("رفض مع إشعار التاجر", "reject()", "red"),
+                    ],
+                ),
             ],
         ),
         text("{{ resultMessage }}", "text-xs", GREEN, styles={"textAlign": "center"}),
@@ -2744,7 +2750,7 @@ import { formatPrice } from "@app/data.js"
 import { adminApprovalQueue, decideAdminApproval } from "@app/store.js"
 
 export default function setup() {
-	const filter = ref("pending")
+	const filter = ref("all")
 	const currentId = ref("AA-1")
 	const note = ref("")
 	const resultMessage = ref("")
@@ -2760,6 +2766,7 @@ export default function setup() {
 			.map((x) => ({ ...x, priceLabel: formatPrice(x.price) }))
 	)
 	const active = computed(() => adminApprovalQueue.find((x) => x.id === currentId.value) || queue.value[0] || null)
+	const canDecide = computed(() => active.value && active.value.status === 'pending')
 	const priceLabel = computed(() => active.value ? formatPrice(active.value.price) : "0")
 	const oldLabel = computed(() => active.value && active.value.oldPrice ? formatPrice(active.value.oldPrice) + " ر.ي" : "لا يوجد")
 
@@ -2775,7 +2782,7 @@ export default function setup() {
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestEdit() { decide('needs_edit') }
-	return { filter, currentId, note, resultMessage, pendingCount, allCount, queue, active, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
+	return { filter, currentId, note, resultMessage, pendingCount, allCount, queue, active, canDecide, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
 }
 """
 write_page(

@@ -3,7 +3,7 @@ import { formatPrice } from "@app/data.js"
 import { adminApprovalQueue, decideAdminApproval } from "@app/store.js"
 
 export default function setup() {
-	const filter = ref("pending")
+	const filter = ref("all")
 	const currentId = ref("AA-1")
 	const note = ref("")
 	const resultMessage = ref("")
@@ -19,6 +19,7 @@ export default function setup() {
 			.map((x) => ({ ...x, priceLabel: formatPrice(x.price) }))
 	)
 	const active = computed(() => adminApprovalQueue.find((x) => x.id === currentId.value) || queue.value[0] || null)
+	const canDecide = computed(() => active.value && active.value.status === 'pending')
 	const priceLabel = computed(() => active.value ? formatPrice(active.value.price) : "0")
 	const oldLabel = computed(() => active.value && active.value.oldPrice ? formatPrice(active.value.oldPrice) + " ر.ي" : "لا يوجد")
 
@@ -34,5 +35,5 @@ export default function setup() {
 	function approve() { decide('approved') }
 	function reject() { decide('rejected') }
 	function requestEdit() { decide('needs_edit') }
-	return { filter, currentId, note, resultMessage, pendingCount, allCount, queue, active, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
+	return { filter, currentId, note, resultMessage, pendingCount, allCount, queue, active, canDecide, priceLabel, oldLabel, selectCase, approve, reject, requestEdit }
 }
