@@ -1393,6 +1393,7 @@ orders_alert = div(
         "padding": "12px",
         "margin": "0px 16px",
     },
+    visibility="{{ newCount > 0 }}",
     children=[
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "9px"},
