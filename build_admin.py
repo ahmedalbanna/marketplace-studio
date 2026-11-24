@@ -349,6 +349,47 @@ def check_row(label, detail):
     )
 
 
+dash_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "12px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "16px",
+        "margin": "0px 16px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            children=[
+                text("لوحة المراقبة العامة", "text-lg", BLUE_DARK, "700"),
+                text(
+                    "متابعة الطلبات والتوثيق والاعتماد من مكان واحد",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-circle-check", GREEN, {"fontSize": "15px"}),
+                text("{{ pendingTotal }} إجراء بانتظارك", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
 # =================================================================== Admin dashboard
 dash_stats = div(
     styles={
@@ -465,6 +506,79 @@ dash_stats = div(
             ],
         ),
     ],
+)
+
+queue_card = card(
+    [
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-list-checks", BLUE_DARK, {"fontSize": "18px"}),
+                text("مركز الإجراءات", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "7px"},
+            children=[
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "9px",
+                        "backgroundColor": tone,
+                        "borderRadius": "9px",
+                        "padding": "9px",
+                    },
+                    children=[
+                        icon(ic, color, {"fontSize": "17px"}),
+                        div(
+                            styles={
+                                "display": "flex",
+                                "flexDirection": "column",
+                                "gap": "2px",
+                                "flex": "1",
+                            },
+                            children=[
+                                text(label, "text-xs", TEXT, "700"),
+                                text(detail, "text-2xs", MUTED),
+                            ],
+                        ),
+                        text(count, "text-sm", color, "700"),
+                    ],
+                    events=run("click", script),
+                )
+                for ic, color, tone, label, detail, count, script in [
+                    (
+                        "lucide-badge-check",
+                        RED,
+                        "#FFEBEE",
+                        "توثيق المتاجر",
+                        "مطابقة المستندات",
+                        "{{ kycCount }}",
+                        "router.push('/admin/kyc')",
+                    ),
+                    (
+                        "lucide-package-check",
+                        ORANGE,
+                        "#FFF3E0",
+                        "اعتماد المنتجات",
+                        "مراجعة السعر والصور",
+                        "{{ productCount }}",
+                        "router.push('/admin/approval')",
+                    ),
+                    (
+                        "lucide-gavel",
+                        BLUE_DARK,
+                        "#E3F2FD",
+                        "غرفة التحكيم",
+                        "بت النزاعات المفتوحة",
+                        "{{ disputeCount }}",
+                        "router.push('/admin/disputes/DISP-004')",
+                    ),
+                ]
+            ],
+        ),
+    ]
 )
 
 alert_rows = [
@@ -890,21 +1004,57 @@ activity_card = card(
     ]
 )
 
-admin_dash_tree = admin_shell(
-    [
-        admin_header("لوحة الإدارة"),
-        page(
-            [
-                dash_stats,
+dash_grid = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "16px",
+    },
+    mobile={"flexDirection": "column"},
+    children=[
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "flex": "2",
+                "minWidth": "0",
+            },
+            mobile={"order": "2"},
+            children=[
                 alert_card,
                 revenue_card,
+                section_title("النشاط الأخير", "كل الحركات (1,420) ←"),
+                activity_card,
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "flex": "1",
+                "minWidth": "270px",
+            },
+            mobile={"order": "1"},
+            children=[
+                dash_stats,
+                queue_card,
                 section_title(
                     "أداء المتاجر", "عرض الكل ←", "router.push('/admin/kyc')"
                 ),
                 vendors_card,
-                section_title("النشاط الأخير", "كل الحركات (1,420) ←"),
-                activity_card,
-            ]
+            ],
+        ),
+    ],
+)
+
+admin_dash_tree = admin_shell(
+    [
+        admin_header("لوحة الإدارة"),
+        page(
+            [dash_intro, dash_grid],
+            "1180px",
         ),
     ],
     active="dashboard",
@@ -912,17 +1062,21 @@ admin_dash_tree = admin_shell(
 
 admin_dash_script = """import { computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { orders, adminKycQueue, adminApprovalQueue, disputes } from "@app/store.js"
+import { orders, vendorOrders, adminKycQueue, adminApprovalQueue, disputes } from "@app/store.js"
 
 export default function setup() {
 	const kycCount = computed(() => adminKycQueue.filter((x) => x.status === 'pending').length)
 	const productCount = computed(() => adminApprovalQueue.filter((x) => x.status === 'pending').length)
 	const disputeCount = computed(() => disputes.filter((x) => x.status === 'open').length)
-	const shipmentsCount = computed(() => orders.filter((x) => x.status === 'جاري التجهيز').length)
-	const gmv = computed(() => orders.reduce((sum, x) => sum + Number(x.total || 0), 0))
+	const shipmentsCount = computed(() => vendorOrders.filter((x) => x.status === 'new' || x.status === 'preparing').length)
+	const gmv = computed(() => [...vendorOrders, ...orders].reduce((sum, x) => sum + Number(x.total || 0), 0))
 	const gmvLabel = computed(() => formatPrice(gmv.value))
 	const commissionLabel = computed(() => formatPrice(Math.round(gmv.value * 0.1)))
-	return { kycCount, productCount, disputeCount, shipmentsCount, gmvLabel, commissionLabel }
+	const pendingTotal = computed(() => kycCount.value + productCount.value + disputeCount.value)
+	return {
+		kycCount, productCount, disputeCount, shipmentsCount,
+		gmvLabel, commissionLabel, pendingTotal,
+	}
 }
 """
 write_page(
