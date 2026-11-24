@@ -41,9 +41,9 @@ store_header = div(
 
 stats = []
 for value, label, color in [
-    ("12", "طلبات جديدة", BLUE_DARK),
-    ("48", "منتجات نشطة", GREEN),
-    ("1.2M", "مبيعات الشهر", ORANGE),
+    ("{{ newOrderCount }}", "طلبات جديدة", BLUE_DARK),
+    ("{{ activeProductCount }}", "منتجات نشطة", GREEN),
+    ("{{ salesLabel }}", "مبيعات الشهر", ORANGE),
 ]:
     stats.append(
         div(
@@ -70,10 +70,10 @@ stats_row = div(
 
 actions = []
 for ic, label, tone, script in [
-    ("lucide-plus", "إضافة منتج", BLUE_DARK, None),
-    ("lucide-package", "الطلبات", ORANGE, None),
-    ("lucide-boxes", "المنتجات", GREEN, None),
-    ("lucide-star", "التقييمات", "#8B5000", None),
+    ("lucide-plus", "إضافة منتج", BLUE_DARK, "router.push('/vendor/add-product')"),
+    ("lucide-package", "الطلبات", ORANGE, "router.push('/vendor/orders')"),
+    ("lucide-boxes", "المنتجات", GREEN, "router.push('/vendor/products')"),
+    ("lucide-star", "التقييمات", "#8B5000", "router.push('/product?id=s24-ultra')"),
     ("lucide-heart", "المفضلة", RED, "router.push('/wishlist')"),
     ("lucide-truck", "طلباتي", BLUE_DARK, "router.push('/orders')"),
 ]:
@@ -101,7 +101,7 @@ for ic, label, tone, script in [
                 ),
                 text(label, "text-xs", TEXT, "600"),
             ],
-            events=run("click", script) if script else None,
+            events=run("click", script),
         )
     )
 action_grid = div(
@@ -117,7 +117,6 @@ vendor_portal = div(
         "backgroundColor": BLUE_DARK,
         "borderRadius": "10px",
         "padding": "13px 14px",
-        "margin": "0px 16px 4px",
     },
     children=[
         div(
@@ -140,6 +139,65 @@ vendor_portal = div(
         icon("lucide-chevron-left", WHITE, {"fontSize": "18px"}),
     ],
     events=run("click", "router.push('/vendor/dashboard')"),
+)
+
+store_profile = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+            children=[
+                div(
+                    styles={
+                        "width": "44px",
+                        "height": "44px",
+                        "borderRadius": "9999px",
+                        "backgroundColor": BLUE_DARK,
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                    },
+                    children=[text("س", "text-base", WHITE, "700")],
+                ),
+                div(
+                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    children=[
+                        text("متجر سامسونج الرسمي", "text-sm", TEXT, "700"),
+                        text("تقييم 4.8 ★ • 1,420 تقييم", "text-2xs", MUTED),
+                    ],
+                ),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[
+                text("رصيد النقاط", "text-xs", MUTED),
+                text("{{ points }}", "text-sm", BLUE_DARK, "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "backgroundColor": "#E8F5E9",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+            },
+            children=[
+                text("حالة المتجر", "text-xs", "#1B5E20", "700"),
+                text("نشط وموثق", "text-xs", "#2E7D32", "700"),
+            ],
+        ),
+    ],
 )
 
 order_card = div(
@@ -168,17 +226,24 @@ order_card = div(
         ),
         div(
             styles={
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "{{ dataItem.statusBg }}",
                 "borderRadius": "4px",
                 "padding": "2px 8px",
             },
-            children=[text("جديد", "text-xs", BLUE_DARK, "700")],
+            children=[
+                text(
+                    "{{ dataItem.status }}",
+                    "text-xs",
+                    "{{ dataItem.statusColor }}",
+                    "700",
+                )
+            ],
         ),
     ],
 )
 orders = block(
     "Repeater",
-    props={"data": "{{ orders }}", "dataKey": "name"},
+    props={"data": "{{ recentOrders }}", "dataKey": "name"},
     styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
     slots={"default": {"slotName": "default", "slotContent": [order_card]}},
 )
@@ -215,7 +280,10 @@ orders_title = div(
     },
     children=[
         text("أحدث الطلبات", "text-base", TEXT, "700"),
-        text("عرض الكل ←", "text-xs", BLUE_DARK, "600"),
+        div(
+            children=[text("عرض الكل ←", "text-xs", BLUE_DARK, "600")],
+            events=run("click", "router.push('/vendor/orders')"),
+        ),
     ],
 )
 
@@ -229,26 +297,69 @@ orders_wrap = div(
     children=[orders],
 )
 
-store_tree = phone_shell(
-    [
-        store_header,
-        overview_title,
-        stats_row,
-        actions_title,
-        action_grid,
-        vendor_portal,
-        orders_title,
-        orders_wrap,
-    ],
-    active="store",
+store_main = div(
+    styles={"display": "flex", "flexDirection": "column", "flex": "1", "minWidth": "0"},
+    children=[overview_title, stats_row, actions_title, action_grid, orders_title, orders_wrap],
 )
-store_script = """export default function setup() {
-	const orders = [
-		{ name: "#SOQ-1042", customer: "علي محمد • صنعاء" },
-		{ name: "#SOQ-1041", customer: "منى أحمد • عدن" },
-		{ name: "#SOQ-1040", customer: "خالد صالح • تعز" },
-	]
-	return { orders }
+
+store_sidebar = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px",
+        "width": "320px",
+        "flexShrink": 0,
+        "position": "sticky",
+        "top": "16px",
+        "alignSelf": "flex-start",
+    },
+    mobile={"width": "100%", "position": "static"},
+    children=[vendor_portal, store_profile],
+)
+
+store_layout = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "0px 0px 28px",
+    },
+    mobile={"flexDirection": "column", "gap": "0px"},
+    children=[store_main, store_sidebar],
+)
+
+store_tree = phone_shell([store_header, store_layout], active="store")
+store_script = """import { computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { vendorOrders, vendorProducts, orders, points } from "@app/store.js"
+
+export default function setup() {
+	const statusMap = {
+		new: ["جديد", "#E3F2FD", "#2196F3"],
+		preparing: ["قيد التجهيز", "#FFF3E0", "#E65100"],
+		shipped: ["تم الشحن", "#E8F5E9", "#2E7D32"],
+		delivered: ["تم التسليم", "#E8F5E9", "#2E7D32"],
+	}
+	const newOrderCount = computed(() => vendorOrders.filter((order) => order.status === 'new').length)
+	const activeProductCount = computed(() => vendorProducts.filter((product) => product.status === 'active').length)
+	const salesLabel = computed(() => formatPrice(orders.reduce((sum, order) => sum + Number(order.total || 0), 0)))
+	const recentOrders = computed(() =>
+		vendorOrders.slice(0, 3).map((order) => {
+			const status = statusMap[order.status] || [order.status, "#F5F5F5", "#757575"]
+			return {
+				name: order.id,
+				customer: order.customer + " • " + order.city,
+				status: status[0],
+				statusBg: status[1],
+				statusColor: status[2],
+			}
+		})
+	)
+	return { newOrderCount, activeProductCount, salesLabel, recentOrders, points }
 }
 """
 write_page(
