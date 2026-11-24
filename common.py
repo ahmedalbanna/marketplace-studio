@@ -112,7 +112,7 @@ def reset_demo_button():
             "backgroundColor": WHITE,
             "border": "1px solid " + BORDER,
         },
-        mobile={"left": "12px", "bottom": "126px", "padding": "6px 8px"},
+        mobile={"left": "12px", "bottom": "140px", "padding": "6px 8px"},
         children=[
             icon("lucide-rotate-ccw", MUTED, {"fontSize": "15px"}),
             text("إعادة تعيين", "text-2xs", MUTED, "700"),
