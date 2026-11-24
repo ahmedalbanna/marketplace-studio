@@ -811,6 +811,48 @@ dash_status_card = div(
     ],
 )
 
+dash_intro = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between",
+        "flexWrap": "wrap",
+        "gap": "10px",
+        "backgroundColor": "#E3F2FD",
+        "borderRadius": "14px",
+        "padding": "14px 16px",
+        "margin": "20px 40px 0px",
+    },
+    mobile={"margin": "16px 16px 0px"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            children=[
+                text("نظرة عامة على متجرك", "text-base", BLUE_DARK, "700"),
+                text(
+                    "تابع الطلبات، الأرباح، وحالة المنتجات والتوثيق من مكان واحد",
+                    "text-2xs",
+                    MUTED,
+                ),
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px",
+                "backgroundColor": WHITE,
+                "borderRadius": "9999px",
+                "padding": "6px 10px",
+            },
+            children=[
+                icon("lucide-bell", BLUE_DARK, {"fontSize": "15px"}),
+                text("{{ newOrderCount }} طلبات جديدة", "text-xs", BLUE_DARK, "700"),
+            ],
+        ),
+    ],
+)
+
 dash_main = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "14px", "flex": "1", "minWidth": "0"},
     children=[
@@ -821,6 +863,61 @@ dash_main = div(
         dash_section_title,
         div(styles={"margin": "0px 16px"}, children=[dash_orders]),
     ],
+)
+
+dash_product_card = card(
+    [
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            children=[
+                icon("lucide-boxes", BLUE_DARK, {"fontSize": "19px"}),
+                text("أداء المنتجات", "text-sm", TEXT, "700"),
+            ],
+        ),
+        div(
+            styles={
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
+                "gap": "8px",
+            },
+            children=[
+                div(
+                    styles={
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "gap": "2px",
+                        "backgroundColor": BG,
+                        "borderRadius": "10px",
+                        "padding": "10px",
+                    },
+                    children=[
+                        text(value, "text-sm", color, "700"),
+                        text(label, "text-2xs", MUTED),
+                    ],
+                )
+                for value, label, color in [
+                    ("{{ activeProductsCount }}", "نشطة", GREEN),
+                    ("{{ pendingProductsCount }}", "مراجعة", ORANGE),
+                    ("{{ outOfStockCount }}", "نفدت", RED),
+                ]
+            ],
+        ),
+        div(
+            styles={
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "borderTop": "1px solid " + BORDER,
+                "paddingTop": "10px",
+            },
+            children=[
+                text("إدارة المنتجات", "text-xs", BLUE_DARK, "700"),
+                text("←", "text-xs", BLUE_DARK, "700"),
+            ],
+            events=run("click", "router.push('/vendor/products')"),
+        ),
+    ]
 )
 
 dash_sidebar = div(
@@ -835,9 +932,8 @@ dash_sidebar = div(
         "alignSelf": "flex-start",
     },
     mobile={"width": "100%", "position": "static"},
-    children=[vendor_profile, dash_status_card],
+    children=[vendor_profile, dash_status_card, dash_product_card],
 )
-
 dash_layout = div(
     styles={
         "display": "flex",
@@ -853,7 +949,9 @@ dash_layout = div(
     children=[dash_main, dash_sidebar],
 )
 
-dash_tree = phone_shell([vendor_header("لوحة البائع"), dash_layout], active="dashboard")
+dash_tree = phone_shell(
+    [vendor_header("لوحة البائع"), dash_intro, dash_layout], active="dashboard"
+)
 
 dash_script = """import { computed } from "vue"
 import { formatPrice } from "@app/data.js"
@@ -867,7 +965,10 @@ export default function setup() {
 	const newOrderCount = computed(() => vendorOrders.filter((order) => order.status === 'new').length)
 	const preparingCount = computed(() => vendorOrders.filter((order) => order.status === 'preparing').length)
 	const deliveredCount = computed(() => vendorOrders.filter((order) => order.status === 'delivered').length)
-	const salesLabel = computed(() => formatPrice(vendorOrders.reduce((sum, order) => sum + Number(order.total || 0), 0)))
+	const salesLabel = computed(() => formatPrice(vendorOrders.filter((o) => o.status !== 'rejected').reduce((sum, order) => sum + Number(order.total || 0), 0)))
+	const activeProductsCount = computed(() => vendorProducts.filter((p) => p.status === 'active').length)
+	const pendingProductsCount = computed(() => vendorProducts.filter((p) => p.status === 'pending_admin').length)
+	const outOfStockCount = computed(() => vendorProducts.filter((p) => Number(p.stock || 0) === 0).length)
 	const approvalBannerText = computed(() =>
 		pendingApprovalCount.value ? pendingApprovalCount.value + ' منتجات بانتظار موافقة المنصة' : 'لا توجد منتجات بانتظار الموافقة'
 	)
@@ -883,6 +984,7 @@ export default function setup() {
 	return {
 		recentOrders, pendingApprovalCount, newOrderCount, preparingCount,
 		deliveredCount, salesLabel, approvalBannerText, kycLabel, points,
+		activeProductsCount, pendingProductsCount, outOfStockCount,
 		acceptOrder, rejectOrder,
 	}
 }
