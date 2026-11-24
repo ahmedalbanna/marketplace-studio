@@ -347,7 +347,7 @@ hero = div(
 )
 
 
-def section_title(label, action=None, sub=None):
+def section_title(label, action=None, sub=None, action_route=None):
     right = div(
         styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
         children=[text(label, "text-lg", TEXT, "700")]
@@ -355,7 +355,13 @@ def section_title(label, action=None, sub=None):
     )
     kids = [right]
     if action:
-        kids.append(text(action, "text-sm", BLUE_DARK, "600"))
+        kids.append(
+            div(
+                styles={"padding": "4px 2px"},
+                children=[text(action, "text-sm", BLUE_DARK, "600")],
+                events=run("click", action_route) if action_route else None,
+            )
+        )
     return div(
         styles={
             "display": "flex",
@@ -372,26 +378,11 @@ def section_title(label, action=None, sub=None):
 # ---- Categories ----
 cat_cards = []
 for cat in [
-    {
-        "id": "electronics",
-        "label": "إلكترونيات",
-        "icon": "lucide-smartphone",
-        "tone": "#E3F2FD",
-    },
-    {"id": "fashion", "label": "أزياء", "icon": "lucide-shirt", "tone": "#E8F5E9"},
-    {
-        "id": "beauty",
-        "label": "عناية وبشرة",
-        "icon": "lucide-sparkles",
-        "tone": "#FFF3E0",
-    },
-    {"id": "home", "label": "منتجات منزلية", "icon": "lucide-house", "tone": "#F3E5F5"},
-    {
-        "id": "coffee",
-        "label": "بن ومشروبات",
-        "icon": "lucide-coffee",
-        "tone": "#EFEBE9",
-    },
+    {"id": "electronics", "label": "إلكترونيات", "icon": "lucide-smartphone", "tone": "#E3F2FD", "count": 2},
+    {"id": "fashion", "label": "أزياء", "icon": "lucide-shirt", "tone": "#E8F5E9", "count": 1},
+    {"id": "beauty", "label": "عناية وبشرة", "icon": "lucide-sparkles", "tone": "#FFF3E0", "count": 1},
+    {"id": "home", "label": "منتجات منزلية", "icon": "lucide-house", "tone": "#F3E5F5", "count": 1},
+    {"id": "coffee", "label": "بن ومشروبات", "icon": "lucide-coffee", "tone": "#EFEBE9", "count": 1},
 ]:
     circle = div(
         styles={
@@ -414,7 +405,7 @@ for cat in [
                 "gap": "8px",
                 "minWidth": "76px",
             },
-            children=[circle, text(cat["label"], "text-xs", TEXT, "600")],
+            children=[circle, text(cat["label"], "text-xs", TEXT, "600"), text(str(cat["count"]) + " منتجات", "text-2xs", MUTED)],
             events=run("click", "router.push('/category/%s')" % cat["id"]),
         )
     )
@@ -508,7 +499,7 @@ deal_card = div(
     },
     mobile={"margin": "4px 16px"},
     children=[deal_info, deal_image],
-    events=run("click", "router.push('/product')"),
+    events=run("click", "router.push('/product?id=earbuds')"),
 )
 
 # ---- Product grid ----
@@ -606,7 +597,7 @@ product_body = div(
                 "theme": "blue",
                 "size": "sm",
             },
-            events=runstop("click", "addToCart(dataItem)"),
+            events=runstop("click.stop", "addToCart(dataItem)"),
         ),
     ],
 )
@@ -621,7 +612,7 @@ product_card = div(
         "overflow": "hidden",
     },
     children=[product_image, product_body],
-    events=run("click", "router.push('/product')"),
+    events=run("click", "router.push('/product?id=' + dataItem.id)"),
 )
 
 product_grid = block(
@@ -721,11 +712,16 @@ tree = phone_shell(
         header,
         search_row,
         hero,
-        section_title("التصنيفات الشائعة", "عرض الكل"),
+        section_title("التصنيفات الشائعة", "عرض الكل", action_route="/explore"),
         category_row,
         section_title("عروض حصرية وخصومات"),
         deal_card,
-        section_title("منتجات مميزة", "عرض الكل", "مختارة من أفضل المتاجر اليمنية"),
+        section_title(
+            "منتجات مميزة",
+            "عرض الكل",
+            "مختارة من أفضل المتاجر اليمنية",
+            "/explore",
+        ),
         product_grid,
         trust,
     ],
