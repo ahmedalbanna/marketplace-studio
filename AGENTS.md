@@ -8,8 +8,8 @@ Pages preview at `https://albanna.albannatech.dpdns.org/dev/marketplace/...`.
 
 - This is a **mock / local-only prototype**. Catalog data lives in `data.js`, shared
   reactive state in `store.js` (persisted to `localStorage` under
-  `souq_marketplace_state_v1`). There are no backend DocTypes, no server-side orders,
-  and no published build.
+  `souq_marketplace_state_v1` with `version: 2`; mismatched payloads fall back to seed).
+  There are no backend DocTypes, no server-side orders, and no published build.
 - Publishing/building and wiring real backend data are separate decisions — do not
   do them unless explicitly asked.
 - **Never create or change users, passwords, or API keys.**
@@ -37,6 +37,19 @@ Pages preview at `https://albanna.albannatech.dpdns.org/dev/marketplace/...`.
 | `data.js` | Shared mock catalog — Studio App File `kp6obo2h98` |
 | `store.js` | Shared reactive state and actions — Studio App File `3lhariqsjt` |
 | `qa_*.png`, `shot_*.png` | Browser verification screenshots |
+
+## Mock state and flows
+
+- `store.js` persists all mock state under `souq_marketplace_state_v1`. A payload
+  with a different `version` is ignored and the seed state is used.
+- The floating **إعادة تعيين** control clears the key and reloads the page.
+- Vendor product submission enters `adminApprovalQueue`. Admin approval syncs
+  the vendor product status and publishes approved items to the shared catalog.
+- Vendor KYC submission enters `adminKycQueue`. Admin decisions sync back to
+  `kycStatus`, including `needs_info`.
+- Review submissions are saved in `reviews`; product ratings and counts are
+  recalculated from the base values plus saved reviews.
+- Buyer disputes are saved in `disputes` and resolved from `/admin/disputes/:id`.
 
 ## Build and upload workflow
 

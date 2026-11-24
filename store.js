@@ -12,10 +12,15 @@ const CATEGORY_IDS = {
 
 const STORAGE_KEY = "souq_marketplace_state_v1"
 
+const STATE_VERSION = 2
+
 function loadState() {
 	try {
 		const raw = localStorage.getItem(STORAGE_KEY)
-		if (raw) return JSON.parse(raw) || {}
+		if (raw) {
+			const parsed = JSON.parse(raw)
+			if (parsed && parsed.version === STATE_VERSION) return parsed
+		}
 	} catch (error) {
 		// Storage may be unavailable; fall back to in-memory state.
 	}
@@ -111,6 +116,7 @@ function persist() {
 		localStorage.setItem(
 			STORAGE_KEY,
 			JSON.stringify({
+				version: STATE_VERSION,
 				cart: cart.slice(),
 				wishlist: wishlist.slice(),
 				orders: orders.slice(),
