@@ -15,11 +15,19 @@ HEADER = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "10px"},
             children=[
-                icon("lucide-arrow-right", TEXT, {"fontSize": "22px"}),
+                div(
+                    styles={"display": "flex", "alignItems": "center", "padding": "4px"},
+                    children=[icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})],
+                    events=run("click", "router.back()"),
+                ),
                 text("تفاصيل المنتج", "text-base", TEXT, "700"),
             ],
         ),
-        icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"}),
+        div(
+            styles={"display": "flex", "alignItems": "center", "padding": "4px"},
+            children=[icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"})],
+            events=run("click", "router.push('/cart')"),
+        ),
     ],
 )
 
@@ -64,74 +72,50 @@ floating = div(
     ],
 )
 
+gallery_dots = div(
+    styles={
+        "position": "absolute",
+        "bottom": "12px",
+        "display": "flex",
+        "gap": "6px",
+    },
+    children=[
+        div(
+            styles={
+                "width": "{{ activeImage === " + str(i) + " ? '18px' : '6px' }}",
+                "height": "6px",
+                "borderRadius": "9999px",
+                "backgroundColor": "{{ activeImage === " + str(i) + " ? '#2196F3' : '#B0BEC5' }}",
+            },
+            events=run("click", "activeImage.value = " + str(i)),
+        )
+        for i in range(4)
+    ],
+)
+
 image_area = div(
     styles={
-        "height": "460px",
+        "width": "50%",
+        "height": "520px",
         "backgroundColor": "#ECEFF1",
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
         "position": "relative",
         "borderRadius": "16px",
+        "flexShrink": 0,
+        "alignSelf": "flex-start",
     },
-    mobile={"height": "300px", "borderRadius": "0px"},
+    mobile={"width": "100%", "height": "300px", "borderRadius": "0px"},
     children=[
-        icon("lucide-smartphone", "#546E7A", {"fontSize": "110px"}),
-        div(
-            styles={
-                "position": "absolute",
-                "bottom": "12px",
-                "display": "flex",
-                "gap": "6px",
-            },
-            children=[
-                div(
-                    styles={
-                        "width": "6px",
-                        "height": "6px",
-                        "borderRadius": "9999px",
-                        "backgroundColor": "#B0BEC5",
-                    }
-                ),
-                div(
-                    styles={
-                        "width": "6px",
-                        "height": "6px",
-                        "borderRadius": "9999px",
-                        "backgroundColor": "#B0BEC5",
-                    }
-                ),
-                div(
-                    styles={
-                        "width": "18px",
-                        "height": "6px",
-                        "borderRadius": "9999px",
-                        "backgroundColor": BLUE_DARK,
-                    }
-                ),
-                div(
-                    styles={
-                        "width": "6px",
-                        "height": "6px",
-                        "borderRadius": "9999px",
-                        "backgroundColor": "#B0BEC5",
-                    }
-                ),
-            ],
-        ),
+        icon("{{ galleryIcon }}", "#546E7A", {"fontSize": "110px"}),
+        gallery_dots,
     ],
 )
 
 breadcrumb = text("الإلكترونيات  /  هواتف  /  سامسونج", "text-2xs", MUTED)
 
-title = text(
-    "سامسونج جالاكسي S24 Ultra - هاتف",
-    "text-xl",
-    TEXT,
-    "700",
-    "h1",
-    {"marginTop": "4px"},
-)
+title = text("{{ product.name }}", "text-2xl", TEXT, "700", "h1", {"marginTop": "4px"})
 
 vendor_line = div(
     styles={
@@ -158,7 +142,7 @@ review_link = div(
         icon("lucide-pen-line", BLUE_DARK, {"fontSize": "15px"}),
         text("اكتب تقييماً وشارك تجربتك", "text-xs", BLUE_DARK, "700"),
     ],
-    events=run("click", "router.push('/review/s24-ultra')"),
+    events=run("click", "router.push('/review/' + product.id)"),
 )
 
 price_row = div(
@@ -169,9 +153,12 @@ price_row = div(
         "marginTop": "10px",
     },
     children=[
-        text("150,000 ر.ي", "text-2xl", TEXT, "700"),
+        text("{{ unitPriceLabel }} ر.ي", "text-2xl", TEXT, "700"),
         text(
-            "172,000 ر.ي", "text-sm", LIGHT, styles={"textDecoration": "line-through"}
+            "{{ oldPriceLabel }}",
+            "text-sm",
+            LIGHT,
+            styles={"textDecoration": "line-through"},
         ),
         div(
             styles={
@@ -179,7 +166,7 @@ price_row = div(
                 "borderRadius": "4px",
                 "padding": "2px 6px",
             },
-            children=[text("خصم 45%", "text-xs", RED, "700")],
+            children=[text("خصم {{ product.discount }}", "text-xs", RED, "700")],
         ),
     ],
 )
@@ -261,22 +248,24 @@ store_row = div(
                 "padding": "6px 10px",
             },
             children=[text("زيارة المتجر", "text-xs", BLUE_DARK, "700")],
+            events=run("click", "router.push('/store')"),
         ),
     ],
 )
 
 
-def chooser(label, value, options, kind="box"):
+def chooser(label, selected_label, options, kind, state):
     opts = []
-    for opt in options:
-        selected = opt == value
+    for value, opt_label in options:
+        selected = state + ".value === '" + value + "'"
+        click = state + ".value = '" + value + "'"
         if kind == "circle":
             st = {
                 "width": "36px",
                 "height": "36px",
                 "borderRadius": "9999px",
-                "backgroundColor": opt,
-                "border": "3px solid " + (BLUE_DARK if selected else BORDER),
+                "backgroundColor": value,
+                "border": "3px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -284,17 +273,22 @@ def chooser(label, value, options, kind="box"):
             opts.append(
                 div(
                     styles=st,
-                    children=[icon("lucide-check", WHITE, {"fontSize": "16px"})]
-                    if selected
-                    else [],
+                    children=[
+                        icon(
+                            "lucide-check",
+                            "{{ " + selected + " ? '#FFFFFF' : 'transparent' }}",
+                            {"fontSize": "16px"},
+                        )
+                    ],
+                    events=run("click", click),
                 )
             )
         else:
             st = {
                 "padding": "8px 14px",
                 "borderRadius": "8px",
-                "backgroundColor": BLUE_DARK if selected else WHITE,
-                "border": "1px solid " + (BLUE_DARK if selected else BORDER),
+                "backgroundColor": "{{ " + selected + " ? '#2196F3' : '#FFFFFF' }}",
+                "border": "1px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -302,7 +296,15 @@ def chooser(label, value, options, kind="box"):
             opts.append(
                 div(
                     styles=st,
-                    children=[text(opt, "text-xs", WHITE if selected else TEXT, "700")],
+                    children=[
+                        text(
+                            opt_label,
+                            "text-xs",
+                            "{{ " + selected + " ? '#FFFFFF' : '#212121' }}",
+                            "700",
+                        )
+                    ],
+                    events=run("click", click),
                 )
             )
 
@@ -318,7 +320,7 @@ def chooser(label, value, options, kind="box"):
                 styles={"display": "flex", "alignItems": "center", "gap": "6px"},
                 children=[
                     text(label, "text-sm", TEXT, "700"),
-                    text(value, "text-sm", MUTED),
+                    text("{{ " + selected_label + " }}", "text-sm", MUTED),
                 ],
             ),
             div(
@@ -348,9 +350,17 @@ quantity = div(
                 "padding": "4px 10px",
             },
             children=[
-                text("+", "text-base", BLUE_DARK, "700"),
-                text("1", "text-sm", TEXT, "700"),
-                text("−", "text-base", BLUE_DARK, "700"),
+                div(
+                    styles={"padding": "2px 4px"},
+                    children=[text("+", "text-base", BLUE_DARK, "700")],
+                    events=run("click", "qty.value = Math.min(3, qty.value + 1)"),
+                ),
+                text("{{ qty }}", "text-sm", TEXT, "700"),
+                div(
+                    styles={"padding": "2px 4px"},
+                    children=[text("−", "text-base", BLUE_DARK, "700")],
+                    events=run("click", "qty.value = Math.max(1, qty.value - 1)"),
+                ),
             ],
         ),
         text("3 قطع متوفرة", "text-xs", MUTED),
@@ -596,12 +606,10 @@ content = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "4px",
-        "padding": "24px 0px",
-        "maxWidth": "1000px",
-        "width": "100%",
-        "margin": "0px auto",
+        "flex": "1",
+        "minWidth": "0",
     },
-    mobile={"padding": "16px", "maxWidth": "none"},
+    mobile={"padding": "16px 16px 24px"},
     children=[
         breadcrumb,
         title,
@@ -611,14 +619,47 @@ content = div(
         tax_note,
         guarantee,
         store_row,
-        chooser("اللون", "أسود", ["#212121", "#546E7A", "#B0BEC5"], "circle"),
-        chooser("الحجم", "256GB", ["128GB", "256GB", "512GB"]),
+        chooser(
+            "اللون",
+            "selectedColorName",
+            [("#212121", "أسود"), ("#546E7A", "رمادي"), ("#B0BEC5", "فضي")],
+            "circle",
+            "selectedColor",
+        ),
+        chooser(
+            "الحجم",
+            "selectedSize",
+            [("128GB", "128GB"), ("256GB", "256GB"), ("512GB", "512GB")],
+            "box",
+            "selectedSize",
+        ),
         quantity,
         info_tiles,
         description,
         saved_reviews,
         related,
     ],
+)
+
+product_main = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "flex-start",
+        "gap": "24px",
+        "width": "100%",
+        "maxWidth": "1180px",
+        "margin": "0px auto",
+        "padding": "24px 0px",
+    },
+    mobile={
+        "flexDirection": "column-reverse",
+        "gap": "0px",
+        "padding": "0px",
+        "margin": "0px",
+        "maxWidth": "none",
+    },
+    children=[content, image_area],
 )
 
 bottom = div(
@@ -652,11 +693,11 @@ bottom = div(
             children=[
                 icon(
                     "lucide-heart",
-                    "{{ isWishlisted('s24-ultra') ? '#F44336' : '#757575' }}",
+                    "{{ isWishlisted(product.id) ? '#F44336' : '#757575' }}",
                     {"fontSize": "22px"},
                 )
             ],
-            events=run("click", "toggleWishlist('s24-ultra')"),
+            events=run("click", "toggleWishlist(product.id)"),
         ),
         div(
             styles={
@@ -667,13 +708,13 @@ bottom = div(
                 "height": "32px",
             },
             children=[icon("lucide-message-circle", MUTED, {"fontSize": "22px"})],
-            events=run("click", "router.push('/review/s24-ultra')"),
+            events=run("click", "router.push('/review/' + product.id)"),
         ),
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("150,000 ر.ي", "text-base", TEXT, "700"),
-                text("شامل الضريبة", "text-2xs", MUTED),
+                text("{{ totalLabel }} ر.ي", "text-base", TEXT, "700"),
+                text("{{ cartFeedback || 'شامل الضريبة' }}", "text-2xs", GREEN, "700"),
             ],
         ),
         block(
@@ -685,22 +726,54 @@ bottom = div(
                 "size": "md",
             },
             styles={"flex": "1"},
-            events=run("click", "addToCart(product)"),
+            events=run("click", "addToCartCurrent()"),
         ),
     ],
 )
 
-tree = phone_shell([HEADER, floating, image_area, content, bottom], action_bar=True)
+tree = phone_shell([HEADER, floating, product_main, bottom], action_bar=True)
 
-product_script = """import { computed } from "vue"
-import { products } from "@app/data.js"
-import { reviews, cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
+product_script = """import { ref, computed } from "vue"
+import { products, formatPrice } from "@app/data.js"
+import { reviews, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
 
 export default function setup({ route }) {
 	const id = route.query?.id || "s24-ultra"
 	const product = products.find((item) => item.id === id) || products[0]
+	const selectedColor = ref("#212121")
+	const selectedSize = ref("256GB")
+	const qty = ref(1)
+	const activeImage = ref(2)
+	const cartFeedback = ref("")
+	const colorNames = {
+		'#212121': 'أسود',
+		'#546E7A': 'رمادي',
+		'#B0BEC5': 'فضي',
+	}
+	const galleryIcons = [
+		'lucide-smartphone',
+		'lucide-camera',
+		'lucide-headphones',
+		'lucide-tablet',
+	]
 	const savedReviews = computed(() => reviews.filter((review) => review.productId === product.id))
-	return { product, savedReviews, cartCount, addToCart, toggleWishlist, isWishlisted }
+	const selectedColorName = computed(() => colorNames[selectedColor.value] || selectedColor.value)
+	const unitPriceLabel = computed(() => formatPrice(product.price))
+	const oldPriceLabel = computed(() => product.oldPrice ? formatPrice(product.oldPrice) + " ر.ي" : "لا يوجد")
+	const totalLabel = computed(() => formatPrice(Number(product.price || 0) * qty.value))
+	const galleryIcon = computed(() => galleryIcons[activeImage.value] || 'lucide-smartphone')
+
+	function addToCartCurrent() {
+		addToCart(product, qty.value)
+		cartFeedback.value = "تمت الإضافة للسلة"
+		setTimeout(() => { cartFeedback.value = "" }, 2200)
+	}
+
+	return {
+		product, selectedColor, selectedSize, qty, activeImage, cartFeedback,
+		selectedColorName, unitPriceLabel, oldPriceLabel, totalLabel, galleryIcon,
+		savedReviews, addToCartCurrent, toggleWishlist, isWishlisted,
+	}
 }
 """
 write_page(
