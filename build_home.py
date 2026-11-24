@@ -129,8 +129,8 @@ phone = div(
 brand = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
     children=[
-        text("سوق اليمن", "text-lg", TEXT, "700"),
-        text("SOUQ YEMEN", "text-2xs", MUTED, "600"),
+        text("سوق اليمن", "text-xl", TEXT, "700"),
+        text("SOUQ YEMEN", "text-xs", MUTED, "600"),
     ],
 )
 
@@ -243,12 +243,12 @@ hero_badge = div(
         "borderRadius": "9999px",
         "padding": "4px 10px",
     },
-    children=[text("ضمان لك ولا للبيع", "text-xs", "#0D47A1", "600")],
+    children=[text("ضمان لك ولا للبيع", "text-sm", "#0D47A1", "600")],
 )
 
 hero_cta = div(
     styles={"backgroundColor": WHITE, "borderRadius": "8px", "padding": "10px 18px"},
-    children=[text("تصفح العروض", "text-sm", BLUE_DARK, "700")],
+    children=[text("تصفح العروض", "text-base", BLUE_DARK, "700")],
     events=run("click", "router.push('/explore')"),
 )
 
@@ -258,7 +258,7 @@ hero_cta2 = div(
         "borderRadius": "8px",
         "padding": "10px 18px",
     },
-    children=[text("كن شريكاً", "text-sm", WHITE, "700")],
+    children=[text("كن شريكاً", "text-base", WHITE, "700")],
     events=run("click", "router.push('/vendor/apply')"),
 )
 
@@ -286,7 +286,7 @@ hero_image = div(
                 "borderRadius": "8px",
                 "padding": "6px 10px",
             },
-            children=[text("تشكيلة واسعة من المنتجات", "text-xs", BLUE_DARK, "700")],
+            children=[text("تشكيلة واسعة من المنتجات", "text-sm", BLUE_DARK, "700")],
         ),
     ],
 )
@@ -297,7 +297,7 @@ hero_text = div(
         hero_badge,
         text(
             "سوق اليمن • من قلب اليمن للجميع",
-            "text-base",
+            "text-lg",
             "#BBDEFB",
             "600",
         ),
@@ -307,12 +307,13 @@ hero_text = div(
             WHITE,
             "700",
             "h1",
-            {"lineHeight": "1.4"},
+            {"lineHeight": "1.3"},
         ),
         text(
             "تسوّق بثقة وسهولة من أفضل المتاجر، مع توصيل موثوق لكافة المناطق.",
-            "text-p-sm",
+            "text-base",
             "#E3F2FD",
+            styles={"lineHeight": "1.7"},
         ),
         div(
             styles={
@@ -350,15 +351,14 @@ hero = div(
 def section_title(label, action=None, sub=None, action_route=None):
     right = div(
         styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
-        children=[text(label, "text-lg", TEXT, "700")]
+        children=[text(label, "text-xl", TEXT, "600")]
         + ([text(sub, "text-xs", MUTED)] if sub else []),
     )
     kids = [right]
     if action:
         kids.append(
             div(
-                styles={"padding": "4px 2px"},
-                children=[text(action, "text-sm", BLUE_DARK, "600")],
+                children=[text(action, "text-base", BLUE_DARK, "600")],
                 events=run("click", "router.push('%s')" % action_route) if action_route else None,
             )
         )
@@ -368,7 +368,7 @@ def section_title(label, action=None, sub=None, action_route=None):
             "alignItems": "center",
             "justifyContent": "space-between",
             "gap": "8px",
-            "padding": "20px 0px 8px",
+            "padding": "24px 0px 12px",
         },
         mobile={"padding": "20px 16px 8px"},
         children=kids,
@@ -405,7 +405,7 @@ for cat in [
                 "gap": "8px",
                 "minWidth": "76px",
             },
-            children=[circle, text(cat["label"], "text-xs", TEXT, "600"), text(str(cat["count"]) + " منتجات", "text-2xs", MUTED)],
+            children=[circle, text(cat["label"], "text-sm", TEXT, "600"), text(str(cat["count"]) + (" منتج" if cat["count"] == 1 else " منتجات"), "text-xs", MUTED)],
             events=run("click", "router.push('/category/%s')" % cat["id"]),
         )
     )
@@ -430,14 +430,14 @@ deal_badge = div(
         "borderRadius": "4px",
         "padding": "2px 8px",
     },
-    children=[text("خصم 50% - لفترة محدودة", "text-xs", RED, "700")],
+    children=[text("خصم 50% - لفترة محدودة", "text-sm", RED, "700")],
 )
 
 deal_price = div(
     styles={"display": "flex", "alignItems": "baseline", "gap": "8px"},
     children=[
-        text("24,000 ر.ي", "text-sm", LIGHT, styles={"textDecoration": "line-through"}),
-        text("12,000 ر.ي", "text-xl", RED, "700"),
+        text("24,000 ر.ي", "text-base", LIGHT, styles={"textDecoration": "line-through"}),
+        text("12,000 ر.ي", "text-2xl", RED, "700"),
     ],
 )
 
@@ -464,11 +464,11 @@ deal_info = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "8px", "flex": "1"},
     children=[
         deal_badge,
-        text("سماعات لاسلكية بعزل للصوت", "text-base", TEXT, "700"),
-        text("محافظة صنعاء", "text-xs", MUTED),
+        text("سماعات لاسلكية بعزل للصوت", "text-xl", TEXT, "600", styles={"lineHeight": "1.3"}),
+        text("محافظة صنعاء", "text-sm", MUTED),
         deal_price,
         progress,
-        text("بقي 3 فقط!", "text-xs", ORANGE, "600"),
+        text("بقي 3 فقط!", "text-sm", ORANGE, "600"),
     ],
 )
 
@@ -568,14 +568,14 @@ product_body = div(
         "padding": "12px",
     },
     children=[
-        text("{{ dataItem.category }}", "text-2xs", MUTED),
+        text("{{ dataItem.category }}", "text-xs", MUTED),
         text(
             "{{ dataItem.name }}",
-            "text-sm",
+            "text-base",
             TEXT,
-            "700",
+            "600",
             styles={
-                "minHeight": "38px",
+                "minHeight": "44px",
                 "lineHeight": "1.4",
             },
         ),
@@ -584,11 +584,11 @@ product_body = div(
             children=[
                 icon("lucide-star", ORANGE, {"fontSize": "14px"}),
                 text(
-                    "{{ dataItem.rating }} ({{ dataItem.reviews }})", "text-xs", MUTED
+                    "{{ dataItem.rating }} ({{ dataItem.reviews }})", "text-sm", MUTED
                 ),
             ],
         ),
-        text("{{ dataItem.priceLabel }} ر.ي", "text-lg", BLUE_DARK, "700"),
+        text("{{ dataItem.priceLabel }} ر.ي", "text-xl", BLUE_DARK, "700"),
         block(
             "Button",
             props={
@@ -606,7 +606,7 @@ product_card = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "borderRadius": "16px",
+        "borderRadius": "12px",
         "border": "1px solid " + BORDER,
         "backgroundColor": WHITE,
         "overflow": "hidden",
@@ -650,7 +650,7 @@ for ic, label in [
             },
             children=[
                 icon(ic, BLUE_DARK, {"fontSize": "22px"}),
-                text(label, "text-xs", MUTED, "600"),
+                text(label, "text-sm", MUTED, "600"),
             ],
         )
     )
@@ -682,7 +682,7 @@ def nav_item(ic, label, color, script=None):
         },
         children=[
             icon(ic, color, {"fontSize": "22px"}),
-            text(label, "text-xs", color, "600"),
+            text(label, "text-sm", color, "600"),
         ],
         events=run("click", script) if script else None,
     )
