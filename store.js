@@ -158,6 +158,7 @@ export function addToCart(product, qty = 1, variant = null) {
 			icon: product.icon,
 			tone: product.tone,
 			vendor: product.vendor,
+			qty: amount,
 			variant,
 		})
 	}
