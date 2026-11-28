@@ -144,7 +144,7 @@ export const cartTotal = computed(() =>
 )
 export const wishlistCount = computed(() => wishlist.length)
 
-export function addToCart(product, qty = 1) {
+export function addToCart(product, qty = 1, variant = null) {
 	if (!product || !product.id) return
 	const amount = Math.max(1, Math.min(99, Number(qty) || 1))
 	const existing = cart.find((item) => item.id === product.id)
@@ -158,7 +158,7 @@ export function addToCart(product, qty = 1) {
 			icon: product.icon,
 			tone: product.tone,
 			vendor: product.vendor,
-			qty: amount,
+			variant,
 		})
 	}
 	persist()

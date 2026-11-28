@@ -55,6 +55,7 @@ floating = div(
                 "justifyContent": "center",
             },
             children=[icon("lucide-share-2", MUTED, {"fontSize": "18px"})],
+            events=run("click", "shareProduct()"),
         ),
         div(
             styles={
@@ -68,6 +69,7 @@ floating = div(
                 "justifyContent": "center",
             },
             children=[icon("lucide-refresh-cw", MUTED, {"fontSize": "18px"})],
+            events=run("click", "resetProduct()"),
         ),
     ],
 )
@@ -113,9 +115,20 @@ image_area = div(
     ],
 )
 
-breadcrumb = text("الإلكترونيات  /  هواتف  /  سامسونج", "text-2xs", MUTED)
+breadcrumb = div(
+    styles={"display": "flex", "alignItems": "center", "gap": "4px", "marginTop": "4px"},
+    mobile={"display": "flex"},
+    children=[
+        text("الإلكترونيات", "text-xs", MUTED),
+        text("/", "text-xs", LIGHT),
+        text("هواتف", "text-xs", MUTED),
+        text("/", "text-xs", LIGHT),
+        text("سامسونج", "text-xs", BLUE_DARK, "600"),
+    ],
+    events=run("click", "router.push('/explore')"),
+)
 
-title = text("{{ product.name }}", "text-2xl", TEXT, "700", "h1", {"marginTop": "4px"})
+title = text("{{ product.name }}", "text-3xl", TEXT, "700", "h1", {"marginTop": "4px", "lineHeight": "1.3"})
 
 vendor_line = div(
     styles={
@@ -125,9 +138,9 @@ vendor_line = div(
         "marginTop": "6px",
     },
     children=[
-        text("سامسونج", "text-sm", GREEN, "700"),
+        text("{{ product.vendor }}", "text-sm", GREEN, "700"),
         icon("lucide-badge-check", GREEN, {"fontSize": "14px"}),
-        text("• {{ product.reviews }} تقييم ({{ product.rating }} ★)", "text-xs", MUTED),
+        text("• {{ product.reviews }} تقييم ({{ product.rating }} ★)", "text-sm", MUTED),
     ],
 )
 
@@ -140,7 +153,7 @@ review_link = div(
     },
     children=[
         icon("lucide-pen-line", BLUE_DARK, {"fontSize": "15px"}),
-        text("اكتب تقييماً وشارك تجربتك", "text-xs", BLUE_DARK, "700"),
+        text("اكتب تقييماً وشارك تجربتك", "text-sm", BLUE_DARK, "700"),
     ],
     events=run("click", "router.push('/review/' + product.id)"),
 )
@@ -153,7 +166,7 @@ price_row = div(
         "marginTop": "10px",
     },
     children=[
-        text("{{ unitPriceLabel }} ر.ي", "text-2xl", TEXT, "700"),
+        text("{{ unitPriceLabel }} ر.ي", "text-3xl", TEXT, "700"),
         text(
             "{{ oldPriceLabel }}",
             "text-sm",
@@ -180,7 +193,7 @@ tax_note = div(
     },
     children=[
         icon("lucide-info", MUTED, {"fontSize": "14px"}),
-        text("شامل الضريبة • توصيل مجاني متاح", "text-xs", MUTED),
+        text("شامل الضريبة • توصيل مجاني متاح", "text-sm", MUTED),
     ],
 )
 
@@ -200,7 +213,7 @@ guarantee = div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
                 text("ضمان لك ولا للبيع", "text-sm", "#1B5E20", "700"),
-                text("استرداد كامل إن لم يطابق المنتج الوصف", "text-xs", "#2E7D32"),
+                text("استرداد كامل إن لم يطابق المنتج الوصف", "text-sm", "#2E7D32"),
             ],
         ),
     ],
@@ -237,8 +250,8 @@ store_row = div(
                 "flex": "1",
             },
             children=[
-                text("متجر سامسونج الرسمي", "text-sm", TEXT, "700"),
-                text("تقييم المتجر 4.8 ★ • 1,420 تقييم", "text-2xs", MUTED),
+                text("{{ product.vendor }}", "text-base", TEXT, "700"),
+                text("تقييم المتجر 4.8 ★ • 1,420 تقييم", "text-xs", MUTED),
             ],
         ),
         div(
@@ -247,7 +260,7 @@ store_row = div(
                 "borderRadius": "8px",
                 "padding": "6px 10px",
             },
-            children=[text("زيارة المتجر", "text-xs", BLUE_DARK, "700")],
+            children=[text("زيارة المتجر", "text-sm", BLUE_DARK, "700")],
             events=run("click", "router.push('/store')"),
         ),
     ],
@@ -339,7 +352,7 @@ quantity = div(
         "marginTop": "14px",
     },
     children=[
-        text("الكمية", "text-sm", TEXT, "700"),
+        text("الكمية", "text-base", TEXT, "700"),
         div(
             styles={
                 "display": "flex",
@@ -363,7 +376,7 @@ quantity = div(
                 ),
             ],
         ),
-        text("3 قطع متوفرة", "text-xs", MUTED),
+        text("3 قطع متوفرة", "text-sm", MUTED),
     ],
 )
 
@@ -385,7 +398,7 @@ info_tiles = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
                     children=[
-                        text("ضمان محلي", "text-xs", TEXT, "700"),
+                        text("ضمان محلي", "text-sm", TEXT, "700"),
                         text("لمدة سنة", "text-2xs", MUTED),
                     ],
                 ),
@@ -406,7 +419,7 @@ info_tiles = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
                     children=[
-                        text("إرجاع مجاني", "text-xs", TEXT, "700"),
+                        text("إرجاع مجاني", "text-sm", TEXT, "700"),
                         text("خلال 12 يوماً", "text-2xs", MUTED),
                     ],
                 ),
@@ -433,8 +446,8 @@ for label, value in [
                 "borderBottom": "1px solid " + BORDER,
             },
             children=[
-                text(value, "text-xs", TEXT, "600"),
-                text(label, "text-xs", MUTED),
+                text(value, "text-sm", TEXT, "600"),
+                text(label, "text-sm", MUTED),
             ],
         )
     )
@@ -454,8 +467,12 @@ description = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("تفاصيل المنتج", "text-base", TEXT, "700"),
-                text("عرض الكل ←", "text-xs", BLUE_DARK, "600"),
+                text("تفاصيل المنتج", "text-lg", TEXT, "700"),
+                div(
+                    styles={"padding": "4px 2px"},
+                    children=[text("عرض الكل ←", "text-sm", BLUE_DARK, "600")],
+                    events=run("click", "router.push('/explore')"),
+                ),
             ],
         ),
         text(
@@ -499,11 +516,12 @@ def related_card(name, price, ic, tone):
                     "gap": "4px",
                 },
                 children=[
-                    text(name, "text-xs", TEXT, "700"),
-                    text(price, "text-sm", BLUE_DARK, "700"),
+                    text(name, "text-sm", TEXT, "700"),
+                    text(price, "text-base", BLUE_DARK, "700"),
                 ],
             ),
         ],
+        events=run("click", "router.push('/explore')"),
     )
 
 
@@ -561,7 +579,7 @@ saved_reviews = div(
         "marginTop": "18px",
     },
     children=[
-        text("تقييمات المتسوقين", "text-base", TEXT, "700"),
+        text("تقييمات المتسوقين", "text-lg", TEXT, "700"),
         block(
             "Repeater",
             props={
@@ -588,7 +606,7 @@ related = div(
         "marginTop": "18px",
     },
     children=[
-        text("المنتجات التي قد تعجبك", "text-base", TEXT, "700"),
+        text("المنتجات التي قد تعجبك", "text-lg", TEXT, "700"),
         div(
             styles={
                 "display": "grid",
@@ -713,7 +731,7 @@ bottom = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("{{ totalLabel }} ر.ي", "text-base", TEXT, "700"),
+                text("{{ totalLabel }} ر.ي", "text-lg", TEXT, "700"),
                 text("{{ cartFeedback || 'شامل الضريبة' }}", "text-2xs", GREEN, "700"),
             ],
         ),
@@ -763,16 +781,37 @@ export default function setup({ route }) {
 	const totalLabel = computed(() => formatPrice(Number(product.price || 0) * qty.value))
 	const galleryIcon = computed(() => galleryIcons[activeImage.value] || 'lucide-smartphone')
 
-	function addToCartCurrent() {
-		addToCart(product, qty.value)
-		cartFeedback.value = "تمت الإضافة للسلة"
+	function notify(message) {
+		cartFeedback.value = message
 		setTimeout(() => { cartFeedback.value = "" }, 2200)
+	}
+	function addToCartCurrent() {
+		const variant = selectedSize.value + " • " + selectedColorName.value
+		addToCart(product, qty.value, variant)
+		notify("تمت الإضافة للسلة")
+	}
+	async function shareProduct() {
+		const url = window.location.href
+		try {
+			if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url)
+			notify("تم نسخ رابط المنتج")
+		} catch (error) {
+			notify("رابط المنتج جاهز للمشاركة")
+		}
+	}
+	function resetProduct() {
+		selectedColor.value = "#212121"
+		selectedSize.value = "256GB"
+		qty.value = 1
+		activeImage.value = 0
+		notify("تمت إعادة ضبط الاختيارات")
 	}
 
 	return {
 		product, selectedColor, selectedSize, qty, activeImage, cartFeedback,
 		selectedColorName, unitPriceLabel, oldPriceLabel, totalLabel, galleryIcon,
-		savedReviews, addToCartCurrent, toggleWishlist, isWishlisted,
+		savedReviews, addToCartCurrent, shareProduct, resetProduct,
+		toggleWishlist, isWishlisted,
 	}
 }
 """

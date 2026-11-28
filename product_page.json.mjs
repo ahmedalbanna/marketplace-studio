@@ -28,15 +28,36 @@ export default function setup({ route }) {
 	const totalLabel = computed(() => formatPrice(Number(product.price || 0) * qty.value))
 	const galleryIcon = computed(() => galleryIcons[activeImage.value] || 'lucide-smartphone')
 
-	function addToCartCurrent() {
-		addToCart(product, qty.value)
-		cartFeedback.value = "تمت الإضافة للسلة"
+	function notify(message) {
+		cartFeedback.value = message
 		setTimeout(() => { cartFeedback.value = "" }, 2200)
+	}
+	function addToCartCurrent() {
+		const variant = selectedSize.value + " • " + selectedColorName.value
+		addToCart(product, qty.value, variant)
+		notify("تمت الإضافة للسلة")
+	}
+	async function shareProduct() {
+		const url = window.location.href
+		try {
+			if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url)
+			notify("تم نسخ رابط المنتج")
+		} catch (error) {
+			notify("رابط المنتج جاهز للمشاركة")
+		}
+	}
+	function resetProduct() {
+		selectedColor.value = "#212121"
+		selectedSize.value = "256GB"
+		qty.value = 1
+		activeImage.value = 0
+		notify("تمت إعادة ضبط الاختيارات")
 	}
 
 	return {
 		product, selectedColor, selectedSize, qty, activeImage, cartFeedback,
 		selectedColorName, unitPriceLabel, oldPriceLabel, totalLabel, galleryIcon,
-		savedReviews, addToCartCurrent, toggleWishlist, isWishlisted,
+		savedReviews, addToCartCurrent, shareProduct, resetProduct,
+		toggleWishlist, isWishlisted,
 	}
 }
