@@ -21,12 +21,12 @@ HEADER = div(
             styles={"display": "flex", "alignItems": "center", "gap": "10px"},
             children=[
                 icon("lucide-arrow-right", TEXT, {"fontSize": "22px"}),
-                text("سلة التسوق", "text-lg", TEXT, "700"),
+                text("سلة التسوق", "text-xl", TEXT, "700"),
             ],
         ),
         text(
             "{{ cartCount }} {{ cartCount === 1 ? 'منتج' : 'منتجات' }}",
-            "text-xs",
+            "text-sm",
             MUTED,
         ),
     ],
@@ -69,8 +69,14 @@ cart_card = div(
                 "flex": "1",
             },
             children=[
-                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
-                text("{{ dataItem.vendor }}", "text-xs", MUTED),
+                text("{{ dataItem.name }}", "text-base", TEXT, "700"),
+                div(
+                    visibility="{{ !!dataItem.variant }}",
+                    children=[
+                        text("{{ dataItem.variant }}", "text-xs", BLUE_DARK, "600")
+                    ],
+                ),
+                text("{{ dataItem.vendor }}", "text-sm", MUTED),
                 div(
                     styles={
                         "display": "flex",
@@ -80,43 +86,49 @@ cart_card = div(
                     children=[
                         text(
                             "{{ dataItem.priceLabel }} ر.ي",
-                            "text-base",
+                            "text-lg",
                             BLUE_DARK,
                             "700",
                         ),
-                        div(
-                            styles={
-                                "display": "flex",
-                                "alignItems": "center",
-                                "gap": "10px",
-                                "border": "1px solid " + BORDER,
-                                "borderRadius": "8px",
-                                "padding": "2px 8px",
-                            },
-                            children=[
-                                div(
-                                    styles={"padding": "0px 4px"},
-                                    children=[text("+", "text-sm", BLUE_DARK, "700")],
-                                    events=runstop(
-                                        "click.stop",
-                                        "setQty(dataItem.id, dataItem.qty + 1)",
-                                    ),
-                                ),
-                                text("{{ dataItem.qty }}", "text-xs", TEXT, "700"),
-                                div(
-                                    styles={"padding": "0px 4px"},
-                                    children=[text("−", "text-sm", BLUE_DARK, "700")],
-                                    events=runstop(
-                                        "click.stop",
-                                        "setQty(dataItem.id, dataItem.qty - 1)",
-                                    ),
-                                ),
-                            ],
+                        text(
+                            "{{ formatLineTotal(dataItem) }} ر.ي",
+                            "text-sm",
+                            TEXT,
+                            "700",
                         ),
                     ],
                 ),
-            ],
-        ),
+                div(
+                    styles={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "10px",
+                        "border": "1px solid " + BORDER,
+                        "borderRadius": "8px",
+                        "padding": "2px 8px",
+                    },
+                    children=[
+                        div(
+                            styles={"padding": "0px 4px"},
+                            children=[text("+", "text-base", BLUE_DARK, "700")],
+                            events=runstop(
+                                "click.stop",
+                                "setQty(dataItem.id, dataItem.qty + 1)",
+                            ),
+                        ),
+                        text("{{ dataItem.qty }}", "text-sm", TEXT, "700"),
+                        div(
+                            styles={"padding": "0px 4px"},
+                            children=[text("−", "text-base", BLUE_DARK, "700")],
+                            events=runstop(
+                                "click.stop",
+                                "setQty(dataItem.id, dataItem.qty - 1)",
+                            ),
+                        ),
+                    ],
+                ),
+                    ],
+                ),
         div(
             styles={
                 "display": "flex",
@@ -155,7 +167,7 @@ shipping_note = div(
     },
     children=[
         icon("lucide-truck", GREEN, {"fontSize": "18px"}),
-        text("تهانينا! طلبك مؤهل للشحن المجاني", "text-xs", "#1B5E20", "700"),
+        text("تهانينا! طلبك مؤهل للشحن المجاني", "text-sm", "#1B5E20", "700"),
     ],
 )
 
@@ -167,7 +179,7 @@ def summary_row(label, value, color=TEXT, weight="600"):
             "justifyContent": "space-between",
             "padding": "6px 0px",
         },
-        children=[text(label, "text-sm", MUTED), text(value, "text-sm", color, weight)],
+        children=[text(label, "text-base", MUTED), text(value, "text-base", color, weight)],
     )
 
 
@@ -183,7 +195,7 @@ summary = div(
         "marginTop": "14px",
     },
     children=[
-        text("ملخص الطلب", "text-base", TEXT, "700"),
+        text("ملخص الطلب", "text-lg", TEXT, "700"),
         summary_row("المجموع الفرعي", "{{ totalLabel }}"),
         summary_row("الشحن", "مجاني", GREEN, "700"),
         div(
@@ -206,7 +218,7 @@ pay = div(
         "marginTop": "16px",
     },
     children=[
-        text("طريقة الدفع", "text-base", TEXT, "700"),
+        text("طريقة الدفع", "text-lg", TEXT, "700"),
         div(
             styles={
                 "display": "flex",
@@ -219,7 +231,7 @@ pay = div(
             },
             children=[
                 icon("lucide-wallet", BLUE_DARK, {"fontSize": "20px"}),
-                text("المحفظة الإلكترونية", "text-sm", TEXT, "700", styles={"flex": "1"}),
+                text("المحفظة الإلكترونية", "text-base", TEXT, "700", styles={"flex": "1"}),
                 div(
                     visibility="{{ payment === 'wallet' }}",
                     children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "18px"})],
@@ -239,7 +251,7 @@ pay = div(
             },
             children=[
                 icon("lucide-banknote", MUTED, {"fontSize": "20px"}),
-                text("الدفع عند الاستلام", "text-sm", TEXT, "600", styles={"flex": "1"}),
+                text("الدفع عند الاستلام", "text-base", TEXT, "600", styles={"flex": "1"}),
                 div(
                     visibility="{{ payment === 'cod' }}",
                     children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "18px"})],
@@ -284,8 +296,8 @@ empty_state = div(
             },
             children=[icon("lucide-shopping-cart", LIGHT, {"fontSize": "28px"})],
         ),
-        text("سلتك فارغة", "text-base", TEXT, "700"),
-        text("ابدأ بالتصفح وأضف منتجاتك المفضلة إلى السلة", "text-sm", MUTED),
+        text("سلتك فارغة", "text-lg", TEXT, "700"),
+        text("ابدأ بالتصفح وأضف منتجاتك المفضلة إلى السلة", "text-base", MUTED),
         block(
             "Button",
             props={"label": "تصفح المنتجات", "variant": "solid", "theme": "blue", "size": "md"},
@@ -304,16 +316,16 @@ items_header = div(
         "marginBottom": "12px",
     },
     children=[
-        text("عناصر السلة ({{ cartCount }})", "text-base", TEXT, "700"),
+        text("عناصر السلة ({{ cartCount }})", "text-lg", TEXT, "700"),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "12px"},
             children=[
                 div(
-                    children=[text("متابعة التسوق ←", "text-xs", BLUE_DARK, "700")],
+                    children=[text("متابعة التسوق ←", "text-sm", BLUE_DARK, "700")],
                     events=run("click", "router.push('/explore')"),
                 ),
                 div(
-                    children=[text("إفراغ السلة", "text-xs", RED, "700")],
+                    children=[text("إفراغ السلة", "text-sm", RED, "700")],
                     events=run("click", "clearCart()"),
                 ),
             ],
@@ -375,8 +387,8 @@ bottom = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("{{ totalLabel }}", "text-lg", TEXT, "700"),
-                text("الإجمالي شامل الضريبة", "text-2xs", MUTED),
+                text("{{ totalLabel }}", "text-xl", TEXT, "700"),
+                text("الإجمالي شامل الضريبة", "text-xs", MUTED),
             ],
         ),
         block(
@@ -405,8 +417,11 @@ export default function setup() {
 		cart.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
 	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
+	function formatLineTotal(item) {
+		return formatPrice(Number(item.price || 0) * Number(item.qty || 1))
+	}
 
-	return { payment, items, cartCount, totalLabel, setQty, removeFromCart, clearCart }
+	return { payment, items, cartCount, totalLabel, formatLineTotal, setQty, removeFromCart, clearCart }
 }
 """
 write_page(

@@ -8,6 +8,9 @@ export default function setup() {
 		cart.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
 	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
+	function formatLineTotal(item) {
+		return formatPrice(Number(item.price || 0) * Number(item.qty || 1))
+	}
 
-	return { payment, items, cartCount, totalLabel, setQty, removeFromCart, clearCart }
+	return { payment, items, cartCount, totalLabel, formatLineTotal, setQty, removeFromCart, clearCart }
 }
