@@ -1,28 +1,56 @@
-import { computed } from "vue"
-import { formatPrice } from "@app/data.js"
-import { vendorOrders, vendorProducts, orders, points } from "@app/store.js"
+import { ref, computed } from "vue"
+import { stores, products, formatPrice } from "@app/data.js"
+import { cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
 
-export default function setup() {
-	const statusMap = {
-		new: ["جديد", "#E3F2FD", "#2196F3"],
-		preparing: ["قيد التجهيز", "#FFF3E0", "#E65100"],
-		shipped: ["تم الشحن", "#E8F5E9", "#2E7D32"],
-		delivered: ["تم التسليم", "#E8F5E9", "#2E7D32"],
-	}
-	const newOrderCount = computed(() => vendorOrders.filter((order) => order.status === 'new').length)
-	const activeProductCount = computed(() => vendorProducts.filter((product) => product.status === 'active').length)
-	const salesLabel = computed(() => formatPrice(orders.reduce((sum, order) => sum + Number(order.total || 0), 0)))
-	const recentOrders = computed(() =>
-		vendorOrders.slice(0, 3).map((order) => {
-			const status = statusMap[order.status] || [order.status, "#F5F5F5", "#757575"]
-			return {
-				name: order.id,
-				customer: order.customer + " • " + order.city,
-				status: status[0],
-				statusBg: status[1],
-				statusColor: status[2],
-			}
-		})
+export default function setup({ route }) {
+	const activeStoreId = ref(route.query?.id || stores[0].id)
+	const following = ref(false)
+	const contactMessage = ref("")
+	const shareMessage = ref("")
+
+	const activeStore = computed(() => stores.find((item) => item.id === activeStoreId.value) || stores[0])
+	const storeProducts = computed(() =>
+		products
+			.filter((item) => item.category === activeStore.value.category)
+			.map((item) => ({ ...item, priceLabel: formatPrice(item.price) }))
 	)
-	return { newOrderCount, activeProductCount, salesLabel, recentOrders, points }
+	const productsCount = computed(() => storeProducts.value.length)
+	const reviewsCount = computed(() =>
+		storeProducts.value.reduce((sum, item) => sum + Number(item.reviews || 0), 0)
+	)
+	const subcategoryLabel = computed(() => activeStore.value.subcategories.join(" • "))
+	const storeDescription = computed(() =>
+		"متجر " + activeStore.value.name + " متخصص في " + activeStore.value.category +
+		"، يقدم منتجات مختارة بعناية مع توصيل موثوق وخدمة عملاء باللغة العربية."
+	)
+
+	function selectStore(id) {
+		activeStoreId.value = id
+		following.value = false
+		contactMessage.value = ""
+		shareMessage.value = ""
+	}
+	function toggleFollow() {
+		following.value = !following.value
+	}
+	async function shareStore() {
+		try {
+			if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(window.location.href)
+			shareMessage.value = "تم نسخ رابط المتجر"
+		} catch (error) {
+			shareMessage.value = "رابط المتجر جاهز للمشاركة"
+		}
+		setTimeout(() => { shareMessage.value = "" }, 2200)
+	}
+	function contactStore() {
+		contactMessage.value = "سيتم توصيل رسالتك بفريق المتجر قريباً"
+		setTimeout(() => { contactMessage.value = "" }, 2200)
+	}
+
+	return {
+		stores, activeStoreId, activeStore, storeProducts, productsCount, reviewsCount,
+		subcategoryLabel, storeDescription, following, contactMessage, shareMessage,
+		cartCount, selectStore, toggleFollow, shareStore, contactStore,
+		addToCart, toggleWishlist, isWishlisted,
+	}
 }
