@@ -3,7 +3,7 @@ from common import *
 
 ADMIN_NAV = [
     ("lucide-layout-dashboard", "الرئيسية", "dashboard", "/admin/dashboard"),
-    ("lucide-gavel", "النزاعات", "disputes", "/admin/disputes/DISP-004"),
+    ("lucide-gavel", "النزاعات", "disputes", "/admin/disputes"),
     ("lucide-badge-check", "التوثيق", "kyc", "/admin/kyc"),
     ("lucide-package-check", "الاعتماد", "approval", "/admin/approval"),
 ]
@@ -2482,6 +2482,140 @@ write_page(
     "Dispute Resolution",
     "/admin/disputes/:id",
     "غرفة التحكيم",
+)
+
+
+# =================================================================== Admin disputes list
+dispute_list_stats = div(
+    styles={"display": "grid", "gridTemplateColumns": "repeat(3, minmax(0,1fr))", "gap": "8px", "margin": "0px 16px"},
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+            children=[text("{{ openCount }}", "text-xl", RED, "700"), text("نزاعات مفتوحة", "text-2xs", MUTED)],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+            children=[text("{{ resolvedCount }}", "text-xl", GREEN, "700"), text("تمت التسوية", "text-2xs", MUTED)],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+            children=[text("{{ totalAmountLabel }} ر.ي", "text-sm", BLUE_DARK, "700"), text("قيمة النزاعات", "text-2xs", MUTED)],
+        ),
+    ],
+)
+
+dispute_list_filters = chip_row(
+    [
+        chip("الكل ({{ allCount }})", "filter === 'all'", "filter.value = 'all'"),
+        chip("مفتوحة ({{ openCount }})", "filter === 'open'", "filter.value = 'open'"),
+        chip("مسواة ({{ resolvedCount }})", "filter === 'resolved'", "filter.value = 'resolved'"),
+    ]
+)
+
+dispute_list_row = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "13px"},
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
+            children=[
+                div(
+                    styles={"display": "flex", "alignItems": "center", "gap": "7px"},
+                    children=[
+                        icon("lucide-gavel", BLUE_DARK, {"fontSize": "17px"}),
+                        text("#{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+                    ],
+                ),
+                div(
+                    styles={"backgroundColor": "{{ dataItem.statusBg }}", "borderRadius": "9999px", "padding": "2px 8px"},
+                    children=[text("{{ dataItem.statusLabel }}", "text-2xs", "{{ dataItem.statusColor }}", "700")],
+                ),
+            ],
+        ),
+        text("{{ dataItem.product }}", "text-sm", TEXT, "700"),
+        text("{{ dataItem.buyer }} • {{ dataItem.vendor }}", "text-xs", MUTED),
+        div(
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
+            children=[
+                text("{{ dataItem.amountLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
+                text("{{ dataItem.time }}", "text-2xs", MUTED),
+            ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "8px"},
+            children=[
+                text("{{ dataItem.reasonLabel }}", "text-xs", ORANGE, "700"),
+                text("فتح التحكيم ←", "text-xs", BLUE_DARK, "700"),
+            ],
+            events=run("click", "router.push('/admin/disputes/' + dataItem.id)"),
+        ),
+    ],
+)
+
+dispute_list_repeater = block(
+    "Repeater",
+    props={"data": "{{ cases }}", "dataKey": "id", "emptyStateMessage": "لا توجد نزاعات في هذا التصنيف"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "margin": "0px 16px"},
+    slots={"default": {"slotName": "default", "slotContent": [dispute_list_row]}},
+)
+
+dispute_list_intro = div(
+    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "8px", "margin": "16px 16px 0px"},
+    children=[text("قضايا التحكيم", "text-lg", TEXT, "700"), text("مراجعة وحسم نزاعات المتسوقين", "text-xs", MUTED)],
+)
+
+dispute_list_content = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "maxWidth": "1000px", "width": "100%", "margin": "0px auto", "padding": "20px 40px 28px"},
+    mobile={"padding": "16px"},
+    children=[dispute_list_intro, dispute_list_stats, dispute_list_filters, dispute_list_repeater],
+)
+
+dispute_list_tree = admin_shell(
+    [admin_header("النزاعات"), dispute_list_content], active="disputes"
+)
+
+dispute_list_script = """import { ref, computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { disputes } from "@app/store.js"
+
+export default function setup() {
+	const filter = ref("all")
+	const reasonLabels = {
+		'Product Damaged': 'منتج تالف',
+		'Not As Described': 'مختلف عن الوصف',
+		'Delayed Delivery': 'تأخر التوصيل',
+		'Counterfeit': 'منتج مقلد',
+		'Not Received': 'لم يتم الاستلام',
+	}
+	const allCount = computed(() => disputes.length)
+	const openCount = computed(() => disputes.filter((item) => item.status === 'open').length)
+	const resolvedCount = computed(() => disputes.filter((item) => item.status !== 'open').length)
+	const totalAmountLabel = computed(() => formatPrice(disputes.reduce((sum, item) => sum + Number(item.amount || 0), 0)))
+	const cases = computed(() =>
+		disputes
+			.filter((item) => filter.value === 'all' || (filter.value === 'open' ? item.status === 'open' : item.status !== 'open'))
+			.map((item) => {
+				const open = item.status === 'open'
+				return {
+					...item,
+					amountLabel: formatPrice(item.amount),
+					reasonLabel: reasonLabels[item.reason] || item.reason,
+					statusLabel: open ? 'مفتوح' : 'تم التسوية',
+					statusColor: open ? '#C62828' : '#2E7D32',
+					statusBg: open ? '#FFEBEE' : '#E8F5E9',
+				}
+			})
+	)
+
+	return { filter, allCount, openCount, resolvedCount, totalAmountLabel, cases }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/admin_disputes_page.json",
+    dispute_list_tree,
+    dispute_list_script,
+    "Admin Disputes",
+    "/admin/disputes",
+    "النزاعات",
 )
 
 

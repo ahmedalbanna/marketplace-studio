@@ -31,7 +31,7 @@ export default function setup({ router }) {
 		}
 		formError.value = ""
 		const order = placeOrder()
-		if (order) router.push("/orders")
+		if (order) router.push("/checkout/success?id=" + order.id)
 	}
 
 	return {

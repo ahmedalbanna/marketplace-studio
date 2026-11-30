@@ -895,7 +895,7 @@ export default function setup({ router }) {
 		}
 		formError.value = ""
 		const order = placeOrder()
-		if (order) router.push("/orders")
+		if (order) router.push("/checkout/success?id=" + order.id)
 	}
 
 	return {
@@ -911,5 +911,112 @@ write_page(
     "Checkout",
     "/checkout",
     "إتمام الطلب",
+)
+
+
+# ---------------- Checkout success ----------------
+success_icon = div(
+    styles={
+        "width": "76px",
+        "height": "76px",
+        "borderRadius": "9999px",
+        "backgroundColor": "#E8F5E9",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+    },
+    children=[icon("lucide-circle-check", GREEN, {"fontSize": "42px"})],
+)
+
+success_summary = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+        "width": "100%",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("رقم الطلب", "text-sm", MUTED), text("#{{ orderId }}", "text-sm", TEXT, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("الإجمالي", "text-sm", MUTED), text("{{ totalLabel }}", "text-base", BLUE_DARK, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("طريقة الدفع", "text-sm", MUTED), text("{{ paymentLabel }}", "text-sm", TEXT, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("التوصيل", "text-sm", MUTED), text("{{ addressLabel }}", "text-sm", TEXT, "700")],
+        ),
+    ],
+)
+
+success_actions = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "width": "100%"},
+    children=[
+        block("Button", props={"label": "تتبع الطلب", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "trackOrder()")),
+        block("Button", props={"label": "متابعة التسوق", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "router.push('/explore')")),
+    ],
+)
+
+success_content = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "gap": "14px",
+        "maxWidth": "560px",
+        "width": "100%",
+        "margin": "0px auto",
+        "padding": "48px 16px",
+    },
+    children=[
+        success_icon,
+        text("تم تأكيد طلبك!", "text-2xl", TEXT, "700", "h1"),
+        text("سنتواصل معك عند تجهيز الطلب، ويمكنك متابعة الحالة في أي وقت.", "text-sm", MUTED, tag="p", styles={"textAlign": "center"}),
+        success_summary,
+        success_actions,
+    ],
+)
+
+success_tree = phone_shell([simple_header("تم الطلب"), success_content], active="cart")
+
+success_script = """import { computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { orders, address } from "@app/store.js"
+
+export default function setup({ route, router }) {
+	const orderId = route.query?.id || orders[0]?.id || ""
+	const order = computed(() => orders.find((item) => item.id === orderId) || orders[0] || null)
+	const totalLabel = computed(() => formatPrice(order.value?.total || 0) + " ر.ي")
+	const paymentLabel = computed(() => order.value?.payment || "المحفظة الإلكترونية")
+	const addressLabel = computed(() => {
+		const saved = address.value
+		if (!saved) return "لم يتم حفظ عنوان"
+		return [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
+	})
+
+	function trackOrder() {
+		router.push('/orders/' + (order.value?.id || orderId))
+	}
+
+	return { orderId, order, totalLabel, paymentLabel, addressLabel, trackOrder }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/checkout_success_page.json",
+    success_tree,
+    success_script,
+    "Checkout Success",
+    "/checkout/success",
+    "تم الطلب",
 )
 print("store and checkout page json written")

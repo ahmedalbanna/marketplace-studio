@@ -306,8 +306,8 @@ def phone_shell(children, active=None, action_bar=False):
                             "borderRadius": "8px",
                             "padding": "8px 14px",
                         },
-                        children=[text("تسجيل الدخول", "text-xs", WHITE, "700")],
-                        events=run("click", "router.push('/login')"),
+                        children=[text("حسابي", "text-xs", WHITE, "700")],
+                        events=run("click", "router.push('/account')"),
                     ),
                 ],
             ),
@@ -371,7 +371,7 @@ def simple_header(title, icon_left="lucide-arrow-right"):
                         children=[
                             icon("lucide-user-round", TEXT, {"fontSize": "21px"})
                         ],
-                        events=run("click", "router.push('/login')"),
+                        events=run("click", "router.push('/account')"),
                     ),
                     icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"}),
                 ],

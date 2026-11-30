@@ -828,6 +828,10 @@ order_card = div(
                     events=run("click", "reorderOrder(dataItem.id)"),
                 ),
                 div(
+                    children=[text("تفاصيل الطلب ←", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "router.push('/orders/' + dataItem.id)"),
+                ),
+                div(
                     children=[text("فتح نزاع", "text-xs", RED, "700")],
                     events=run("click", "router.push('/dispute/new')"),
                 ),
@@ -1024,6 +1028,278 @@ write_page(
     "Orders",
     "/orders",
     "طلباتي",
+)
+
+
+# =========================================================
+# Order detail + tracking
+# =========================================================
+detail_status = div(
+    styles={
+        "backgroundColor": "{{ statusBg }}",
+        "borderRadius": "9999px",
+        "padding": "4px 10px",
+    },
+    children=[text("{{ statusLabel }}", "text-xs", "{{ statusColor }}", "700")],
+)
+
+detail_header = div(
+    styles={
+        "display": "flex",
+        "alignItems": "flex-start",
+        "justifyContent": "space-between",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "14px",
+        "padding": "16px",
+    },
+    children=[
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            children=[
+                text("#{{ orderId }}", "text-xl", TEXT, "700", "h1"),
+                text("{{ orderDate }}", "text-xs", MUTED),
+                detail_status,
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "flex-end", "gap": "2px"},
+            children=[
+                text("{{ totalLabel }}", "text-xl", BLUE_DARK, "700"),
+                text("شامل الضريبة", "text-2xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+timeline_row = div(
+    styles={"display": "flex", "alignItems": "flex-start", "gap": "10px"},
+    children=[
+        div(
+            styles={
+                "width": "22px",
+                "height": "22px",
+                "borderRadius": "9999px",
+                "backgroundColor": "{{ dataItem.done ? '#2196F3' : '#E0E0E0' }}",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "flexShrink": "0",
+            },
+            children=[
+                icon(
+                    "{{ dataItem.done ? 'lucide-check' : 'lucide-clock' }}",
+                    "{{ dataItem.done ? '#FFFFFF' : '#757575' }}",
+                    {"fontSize": "13px"},
+                )
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            children=[
+                text("{{ dataItem.title }}", "text-sm", TEXT, "700"),
+                text("{{ dataItem.detail }}", "text-xs", MUTED),
+            ],
+        ),
+    ],
+)
+
+detail_timeline = block(
+    "Repeater",
+    props={"data": "{{ timeline }}", "dataKey": "title"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    slots={"default": {"slotName": "default", "slotContent": [timeline_row]}},
+)
+
+detail_item_row = div(
+    styles={
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "10px",
+        "padding": "9px 0px",
+        "borderBottom": "1px solid " + BORDER,
+    },
+    children=[
+        div(
+            styles={
+                "width": "40px",
+                "height": "40px",
+                "borderRadius": "8px",
+                "backgroundColor": "{{ dataItem.tone }}",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+            },
+            children=[
+                block(
+                    "Icon",
+                    props={"icon": "{{ dataItem.icon }}"},
+                    styles={"color": "#546E7A", "fontSize": "20px"},
+                )
+            ],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1", "minWidth": "0"},
+            children=[
+                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                text("الكمية {{ dataItem.qty }}", "text-xs", MUTED),
+            ],
+        ),
+        text("{{ dataItem.priceLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
+    ],
+)
+
+detail_items = block(
+    "Repeater",
+    props={"data": "{{ items }}", "dataKey": "id"},
+    styles={"display": "flex", "flexDirection": "column"},
+    slots={"default": {"slotName": "default", "slotContent": [detail_item_row]}},
+)
+
+
+detail_info = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        text("تفاصيل الطلب", "text-base", TEXT, "700"),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("طريقة الدفع", "text-sm", MUTED), text("{{ paymentLabel }}", "text-sm", TEXT, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("عنوان التوصيل", "text-sm", MUTED), text("{{ addressLabel }}", "text-sm", TEXT, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("رقم التتبع", "text-sm", MUTED), text("{{ trackingLabel }}", "text-sm", BLUE_DARK, "700", styles={"direction": "ltr"})],
+        ),
+    ],
+)
+
+detail_actions = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    children=[
+        block("Button", props={"label": "إعادة الطلب", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "reorder()")),
+        div(
+            styles={"display": "flex", "gap": "8px"},
+            children=[
+                block("Button", props={"label": "اكتب تقييماً", "variant": "outline", "theme": "blue", "size": "md"}, styles={"flex": "1"}, events=run("click", "openReview()")),
+                block("Button", props={"label": "فتح نزاع", "variant": "outline", "theme": "red", "size": "md"}, styles={"flex": "1"}, events=run("click", "openDispute()")),
+            ],
+        ),
+    ],
+)
+
+detail_empty = div(
+    styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "10px", "padding": "64px 16px"},
+    visibility="{{ !order }}",
+    children=[
+        icon("lucide-package", LIGHT, {"fontSize": "36px"}),
+        text("الطلب غير موجود", "text-base", TEXT, "700"),
+        div(children=[text("العودة لطلباتي ←", "text-sm", BLUE_DARK, "700")], events=run("click", "router.push('/orders')")),
+    ],
+)
+
+detail_main = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "flex": "1", "minWidth": "0"},
+    visibility="{{ !!order }}",
+    children=[
+        detail_header,
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+            children=[text("مسار الطلب", "text-base", TEXT, "700"), detail_timeline],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "4px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+            children=[text("المنتجات", "text-base", TEXT, "700"), detail_items],
+        ),
+    ],
+)
+
+detail_side = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "width": "320px", "flexShrink": 0},
+    mobile={"width": "100%"},
+    visibility="{{ !!order }}",
+    children=[detail_info, detail_actions],
+)
+
+detail_content = div(
+    styles={"display": "flex", "alignItems": "flex-start", "gap": "24px", "maxWidth": "1180px", "width": "100%", "margin": "0px auto", "padding": "20px 40px 28px"},
+    mobile={"flexDirection": "column", "padding": "16px"},
+    children=[detail_main, detail_side, detail_empty],
+)
+
+detail_tree = phone_shell(
+    [mobile_header("تفاصيل الطلب"), detail_content], active="store"
+)
+
+detail_script = """import { computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { orders, reorderOrder, address } from "@app/store.js"
+
+export default function setup({ route, router }) {
+	const orderId = route.params?.id || orders[0]?.id || ""
+	const order = computed(() => orders.find((item) => item.id === orderId) || null)
+	const status = computed(() => order.value?.status || "")
+	const statusLabel = computed(() => status.value === 'تم التسليم' ? 'تم التسليم' : status.value === 'جاري التجهيز' ? 'قيد التجهيز' : status.value || 'طلب جديد')
+	const statusColor = computed(() => status.value === 'تم التسليم' ? '#2E7D32' : '#E65100')
+	const statusBg = computed(() => status.value === 'تم التسليم' ? '#E8F5E9' : '#FFF3E0')
+	const totalLabel = computed(() => formatPrice(order.value?.total || 0) + " ر.ي")
+	const orderDate = computed(() => order.value?.date || "—")
+	const paymentLabel = computed(() => order.value?.payment || "الدفع عند الاستلام")
+	const addressLabel = computed(() => {
+		const saved = address.value
+		if (!saved) return "لم يتم حفظ عنوان"
+		return [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
+	})
+	const trackingLabel = computed(() => order.value?.tracking || "TRK-" + orderId.slice(-6))
+	const items = computed(() => (order.value?.items || []).map((item) => ({ ...item, priceLabel: formatPrice(item.price) })))
+	const timeline = computed(() => {
+		const delivered = status.value === 'تم التسليم'
+		const preparing = delivered || status.value === 'جاري التجهيز'
+		return [
+			{ title: 'تم استلام الطلب', detail: orderDate.value, done: true },
+			{ title: 'جاري التجهيز', detail: preparing ? 'تم تأكيد الطلب من المتجر' : 'بانتظار المتجر', done: preparing },
+			{ title: 'تم الشحن', detail: preparing ? 'الشحنة في الطريق' : 'لم يتم الشحن بعد', done: delivered },
+			{ title: 'تم التسليم', detail: delivered ? 'تم استلام الطلب بنجاح' : 'بانتظار التوصيل', done: delivered },
+		]
+	})
+
+	function reorder() {
+		if (order.value) reorderOrder(order.value.id)
+		router.push('/cart')
+	}
+	function openReview() {
+		const id = order.value?.items?.[0]?.id || 's24-ultra'
+		router.push('/review/' + id)
+	}
+	function openDispute() {
+		router.push('/dispute/new')
+	}
+
+	return {
+		order, orderId, orderDate, statusLabel, statusColor, statusBg,
+		totalLabel, paymentLabel, addressLabel, trackingLabel, items, timeline,
+		reorder, openReview, openDispute,
+	}
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/order_detail_page.json",
+    detail_tree,
+    detail_script,
+    "Order Detail",
+    "/orders/:id",
+    "تفاصيل الطلب",
 )
 
 

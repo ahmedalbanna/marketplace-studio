@@ -2216,6 +2216,168 @@ write_page(
 )
 
 
+# ========================================================= Account profile
+account_hero = div(
+    styles={"display": "flex", "alignItems": "center", "gap": "12px", "backgroundColor": BLUE_DARK, "borderRadius": "14px", "padding": "16px", "margin": "16px 16px 0px"},
+    children=[
+        div(
+            styles={"width": "56px", "height": "56px", "borderRadius": "9999px", "backgroundColor": "#64B5F6", "display": "flex", "alignItems": "center", "justifyContent": "center", "flexShrink": 0},
+            children=[text("أ", "text-xl", WHITE, "700")],
+        ),
+        div(
+            styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"},
+            children=[
+                text("أحمد محمد الكبسي", "text-lg", WHITE, "700"),
+                text("+967 771 234 567", "text-xs", "#BBDEFB"),
+                text("عضو في سوق اليمن", "text-2xs", "#E3F2FD"),
+            ],
+        ),
+        icon("lucide-badge-check", WHITE, {"fontSize": "24px"}),
+    ],
+)
+
+account_stats = div(
+    styles={"display": "grid", "gridTemplateColumns": "repeat(4, minmax(0,1fr))", "gap": "8px", "margin": "14px 16px 0px"},
+    mobile={"gridTemplateColumns": "repeat(2, minmax(0,1fr))"},
+    children=[
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ ordersCount }}", "text-lg", BLUE_DARK, "700"), text("طلباتي", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ wishlistCount }}", "text-lg", RED, "700"), text("المفضلة", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ cartCount }}", "text-lg", GREEN, "700"), text("السلة", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ points }}", "text-lg", ORANGE, "700"), text("النقاط", "text-2xs", MUTED)]),
+    ],
+)
+
+account_rows = []
+for ic, label, detail, color, script in [
+    ("lucide-package", "طلباتي", "متابعة الطلبات وتفاصيل التوصيل", BLUE_DARK, "router.push('/orders')"),
+    ("lucide-map-pin", "عناويني", "إدارة عناوين التوصيل", GREEN, "router.push('/addresses')"),
+    ("lucide-heart", "المفضلة", "المنتجات المحفوظة", RED, "router.push('/wishlist')"),
+    ("lucide-scale", "نزاعاتي", "حالات التحكيم والشكاوى", ORANGE, "router.push('/dispute/new')"),
+    ("lucide-store", "متجري", "صفحة المتجر العامة", BLUE_DARK, "router.push('/store')"),
+]:
+    account_rows.append(
+        div(
+            styles={"display": "flex", "alignItems": "center", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+            children=[
+                icon(ic, color, {"fontSize": "20px"}),
+                div(styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1"}, children=[text(label, "text-sm", TEXT, "700"), text(detail, "text-xs", MUTED)]),
+                icon("lucide-chevron-left", MUTED, {"fontSize": "17px"}),
+            ],
+            events=run("click", script),
+        )
+    )
+
+account_list = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "margin": "16px", "maxWidth": "720px", "width": "calc(100% - 32px)"},
+    children=[text("خدمات الحساب", "text-lg", TEXT, "700")] + account_rows,
+)
+
+account_tree = phone_shell(
+    [mobile_header("حسابي"), account_hero, account_stats, account_list],
+    active="store",
+)
+
+account_script = """import { computed } from "vue"
+import { cartCount, points, orders, wishlist } from "@app/store.js"
+
+export default function setup() {
+	const ordersCount = computed(() => Array.isArray(orders) ? orders.length : 0)
+	const wishlistCount = computed(() => Array.isArray(wishlist) ? wishlist.length : 0)
+	return { cartCount, points, ordersCount, wishlistCount }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/account_page.json",
+    account_tree,
+    account_script,
+    "Account",
+    "/account",
+    "حسابي",
+)
+
+
+# ========================================================= Address book
+address_book_card = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "14px", "padding": "16px"},
+    children=[
+        div(
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
+            children=[
+                div(styles={"display": "flex", "alignItems": "center", "gap": "8px"}, children=[icon("lucide-house", BLUE_DARK, {"fontSize": "20px"}), text("العنوان الافتراضي", "text-sm", TEXT, "700")]),
+                div(styles={"backgroundColor": "#E8F5E9", "borderRadius": "9999px", "padding": "2px 8px"}, children=[text("افتراضي", "text-2xs", GREEN, "700")]),
+            ],
+        ),
+        text("{{ recipientName }}", "text-base", TEXT, "700"),
+        text("+967 {{ recipientPhone }}", "text-sm", MUTED, styles={"direction": "ltr"}),
+        text("{{ addressText }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
+        div(
+            styles={"display": "flex", "gap": "8px"},
+            children=[
+                block("Button", props={"label": "تعديل", "variant": "outline", "theme": "blue", "size": "sm"}, styles={"flex": "1"}, events=run("click", "router.push('/address')")),
+                block("Button", props={"label": "حذف", "variant": "outline", "theme": "red", "size": "sm"}, styles={"flex": "1"}, events=run("click", "removeAddress()")),
+            ],
+        ),
+    ],
+)
+
+address_book_empty = div(
+    styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "12px", "padding": "64px 16px"},
+    visibility="{{ !savedAddress }}",
+    children=[
+        div(styles={"width": "64px", "height": "64px", "borderRadius": "9999px", "backgroundColor": BG, "display": "flex", "alignItems": "center", "justifyContent": "center"}, children=[icon("lucide-map-pin", LIGHT, {"fontSize": "28px"})]),
+        text("لا توجد عناوين محفوظة", "text-base", TEXT, "700"),
+        text("أضف عنوان توصيل لتسريع إتمام الطلبات", "text-sm", MUTED),
+        block("Button", props={"label": "إضافة عنوان", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "router.push('/address')")),
+    ],
+)
+
+address_book_content = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "maxWidth": "760px", "width": "100%", "margin": "0px auto", "padding": "20px 16px 28px"},
+    children=[
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[text("عناويني", "text-xl", TEXT, "700"), text("{{ savedAddress ? 'عنوان واحد' : 'لا يوجد عناوين' }}", "text-xs", MUTED)]),
+        div(visibility="{{ !!savedAddress }}", children=[address_book_card]),
+        address_book_empty,
+        div(
+            visibility="{{ !!savedAddress }}",
+            children=[block("Button", props={"label": "إضافة عنوان آخر", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "router.push('/address')"))],
+        ),
+    ],
+)
+
+address_book_tree = phone_shell(
+    [mobile_header("عناويني"), address_book_content], active="store"
+)
+
+address_book_script = """import { computed } from "vue"
+import { address } from "@app/store.js"
+
+export default function setup({ router }) {
+	const savedAddress = computed(() => address.value || null)
+	const recipientName = computed(() => savedAddress.value?.recipientName || "—")
+	const recipientPhone = computed(() => savedAddress.value?.recipientPhone || "—")
+	const addressText = computed(() => {
+		const saved = savedAddress.value
+		if (!saved) return ""
+		return [saved.city, saved.district, saved.street, saved.building, saved.landmark].filter(Boolean).join("، ")
+	})
+
+	function removeAddress() {
+		address.value = null
+	}
+
+	return { savedAddress, recipientName, recipientPhone, addressText, removeAddress }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/addresses_page.json",
+    address_book_tree,
+    address_book_script,
+    "Address Book",
+    "/addresses",
+    "عناويني",
+)
+
+
 # ========================================================= Review form
 review_banner = div(
     styles={
