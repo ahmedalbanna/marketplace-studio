@@ -137,10 +137,10 @@ brand = div(
 cart_badge = div(
     styles={
         "position": "absolute",
-        "top": "-6px",
-        "left": "-8px",
-        "minWidth": "18px",
-        "height": "18px",
+        "top": "calc(-1 * var(--souq-size-6))",
+        "left": "calc(-1 * var(--souq-size-8))",
+        "minWidth": "var(--souq-size-18)",
+        "height": "var(--souq-size-18)",
         "borderRadius": "var(--souq-radius-pill)",
         "backgroundColor": BLUE,
         "display": "flex",
@@ -157,8 +157,8 @@ cart_btn = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
-        "width": "32px",
-        "height": "32px",
+        "width": "var(--souq-size-32)",
+        "height": "var(--souq-size-32)",
     },
     children=[icon("lucide-shopping-bag", TEXT), cart_badge],
     events=run("click", "router.push('/cart')"),
@@ -169,8 +169,8 @@ search_btn = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
-        "width": "32px",
-        "height": "32px",
+        "width": "var(--souq-size-32)",
+        "height": "var(--souq-size-32)",
     },
     children=[icon("lucide-search", TEXT)],
     events=run("click", "router.push('/explore')"),
@@ -183,7 +183,7 @@ header = div(
         "justifyContent": "space-between",
         "padding": "var(--souq-space-4) var(--souq-space-4)",
         "gap": "var(--souq-space-2)",
-        "minHeight": "56px",
+        "minHeight": "var(--souq-size-56)",
     },
     mobile={"display": "flex"},
     children=[
@@ -201,8 +201,8 @@ filter_btn = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
-        "width": "44px",
-        "height": "44px",
+        "width": "var(--souq-size-44)",
+        "height": "var(--souq-size-44)",
         "borderRadius": "var(--souq-radius-md)",
         "backgroundColor": "var(--souq-primary-soft)",
         "flexShrink": 0,
@@ -216,7 +216,7 @@ search_box = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "var(--souq-space-2)",
-        "height": "44px",
+        "height": "var(--souq-size-44)",
         "flex": "1",
         "borderRadius": "var(--souq-radius-md)",
         "backgroundColor": BG,
@@ -266,7 +266,7 @@ hero_image = div(
     styles={
         "display": "flex",
         "width": "42%",
-        "height": "260px",
+        "height": "var(--souq-size-260)",
         "borderRadius": "var(--souq-radius-2xl)",
         "backgroundColor": "var(--souq-primary-dark)",
         "alignItems": "center",
@@ -280,8 +280,8 @@ hero_image = div(
         div(
             styles={
                 "position": "absolute",
-                "bottom": "12px",
-                "right": "12px",
+                "bottom": "var(--souq-size-12)",
+                "right": "var(--souq-size-12)",
                 "backgroundColor": WHITE,
                 "borderRadius": "var(--souq-radius-md)",
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
@@ -386,8 +386,8 @@ for cat in [
 ]:
     circle = div(
         styles={
-            "width": "64px",
-            "height": "64px",
+            "width": "var(--souq-size-64)",
+            "height": "var(--souq-size-64)",
             "borderRadius": "var(--souq-radius-pill)",
             "backgroundColor": cat["tone"],
             "display": "flex",
@@ -403,7 +403,7 @@ for cat in [
                 "flexDirection": "column",
                 "alignItems": "center",
                 "gap": "var(--souq-space-2)",
-                "minWidth": "76px",
+                "minWidth": "var(--souq-size-76)",
             },
             children=[circle, text(cat["label"], "text-sm", TEXT, "var(--souq-weight-medium)"), text(str(cat["count"]) + (" منتج" if cat["count"] == 1 else " منتجات"), "text-xs", MUTED)],
             events=run("click", "router.push('/category/%s')" % cat["id"]),
@@ -443,7 +443,7 @@ deal_price = div(
 
 progress = div(
     styles={
-        "height": "6px",
+        "height": "var(--souq-size-6)",
         "backgroundColor": BG,
         "borderRadius": "var(--souq-radius-pill)",
         "overflow": "hidden",
@@ -474,8 +474,8 @@ deal_info = div(
 
 deal_image = div(
     styles={
-        "width": "112px",
-        "height": "112px",
+        "width": "var(--souq-size-112)",
+        "height": "var(--souq-size-112)",
         "borderRadius": "var(--souq-radius-2xl)",
         "backgroundColor": "var(--souq-surface-alt)",
         "display": "flex",
@@ -505,7 +505,7 @@ deal_card = div(
 # ---- Product grid ----
 product_image = div(
     styles={
-        "height": "150px",
+        "height": "var(--souq-size-150)",
         "backgroundColor": "{{ dataItem.tone }}",
         "display": "flex",
         "alignItems": "center",
@@ -521,8 +521,8 @@ product_image = div(
         div(
             styles={
                 "position": "absolute",
-                "top": "8px",
-                "right": "8px",
+                "top": "var(--souq-size-8)",
+                "right": "var(--souq-size-8)",
                 "backgroundColor": ORANGE,
                 "borderRadius": "var(--souq-radius-xs)",
                 "padding": "var(--souq-space-1) var(--souq-space-2)",
@@ -532,10 +532,10 @@ product_image = div(
         div(
             styles={
                 "position": "absolute",
-                "top": "8px",
-                "left": "8px",
-                "width": "28px",
-                "height": "28px",
+                "top": "var(--souq-size-8)",
+                "left": "var(--souq-size-8)",
+                "width": "var(--souq-size-28)",
+                "height": "var(--souq-size-28)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                 "display": "flex",
@@ -575,7 +575,7 @@ product_body = div(
             TEXT,
             "var(--souq-weight-medium)",
             styles={
-                "minHeight": "44px",
+                "minHeight": "var(--souq-size-44)",
                 "lineHeight": "1.4",
             },
         ),

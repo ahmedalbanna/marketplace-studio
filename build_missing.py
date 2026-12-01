@@ -13,7 +13,7 @@ def simple_field(label, variable, placeholder):
                     "placeholder": placeholder,
                     "modelValue": {"$type": "variable", "name": variable},
                 },
-                styles={"width": "100%", "minHeight": "44px"},
+                styles={"width": "100%", "minHeight": "var(--souq-size-44)"},
             ),
         ],
     )
@@ -24,8 +24,8 @@ return_stage_row = div(
     children=[
         div(
             styles={
-                "width": "22px",
-                "height": "22px",
+                "width": "var(--souq-size-22)",
+                "height": "var(--souq-size-22)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ dataItem.done ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "display": "flex",
@@ -296,7 +296,7 @@ conversation = div(
         "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
-        "minHeight": "360px",
+        "minHeight": "var(--souq-size-360)",
     },
     visibility="{{ !!activeThread }}",
     children=[

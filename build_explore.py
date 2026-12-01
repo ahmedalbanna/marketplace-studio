@@ -37,8 +37,8 @@ scan_btn = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
-        "width": "44px",
-        "height": "44px",
+        "width": "var(--souq-size-44)",
+        "height": "var(--souq-size-44)",
         "borderRadius": "var(--souq-radius-md)",
         "backgroundColor": "var(--souq-primary-soft)",
         "flexShrink": 0,
@@ -55,7 +55,7 @@ search_box = block(
     styles={
         "flex": "1",
         "minWidth": "0",
-        "height": "44px",
+        "height": "var(--souq-size-44)",
         "backgroundColor": BG,
         "borderRadius": "var(--souq-radius-md)",
         "border": "var(--souq-border-none)",
@@ -79,7 +79,7 @@ for label, ic, color, expr in [
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
-                "height": "30px",
+                "height": "var(--souq-size-30)",
                 "padding": "var(--souq-space-0) var(--souq-space-3)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
@@ -151,7 +151,7 @@ for cat_id, label, ic in side_cats:
     )
 sidebar = div(
     styles={
-        "width": "220px",
+        "width": "var(--souq-size-220)",
         "flexShrink": 0,
         "backgroundColor": "var(--souq-surface-subtle)",
         "padding": "var(--souq-space-3) var(--souq-space-3)",
@@ -227,7 +227,7 @@ subcat_card = div(
     children=[
         div(
             styles={
-                "height": "76px",
+                "height": "var(--souq-size-76)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "border": "var(--souq-border-width-2) var(--souq-border-pattern-solid) {{ subCategory === dataItem.label ? 'var(--souq-border-active-color)' : 'transparent' }}",
@@ -276,7 +276,7 @@ store_card = div(
         "alignItems": "center",
         "gap": "var(--souq-space-2)",
         "flex": "1",
-        "minWidth": "140px",
+        "minWidth": "var(--souq-size-140)",
         "borderRadius": "var(--souq-radius-md)",
         "backgroundColor": BG,
         "padding": "var(--souq-space-2)",
@@ -284,8 +284,8 @@ store_card = div(
     children=[
         div(
             styles={
-                "width": "32px",
-                "height": "32px",
+                "width": "var(--souq-size-32)",
+                "height": "var(--souq-size-32)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
@@ -332,7 +332,7 @@ product_card = div(
     children=[
         div(
             styles={
-                "height": "110px",
+                "height": "var(--souq-size-110)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -348,10 +348,10 @@ product_card = div(
                 div(
                     styles={
                         "position": "absolute",
-                        "top": "6px",
-                        "left": "6px",
-                        "width": "26px",
-                        "height": "26px",
+                        "top": "var(--souq-size-6)",
+                        "left": "var(--souq-size-6)",
+                        "width": "var(--souq-size-26)",
+                        "height": "var(--souq-size-26)",
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                         "display": "flex",
@@ -382,7 +382,7 @@ product_card = div(
                     "text-sm",
                     TEXT,
                     "var(--souq-weight-medium)",
-                    styles={"minHeight": "36px", "lineHeight": "1.4"},
+                    styles={"minHeight": "var(--souq-size-36)", "lineHeight": "1.4"},
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},

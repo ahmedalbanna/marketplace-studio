@@ -101,8 +101,8 @@ def reset_demo_button():
     return div(
         styles={
             "position": "fixed",
-            "left": "16px",
-            "bottom": "16px",
+            "left": "var(--souq-size-16)",
+            "bottom": "var(--souq-size-16)",
             "zIndex": "30",
             "display": "flex",
             "alignItems": "center",
@@ -113,7 +113,7 @@ def reset_demo_button():
             "border": "var(--souq-border-hairline)",
             "boxShadow": "var(--souq-elevation-2)",
         },
-        mobile={"left": "12px", "bottom": "140px", "padding": "var(--souq-space-2) var(--souq-space-2)"},
+        mobile={"left": "var(--souq-size-12)", "bottom": "var(--souq-size-140)", "padding": "var(--souq-space-2) var(--souq-space-2)"},
         children=[
             icon("lucide-rotate-ccw", MUTED, {"fontSize": "var(--souq-icon-15)"}),
             text("إعادة تعيين", "text-2xs", MUTED, "var(--souq-weight-bold)"),
@@ -288,7 +288,7 @@ def phone_shell(children, active=None, action_bar=False):
                             "backgroundColor": BG,
                             "borderRadius": "var(--souq-radius-md)",
                             "padding": "var(--souq-space-2) var(--souq-space-3)",
-                            "minWidth": "240px",
+                            "minWidth": "var(--souq-size-240)",
                         },
                         children=[
                             text(
@@ -346,7 +346,7 @@ def simple_header(title, icon_left="lucide-arrow-right"):
             "alignItems": "center",
             "justifyContent": "space-between",
             "padding": "var(--souq-space-4) var(--souq-space-4)",
-            "minHeight": "56px",
+            "minHeight": "var(--souq-size-56)",
             "gap": "var(--souq-space-2)",
             "borderBottom": "var(--souq-border-hairline)",
             "boxShadow": "var(--souq-elevation-1)",
@@ -368,8 +368,8 @@ def simple_header(title, icon_left="lucide-arrow-right"):
                             "display": "flex",
                             "alignItems": "center",
                             "justifyContent": "center",
-                            "width": "28px",
-                            "height": "28px",
+                            "width": "var(--souq-size-28)",
+                            "height": "var(--souq-size-28)",
                         },
                         children=[
                             icon("lucide-user-round", TEXT, {"fontSize": "var(--souq-icon-21)"})

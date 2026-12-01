@@ -6,7 +6,7 @@ HEADER = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "padding": "var(--souq-space-3) var(--souq-space-4)",
-        "minHeight": "56px",
+        "minHeight": "var(--souq-size-56)",
         "gap": "var(--souq-space-2)",
         "borderBottom": "var(--souq-border-hairline)",
     },
@@ -34,8 +34,8 @@ HEADER = div(
 floating = div(
     styles={
         "position": "absolute",
-        "top": "76px",
-        "left": "10px",
+        "top": "var(--souq-size-76)",
+        "left": "var(--souq-size-10)",
         "display": "none",
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
@@ -45,8 +45,8 @@ floating = div(
     children=[
         div(
             styles={
-                "width": "36px",
-                "height": "36px",
+                "width": "var(--souq-size-36)",
+                "height": "var(--souq-size-36)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": WHITE,
                 "border": "var(--souq-border-hairline)",
@@ -59,8 +59,8 @@ floating = div(
         ),
         div(
             styles={
-                "width": "36px",
-                "height": "36px",
+                "width": "var(--souq-size-36)",
+                "height": "var(--souq-size-36)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": WHITE,
                 "border": "var(--souq-border-hairline)",
@@ -77,7 +77,7 @@ floating = div(
 gallery_dots = div(
     styles={
         "position": "absolute",
-        "bottom": "12px",
+        "bottom": "var(--souq-size-12)",
         "display": "flex",
         "gap": "var(--souq-space-2)",
     },
@@ -85,7 +85,7 @@ gallery_dots = div(
         div(
             styles={
                 "width": "{{ activeImage === " + str(i) + " ? '18px' : '6px' }}",
-                "height": "6px",
+                "height": "var(--souq-size-6)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ activeImage === " + str(i) + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-strong)' }}",
             },
@@ -98,7 +98,7 @@ gallery_dots = div(
 image_area = div(
     styles={
         "width": "50%",
-        "height": "520px",
+        "height": "var(--souq-size-520)",
         "backgroundColor": "var(--souq-surface-alt)",
         "display": "flex",
         "alignItems": "center",
@@ -108,7 +108,7 @@ image_area = div(
         "flexShrink": 0,
         "alignSelf": "flex-start",
     },
-    mobile={"width": "100%", "height": "300px", "borderRadius": "var(--souq-radius-none)"},
+    mobile={"width": "100%", "height": "var(--souq-size-300)", "borderRadius": "var(--souq-radius-none)"},
     children=[
         icon("{{ galleryIcon }}", "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-110)"}),
         gallery_dots,
@@ -232,8 +232,8 @@ store_row = div(
     children=[
         div(
             styles={
-                "width": "40px",
-                "height": "40px",
+                "width": "var(--souq-size-40)",
+                "height": "var(--souq-size-40)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": BLUE_DARK,
                 "display": "flex",
@@ -274,8 +274,8 @@ def chooser(label, selected_label, options, kind, state):
         click = state + ".value = '" + value + "'"
         if kind == "circle":
             st = {
-                "width": "36px",
-                "height": "36px",
+                "width": "var(--souq-size-36)",
+                "height": "var(--souq-size-36)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": value,
                 "border": "var(--souq-border-width-3) var(--souq-border-pattern-solid) {{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
@@ -500,7 +500,7 @@ def related_card(name, price, ic, tone):
         children=[
             div(
                 styles={
-                    "height": "100px",
+                    "height": "var(--souq-size-100)",
                     "backgroundColor": tone,
                     "display": "flex",
                     "alignItems": "center",
@@ -696,7 +696,7 @@ bottom = div(
         "position": "fixed",
         "left": "0",
         "right": "0",
-        "bottom": "67px",
+        "bottom": "var(--souq-size-67)",
         "zIndex": "9",
     },
     children=[
@@ -705,8 +705,8 @@ bottom = div(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
-                "width": "32px",
-                "height": "32px",
+                "width": "var(--souq-size-32)",
+                "height": "var(--souq-size-32)",
             },
             children=[
                 icon(
@@ -722,8 +722,8 @@ bottom = div(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
-                "width": "32px",
-                "height": "32px",
+                "width": "var(--souq-size-32)",
+                "height": "var(--souq-size-32)",
             },
             children=[icon("lucide-message-circle", MUTED, {"fontSize": "var(--souq-icon-22)"})],
             events=run("click", "router.push('/review/' + product.id)"),

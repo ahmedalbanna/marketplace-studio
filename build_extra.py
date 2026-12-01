@@ -12,7 +12,7 @@ HEADER = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "padding": "var(--souq-space-3) var(--souq-space-4)",
-        "minHeight": "56px",
+        "minHeight": "var(--souq-size-56)",
         "gap": "var(--souq-space-2)",
         "borderBottom": "var(--souq-border-hairline)",
     },
@@ -42,8 +42,8 @@ HEADER = div(
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
-                        "width": "30px",
-                        "height": "30px",
+                        "width": "var(--souq-size-30)",
+                        "height": "var(--souq-size-30)",
                     },
                     children=[icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-21)"})],
                     events=run("click", "router.push('/cart')"),
@@ -59,7 +59,7 @@ store_chip = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-1)",
         "flexShrink": "0",
-        "minWidth": "150px",
+        "minWidth": "var(--souq-size-150)",
         "padding": "var(--souq-space-2) var(--souq-space-3)",
         "borderRadius": "var(--souq-radius-xl)",
         "backgroundColor": "{{ activeStoreId === dataItem.id ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
@@ -95,8 +95,8 @@ store_selector = block(
 
 hero_avatar = div(
     styles={
-        "width": "72px",
-        "height": "72px",
+        "width": "var(--souq-size-72)",
+        "height": "var(--souq-size-72)",
         "borderRadius": "var(--souq-radius-5xl)",
         "backgroundColor": "{{ activeStore.tone }}",
         "display": "flex",
@@ -264,7 +264,7 @@ store_product_card = div(
     children=[
         div(
             styles={
-                "height": "120px",
+                "height": "var(--souq-size-120)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -280,8 +280,8 @@ store_product_card = div(
                 div(
                     styles={
                         "position": "absolute",
-                        "top": "8px",
-                        "right": "8px",
+                        "top": "var(--souq-size-8)",
+                        "right": "var(--souq-size-8)",
                         "backgroundColor": ORANGE,
                         "borderRadius": "var(--souq-radius-xs)",
                         "padding": "var(--souq-space-1) var(--souq-space-2)",
@@ -291,10 +291,10 @@ store_product_card = div(
                 div(
                     styles={
                         "position": "absolute",
-                        "top": "8px",
-                        "left": "8px",
-                        "width": "28px",
-                        "height": "28px",
+                        "top": "var(--souq-size-8)",
+                        "left": "var(--souq-size-8)",
+                        "width": "var(--souq-size-28)",
+                        "height": "var(--souq-size-28)",
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                         "display": "flex",
@@ -326,7 +326,7 @@ store_product_card = div(
                     "text-sm",
                     TEXT,
                     "var(--souq-weight-bold)",
-                    styles={"minHeight": "38px", "lineHeight": "1.4"},
+                    styles={"minHeight": "var(--souq-size-38)", "lineHeight": "1.4"},
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
@@ -476,10 +476,10 @@ store_sidebar = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
-        "width": "320px",
+        "width": "var(--souq-size-320)",
         "flexShrink": 0,
         "position": "sticky",
-        "top": "16px",
+        "top": "var(--souq-size-16)",
         "alignSelf": "flex-start",
     },
     mobile={"width": "100%", "position": "static"},
@@ -673,8 +673,8 @@ checkout_item_row = div(
     children=[
         div(
             styles={
-                "width": "36px",
-                "height": "36px",
+                "width": "var(--souq-size-36)",
+                "height": "var(--souq-size-36)",
                 "borderRadius": "var(--souq-radius-md)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
@@ -816,7 +816,7 @@ place = div(
         "position": "fixed",
         "left": "0",
         "right": "0",
-        "bottom": "67px",
+        "bottom": "var(--souq-size-67)",
         "zIndex": "9",
         "boxShadow": "var(--souq-elevation-3)",
     },
@@ -852,10 +852,10 @@ checkout_sidebar = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
-        "width": "340px",
+        "width": "var(--souq-size-340)",
         "flexShrink": 0,
         "position": "sticky",
-        "top": "16px",
+        "top": "var(--souq-size-16)",
         "alignSelf": "flex-start",
     },
     mobile={"width": "100%", "position": "static"},
@@ -970,8 +970,8 @@ write_page(
 # ---------------- Checkout success ----------------
 success_icon = div(
     styles={
-        "width": "76px",
-        "height": "76px",
+        "width": "var(--souq-size-76)",
+        "height": "var(--souq-size-76)",
         "borderRadius": "var(--souq-radius-pill)",
         "backgroundColor": "var(--souq-success-soft)",
         "display": "flex",
@@ -1210,7 +1210,7 @@ notification_row = div(
             text("{{ dataItem.detail }}", "text-xs", MUTED),
             text("{{ dataItem.time }}", "text-2xs", LIGHT),
         ]),
-        div(styles={"width": "8px", "height": "8px", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": "{{ dataItem.read ? 'var(--souq-border-inactive-color)' : 'var(--souq-border-active-color)' }}"}),
+        div(styles={"width": "var(--souq-size-8)", "height": "var(--souq-size-8)", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": "{{ dataItem.read ? 'var(--souq-border-inactive-color)' : 'var(--souq-border-active-color)' }}"}),
     ],
     events=run("click", "openNotification(dataItem)"),
 )

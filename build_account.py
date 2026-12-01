@@ -8,7 +8,7 @@ def mobile_header(title):
             "alignItems": "center",
             "justifyContent": "space-between",
             "padding": "var(--souq-space-3) var(--souq-space-4)",
-            "minHeight": "56px",
+            "minHeight": "var(--souq-size-56)",
             "gap": "var(--souq-space-2)",
             "borderBottom": "var(--souq-border-hairline)",
         },
@@ -22,8 +22,8 @@ def mobile_header(title):
                             "display": "flex",
                             "alignItems": "center",
                             "justifyContent": "center",
-                            "width": "28px",
-                            "height": "28px",
+                            "width": "var(--souq-size-28)",
+                            "height": "var(--souq-size-28)",
                         },
                         children=[
                             icon("lucide-arrow-right", TEXT, {"fontSize": "var(--souq-icon-22)"})
@@ -41,8 +41,8 @@ def mobile_header(title):
                             "display": "flex",
                             "alignItems": "center",
                             "justifyContent": "center",
-                            "width": "28px",
-                            "height": "28px",
+                            "width": "var(--souq-size-28)",
+                            "height": "var(--souq-size-28)",
                         },
                         children=[
                             icon("lucide-user-round", TEXT, {"fontSize": "var(--souq-icon-21)"})
@@ -54,8 +54,8 @@ def mobile_header(title):
                             "display": "flex",
                             "alignItems": "center",
                             "justifyContent": "center",
-                            "width": "28px",
-                            "height": "28px",
+                            "width": "var(--souq-size-28)",
+                            "height": "var(--souq-size-28)",
                         },
                         children=[
                             icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-21)"})
@@ -101,8 +101,8 @@ def page_intro(title, subtitle, icon_name="lucide-user-round", tone="var(--souq-
         children=[
             div(
                 styles={
-                    "width": "44px",
-                    "height": "44px",
+                    "width": "var(--souq-size-44)",
+                    "height": "var(--souq-size-44)",
                     "borderRadius": "var(--souq-radius-2xl)",
                     "backgroundColor": WHITE,
                     "display": "flex",
@@ -148,7 +148,7 @@ def labelled_input(
         "backgroundColor": "var(--souq-surface-muted)",
         "borderRadius": "var(--souq-radius-xl)",
         "padding": "var(--souq-space-0) var(--souq-space-3)",
-        "minHeight": "48px",
+        "minHeight": "var(--souq-size-48)",
     }
     if align == "left":
         row_styles["direction"] = "ltr"
@@ -176,7 +176,7 @@ def wide_button(label, script, theme="blue", outline=False):
             "theme": theme,
             "size": "md",
         },
-        styles={"width": "100%", "minHeight": "48px"},
+        styles={"width": "100%", "minHeight": "var(--souq-size-48)"},
         events=run("click", script),
     )
 
@@ -236,8 +236,8 @@ login_trust = div(
             children=[
                 div(
                     styles={
-                        "width": "50px",
-                        "height": "50px",
+                        "width": "var(--souq-size-50)",
+                        "height": "var(--souq-size-50)",
                         "borderRadius": "var(--souq-radius-2xl)",
                         "backgroundColor": BLUE_DARK,
                         "display": "flex",
@@ -330,7 +330,7 @@ phone_field = div(
                 "backgroundColor": WHITE,
                 "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-xl)",
-                "minHeight": "52px",
+                "minHeight": "var(--souq-size-52)",
                 "overflow": "hidden",
             },
             children=[
@@ -341,7 +341,7 @@ phone_field = div(
                         "gap": "var(--souq-space-1)",
                         "padding": "var(--souq-space-0) var(--souq-space-3)",
                         "backgroundColor": BG,
-                        "height": "52px",
+                        "height": "var(--souq-size-52)",
                         "direction": "ltr",
                     },
                     children=[
@@ -392,7 +392,7 @@ password_field = div(
                 "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-xl)",
                 "padding": "var(--souq-space-0) var(--souq-space-3)",
-                "minHeight": "52px",
+                "minHeight": "var(--souq-size-52)",
             },
             children=[
                 icon("lucide-lock", MUTED, {"fontSize": "var(--souq-icon-20)"}),
@@ -410,8 +410,8 @@ password_field = div(
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
-                        "width": "34px",
-                        "height": "34px",
+                        "width": "var(--souq-size-34)",
+                        "height": "var(--souq-size-34)",
                     },
                     children=[
                         icon(
@@ -474,9 +474,9 @@ login_separator = div(
         "margin": "var(--souq-space-5) var(--souq-space-4) var(--souq-space-3)",
     },
     children=[
-        div(styles={"flex": "1", "height": "1px", "backgroundColor": BORDER}),
+        div(styles={"flex": "1", "height": "var(--souq-size-1)", "backgroundColor": BORDER}),
         text("أو تسجيل الدخول السريع عبر", "text-xs", MUTED),
-        div(styles={"flex": "1", "height": "1px", "backgroundColor": BORDER}),
+        div(styles={"flex": "1", "height": "var(--souq-size-1)", "backgroundColor": BORDER}),
     ],
 )
 
@@ -730,7 +730,7 @@ login_side_column = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
         "flex": "1",
-        "minWidth": "300px",
+        "minWidth": "var(--souq-size-300)",
     },
     children=[
         login_advantages,
@@ -814,8 +814,8 @@ otp_hero = div(
     children=[
         div(
             styles={
-                "width": "76px",
-                "height": "76px",
+                "width": "var(--souq-size-76)",
+                "height": "var(--souq-size-76)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "var(--souq-primary-soft)",
                 "display": "flex",
@@ -828,10 +828,10 @@ otp_hero = div(
                 div(
                     styles={
                         "position": "absolute",
-                        "bottom": "-2px",
-                        "left": "-2px",
-                        "width": "26px",
-                        "height": "26px",
+                        "bottom": "calc(-1 * var(--souq-size-2))",
+                        "left": "calc(-1 * var(--souq-size-2))",
+                        "width": "var(--souq-size-26)",
+                        "height": "var(--souq-size-26)",
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": GREEN,
                         "display": "flex",
@@ -882,7 +882,7 @@ for i in range(1, 7):
             styles={
                 "backgroundColor": "var(--souq-surface-muted)",
                 "borderRadius": "var(--souq-radius-xl)",
-                "minHeight": "56px",
+                "minHeight": "var(--souq-size-56)",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -1137,7 +1137,7 @@ otp_side = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
         "flex": "1",
-        "minWidth": "300px",
+        "minWidth": "var(--souq-size-300)",
     },
     children=[otp_tips, otp_resend, otp_support],
 )
@@ -1256,8 +1256,8 @@ register_banner = div(
             children=[
                 div(
                     styles={
-                        "width": "6px",
-                        "height": "6px",
+                        "width": "var(--souq-size-6)",
+                        "height": "var(--souq-size-6)",
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": GREEN,
                     }
@@ -1281,8 +1281,8 @@ register_intro = div(
             children=[
                 div(
                     styles={
-                        "width": "40px",
-                        "height": "40px",
+                        "width": "var(--souq-size-40)",
+                        "height": "var(--souq-size-40)",
                         "borderRadius": "var(--souq-radius-xl)",
                         "backgroundColor": "var(--souq-primary-soft)",
                         "display": "flex",
@@ -1384,7 +1384,7 @@ strength = div(
             children=[
                 div(
                     styles={
-                        "height": "6px",
+                        "height": "var(--souq-size-6)",
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": "{{ passwordScore >= "
                         + str(i)
@@ -1421,7 +1421,7 @@ register_form = card(
                         "backgroundColor": "var(--souq-surface-muted)",
                         "borderRadius": "var(--souq-radius-xl)",
                         "padding": "var(--souq-space-0) var(--souq-space-3)",
-                        "minHeight": "48px",
+                        "minHeight": "var(--souq-size-48)",
                         "direction": "ltr",
                     },
                     children=[
@@ -1501,8 +1501,8 @@ register_login_card = div(
             children=[
                 div(
                     styles={
-                        "width": "36px",
-                        "height": "36px",
+                        "width": "var(--souq-size-36)",
+                        "height": "var(--souq-size-36)",
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": WHITE,
                         "display": "flex",
@@ -1591,8 +1591,8 @@ register_steps = card(
                     children=[
                         div(
                             styles={
-                                "width": "22px",
-                                "height": "22px",
+                                "width": "var(--souq-size-22)",
+                                "height": "var(--souq-size-22)",
                                 "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": "var(--souq-primary-soft)",
                                 "display": "flex",
@@ -1632,7 +1632,7 @@ register_side = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
         "flex": "1",
-        "minWidth": "300px",
+        "minWidth": "var(--souq-size-300)",
     },
     children=[register_benefits, register_steps],
 )
@@ -1746,7 +1746,7 @@ address_type_row = div(
                 "alignItems": "center",
                 "justifyContent": "center",
                 "gap": "var(--souq-space-2)",
-                "minHeight": "76px",
+                "minHeight": "var(--souq-size-76)",
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ addressType === '"
                 + key
@@ -1806,7 +1806,7 @@ recipient_card = card(
                         "backgroundColor": "var(--souq-surface-muted)",
                         "borderRadius": "var(--souq-radius-xl)",
                         "padding": "var(--souq-space-0) var(--souq-space-3)",
-                        "minHeight": "48px",
+                        "minHeight": "var(--souq-size-48)",
                         "direction": "ltr",
                     },
                     children=[
@@ -1961,7 +1961,7 @@ address_save_bar = div(
         "position": "fixed",
         "left": "0",
         "right": "0",
-        "bottom": "67px",
+        "bottom": "var(--souq-size-67)",
         "zIndex": "9",
     },
     mobile={"display": "flex"},
@@ -2039,10 +2039,10 @@ address_sidebar = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
-        "width": "320px",
+        "width": "var(--souq-size-320)",
         "flexShrink": 0,
         "position": "sticky",
-        "top": "16px",
+        "top": "var(--souq-size-16)",
         "alignSelf": "flex-start",
     },
     mobile={"width": "100%", "position": "static"},
@@ -2226,7 +2226,7 @@ account_hero = div(
     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)", "backgroundColor": BLUE_DARK, "borderRadius": "var(--souq-radius-3xl)", "padding": "var(--souq-space-4)", "margin": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-0)"},
     children=[
         div(
-            styles={"width": "56px", "height": "56px", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": "var(--souq-primary-light)", "display": "flex", "alignItems": "center", "justifyContent": "center", "flexShrink": 0},
+            styles={"width": "var(--souq-size-56)", "height": "var(--souq-size-56)", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": "var(--souq-primary-light)", "display": "flex", "alignItems": "center", "justifyContent": "center", "flexShrink": 0},
             children=[text("أ", "text-xl", WHITE, "var(--souq-weight-bold)")],
         ),
         div(
@@ -2260,8 +2260,16 @@ appearance_card = div(
             text("اختر نمط العرض المناسب لك", "text-xs", MUTED),
         ]),
         div(styles={"display": "flex", "gap": "var(--souq-space-2)"}, children=[
-            block("Button", props={"label": "فاتح", "icon": "lucide-sun", "variant": "{{ themeMode === 'light' ? 'solid' : 'outline' }}", "theme": "blue", "size": "md"}, styles={"flex": "1"}, events=run("click", "setThemeMode('light')")),
-            block("Button", props={"label": "داكن", "icon": "lucide-moon", "variant": "{{ themeMode === 'dark' ? 'solid' : 'outline' }}", "theme": "blue", "size": "md"}, styles={"flex": "1"}, events=run("click", "setThemeMode('dark')")),
+            div(
+                styles={"display": "flex", "alignItems": "center", "justifyContent": "center", "gap": "var(--souq-space-2)", "flex": "1", "minHeight": "var(--souq-size-44)", "borderRadius": "var(--souq-radius-md)", "backgroundColor": "{{ themeMode === 'light' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "color": "{{ themeMode === 'light' ? 'var(--souq-surface)' : 'var(--souq-ink)' }}"},
+                children=[icon("lucide-sun", "{{ themeMode === 'light' ? 'var(--souq-surface)' : 'var(--souq-ink-muted)' }}", {"fontSize": "var(--souq-icon-18)"}), text("فاتح", "text-sm", "{{ themeMode === 'light' ? 'var(--souq-surface)' : 'var(--souq-ink)' }}", "var(--souq-weight-medium)")],
+                events=run("click", "setThemeMode('light')"),
+            ),
+            div(
+                styles={"display": "flex", "alignItems": "center", "justifyContent": "center", "gap": "var(--souq-space-2)", "flex": "1", "minHeight": "var(--souq-size-44)", "borderRadius": "var(--souq-radius-md)", "backgroundColor": "{{ themeMode === 'dark' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "color": "{{ themeMode === 'dark' ? 'var(--souq-surface)' : 'var(--souq-ink)' }}"},
+                children=[icon("lucide-moon", "{{ themeMode === 'dark' ? 'var(--souq-surface)' : 'var(--souq-ink-muted)' }}", {"fontSize": "var(--souq-icon-18)"}), text("داكن", "text-sm", "{{ themeMode === 'dark' ? 'var(--souq-surface)' : 'var(--souq-ink)' }}", "var(--souq-weight-medium)")],
+                events=run("click", "setThemeMode('dark')"),
+            ),
         ]),
     ],
 )
@@ -2290,7 +2298,7 @@ for ic, label, detail, color, script in [
     )
 
 account_list = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "margin": "var(--souq-space-4)", "maxWidth": "var(--souq-list-width)", "width": "calc(100% - 32px)"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "margin": "var(--souq-space-4)", "maxWidth": "var(--souq-list-width)", "width": "calc(100% - var(--souq-size-32))"},
     children=[text("خدمات الحساب", "text-lg", TEXT, "var(--souq-weight-bold)")] + account_rows,
 )
 
@@ -2354,7 +2362,7 @@ address_book_empty = div(
     styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-16) var(--souq-space-4)"},
     visibility="{{ !items.length }}",
     children=[
-        div(styles={"width": "64px", "height": "64px", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": BG, "display": "flex", "alignItems": "center", "justifyContent": "center"}, children=[icon("lucide-map-pin", LIGHT, {"fontSize": "var(--souq-icon-28)"})]),
+        div(styles={"width": "var(--souq-size-64)", "height": "var(--souq-size-64)", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": BG, "display": "flex", "alignItems": "center", "justifyContent": "center"}, children=[icon("lucide-map-pin", LIGHT, {"fontSize": "var(--souq-icon-28)"})]),
         text("لا توجد عناوين محفوظة", "text-base", TEXT, "var(--souq-weight-bold)"),
         text("أضف عنوان توصيل لتسريع إتمام الطلبات", "text-sm", MUTED),
         block("Button", props={"label": "إضافة عنوان", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "router.push('/address')")),
@@ -2461,8 +2469,8 @@ review_product = div(
     children=[
         div(
             styles={
-                "width": "62px",
-                "height": "62px",
+                "width": "var(--souq-size-62)",
+                "height": "var(--souq-size-62)",
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ product.tone }}",
                 "display": "flex",
@@ -2615,8 +2623,8 @@ review_text_card = card(
 photo_tile = div(
     styles={
         "position": "relative",
-        "width": "78px",
-        "height": "78px",
+        "width": "var(--souq-size-78)",
+        "height": "var(--souq-size-78)",
         "borderRadius": "var(--souq-radius-xl)",
         "backgroundColor": "var(--souq-surface-alt)",
         "display": "flex",
@@ -2629,10 +2637,10 @@ photo_tile = div(
         div(
             styles={
                 "position": "absolute",
-                "top": "-6px",
-                "left": "-6px",
-                "width": "22px",
-                "height": "22px",
+                "top": "calc(-1 * var(--souq-size-6))",
+                "left": "calc(-1 * var(--souq-size-6))",
+                "width": "var(--souq-size-22)",
+                "height": "var(--souq-size-22)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "var(--souq-ink)",
                 "display": "flex",
@@ -2672,8 +2680,8 @@ review_photos_card = card(
                         "alignItems": "center",
                         "justifyContent": "center",
                         "gap": "var(--souq-space-1)",
-                        "width": "78px",
-                        "height": "78px",
+                        "width": "var(--souq-size-78)",
+                        "height": "var(--souq-size-78)",
                         "borderRadius": "var(--souq-radius-xl)",
                         "border": "var(--souq-border-dashed)",
                         "backgroundColor": WHITE,
@@ -2719,8 +2727,8 @@ recommend_row = div(
         ),
         div(
             styles={
-                "width": "46px",
-                "height": "26px",
+                "width": "var(--souq-size-46)",
+                "height": "var(--souq-size-26)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ recommend ? 'var(--souq-success-bright)' : 'var(--souq-border-inactive-color)' }}",
                 "display": "flex",
@@ -2731,8 +2739,8 @@ recommend_row = div(
             children=[
                 div(
                     styles={
-                        "width": "20px",
-                        "height": "20px",
+                        "width": "var(--souq-size-20)",
+                        "height": "var(--souq-size-20)",
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": WHITE,
                     }
@@ -2768,7 +2776,7 @@ review_submit_bar = div(
         "position": "fixed",
         "left": "0",
         "right": "0",
-        "bottom": "67px",
+        "bottom": "var(--souq-size-67)",
         "zIndex": "9",
     },
     mobile={"display": "flex"},
@@ -2794,10 +2802,10 @@ review_sidebar = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
-        "width": "320px",
+        "width": "var(--souq-size-320)",
         "flexShrink": 0,
         "position": "sticky",
-        "top": "16px",
+        "top": "var(--souq-size-16)",
         "alignSelf": "flex-start",
     },
     mobile={"width": "100%", "position": "static"},
