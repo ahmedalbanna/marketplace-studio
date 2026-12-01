@@ -7,6 +7,13 @@
 	--souq-primary-light: #64B5F6;
 	--souq-primary-soft: #E3F2FD;
 	--souq-primary-soft-2: #EEF5FF;
+	--souq-secondary: #00897B;
+	--souq-secondary-strong: #00695C;
+	--souq-secondary-dark: #004D40;
+	--souq-secondary-mid: #26A69A;
+	--souq-secondary-light: #4DB6AC;
+	--souq-secondary-soft: #E0F2F1;
+	--souq-secondary-soft-2: #B2DFDB;
 
 	--souq-success: #2E7D32;
 	--souq-success-bright: #4CAF50;
@@ -24,6 +31,13 @@
 	--souq-danger-bright: #F44336;
 	--souq-danger-dark: #B71C1C;
 	--souq-danger-soft: #FFEBEE;
+	--souq-info: #3F51B5;
+	--souq-info-strong: #283593;
+	--souq-info-dark: #1A237E;
+	--souq-info-mid: #5C6BC0;
+	--souq-info-light: #7986CB;
+	--souq-info-soft: #E8EAF6;
+	--souq-info-soft-2: #C5CAE9;
 
 	--souq-ink: #212121;
 	--souq-ink-strong: #37474F;
@@ -198,4 +212,77 @@ select {
 *:focus-visible {
 	outline: 2px solid var(--souq-primary);
 	outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--souq-primary: #64B5F6;
+		--souq-primary-strong: #42A5F5;
+		--souq-primary-dark: #2196F3;
+		--souq-primary-mid: #2196F3;
+		--souq-primary-light: #90CAF9;
+		--souq-primary-soft: #102A43;
+		--souq-primary-soft-2: #16324F;
+
+		--souq-secondary: #4DB6AC;
+		--souq-secondary-strong: #26A69A;
+		--souq-secondary-dark: #00897B;
+		--souq-secondary-mid: #00897B;
+		--souq-secondary-light: #80CBC4;
+		--souq-secondary-soft: #0F2E2B;
+		--souq-secondary-soft-2: #123B37;
+
+		--souq-success: #66BB6A;
+		--souq-success-bright: #81C784;
+		--souq-success-mid: #388E3C;
+		--souq-success-dark: #2E7D32;
+		--souq-success-soft: #162B1C;
+		--souq-success-soft-2: #1D3A26;
+
+		--souq-warning: #FFB74D;
+		--souq-warning-bright: #FFA726;
+		--souq-warning-soft: #352A16;
+		--souq-warning-soft-2: #41321A;
+
+		--souq-danger: #EF5350;
+		--souq-danger-bright: #E57373;
+		--souq-danger-dark: #C62828;
+		--souq-danger-soft: #35191B;
+		--souq-danger-soft-2: #452022;
+
+		--souq-info: #7986CB;
+		--souq-info-strong: #5C6BC0;
+		--souq-info-dark: #3F51B5;
+		--souq-info-mid: #3F51B5;
+		--souq-info-light: #9FA8DA;
+		--souq-info-soft: #1B2140;
+		--souq-info-soft-2: #252D52;
+
+		--souq-ink: #ECEFF1;
+		--souq-ink-strong: #FFFFFF;
+		--souq-ink-muted: #B0BEC5;
+		--souq-ink-muted-2: #90A4AE;
+		--souq-ink-subtle: #90A4AE;
+		--souq-ink-faint: #78909C;
+
+		--souq-surface: #181C20;
+		--souq-surface-muted: #101316;
+		--souq-surface-subtle: #1E2327;
+		--souq-surface-subtle-2: #242A2F;
+		--souq-surface-alt: #2A3036;
+		--souq-surface-warm: #2B2724;
+
+		--souq-border: #37474F;
+		--souq-border-light: #2E3A41;
+		--souq-border-strong: #546E7A;
+
+		--souq-accent-purple: #CE93D8;
+		--souq-accent-purple-soft: #3A2540;
+		--souq-accent-pink: #F48FB1;
+		--souq-accent-pink-soft: #3D2430;
+		--souq-accent-brown: #D7CCC8;
+		--souq-accent-amber: #FFD54F;
+
+		--souq-shadow-rgb: 0, 0, 0;
+	}
 }
