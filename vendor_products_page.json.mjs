@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
 import { vendorProducts, setVendorProductStatus } from "@app/store.js"

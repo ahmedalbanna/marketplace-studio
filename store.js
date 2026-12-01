@@ -108,10 +108,10 @@ function syncPrimaryAddress() {
 if (!address.value && addresses.length) syncPrimaryAddress()
 
 const seedVendorProducts = [
-	{ id: 'vp-1', name: 'سامسونج جالاكسي S24 Ultra', sku: 'SAM-S24U-512-TI', price: 150000, oldPrice: 190000, stock: 15, status: 'active', icon: 'lucide-smartphone', tone: '#E3F2FD', views: 1240, orders: 6 },
-	{ id: 'vp-2', name: 'غطاء سيليكون لآيفون 15', sku: 'CS-SIL-01', price: 5000, stock: 0, status: 'rejected', icon: 'lucide-smartphone', tone: '#ECEFF1', views: 860, orders: 1 },
-	{ id: 'vp-3', name: 'محول طاقة شمسية 3.5KW', sku: 'SOL-3.5-KW', price: 185000, stock: 8, status: 'active', icon: 'lucide-sun', tone: '#FFF8E1', views: 512, orders: 3 },
-	{ id: 'vp-4', name: 'باور بنك 30,000mAh', sku: 'PB-30K-YEM', price: 24500, stock: 25, status: 'active', icon: 'lucide-battery-charging', tone: '#E8F5E9', views: 430, orders: 9 },
+	{ id: 'vp-1', name: 'سامسونج جالاكسي S24 Ultra', sku: 'SAM-S24U-512-TI', price: 150000, oldPrice: 190000, stock: 15, status: 'active', icon: 'lucide-smartphone', tone: 'var(--souq-primary-soft)', views: 1240, orders: 6 },
+	{ id: 'vp-2', name: 'غطاء سيليكون لآيفون 15', sku: 'CS-SIL-01', price: 5000, stock: 0, status: 'rejected', icon: 'lucide-smartphone', tone: 'var(--souq-surface-alt)', views: 860, orders: 1 },
+	{ id: 'vp-3', name: 'محول طاقة شمسية 3.5KW', sku: 'SOL-3.5-KW', price: 185000, stock: 8, status: 'active', icon: 'lucide-sun', tone: 'var(--souq-warning-soft-2)', views: 512, orders: 3 },
+	{ id: 'vp-4', name: 'باور بنك 30,000mAh', sku: 'PB-30K-YEM', price: 24500, stock: 25, status: 'active', icon: 'lucide-battery-charging', tone: 'var(--souq-success-soft)', views: 430, orders: 9 },
 ]
 
 const seedVendorOrders = [
@@ -122,8 +122,8 @@ const seedVendorOrders = [
 ]
 
 const seedApprovalQueue = [
-	{ id: 'AP-1', name: 'آيفون 15 Pro Max 256GB', sku: 'IP15PM-256-YE', price: 450000, vendor: 'متجر محمد للإلكترونيات', tone: '#E3F2FD', icon: 'lucide-smartphone', status: 'pending' },
-	{ id: 'AP-2', name: 'شاحن GaN 65W سريع', sku: 'GAN-65W-C', price: 18500, vendor: 'طاقة صنعاء', tone: '#FFF3E0', icon: 'lucide-battery-charging', status: 'pending' },
+	{ id: 'AP-1', name: 'آيفون 15 Pro Max 256GB', sku: 'IP15PM-256-YE', price: 450000, vendor: 'متجر محمد للإلكترونيات', tone: 'var(--souq-primary-soft)', icon: 'lucide-smartphone', status: 'pending' },
+	{ id: 'AP-2', name: 'شاحن GaN 65W سريع', sku: 'GAN-65W-C', price: 18500, vendor: 'طاقة صنعاء', tone: 'var(--souq-warning-soft)', icon: 'lucide-battery-charging', status: 'pending' },
 ]
 
 export const vendorProducts = reactive(Array.isArray(saved.vendorProducts) ? saved.vendorProducts : seedVendorProducts)
@@ -144,11 +144,11 @@ const seedAdminKyc = [
 ]
 
 const seedAdminApprovals = [
-	{ id: 'AA-1', name: 'آيفون 15 برو ماكس 256GB تيتانيوم', sku: 'APL-IP15PM-256', price: 450000, oldPrice: 490000, vendor: 'متجر محمد للإلكترونيات', city: 'صنعاء', category: 'electronics', stock: 10, tone: '#E3F2FD', icon: 'lucide-smartphone', status: 'pending' },
-	{ id: 'AA-2', name: 'منظومة ألواح شمسية 600W مونوكريستالين', sku: 'SOL-600-Mono', price: 185000, oldPrice: 210000, vendor: 'مؤسسة سبأ للطاقة المتجددة', city: 'ذمار', category: 'energy', stock: 24, tone: '#FFF8E1', icon: 'lucide-sun', status: 'pending' },
-	{ id: 'AA-3', name: 'عسل سدر دوعني ملكي 1 كجم', sku: 'HNY-DOAN-1KG', price: 75000, oldPrice: 0, vendor: 'مناحل وادي دوعن الملكية', city: 'حضرموت', category: 'food', stock: 40, tone: '#FFF3E0', icon: 'lucide-utensils', status: 'pending' },
-	{ id: 'AA-4', name: 'شاحن جداري GaN 65W بتقنية PD', sku: 'GAN-65W-PD', price: 19500, oldPrice: 25000, vendor: 'المحترف تك', city: 'عدن', category: 'energy', stock: 60, tone: '#E8F5E9', icon: 'lucide-battery-charging', status: 'pending' },
-	{ id: 'AA-5', name: 'عباية تراثية مطرزة باليد', sku: 'ABA-TRD-01', price: 55000, oldPrice: 70000, vendor: 'أزياء صنعاء', city: 'صنعاء', category: 'fashion', stock: 18, tone: '#F3E5F5', icon: 'lucide-shirt', status: 'pending' },
+	{ id: 'AA-1', name: 'آيفون 15 برو ماكس 256GB تيتانيوم', sku: 'APL-IP15PM-256', price: 450000, oldPrice: 490000, vendor: 'متجر محمد للإلكترونيات', city: 'صنعاء', category: 'electronics', stock: 10, tone: 'var(--souq-primary-soft)', icon: 'lucide-smartphone', status: 'pending' },
+	{ id: 'AA-2', name: 'منظومة ألواح شمسية 600W مونوكريستالين', sku: 'SOL-600-Mono', price: 185000, oldPrice: 210000, vendor: 'مؤسسة سبأ للطاقة المتجددة', city: 'ذمار', category: 'energy', stock: 24, tone: 'var(--souq-warning-soft-2)', icon: 'lucide-sun', status: 'pending' },
+	{ id: 'AA-3', name: 'عسل سدر دوعني ملكي 1 كجم', sku: 'HNY-DOAN-1KG', price: 75000, oldPrice: 0, vendor: 'مناحل وادي دوعن الملكية', city: 'حضرموت', category: 'food', stock: 40, tone: 'var(--souq-warning-soft)', icon: 'lucide-utensils', status: 'pending' },
+	{ id: 'AA-4', name: 'شاحن جداري GaN 65W بتقنية PD', sku: 'GAN-65W-PD', price: 19500, oldPrice: 25000, vendor: 'المحترف تك', city: 'عدن', category: 'energy', stock: 60, tone: 'var(--souq-success-soft)', icon: 'lucide-battery-charging', status: 'pending' },
+	{ id: 'AA-5', name: 'عباية تراثية مطرزة باليد', sku: 'ABA-TRD-01', price: 55000, oldPrice: 70000, vendor: 'أزياء صنعاء', city: 'صنعاء', category: 'fashion', stock: 18, tone: 'var(--souq-accent-purple-soft)', icon: 'lucide-shirt', status: 'pending' },
 ]
 
 export const disputes = reactive(Array.isArray(saved.disputes) ? saved.disputes : seedDisputes)
@@ -375,7 +375,7 @@ export function addVendorProduct(data) {
 	const product = {
 		id,
 		icon: 'lucide-package',
-		tone: '#E3F2FD',
+		tone: 'var(--souq-primary-soft)',
 		views: 0,
 		orders: 0,
 		...data,
@@ -531,7 +531,7 @@ function publishApprovedProduct(source) {
 		vendor: source.vendor || 'متجر محمد للإلكترونيات',
 		verified: true,
 		icon: source.icon || 'lucide-package',
-		tone: source.tone || '#E3F2FD',
+		tone: source.tone || 'var(--souq-primary-soft)',
 		discount,
 		freeShipping: false,
 	}

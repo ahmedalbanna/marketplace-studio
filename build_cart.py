@@ -57,7 +57,7 @@ cart_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "34px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "34px"},
                 )
             ],
         ),
@@ -160,14 +160,14 @@ shipping_note = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "8px",
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "borderRadius": "10px",
         "padding": "10px 12px",
         "marginTop": "14px",
     },
     children=[
         icon("lucide-truck", GREEN, {"fontSize": "18px"}),
-        text("تهانينا! طلبك مؤهل للشحن المجاني", "text-sm", "#1B5E20", "700"),
+        text("تهانينا! طلبك مؤهل للشحن المجاني", "text-sm", "var(--souq-success-dark)", "700"),
     ],
 )
 
@@ -224,10 +224,10 @@ pay = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid {{ payment === 'wallet' ? '#2196F3' : '#E0E0E0' }}",
+                "border": "1px solid {{ payment === 'wallet' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "borderRadius": "10px",
                 "padding": "12px",
-                "backgroundColor": "{{ payment === 'wallet' ? '#E3F2FD' : '#FFFFFF' }}",
+                "backgroundColor": "{{ payment === 'wallet' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             },
             children=[
                 icon("lucide-wallet", BLUE_DARK, {"fontSize": "20px"}),
@@ -244,10 +244,10 @@ pay = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid {{ payment === 'cod' ? '#2196F3' : '#E0E0E0' }}",
+                "border": "1px solid {{ payment === 'cod' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "borderRadius": "10px",
                 "padding": "12px",
-                "backgroundColor": "{{ payment === 'cod' ? '#E3F2FD' : '#FFFFFF' }}",
+                "backgroundColor": "{{ payment === 'cod' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             },
             children=[
                 icon("lucide-banknote", MUTED, {"fontSize": "20px"}),

@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { computed } from "vue"
 import { products, formatPrice } from "@app/data.js"
 import { wishlist, cartCount, addToCart, toggleWishlist, isWishlisted, clearWishlist } from "@app/store.js"

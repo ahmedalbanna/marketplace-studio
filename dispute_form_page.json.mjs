@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
 import { orders, addDispute } from "@app/store.js"
@@ -21,7 +22,7 @@ export default function setup({ router }) {
 				amount: latest.total,
 				amountLabel: formatPrice(latest.total),
 				icon: latest.items?.[0]?.icon || "lucide-package",
-				tone: latest.items?.[0]?.tone || "#E3F2FD",
+				tone: latest.items?.[0]?.tone || "var(--souq-primary-soft)",
 			}
 		}
 		return {
@@ -32,7 +33,7 @@ export default function setup({ router }) {
 			amount: 302500,
 			amountLabel: formatPrice(302500),
 			icon: "lucide-smartphone",
-			tone: "#E3F2FD",
+			tone: "var(--souq-primary-soft)",
 		}
 	})
 

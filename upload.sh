@@ -44,4 +44,5 @@ PY
 
 frappectl doc update "Studio App File" kp6obo2h98 --input file_doc.json >/dev/null
 frappectl doc update "Studio App File" 3lhariqsjt --input store_file.json >/dev/null
+frappectl doc update "Studio App File" souqthm001 --input theme_file.json >/dev/null
 echo "upload: complete"

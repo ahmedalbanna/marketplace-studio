@@ -1,0 +1,63 @@
+/* Souq Yemen — shared marketplace theme tokens */
+:root {
+	--souq-primary: #2196F3;
+	--souq-primary-strong: #1565C0;
+	--souq-primary-dark: #0D47A1;
+	--souq-primary-mid: #42A5F5;
+	--souq-primary-light: #64B5F6;
+	--souq-primary-soft: #E3F2FD;
+	--souq-primary-soft-2: #EEF5FF;
+
+	--souq-success: #2E7D32;
+	--souq-success-bright: #4CAF50;
+	--souq-success-mid: #A5D6A7;
+	--souq-success-dark: #1B5E20;
+	--souq-success-soft: #E8F5E9;
+	--souq-success-soft-2: #C8E6C9;
+
+	--souq-warning: #E65100;
+	--souq-warning-bright: #FF9800;
+	--souq-warning-soft: #FFF3E0;
+	--souq-warning-soft-2: #FFF8E1;
+
+	--souq-danger: #C62828;
+	--souq-danger-bright: #F44336;
+	--souq-danger-dark: #B71C1C;
+	--souq-danger-soft: #FFEBEE;
+
+	--souq-ink: #212121;
+	--souq-ink-strong: #37474F;
+	--souq-ink-muted: #546E7A;
+	--souq-ink-muted-2: #78909C;
+	--souq-ink-subtle: #757575;
+	--souq-ink-faint: #9E9E9E;
+
+	--souq-surface: #FFFFFF;
+	--souq-surface-muted: #F5F5F5;
+	--souq-surface-subtle: #FAFAFA;
+	--souq-surface-subtle-2: #F7F7F7;
+	--souq-surface-alt: #ECEFF1;
+	--souq-surface-warm: #EFEBE9;
+
+	--souq-border: #E0E0E0;
+	--souq-border-light: #BDBDBD;
+	--souq-border-strong: #90A4AE;
+
+	--souq-accent-purple: #8E24AA;
+	--souq-accent-purple-soft: #F3E5F5;
+	--souq-accent-pink: #D81B60;
+	--souq-accent-pink-soft: #FCE4EC;
+	--souq-accent-brown: #6D4C41;
+	--souq-accent-amber: #F9A825;
+}
+
+html,
+body {
+	background: var(--souq-surface-muted);
+	color: var(--souq-ink);
+}
+
+*:focus-visible {
+	outline: 2px solid var(--souq-primary);
+	outline-offset: 2px;
+}

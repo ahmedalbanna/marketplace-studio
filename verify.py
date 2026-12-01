@@ -14,6 +14,7 @@ GENERATED_PATHSPECS = [
     "*_page.json.mjs",
     "store_file.json",
     "file_doc.json",
+    "theme_file.json",
 ]
 
 
@@ -34,7 +35,7 @@ def main() -> int:
     for script in sorted(HERE.glob("build_*.py")):
         run([sys.executable, script.name])
 
-    for script in ("make_updates.py", "make_store_file.py", "make_file_doc.py", "validate.py"):
+    for script in ("make_updates.py", "make_store_file.py", "make_file_doc.py", "make_theme_file.py", "validate.py"):
         run([sys.executable, script])
 
     for script in sorted(HERE.glob("*_page.json.mjs")):

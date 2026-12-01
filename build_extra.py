@@ -62,20 +62,20 @@ store_chip = div(
         "minWidth": "150px",
         "padding": "9px 11px",
         "borderRadius": "10px",
-        "backgroundColor": "{{ activeStoreId === dataItem.id ? '#2196F3' : '#FFFFFF' }}",
-        "border": "1px solid {{ activeStoreId === dataItem.id ? '#2196F3' : '#E0E0E0' }}",
+        "backgroundColor": "{{ activeStoreId === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
+        "border": "1px solid {{ activeStoreId === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
     },
     children=[
         text(
             "{{ dataItem.name }}",
             "text-xs",
-            "{{ activeStoreId === dataItem.id ? '#FFFFFF' : '#212121' }}",
+            "{{ activeStoreId === dataItem.id ? 'var(--souq-surface)' : 'var(--souq-ink)' }}",
             "700",
         ),
         text(
             "★ {{ dataItem.rating }} • {{ dataItem.category }}",
             "text-2xs",
-            "{{ activeStoreId === dataItem.id ? '#BBDEFB' : '#757575' }}",
+            "{{ activeStoreId === dataItem.id ? 'var(--souq-primary-soft)' : 'var(--souq-ink-subtle)' }}",
         ),
     ],
     events=run("click", "selectStore(dataItem.id)"),
@@ -112,7 +112,7 @@ hero_actions = div(
     children=[
         div(
             styles={
-                "backgroundColor": "{{ following ? '#FFFFFF' : '#64B5F6' }}",
+                "backgroundColor": "{{ following ? 'var(--souq-surface)' : 'var(--souq-primary-light)' }}",
                 "borderRadius": "8px",
                 "padding": "9px 14px",
             },
@@ -120,7 +120,7 @@ hero_actions = div(
                 text(
                     "{{ following ? 'متابَع ✓' : 'متابعة المتجر' }}",
                     "text-sm",
-                    "{{ following ? '#0D47A1' : '#FFFFFF' }}",
+                    "{{ following ? 'var(--souq-primary-dark)' : 'var(--souq-surface)' }}",
                     "700",
                 )
             ],
@@ -143,7 +143,7 @@ store_hero = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "16px",
-        "backgroundColor": "#0D47A1",
+        "backgroundColor": "var(--souq-primary-dark)",
         "borderRadius": "16px",
         "padding": "20px",
         "margin": "0px 16px",
@@ -170,7 +170,7 @@ store_hero = div(
                         div(
                             visibility="{{ activeStore.verified }}",
                             styles={
-                                "backgroundColor": "#4CAF50",
+                                "backgroundColor": "var(--souq-success-bright)",
                                 "borderRadius": "9999px",
                                 "padding": "2px 8px",
                             },
@@ -181,7 +181,7 @@ store_hero = div(
                 text(
                     "{{ activeStore.category }} • صنعاء، اليمن",
                     "text-sm",
-                    "#BBDEFB",
+                    "var(--souq-primary-soft)",
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "8px"},
@@ -190,7 +190,7 @@ store_hero = div(
                         text(
                             "• {{ reviewsCount }} تقييم من المشترين",
                             "text-sm",
-                            "#E3F2FD",
+                            "var(--souq-primary-soft)",
                         ),
                     ],
                 ),
@@ -217,7 +217,7 @@ for value, label, color in [
             },
             children=[
                 text(value, "text-base", color, "700"),
-                text(label, "text-2xs", "#BBDEFB"),
+                text(label, "text-2xs", "var(--souq-primary-soft)"),
             ],
         )
     )
@@ -226,7 +226,7 @@ store_stats = div(
     styles={
         "display": "flex",
         "gap": "10px",
-        "backgroundColor": "#0D47A1",
+        "backgroundColor": "var(--souq-primary-dark)",
         "borderRadius": "0px 0px 12px 12px",
         "padding": "12px 20px",
         "margin": "-12px 16px 14px",
@@ -275,7 +275,7 @@ store_product_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "42px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "42px"},
                 ),
                 div(
                     styles={
@@ -296,7 +296,7 @@ store_product_card = div(
                         "width": "28px",
                         "height": "28px",
                         "borderRadius": "9999px",
-                        "backgroundColor": "{{ isWishlisted(dataItem.id) ? '#FFEBEE' : '#FFFFFF' }}",
+                        "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -304,7 +304,7 @@ store_product_card = div(
                     children=[
                         icon(
                             "lucide-heart",
-                            "{{ isWishlisted(dataItem.id) ? '#F44336' : '#90A4AE' }}",
+                            "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
                             {"fontSize": "15px"},
                         )
                     ],
@@ -394,31 +394,31 @@ trust_card = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "10px",
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "borderRadius": "12px",
         "padding": "14px",
     },
     children=[
-        text("لماذا تتسوق من هذا المتجر؟", "text-base", "#1B5E20", "700"),
+        text("لماذا تتسوق من هذا المتجر؟", "text-base", "var(--souq-success-dark)", "700"),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-badge-check", GREEN, {"fontSize": "17px"}),
-                text("متجر موثق من سوق اليمن", "text-xs", "#2E7D32", "700"),
+                text("متجر موثق من سوق اليمن", "text-xs", "var(--souq-success)", "700"),
             ],
         ),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-truck", GREEN, {"fontSize": "17px"}),
-                text("توصيل إلى جميع المحافظات", "text-xs", "#2E7D32", "700"),
+                text("توصيل إلى جميع المحافظات", "text-xs", "var(--souq-success)", "700"),
             ],
         ),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-rotate-ccw", GREEN, {"fontSize": "17px"}),
-                text("إرجاع مجاني خلال 12 يوماً", "text-xs", "#2E7D32", "700"),
+                text("إرجاع مجاني خلال 12 يوماً", "text-xs", "var(--souq-success)", "700"),
             ],
         ),
     ],
@@ -622,9 +622,9 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid {{ payment === 'wallet' ? '#2196F3' : '#E0E0E0' }}",
+                "border": "1px solid {{ payment === 'wallet' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "borderRadius": "10px",
-                "backgroundColor": "{{ payment === 'wallet' ? '#E3F2FD' : '#FFFFFF' }}",
+                "backgroundColor": "{{ payment === 'wallet' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "padding": "12px",
             },
             children=[
@@ -632,7 +632,7 @@ payment = div(
                 text("المحفظة الإلكترونية", "text-sm", TEXT, "700", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
-                    "{{ payment === 'wallet' ? '#2196F3' : 'transparent' }}",
+                    "{{ payment === 'wallet' ? 'var(--souq-primary)' : 'transparent' }}",
                     {"fontSize": "18px"},
                 ),
             ],
@@ -643,9 +643,9 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "10px",
-                "border": "1px solid {{ payment === 'cod' ? '#2196F3' : '#E0E0E0' }}",
+                "border": "1px solid {{ payment === 'cod' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "borderRadius": "10px",
-                "backgroundColor": "{{ payment === 'cod' ? '#E3F2FD' : '#FFFFFF' }}",
+                "backgroundColor": "{{ payment === 'cod' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "padding": "12px",
             },
             children=[
@@ -653,7 +653,7 @@ payment = div(
                 text("الدفع عند الاستلام", "text-sm", TEXT, "600", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
-                    "{{ payment === 'cod' ? '#2196F3' : 'transparent' }}",
+                    "{{ payment === 'cod' ? 'var(--souq-primary)' : 'transparent' }}",
                     {"fontSize": "18px"},
                 ),
             ],
@@ -686,7 +686,7 @@ checkout_item_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "18px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "18px"},
                 )
             ],
         ),
@@ -792,7 +792,7 @@ success = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "8px",
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "borderRadius": "10px",
         "padding": "12px",
         "margin": "0px 16px",
@@ -800,7 +800,7 @@ success = div(
     children=[
         icon("lucide-shield-check", GREEN, {"fontSize": "18px"}),
         text(
-            "دفع آمن ومحمي • استرداد كامل إن لم يصل طلبك", "text-xs", "#1B5E20", "600"
+            "دفع آمن ومحمي • استرداد كامل إن لم يصل طلبك", "text-xs", "var(--souq-success-dark)", "600"
         ),
     ],
 )
@@ -972,7 +972,7 @@ success_icon = div(
         "width": "76px",
         "height": "76px",
         "borderRadius": "9999px",
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
@@ -1127,10 +1127,10 @@ reviews_header = div(
 reviews_filters = div(
     styles={"display": "flex", "gap": "8px", "overflowX": "auto", "padding": "12px 16px"},
     children=[
-        div(styles={"backgroundColor": "{{ filter === 'all' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("الكل", "text-xs", "#FFFFFF", "700")], events=run("click", "filter.value = 'all'")),
-        div(styles={"backgroundColor": "{{ filter === '5' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("5 نجوم", "text-xs", "{{ filter === '5' ? '#FFFFFF' : '#757575' }}", "700")], events=run("click", "filter.value = '5'")),
-        div(styles={"backgroundColor": "{{ filter === '4' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("4 نجوم", "text-xs", "{{ filter === '4' ? '#FFFFFF' : '#757575' }}", "700")], events=run("click", "filter.value = '4'")),
-        div(styles={"backgroundColor": "{{ filter === '3' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("3 نجوم", "text-xs", "{{ filter === '3' ? '#FFFFFF' : '#757575' }}", "700")], events=run("click", "filter.value = '3'")),
+        div(styles={"backgroundColor": "{{ filter === 'all' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("الكل", "text-xs", "var(--souq-surface)", "700")], events=run("click", "filter.value = 'all'")),
+        div(styles={"backgroundColor": "{{ filter === '5' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("5 نجوم", "text-xs", "{{ filter === '5' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "700")], events=run("click", "filter.value = '5'")),
+        div(styles={"backgroundColor": "{{ filter === '4' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("4 نجوم", "text-xs", "{{ filter === '4' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "700")], events=run("click", "filter.value = '4'")),
+        div(styles={"backgroundColor": "{{ filter === '3' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("3 نجوم", "text-xs", "{{ filter === '3' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "700")], events=run("click", "filter.value = '3'")),
     ],
 )
 
@@ -1203,13 +1203,13 @@ notifications_header = div(
 notification_row = div(
     styles={"display": "flex", "alignItems": "flex-start", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
     children=[
-        icon("{{ dataItem.icon }}", "{{ dataItem.read ? '#757575' : '#2196F3' }}", {"fontSize": "20px"}),
+        icon("{{ dataItem.icon }}", "{{ dataItem.read ? 'var(--souq-ink-subtle)' : 'var(--souq-primary)' }}", {"fontSize": "20px"}),
         div(styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"}, children=[
             text("{{ dataItem.title }}", "text-sm", TEXT, "700"),
             text("{{ dataItem.detail }}", "text-xs", MUTED),
             text("{{ dataItem.time }}", "text-2xs", LIGHT),
         ]),
-        div(styles={"width": "8px", "height": "8px", "borderRadius": "9999px", "backgroundColor": "{{ dataItem.read ? '#E0E0E0' : '#2196F3' }}"}),
+        div(styles={"width": "8px", "height": "8px", "borderRadius": "9999px", "backgroundColor": "{{ dataItem.read ? 'var(--souq-border)' : 'var(--souq-primary)' }}"}),
     ],
     events=run("click", "openNotification(dataItem)"),
 )

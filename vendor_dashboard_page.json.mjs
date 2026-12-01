@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { computed } from "vue"
 import { formatPrice } from "@app/data.js"
 import { vendorProducts, vendorOrders, kycStatus, points, setVendorOrderStatus } from "@app/store.js"

@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { products, formatPrice } from "@app/data.js"
 import { cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
 

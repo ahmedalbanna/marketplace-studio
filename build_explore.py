@@ -40,7 +40,7 @@ scan_btn = div(
         "width": "44px",
         "height": "44px",
         "borderRadius": "8px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "flexShrink": 0,
     },
     children=[icon("lucide-scan-line", BLUE_DARK, {"fontSize": "22px"})],
@@ -82,8 +82,8 @@ for label, ic, color, expr in [
                 "height": "30px",
                 "padding": "0px 10px",
                 "borderRadius": "9999px",
-                "backgroundColor": "{{ " + expr + " ? '#E3F2FD' : '#FFFFFF' }}",
-                "border": "1px solid {{ " + expr + " ? '#2196F3' : '#E0E0E0' }}",
+                "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
+                "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "flexShrink": 0,
             },
             children=[
@@ -91,7 +91,7 @@ for label, ic, color, expr in [
                 text(
                     label,
                     "text-sm",
-                    "{{ " + expr + " ? '#2196F3' : '#212121' }}",
+                    "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink)' }}",
                     "600",
                 ),
             ],
@@ -128,20 +128,20 @@ for cat_id, label, ic in side_cats:
                 "gap": "8px",
                 "padding": "12px 10px",
                 "borderRadius": "8px",
-                "backgroundColor": "{{ " + selected + " ? '#E3F2FD' : '#F7F7F7' }}",
+                "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface-subtle-2)' }}",
                 "marginBottom": "4px",
             },
             mobile={"flexShrink": "0", "marginBottom": "0", "padding": "8px 12px"},
             children=[
                 icon(
                     ic,
-                    "{{ " + selected + " ? '#2196F3' : '#757575' }}",
+                    "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
                     {"fontSize": "20px"},
                 ),
                 text(
                     label,
                     "text-sm",
-                    "{{ " + selected + " ? '#2196F3' : '#757575' }}",
+                    "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
                     "{{ " + selected + " ? '700' : '500' }}",
                     styles={"flex": "1", "whiteSpace": "nowrap"},
                 ),
@@ -153,7 +153,7 @@ sidebar = div(
     styles={
         "width": "220px",
         "flexShrink": 0,
-        "backgroundColor": "#FAFAFA",
+        "backgroundColor": "var(--souq-surface-subtle)",
         "padding": "12px 10px",
         "minHeight": "100%",
     },
@@ -187,7 +187,7 @@ banner = div(
         div(
             styles={
                 "alignSelf": "flex-start",
-                "backgroundColor": "#64B5F6",
+                "backgroundColor": "var(--souq-primary-light)",
                 "borderRadius": "9999px",
                 "padding": "2px 8px",
             },
@@ -201,8 +201,8 @@ banner = div(
             "h2",
             {"lineHeight": "1.3"},
         ),
-        text("خصم حتى 35% مع ضمان محلي معتمد", "text-sm", "#E3F2FD"),
-        text("تصفح الخصومات ←", "text-base", "#A5D6A7", "700"),
+        text("خصم حتى 35% مع ضمان محلي معتمد", "text-sm", "var(--souq-primary-soft)"),
+        text("تصفح الخصومات ←", "text-base", "var(--souq-success-mid)", "700"),
     ],
 )
 
@@ -230,7 +230,7 @@ subcat_card = div(
                 "height": "76px",
                 "borderRadius": "12px",
                 "backgroundColor": "{{ dataItem.tone }}",
-                "border": "2px solid {{ subCategory === dataItem.label ? '#2196F3' : 'transparent' }}",
+                "border": "2px solid {{ subCategory === dataItem.label ? 'var(--souq-primary)' : 'transparent' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -239,14 +239,14 @@ subcat_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "32px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "32px"},
                 )
             ],
         ),
         text(
             "{{ dataItem.label }}",
             "text-sm",
-            "{{ subCategory === dataItem.label ? '#2196F3' : '#212121' }}",
+            "{{ subCategory === dataItem.label ? 'var(--souq-primary)' : 'var(--souq-ink)' }}",
             "{{ subCategory === dataItem.label ? '700' : '600' }}",
         ),
     ],
@@ -343,7 +343,7 @@ product_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "40px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "40px"},
                 ),
                 div(
                     styles={
@@ -353,7 +353,7 @@ product_card = div(
                         "width": "26px",
                         "height": "26px",
                         "borderRadius": "9999px",
-                        "backgroundColor": "{{ isWishlisted(dataItem.id) ? '#FFEBEE' : '#FFFFFF' }}",
+                        "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -361,7 +361,7 @@ product_card = div(
                     children=[
                         icon(
                             "lucide-heart",
-                            "{{ isWishlisted(dataItem.id) ? '#F44336' : '#90A4AE' }}",
+                            "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
                             {"fontSize": "15px"},
                         )
                     ],
@@ -429,7 +429,7 @@ tip = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "12px",
         "padding": "12px",
         "marginTop": "16px",
@@ -439,7 +439,7 @@ tip = div(
         text(
             "هل تبحث عن متجر بعملة محددة؟ ابحث عن متجر موثق واطلب توصيلاً سريعاً لمنطقتك.",
             "text-sm",
-            "#0D47A1",
+            "var(--souq-primary-dark)",
         ),
     ],
 )

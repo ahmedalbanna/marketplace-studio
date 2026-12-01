@@ -96,13 +96,13 @@ def filter_chip(label, expr, setter):
             "padding": "0px 12px",
             "borderRadius": "9999px",
             "border": "1px solid " + BORDER,
-            "backgroundColor": "{{ " + expr + " ? '#E3F2FD' : '#FFFFFF' }}",
-            "color": "{{ " + expr + " ? '#2196F3' : '#757575' }}",
+            "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
+            "color": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
             "flexShrink": "0",
             "fontWeight": "600",
         },
         children=[
-            text(label, "text-xs", "{{ " + expr + " ? '#2196F3' : '#757575' }}", "600")
+            text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}", "600")
         ],
         events=run("click", setter),
     )
@@ -122,7 +122,7 @@ def product_card(heart=True):
             block(
                 "Icon",
                 props={"icon": "{{ dataItem.icon }}"},
-                styles={"color": "#546E7A", "fontSize": "46px"},
+                styles={"color": "var(--souq-ink-muted)", "fontSize": "46px"},
             ),
             div(
                 styles={
@@ -146,7 +146,7 @@ def product_card(heart=True):
                         "width": "28px",
                         "height": "28px",
                         "borderRadius": "9999px",
-                        "backgroundColor": "{{ isWishlisted(dataItem.id) ? '#FFEBEE' : '#FFFFFF' }}",
+                        "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -154,7 +154,7 @@ def product_card(heart=True):
                     children=[
                         icon(
                             "lucide-heart",
-                            "{{ isWishlisted(dataItem.id) ? '#F44336' : '#90A4AE' }}",
+                            "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
                             {"fontSize": "16px"},
                         )
                     ],
@@ -286,7 +286,7 @@ cat_banner = div(
                 block(
                     "Icon",
                     props={"icon": "{{ category.icon }}"},
-                    styles={"color": "#37474F", "fontSize": "36px"},
+                    styles={"color": "var(--souq-ink-strong)", "fontSize": "36px"},
                 )
             ],
         ),
@@ -336,12 +336,12 @@ for cid, label, ic in cat_nav_items:
                 "gap": "9px",
                 "padding": "10px 12px",
                 "borderRadius": "10px",
-                "backgroundColor": "{{ " + selected + " ? '#E3F2FD' : '#FFFFFF' }}",
-                "border": "1px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
+                "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
+                "border": "1px solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             },
             children=[
-                icon(ic, "{{ " + selected + " ? '#2196F3' : '#757575' }}", {"fontSize": "18px"}),
-                text(label, "text-sm", "{{ " + selected + " ? '#2196F3' : '#212121' }}", "700"),
+                icon(ic, "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}", {"fontSize": "18px"}),
+                text(label, "text-sm", "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink)' }}", "700"),
             ],
             events=run("click", "router.push('/category/" + cid + "')"),
         )
@@ -378,8 +378,8 @@ cat_mobile_nav = div(
                 "height": "34px",
                 "padding": "0px 10px",
                 "borderRadius": "9999px",
-                "border": "1px solid {{ activeCategory === '" + cid + "' ? '#2196F3' : '#E0E0E0' }}",
-                "backgroundColor": "{{ activeCategory === '" + cid + "' ? '#E3F2FD' : '#FFFFFF' }}",
+                "border": "1px solid {{ activeCategory === '" + cid + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "backgroundColor": "{{ activeCategory === '" + cid + "' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "flexShrink": 0,
             },
             children=[text(label, "text-xs", TEXT, "600")],
@@ -558,7 +558,7 @@ wish_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "34px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "34px"},
                 )
             ],
         ),
@@ -737,7 +737,7 @@ order_item_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "18px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "18px"},
                 )
             ],
         ),
@@ -878,7 +878,7 @@ review_card = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "10px",
         "padding": "10px 12px",
     },
@@ -907,7 +907,7 @@ dispute_card = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "gap": "10px",
-        "backgroundColor": "#FFF3E0",
+        "backgroundColor": "var(--souq-warning-soft)",
         "borderRadius": "10px",
         "padding": "10px 12px",
     },
@@ -915,7 +915,7 @@ dispute_card = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
-                icon("lucide-scale", "#E65100", {"fontSize": "18px"}),
+                icon("lucide-scale", "var(--souq-warning)", {"fontSize": "18px"}),
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
                     children=[
@@ -925,7 +925,7 @@ dispute_card = div(
                 ),
             ],
         ),
-        text("فتح نزاع ←", "text-xs", "#E65100", "700"),
+        text("فتح نزاع ←", "text-xs", "var(--souq-warning)", "700"),
     ],
     events=run("click", "openDispute()"),
 )
@@ -999,8 +999,8 @@ export default function setup({ router }) {
 					...order,
 					total: formatPrice(order.total),
 					items: order.items.map((item) => ({ ...item, price: formatPrice(item.price) })),
-					statusColor: preparing ? '#E65100' : '#2E7D32',
-					statusBg: preparing ? '#FFF3E0' : '#E8F5E9',
+					statusColor: preparing ? 'var(--souq-warning)' : 'var(--souq-success)',
+					statusBg: preparing ? 'var(--souq-warning-soft)' : 'var(--souq-success-soft)',
 					statusNote: preparing ? 'جاري تجهيز طلبك • سيصلك قريباً' : 'تم تسليم الطلب • شكراً لتسوقك',
 				}
 			})
@@ -1085,7 +1085,7 @@ timeline_row = div(
                 "width": "22px",
                 "height": "22px",
                 "borderRadius": "9999px",
-                "backgroundColor": "{{ dataItem.done ? '#2196F3' : '#E0E0E0' }}",
+                "backgroundColor": "{{ dataItem.done ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -1094,7 +1094,7 @@ timeline_row = div(
             children=[
                 icon(
                     "{{ dataItem.done ? 'lucide-check' : 'lucide-clock' }}",
-                    "{{ dataItem.done ? '#FFFFFF' : '#757575' }}",
+                    "{{ dataItem.done ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}",
                     {"fontSize": "13px"},
                 )
             ],
@@ -1139,7 +1139,7 @@ detail_item_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "#546E7A", "fontSize": "20px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "20px"},
                 )
             ],
         ),
@@ -1315,8 +1315,8 @@ export default function setup({ route, router }) {
 	const order = computed(() => orders.find((item) => item.id === orderId) || null)
 	const status = computed(() => order.value?.status || "")
 	const statusLabel = computed(() => status.value === 'تم التسليم' ? 'تم التسليم' : status.value === 'جاري التجهيز' ? 'قيد التجهيز' : status.value || 'طلب جديد')
-	const statusColor = computed(() => status.value === 'تم التسليم' ? '#2E7D32' : '#E65100')
-	const statusBg = computed(() => status.value === 'تم التسليم' ? '#E8F5E9' : '#FFF3E0')
+	const statusColor = computed(() => status.value === 'تم التسليم' ? 'var(--souq-success)' : 'var(--souq-warning)')
+	const statusBg = computed(() => status.value === 'تم التسليم' ? 'var(--souq-success-soft)' : 'var(--souq-warning-soft)')
 	const totalLabel = computed(() => formatPrice(order.value?.total || 0) + " ر.ي")
 	const orderDate = computed(() => order.value?.date || "—")
 	const paymentLabel = computed(() => order.value?.payment || "الدفع عند الاستلام")
@@ -1398,7 +1398,7 @@ def form_field(label, placeholder, variable):
 
 vendor_error = div(
     styles={
-        "backgroundColor": "#FFEBEE",
+        "backgroundColor": "var(--souq-danger-soft)",
         "borderRadius": "8px",
         "padding": "8px 10px",
     },
@@ -1476,7 +1476,7 @@ vendor_steps = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "16px",
         "padding": "18px",
     },
@@ -1558,7 +1558,7 @@ vendor_success = div(
         "maxWidth": "560px",
         "width": "100%",
         "margin": "40px auto",
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "borderRadius": "16px",
         "padding": "32px 20px",
         "textAlign": "center",
@@ -1566,7 +1566,7 @@ vendor_success = div(
     mobile={"margin": "24px 16px"},
     children=[
         icon("lucide-circle-check", GREEN, {"fontSize": "56px"}),
-        text("تم استلام طلبك من {{ storeName }}!", "text-xl", "#1B5E20", "700", "h2"),
+        text("تم استلام طلبك من {{ storeName }}!", "text-xl", "var(--souq-success-dark)", "700", "h2"),
         div(
             styles={
                 "display": "flex",
@@ -1583,7 +1583,7 @@ vendor_success = div(
                 text("{{ category }}", "text-2xs", MUTED),
             ],
         ),
-        text("سنتواصل معك قريباً على رقم الهاتف الذي أدخلته.", "text-sm", "#2E7D32"),
+        text("سنتواصل معك قريباً على رقم الهاتف الذي أدخلته.", "text-sm", "var(--souq-success)"),
         block(
             "Button",
             props={

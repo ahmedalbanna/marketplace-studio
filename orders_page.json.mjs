@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
 import { orders, cartCount, points, reorderOrder } from "@app/store.js"
@@ -15,8 +16,8 @@ export default function setup({ router }) {
 					...order,
 					total: formatPrice(order.total),
 					items: order.items.map((item) => ({ ...item, price: formatPrice(item.price) })),
-					statusColor: preparing ? '#E65100' : '#2E7D32',
-					statusBg: preparing ? '#FFF3E0' : '#E8F5E9',
+					statusColor: preparing ? 'var(--souq-warning)' : 'var(--souq-success)',
+					statusBg: preparing ? 'var(--souq-warning-soft)' : 'var(--souq-success-soft)',
 					statusNote: preparing ? 'جاري تجهيز طلبك • سيصلك قريباً' : 'تم تسليم الطلب • شكراً لتسوقك',
 				}
 			})

@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { computed, ref } from "vue"
 import { kycStatus, submitVendorKyc } from "@app/store.js"
 

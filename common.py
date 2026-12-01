@@ -2,17 +2,17 @@ import json
 from pathlib import Path
 
 _counter = 0
-BLUE = "#2196F3"
-BLUE_DARK = "#2196F3"
-GREEN = "#4CAF50"
-ORANGE = "#FF9800"
-RED = "#F44336"
-BG = "#F5F5F5"
-WHITE = "#FFFFFF"
-TEXT = "#212121"
-MUTED = "#757575"
-LIGHT = "#9E9E9E"
-BORDER = "#E0E0E0"
+BLUE = "var(--souq-primary)"
+BLUE_DARK = "var(--souq-primary)"
+GREEN = "var(--souq-success-bright)"
+ORANGE = "var(--souq-warning-bright)"
+RED = "var(--souq-danger-bright)"
+BG = "var(--souq-surface-muted)"
+WHITE = "var(--souq-surface)"
+TEXT = "var(--souq-ink)"
+MUTED = "var(--souq-ink-subtle)"
+LIGHT = "var(--souq-ink-faint)"
+BORDER = "var(--souq-border)"
 
 
 def nid(prefix):
@@ -392,6 +392,6 @@ def write_page(path, tree, script, title, route, tab_title=None):
         "draft_blocks": json.dumps(tree, separators=(",", ":")),
         "resources": [],
         "variables": [],
-        "script": script,
+        "script": 'import "@app/theme.css"\n' + script,
     }
     Path(path).write_text(json.dumps(page, indent=2), encoding="utf-8")

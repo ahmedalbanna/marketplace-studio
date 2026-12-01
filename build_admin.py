@@ -267,11 +267,11 @@ def chip(label, expr, script):
             "padding": "0px 12px",
             "borderRadius": "9999px",
             "flexShrink": "0",
-            "backgroundColor": "{{ " + expr + " ? '#2196F3' : '#FFFFFF' }}",
-            "border": "1px solid {{ " + expr + " ? '#2196F3' : '#E0E0E0' }}",
+            "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
+            "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
         },
         children=[
-            text(label, "text-xs", "{{ " + expr + " ? '#FFFFFF' : '#757575' }}", "600")
+            text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "600")
         ],
         events=run("click", script),
     )
@@ -308,7 +308,7 @@ def field(label, variable, placeholder, input_type=None, icon_name=None):
                     "display": "flex",
                     "alignItems": "center",
                     "gap": "8px",
-                    "backgroundColor": "#F5F5F5",
+                    "backgroundColor": "var(--souq-surface-muted)",
                     "borderRadius": "10px",
                     "padding": "0px 10px",
                     "minHeight": "48px",
@@ -358,7 +358,7 @@ dash_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "12px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "16px",
         "margin": "0px 16px",
@@ -553,7 +553,7 @@ queue_card = card(
                     (
                         "lucide-badge-check",
                         RED,
-                        "#FFEBEE",
+                        "var(--souq-danger-soft)",
                         "توثيق المتاجر",
                         "مطابقة المستندات",
                         "{{ kycCount }}",
@@ -562,7 +562,7 @@ queue_card = card(
                     (
                         "lucide-package-check",
                         ORANGE,
-                        "#FFF3E0",
+                        "var(--souq-warning-soft)",
                         "اعتماد المنتجات",
                         "مراجعة السعر والصور",
                         "{{ productCount }}",
@@ -571,7 +571,7 @@ queue_card = card(
                     (
                         "lucide-gavel",
                         BLUE_DARK,
-                        "#E3F2FD",
+                        "var(--souq-primary-soft)",
                         "غرفة التحكيم",
                         "بت النزاعات المفتوحة",
                         "{{ disputeCount }}",
@@ -591,7 +591,7 @@ alert_rows = [
         "فحص المستندات",
         "عاجل",
         RED,
-        "#FFEBEE",
+        "var(--souq-danger-soft)",
         "router.push('/admin/kyc')",
     ),
     (
@@ -601,7 +601,7 @@ alert_rows = [
         "اعتماد العرض",
         "فحص",
         ORANGE,
-        "#FFF3E0",
+        "var(--souq-warning-soft)",
         "router.push('/admin/approval')",
     ),
     (
@@ -611,7 +611,7 @@ alert_rows = [
         "تأكيد التسوية",
         "مالية",
         BLUE_DARK,
-        "#E3F2FD",
+        "var(--souq-primary-soft)",
         "router.push('/admin/payouts')",
     ),
     (
@@ -621,7 +621,7 @@ alert_rows = [
         "فتح التحكيم",
         "تحكيم",
         RED,
-        "#FFEBEE",
+        "var(--souq-danger-soft)",
                         "router.push('/admin/disputes')",
     ),
 ]
@@ -750,7 +750,7 @@ revenue_card = card(
                     styles={
                         "flex": "1",
                         "height": "22px",
-                        "backgroundColor": "#BBDEFB",
+                        "backgroundColor": "var(--souq-primary-soft)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -758,7 +758,7 @@ revenue_card = card(
                     styles={
                         "flex": "1",
                         "height": "34px",
-                        "backgroundColor": "#90CAF9",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -766,7 +766,7 @@ revenue_card = card(
                     styles={
                         "flex": "1",
                         "height": "28px",
-                        "backgroundColor": "#64B5F6",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -774,7 +774,7 @@ revenue_card = card(
                     styles={
                         "flex": "1",
                         "height": "52px",
-                        "backgroundColor": "#42A5F5",
+                        "backgroundColor": "var(--souq-primary-mid)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -782,7 +782,7 @@ revenue_card = card(
                     styles={
                         "flex": "1",
                         "height": "44px",
-                        "backgroundColor": "#2196F3",
+                        "backgroundColor": "var(--souq-primary)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -967,7 +967,7 @@ activity_card = card(
                     (
                         "lucide-store",
                         BLUE_DARK,
-                        "#E3F2FD",
+                        "var(--souq-primary-soft)",
                         "متجر جديد انضم للمنصة",
                         "منذ 8 د",
                         "متجر علي للإلكترونيات • بانتظار التحقق من السجل التجاري",
@@ -976,7 +976,7 @@ activity_card = card(
                     (
                         "lucide-smartphone",
                         ORANGE,
-                        "#FFF3E0",
+                        "var(--souq-warning-soft)",
                         "منتج جديد بانتظار الفحص",
                         "منذ 24 د",
                         "iPhone 15 Pro Max 256GB • 1,250,000 ر.ي",
@@ -985,7 +985,7 @@ activity_card = card(
                     (
                         "lucide-circle-check",
                         GREEN,
-                        "#E8F5E9",
+                        "var(--souq-success-soft)",
                         "طلب تسليم مكتمل",
                         "منذ ساعة",
                         "الطلب #ORD-001 بقيمة 302,500 ر.ي تم تأكيده بالكود",
@@ -994,7 +994,7 @@ activity_card = card(
                     (
                         "lucide-wallet",
                         BLUE_DARK,
-                        "#E3F2FD",
+                        "var(--souq-primary-soft)",
                         "دفعة مستحقة معتمدة",
                         "منذ ساعتين",
                         "تسوية #PAY-001 عبر بنك الكريمي • حوالة 8943210",
@@ -1097,7 +1097,7 @@ dispute_intro = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "12px",
         "padding": "12px",
         "margin": "0px 16px",
@@ -1116,12 +1116,12 @@ dispute_intro = div(
                 ),
                 div(
                     styles={
-                        "backgroundColor": "#FFF3E0",
+                        "backgroundColor": "var(--souq-warning-soft)",
                         "borderRadius": "9999px",
                         "padding": "2px 8px",
                         "alignSelf": "flex-start",
                     },
-                    children=[text("ضمان حماية المشتري", "text-2xs", "#E65100", "700")],
+                    children=[text("ضمان حماية المشتري", "text-2xs", "var(--souq-warning)", "700")],
                 ),
             ],
         ),
@@ -1162,7 +1162,7 @@ dispute_order = card(
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("{{ disputeOrder.icon }}", "#546E7A", {"fontSize": "26px"})
+                        icon("{{ disputeOrder.icon }}", "var(--souq-ink-muted)", {"fontSize": "26px"})
                     ],
                 ),
                 div(
@@ -1280,10 +1280,10 @@ dispute_evidence = card(
                         "borderRadius": "9px",
                         "backgroundColor": "{{ evidence.includes("
                         + str(i)
-                        + ") ? '#E3F2FD' : '#F5F5F5' }}",
+                        + ") ? 'var(--souq-primary-soft)' : 'var(--souq-surface-muted)' }}",
                         "border": "2px solid {{ evidence.includes("
                         + str(i)
-                        + ") ? '#2196F3' : 'transparent' }}",
+                        + ") ? 'var(--souq-primary)' : 'transparent' }}",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -1294,7 +1294,7 @@ dispute_evidence = card(
                             ic,
                             "{{ evidence.includes("
                             + str(i)
-                            + ") ? '#1565C0' : '#757575' }}",
+                            + ") ? 'var(--souq-primary-strong)' : 'var(--souq-ink-subtle)' }}",
                             {"fontSize": "22px"},
                         ),
                         div(
@@ -1308,7 +1308,7 @@ dispute_evidence = card(
                                 "width": "18px",
                                 "height": "18px",
                                 "borderRadius": "9999px",
-                                "backgroundColor": "#2196F3",
+                                "backgroundColor": "var(--souq-primary)",
                                 "display": "flex",
                                 "alignItems": "center",
                                 "justifyContent": "center",
@@ -1345,11 +1345,11 @@ def resolution_card(title, desc, value, badge=None):
         label_children.append(
             div(
                 styles={
-                    "backgroundColor": "#FFF3E0",
+                    "backgroundColor": "var(--souq-warning-soft)",
                     "borderRadius": "9999px",
                     "padding": "1px 6px",
                 },
-                children=[text(badge, "text-2xs", "#E65100", "700")],
+                children=[text(badge, "text-2xs", "var(--souq-warning)", "700")],
             )
         )
     return div(
@@ -1357,8 +1357,8 @@ def resolution_card(title, desc, value, badge=None):
             "display": "flex",
             "alignItems": "center",
             "gap": "9px",
-            "backgroundColor": "{{ " + selected + " ? '#E3F2FD' : '#FFFFFF' }}",
-            "border": "1px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
+            "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
+            "border": "1px solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             "borderRadius": "10px",
             "padding": "11px",
         },
@@ -1370,8 +1370,8 @@ def resolution_card(title, desc, value, badge=None):
                     "borderRadius": "9999px",
                     "border": "2px solid {{ "
                     + selected
-                    + " ? '#2196F3' : '#BDBDBD' }}",
-                    "backgroundColor": "{{ " + selected + " ? '#2196F3' : '#FFFFFF' }}",
+                    + " ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
+                    "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
                     "display": "flex",
                     "alignItems": "center",
                     "justifyContent": "center",
@@ -1456,7 +1456,7 @@ dispute_actions = div(
 dispute_error = div(
     styles={
         "display": "flex",
-        "backgroundColor": "#FFEBEE",
+        "backgroundColor": "var(--souq-danger-soft)",
         "borderRadius": "8px",
         "padding": "8px 10px",
         "margin": "0px 16px",
@@ -1633,7 +1633,7 @@ export default function setup({ router }) {
 				amount: latest.total,
 				amountLabel: formatPrice(latest.total),
 				icon: latest.items?.[0]?.icon || "lucide-package",
-				tone: latest.items?.[0]?.tone || "#E3F2FD",
+				tone: latest.items?.[0]?.tone || "var(--souq-primary-soft)",
 			}
 		}
 		return {
@@ -1644,7 +1644,7 @@ export default function setup({ router }) {
 			amount: 302500,
 			amountLabel: formatPrice(302500),
 			icon: "lucide-smartphone",
-			tone: "#E3F2FD",
+			tone: "var(--souq-primary-soft)",
 		}
 	})
 
@@ -1721,23 +1721,23 @@ case_switcher = div(
                 "gap": "2px",
                 "flexShrink": "0",
                 "minWidth": "150px",
-                "backgroundColor": "{{ active.id === dataItem.id ? '#2196F3' : '#FFFFFF' }}",
+                "backgroundColor": "{{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
                 "borderRadius": "10px",
                 "padding": "9px 11px",
-                "border": "1px solid {{ active.id === dataItem.id ? '#2196F3' : '#E0E0E0' }}",
+                "border": "1px solid {{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             },
             children=[
                 text(
                     "{{ dataItem.id }}",
                     "text-xs",
-                    "{{ active.id === dataItem.id ? '#FFFFFF' : '#212121' }}",
+                    "{{ active.id === dataItem.id ? 'var(--souq-surface)' : 'var(--souq-ink)' }}",
                     "700",
                     styles={"direction": "ltr"},
                 ),
                 text(
                     "{{ dataItem.buyer }}",
                     "text-2xs",
-                    "{{ active.id === dataItem.id ? '#BBDEFB' : '#757575' }}",
+                    "{{ active.id === dataItem.id ? 'var(--souq-primary-soft)' : 'var(--souq-ink-subtle)' }}",
                 ),
             ],
             events=run("click", "selectCase(dataItem.id)"),
@@ -1791,7 +1791,7 @@ case_header = card(
                     children=[
                         div(
                             styles={
-                                "backgroundColor": "{{ active.status === 'open' ? '#E3F2FD' : '#E8F5E9' }}",
+                                "backgroundColor": "{{ active.status === 'open' ? 'var(--souq-primary-soft)' : 'var(--souq-success-soft)' }}",
                                 "borderRadius": "9999px",
                                 "padding": "2px 9px",
                             },
@@ -1799,7 +1799,7 @@ case_header = card(
                                 text(
                                     "{{ active.status === 'open' ? 'قيد التحكيم' : 'تم التسوية' }}",
                                     "text-2xs",
-                                    "{{ active.status === 'open' ? '#2196F3' : '#2E7D32' }}",
+                                    "{{ active.status === 'open' ? 'var(--souq-primary)' : 'var(--souq-success)' }}",
                                     "700",
                                 )
                             ],
@@ -1817,14 +1817,14 @@ case_header = card(
                         "width": "52px",
                         "height": "52px",
                         "borderRadius": "9px",
-                        "backgroundColor": "#E3F2FD",
+                        "backgroundColor": "var(--souq-primary-soft)",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("lucide-smartphone", "#546E7A", {"fontSize": "24px"})
+                        icon("lucide-smartphone", "var(--souq-ink-muted)", {"fontSize": "24px"})
                     ],
                 ),
                 div(
@@ -1965,7 +1965,7 @@ case_timeline = card(
                                 "width": "20px",
                                 "height": "20px",
                                 "borderRadius": "9999px",
-                                "backgroundColor": "{{ active.status === 'open' ? '#E0E0E0' : '#4CAF50' }}",
+                                "backgroundColor": "{{ active.status === 'open' ? 'var(--souq-border)' : 'var(--souq-success-bright)' }}",
                                 "display": "flex",
                                 "alignItems": "center",
                                 "justifyContent": "center",
@@ -1973,7 +1973,7 @@ case_timeline = card(
                             children=[
                                 icon(
                                     "lucide-gavel",
-                                    "{{ active.status === 'open' ? '#757575' : '#FFFFFF' }}",
+                                    "{{ active.status === 'open' ? 'var(--souq-ink-subtle)' : 'var(--souq-surface)' }}",
                                     {"fontSize": "12px"},
                                 )
                             ],
@@ -1988,7 +1988,7 @@ case_timeline = card(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "7px",
-                "backgroundColor": "#E8F5E9",
+                "backgroundColor": "var(--souq-success-soft)",
                 "borderRadius": "9px",
                 "padding": "8px",
             },
@@ -1997,7 +1997,7 @@ case_timeline = card(
                 text(
                     "المبلغ محجوز في الضمان • رقم التتبع {{ active.tracking }}",
                     "text-2xs",
-                    "#2E7D32",
+                    "var(--souq-success)",
                     "700",
                 ),
             ],
@@ -2031,7 +2031,7 @@ case_statement = card(
                         "width": "54px",
                         "height": "48px",
                         "borderRadius": "7px",
-                        "backgroundColor": "#FFF3E0",
+                        "backgroundColor": "var(--souq-warning-soft)",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -2043,7 +2043,7 @@ case_statement = card(
                         "width": "54px",
                         "height": "48px",
                         "borderRadius": "7px",
-                        "backgroundColor": "#E3F2FD",
+                        "backgroundColor": "var(--souq-primary-soft)",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -2079,7 +2079,7 @@ case_response = card(
         ),
         div(
             styles={
-                "backgroundColor": "#FFF8E1",
+                "backgroundColor": "var(--souq-warning-soft-2)",
                 "borderRadius": "9px",
                 "padding": "10px",
                 "lineHeight": "1.7",
@@ -2113,7 +2113,7 @@ case_expert = card(
         ),
         div(
             styles={
-                "backgroundColor": "#E8F5E9",
+                "backgroundColor": "var(--souq-success-soft)",
                 "borderRadius": "9px",
                 "padding": "10px",
                 "lineHeight": "1.7",
@@ -2130,7 +2130,7 @@ case_expert = card(
             styles={"display": "flex", "alignItems": "center", "gap": "6px"},
             children=[
                 icon("lucide-user-check", GREEN, {"fontSize": "15px"}),
-                text("خبير معتمد • قسم الامتثال الفني", "text-2xs", "#2E7D32", "700"),
+                text("خبير معتمد • قسم الامتثال الفني", "text-2xs", "var(--souq-success)", "700"),
             ],
         ),
     ]
@@ -2149,10 +2149,10 @@ case_options = card(
                         "gap": "9px",
                         "backgroundColor": "{{ decision === '"
                         + value
-                        + "' ? '#E3F2FD' : '#FFFFFF' }}",
+                        + "' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                         "border": "1px solid {{ decision === '"
                         + value
-                        + "' ? '#2196F3' : '#E0E0E0' }}",
+                        + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                         "borderRadius": "10px",
                         "padding": "10px",
                     },
@@ -2164,7 +2164,7 @@ case_options = card(
                                 "borderRadius": "9999px",
                                 "border": "2px solid {{ decision === '"
                                 + value
-                                + "' ? '#2196F3' : '#BDBDBD' }}",
+                                + "' ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
                                 "flexShrink": "0",
                                 "display": "flex",
                                 "alignItems": "center",
@@ -2242,7 +2242,7 @@ case_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "0px 16px",
@@ -2602,8 +2602,8 @@ export default function setup() {
 					amountLabel: formatPrice(item.amount),
 					reasonLabel: reasonLabels[item.reason] || item.reason,
 					statusLabel: open ? 'مفتوح' : 'تم التسوية',
-					statusColor: open ? '#C62828' : '#2E7D32',
-					statusBg: open ? '#FFEBEE' : '#E8F5E9',
+					statusColor: open ? 'var(--souq-danger)' : 'var(--souq-success)',
+					statusBg: open ? 'var(--souq-danger-soft)' : 'var(--souq-success-soft)',
 				}
 			})
 	)
@@ -2628,7 +2628,7 @@ admin_kyc_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "0px 16px",
@@ -2770,7 +2770,7 @@ admin_kyc_current = card(
                 ),
                 div(
                     styles={
-                        "backgroundColor": "{{ active.status === 'pending' ? '#FFF3E0' : active.status === 'approved' ? '#E8F5E9' : '#FFEBEE' }}",
+                        "backgroundColor": "{{ active.status === 'pending' ? 'var(--souq-warning-soft)' : active.status === 'approved' ? 'var(--souq-success-soft)' : 'var(--souq-danger-soft)' }}",
                         "borderRadius": "9999px",
                         "padding": "3px 8px",
                     },
@@ -2778,7 +2778,7 @@ admin_kyc_current = card(
                         text(
                             "{{ active.status === 'pending' ? 'قيد المراجعة' : active.status === 'approved' ? 'موثق' : 'مرفوض' }}",
                             "text-2xs",
-                            "{{ active.status === 'pending' ? '#E65100' : active.status === 'approved' ? '#2E7D32' : '#C62828' }}",
+                            "{{ active.status === 'pending' ? 'var(--souq-warning)' : active.status === 'approved' ? 'var(--souq-success)' : 'var(--souq-danger)' }}",
                             "700",
                         )
                     ],
@@ -2855,7 +2855,7 @@ admin_kyc_current = card(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "6px",
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "var(--souq-primary-soft)",
                 "borderRadius": "8px",
                 "padding": "8px",
             },
@@ -2879,7 +2879,7 @@ admin_kyc_current = card(
             children=[
                 div(
                     styles={
-                        "backgroundColor": "#F5F5F5",
+                        "backgroundColor": "var(--souq-surface-muted)",
                         "borderRadius": "9px",
                         "padding": "10px",
                         "display": "flex",
@@ -2907,7 +2907,7 @@ admin_kyc_current = card(
                 ),
                 div(
                     styles={
-                        "backgroundColor": "#F5F5F5",
+                        "backgroundColor": "var(--souq-surface-muted)",
                         "borderRadius": "9px",
                         "padding": "10px",
                         "display": "flex",
@@ -3062,7 +3062,7 @@ kyc_queue_card = div(
                 "width": "36px",
                 "height": "36px",
                 "borderRadius": "9999px",
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "var(--souq-primary-soft)",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -3086,7 +3086,7 @@ kyc_queue_card = div(
         ),
         div(
             styles={
-                "backgroundColor": "{{ dataItem.status === 'pending' ? '#FFF3E0' : dataItem.status === 'approved' ? '#E8F5E9' : '#FFEBEE' }}",
+                "backgroundColor": "{{ dataItem.status === 'pending' ? 'var(--souq-warning-soft)' : dataItem.status === 'approved' ? 'var(--souq-success-soft)' : 'var(--souq-danger-soft)' }}",
                 "borderRadius": "7px",
                 "padding": "6px 9px",
                 "visibility": "{{ dataItem.id === active.id ? 'hidden' : 'visible' }}",
@@ -3271,7 +3271,7 @@ admin_appr_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "0px 16px",
@@ -3409,7 +3409,7 @@ admin_appr_current = card(
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("{{ active.icon }}", "#546E7A", {"fontSize": "30px"})
+                        icon("{{ active.icon }}", "var(--souq-ink-muted)", {"fontSize": "30px"})
                     ],
                 ),
                 div(
@@ -3444,13 +3444,13 @@ admin_appr_current = card(
                         ),
                         div(
                             styles={
-                                "backgroundColor": "#E8F5E9",
+                                "backgroundColor": "var(--souq-success-soft)",
                                 "borderRadius": "9999px",
                                 "padding": "2px 8px",
                                 "alignSelf": "flex-start",
                             },
                             children=[
-                                text("موثق ومعتمد تجارياً", "text-2xs", "#2E7D32", "700")
+                                text("موثق ومعتمد تجارياً", "text-2xs", "var(--souq-success)", "700")
                             ],
                         ),
                     ],
@@ -3503,7 +3503,7 @@ admin_appr_current = card(
                     styles={
                         "height": "58px",
                         "borderRadius": "8px",
-                        "backgroundColor": "#F5F5F5",
+                        "backgroundColor": "var(--souq-surface-muted)",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -3586,7 +3586,7 @@ admin_appr_card = div(
                 "justifyContent": "center",
                 "flexShrink": "0",
             },
-            children=[icon("{{ dataItem.icon }}", "#546E7A", {"fontSize": "19px"})],
+            children=[icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "19px"})],
         ),
         div(
             styles={
@@ -3606,7 +3606,7 @@ admin_appr_card = div(
         ),
         div(
             styles={
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "var(--souq-primary-soft)",
                 "borderRadius": "7px",
                 "padding": "6px 9px",
                 "visibility": "{{ dataItem.id === active.id ? 'hidden' : 'visible' }}",
@@ -3806,7 +3806,7 @@ payout_row = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
-            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'approved' ? '#4CAF50' : dataItem.status === 'rejected' ? '#F44336' : '#FF9800' }}", "700"),
+            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'approved' ? 'var(--souq-success-bright)' : dataItem.status === 'rejected' ? 'var(--souq-danger-bright)' : 'var(--souq-warning-bright)' }}", "700"),
         ]),
         text("{{ dataItem.vendor }}", "text-sm", TEXT, "700"),
         text("{{ dataItem.bank }}", "text-xs", MUTED),

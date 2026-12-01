@@ -27,7 +27,7 @@ return_stage_row = div(
                 "width": "22px",
                 "height": "22px",
                 "borderRadius": "9999px",
-                "backgroundColor": "{{ dataItem.done ? '#2196F3' : '#E0E0E0' }}",
+                "backgroundColor": "{{ dataItem.done ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -36,7 +36,7 @@ return_stage_row = div(
             children=[
                 icon(
                     "{{ dataItem.done ? 'lucide-check' : 'lucide-clock' }}",
-                    "{{ dataItem.done ? '#FFFFFF' : '#757575' }}",
+                    "{{ dataItem.done ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}",
                     {"fontSize": "13px"},
                 )
             ],
@@ -113,7 +113,7 @@ return_form = div(
         simple_field("المنتج", "product", "اسم المنتج"),
         simple_field("سبب الإرجاع", "reason", "منتج تالف"),
         div(
-            styles={"backgroundColor": "#E8F5E9", "borderRadius": "8px", "padding": "8px 10px"},
+            styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "8px", "padding": "8px 10px"},
             visibility="{{ !!message }}",
             children=[text("{{ message }}", "text-xs", GREEN, "600")],
         ),
@@ -227,7 +227,7 @@ thread_row = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "10px",
-        "backgroundColor": "{{ dataItem.id === selectedId ? '#E3F2FD' : '#FFFFFF' }}",
+        "backgroundColor": "{{ dataItem.id === selectedId ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
         "border": "1px solid " + BORDER,
         "borderRadius": "10px",
         "padding": "10px 12px",
@@ -267,13 +267,13 @@ message_row = div(
     children=[
         div(
             styles={
-                "backgroundColor": "{{ dataItem.from === 'buyer' ? '#2196F3' : '#F5F5F5' }}",
+                "backgroundColor": "{{ dataItem.from === 'buyer' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}",
                 "borderRadius": "12px",
                 "padding": "9px 12px",
                 "maxWidth": "82%",
             },
             children=[
-                text("{{ dataItem.text }}", "text-sm", "{{ dataItem.from === 'buyer' ? '#FFFFFF' : '#212121' }}"),
+                text("{{ dataItem.text }}", "text-sm", "{{ dataItem.from === 'buyer' ? 'var(--souq-surface)' : 'var(--souq-ink)' }}"),
             ],
         ),
         text("{{ dataItem.time }}", "text-2xs", LIGHT),
@@ -373,7 +373,7 @@ my_dispute_row = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
-            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'open' ? '#FF9800' : '#4CAF50' }}", "700"),
+            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'open' ? 'var(--souq-warning-bright)' : 'var(--souq-success-bright)' }}", "700"),
         ]),
         text("{{ dataItem.product }}", "text-sm", TEXT, "700"),
         text("{{ dataItem.reasonLabel }} • {{ dataItem.time }}", "text-xs", MUTED),
@@ -439,13 +439,13 @@ dispute_detail_card = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ caseId }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
-            text("{{ statusLabel }}", "text-xs", "{{ active.status === 'open' ? '#FF9800' : '#4CAF50' }}", "700"),
+            text("{{ statusLabel }}", "text-xs", "{{ active.status === 'open' ? 'var(--souq-warning-bright)' : 'var(--souq-success-bright)' }}", "700"),
         ]),
         text("{{ active.product }}", "text-base", TEXT, "700"),
         text("الطلب {{ active.order }} • {{ active.time }}", "text-xs", MUTED),
         div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("المبلغ", "text-sm", MUTED), text("{{ amountLabel }}", "text-base", BLUE_DARK, "700")]),
         text("{{ active.detail }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
-        div(styles={"backgroundColor": "#F5F5F5", "borderRadius": "8px", "padding": "10px"}, children=[text("{{ resolutionLabel }}", "text-xs", TEXT, "600")]),
+        div(styles={"backgroundColor": "var(--souq-surface-muted)", "borderRadius": "8px", "padding": "10px"}, children=[text("{{ resolutionLabel }}", "text-xs", TEXT, "600")]),
     ],
 )
 

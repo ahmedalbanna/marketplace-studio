@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed } from "vue"
 import { addVendorProduct, updateVendorProduct, vendorProducts } from "@app/store.js"
 

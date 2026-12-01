@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed } from "vue"
 import { products, formatPrice } from "@app/data.js"
 import { reviews, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
@@ -5,15 +6,15 @@ import { reviews, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
 export default function setup({ route }) {
 	const id = route.query?.id || "s24-ultra"
 	const product = products.find((item) => item.id === id) || products[0]
-	const selectedColor = ref("#212121")
+	const selectedColor = ref("var(--souq-ink)")
 	const selectedSize = ref("256GB")
 	const qty = ref(1)
 	const activeImage = ref(0)
 	const cartFeedback = ref("")
 	const colorNames = {
-		'#212121': 'أسود',
-		'#546E7A': 'رمادي',
-		'#B0BEC5': 'فضي',
+		'var(--souq-ink)': 'أسود',
+		'var(--souq-ink-muted)': 'رمادي',
+		'var(--souq-border-strong)': 'فضي',
 	}
 	const galleryIcons = [
 		'lucide-smartphone',
@@ -47,7 +48,7 @@ export default function setup({ route }) {
 		}
 	}
 	function resetProduct() {
-		selectedColor.value = "#212121"
+		selectedColor.value = "var(--souq-ink)"
 		selectedSize.value = "256GB"
 		qty.value = 1
 		activeImage.value = 0

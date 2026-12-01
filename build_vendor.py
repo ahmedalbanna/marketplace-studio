@@ -265,11 +265,11 @@ def chip(label, expr, script):
             "padding": "0px 12px",
             "borderRadius": "9999px",
             "flexShrink": "0",
-            "backgroundColor": "{{ " + expr + " ? '#2196F3' : '#FFFFFF' }}",
-            "border": "1px solid {{ " + expr + " ? '#2196F3' : '#E0E0E0' }}",
+            "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
+            "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
         },
         children=[
-            text(label, "text-xs", "{{ " + expr + " ? '#FFFFFF' : '#757575' }}", "600")
+            text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "600")
         ],
         events=run("click", script),
     )
@@ -306,7 +306,7 @@ def field(label, variable, placeholder, input_type=None, icon_name=None):
                     "display": "flex",
                     "alignItems": "center",
                     "gap": "8px",
-                    "backgroundColor": "#F5F5F5",
+                    "backgroundColor": "var(--souq-surface-muted)",
                     "borderRadius": "10px",
                     "padding": "0px 10px",
                     "minHeight": "48px",
@@ -335,13 +335,13 @@ vendor_profile = div(
                 "width": "46px",
                 "height": "46px",
                 "borderRadius": "9999px",
-                "backgroundColor": "#C8E6C9",
+                "backgroundColor": "var(--souq-success-soft-2)",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
                 "flexShrink": "0",
             },
-            children=[text("م", "text-lg", "#2E7D32", "700")],
+            children=[text("م", "text-lg", "var(--souq-success)", "700")],
         ),
         div(
             styles={
@@ -405,13 +405,13 @@ dash_actions = div(
             (
                 "lucide-plus-circle",
                 "إضافة منتج",
-                "#E3F2FD",
+                "var(--souq-primary-soft)",
                 BLUE_DARK,
                 "/vendor/add-product",
             ),
-            ("lucide-boxes", "المنتجات", "#E8F5E9", GREEN, "/vendor/products"),
-            ("lucide-truck", "الطلبات", "#FFF3E0", ORANGE, "/vendor/orders"),
-            ("lucide-wallet", "الأرباح", "#F3E5F5", "#8E24AA", "/vendor/earnings"),
+            ("lucide-boxes", "المنتجات", "var(--souq-success-soft)", GREEN, "/vendor/products"),
+            ("lucide-truck", "الطلبات", "var(--souq-warning-soft)", ORANGE, "/vendor/orders"),
+            ("lucide-wallet", "الأرباح", "var(--souq-accent-purple-soft)", "var(--souq-accent-purple)", "/vendor/earnings"),
         ]
     ],
 )
@@ -434,10 +434,10 @@ wallet_card = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("أرباح متاحة للسحب", "text-xs", "#BBDEFB"),
+                text("أرباح متاحة للسحب", "text-xs", "var(--souq-primary-soft)"),
                 div(
                     styles={
-                        "backgroundColor": "#4CAF50",
+                        "backgroundColor": "var(--souq-success-bright)",
                         "borderRadius": "9999px",
                         "padding": "3px 8px",
                     },
@@ -459,7 +459,7 @@ wallet_card = div(
                     styles={
                         "flex": "1",
                         "height": "24px",
-                        "backgroundColor": "#64B5F6",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -467,7 +467,7 @@ wallet_card = div(
                     styles={
                         "flex": "1",
                         "height": "40px",
-                        "backgroundColor": "#64B5F6",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -475,7 +475,7 @@ wallet_card = div(
                     styles={
                         "flex": "1",
                         "height": "32px",
-                        "backgroundColor": "#64B5F6",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -483,7 +483,7 @@ wallet_card = div(
                     styles={
                         "flex": "1",
                         "height": "50px",
-                        "backgroundColor": "#90CAF9",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -491,7 +491,7 @@ wallet_card = div(
                     styles={
                         "flex": "1",
                         "height": "38px",
-                        "backgroundColor": "#90CAF9",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -499,7 +499,7 @@ wallet_card = div(
                     styles={
                         "flex": "1",
                         "height": "30px",
-                        "backgroundColor": "#90CAF9",
+                        "backgroundColor": "var(--souq-primary-light)",
                         "borderRadius": "4px 4px 0 0",
                     }
                 ),
@@ -512,12 +512,12 @@ wallet_card = div(
                 "direction": "ltr",
             },
             children=[
-                text("الأحد", "text-2xs", "#BBDEFB"),
-                text("الاثنين", "text-2xs", "#BBDEFB"),
-                text("الثلاثاء", "text-2xs", "#BBDEFB"),
+                text("الأحد", "text-2xs", "var(--souq-primary-soft)"),
+                text("الاثنين", "text-2xs", "var(--souq-primary-soft)"),
+                text("الثلاثاء", "text-2xs", "var(--souq-primary-soft)"),
                 text("الأربعاء", "text-2xs", WHITE, "700"),
-                text("الخميس", "text-2xs", "#BBDEFB"),
-                text("الجمعة", "text-2xs", "#BBDEFB"),
+                text("الخميس", "text-2xs", "var(--souq-primary-soft)"),
+                text("الجمعة", "text-2xs", "var(--souq-primary-soft)"),
             ],
         ),
     ],
@@ -628,7 +628,7 @@ review_banners = div(
                 "alignItems": "center",
                 "justifyContent": "space-between",
                 "gap": "10px",
-                "backgroundColor": "#FFF3E0",
+                "backgroundColor": "var(--souq-warning-soft)",
                 "borderRadius": "10px",
                 "padding": "10px 12px",
             },
@@ -660,7 +660,7 @@ review_banners = div(
                 "alignItems": "center",
                 "justifyContent": "space-between",
                 "gap": "10px",
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "var(--souq-primary-soft)",
                 "borderRadius": "10px",
                 "padding": "10px 12px",
             },
@@ -818,7 +818,7 @@ dash_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "20px 40px 0px",
@@ -1127,8 +1127,8 @@ prod_add = div(
     ],
 )
 
-prod_status_color = "{{ dataItem.status === 'active' ? '#E8F5E9' : dataItem.status === 'rejected' ? '#FFEBEE' : dataItem.status === 'draft' ? '#ECEFF1' : '#FFF3E0' }}"
-prod_status_text = "{{ dataItem.status === 'active' ? '#2E7D32' : dataItem.status === 'rejected' ? '#C62828' : dataItem.status === 'draft' ? '#757575' : '#E65100' }}"
+prod_status_color = "{{ dataItem.status === 'active' ? 'var(--souq-success-soft)' : dataItem.status === 'rejected' ? 'var(--souq-danger-soft)' : dataItem.status === 'draft' ? 'var(--souq-surface-alt)' : 'var(--souq-warning-soft)' }}"
+prod_status_text = "{{ dataItem.status === 'active' ? 'var(--souq-success)' : dataItem.status === 'rejected' ? 'var(--souq-danger)' : dataItem.status === 'draft' ? 'var(--souq-ink-subtle)' : 'var(--souq-warning)' }}"
 prod_status_label = "{{ dataItem.status === 'active' ? 'نشط' : dataItem.status === 'approved' ? 'جاهز للنشر' : dataItem.status === 'needs_edit' ? 'يحتاج تعديل' : dataItem.status === 'withdrawn' ? 'مسحوب' : dataItem.status === 'rejected' ? 'مرفوض' : dataItem.status === 'draft' ? 'مسودة' : dataItem.status === 'pending_admin' ? 'قيد مراجعة المنصة' : 'قيد المراجعة' }}"
 
 prod_card = div(
@@ -1158,7 +1158,7 @@ prod_card = div(
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("{{ dataItem.icon }}", "#546E7A", {"fontSize": "26px"})
+                        icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "26px"})
                     ],
                 ),
                 div(
@@ -1248,7 +1248,7 @@ prod_card = div(
                         div(
                             visibility="{{ dataItem.status === 'approved' || dataItem.status === 'active' }}",
                             styles={
-                                "backgroundColor": "#E3F2FD",
+                                "backgroundColor": "var(--souq-primary-soft)",
                                 "borderRadius": "7px",
                                 "padding": "6px 10px",
                             },
@@ -1302,7 +1302,7 @@ prod_row = div(
                 "justifyContent": "center",
                 "flexShrink": 0,
             },
-            children=[icon("{{ dataItem.icon }}", "#546E7A", {"fontSize": "22px"})],
+            children=[icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "22px"})],
         ),
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"},
@@ -1344,7 +1344,7 @@ prod_row = div(
                 ),
                 div(
                     visibility="{{ dataItem.status === 'approved' || dataItem.status === 'active' }}",
-                    styles={"backgroundColor": "#E3F2FD", "borderRadius": "7px", "padding": "6px 10px"},
+                    styles={"backgroundColor": "var(--souq-primary-soft)", "borderRadius": "7px", "padding": "6px 10px"},
                     children=[text("تفعيل", "text-xs", BLUE_DARK, "700")],
                     events=run("click", "activate(dataItem.id)"),
                 ),
@@ -1370,7 +1370,7 @@ prod_approval_card = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "8px",
-        "backgroundColor": "#FFF3E0",
+        "backgroundColor": "var(--souq-warning-soft)",
         "borderRadius": "12px",
         "padding": "14px",
     },
@@ -1406,7 +1406,7 @@ prod_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "20px 40px 0px",
@@ -1592,7 +1592,7 @@ orders_alert = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "gap": "10px",
-        "backgroundColor": "#FFEBEE",
+        "backgroundColor": "var(--souq-danger-soft)",
         "borderRadius": "12px",
         "padding": "12px",
         "margin": "0px 16px",
@@ -1606,7 +1606,7 @@ orders_alert = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
                     children=[
-                        text("{{ alertText }}", "text-sm", "#B71C1C", "700"),
+                        text("{{ alertText }}", "text-sm", "var(--souq-danger-dark)", "700"),
                         text(
                             "يرجى الرد خلال 30 دقيقة لتجنب إلغاء الطلب", "text-2xs", RED
                         ),
@@ -1636,8 +1636,8 @@ ord_filters = chip_row(
     ]
 )
 
-ord_status_bg = "{{ dataItem.status === 'new' ? '#E3F2FD' : dataItem.status === 'preparing' ? '#FFF3E0' : dataItem.status === 'shipped' ? '#E8F5E9' : '#ECEFF1' }}"
-ord_status_fg = "{{ dataItem.status === 'new' ? '#2196F3' : dataItem.status === 'preparing' ? '#E65100' : dataItem.status === 'shipped' ? '#2E7D32' : '#757575' }}"
+ord_status_bg = "{{ dataItem.status === 'new' ? 'var(--souq-primary-soft)' : dataItem.status === 'preparing' ? 'var(--souq-warning-soft)' : dataItem.status === 'shipped' ? 'var(--souq-success-soft)' : 'var(--souq-surface-alt)' }}"
+ord_status_fg = "{{ dataItem.status === 'new' ? 'var(--souq-primary)' : dataItem.status === 'preparing' ? 'var(--souq-warning)' : dataItem.status === 'shipped' ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"
 ord_status_label = "{{ dataItem.status === 'new' ? 'طلب جديد' : dataItem.status === 'preparing' ? 'قيد التجهيز' : dataItem.status === 'shipped' ? 'تم الشحن' : dataItem.status === 'delivered' ? 'تم التسليم' : 'مرفوض' }}"
 
 ord_card = div(
@@ -1768,7 +1768,7 @@ ord_card = div(
                 div(
                     styles={
                         "width": "100%",
-                        "backgroundColor": "#E8F5E9",
+                        "backgroundColor": "var(--souq-success-soft)",
                         "borderRadius": "8px",
                         "padding": "9px",
                         "textAlign": "center",
@@ -1856,7 +1856,7 @@ ord_tips = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "8px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "12px",
         "padding": "14px",
     },
@@ -1875,7 +1875,7 @@ ord_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "20px 40px 0px",
@@ -2036,7 +2036,7 @@ steps = div(
                         "width": "22px",
                         "height": "22px",
                         "borderRadius": "9999px",
-                        "backgroundColor": "#E0E0E0",
+                        "backgroundColor": "var(--souq-border)",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -2059,7 +2059,7 @@ steps = div(
                         "width": "22px",
                         "height": "22px",
                         "borderRadius": "9999px",
-                        "backgroundColor": "#E0E0E0",
+                        "backgroundColor": "var(--souq-border)",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -2082,7 +2082,7 @@ steps = div(
                         "width": "22px",
                         "height": "22px",
                         "borderRadius": "9999px",
-                        "backgroundColor": "#E0E0E0",
+                        "backgroundColor": "var(--souq-border)",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -2170,7 +2170,7 @@ add_basic = card(
                     "text-2xs",
                     BLUE_DARK,
                     styles={
-                        "backgroundColor": "#E3F2FD",
+                        "backgroundColor": "var(--souq-primary-soft)",
                         "borderRadius": "9999px",
                         "padding": "3px 8px",
                     },
@@ -2180,7 +2180,7 @@ add_basic = card(
                     "text-2xs",
                     BLUE_DARK,
                     styles={
-                        "backgroundColor": "#E3F2FD",
+                        "backgroundColor": "var(--souq-primary-soft)",
                         "borderRadius": "9999px",
                         "padding": "3px 8px",
                     },
@@ -2209,13 +2209,13 @@ add_pricing = card(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "backgroundColor": "#FFF3E0",
+                "backgroundColor": "var(--souq-warning-soft)",
                 "borderRadius": "8px",
                 "padding": "8px 10px",
             },
             children=[
-                text("خصم تلقائي", "text-xs", "#E65100", "600"),
-                text("{{ discountLabel }}", "text-sm", "#E65100", "700"),
+                text("خصم تلقائي", "text-xs", "var(--souq-warning)", "600"),
+                text("{{ discountLabel }}", "text-sm", "var(--souq-warning)", "700"),
             ],
         ),
         div(
@@ -2239,7 +2239,7 @@ photo_tile = div(
         "width": "56px",
         "height": "56px",
         "borderRadius": "8px",
-        "backgroundColor": "#ECEFF1",
+        "backgroundColor": "var(--souq-surface-alt)",
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
@@ -2255,7 +2255,7 @@ photo_tile = div(
                 "width": "20px",
                 "height": "20px",
                 "borderRadius": "9999px",
-                "backgroundColor": "#212121",
+                "backgroundColor": "var(--souq-ink)",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -2335,7 +2335,7 @@ add_shipping = card(
                 "display": "flex",
                 "alignItems": "flex-start",
                 "gap": "8px",
-                "backgroundColor": "#E8F5E9",
+                "backgroundColor": "var(--souq-success-soft)",
                 "borderRadius": "8px",
                 "padding": "9px",
             },
@@ -2344,7 +2344,7 @@ add_shipping = card(
                 text(
                     "سيتم فحص المنتج تلقائياً قبل النشر للتأكد من مطابقته لمعايير سوق اليمن",
                     "text-2xs",
-                    "#2E7D32",
+                    "var(--souq-success)",
                     styles={"lineHeight": "1.6"},
                 ),
             ],
@@ -2355,7 +2355,7 @@ add_shipping = card(
 add_error = div(
     styles={
         "display": "flex",
-        "backgroundColor": "#FFEBEE",
+        "backgroundColor": "var(--souq-danger-soft)",
         "borderRadius": "8px",
         "padding": "8px 10px",
         "margin": "0px 16px",
@@ -2426,17 +2426,17 @@ add_checklist = div(
                         "borderRadius": "9999px",
                         "backgroundColor": "{{ readyCount >= "
                         + str(i)
-                        + " ? '#4CAF50' : '#E0E0E0' }}",
+                        + " ? 'var(--souq-success-bright)' : 'var(--souq-border)' }}",
                     }
                 )
                 for i in range(1, 6)
             ],
         ),
-        text("{{ nameReady ? '✓' : '○' }} اسم المنتج", "text-xs", "{{ nameReady ? '#2E7D32' : '#757575' }}"),
-        text("{{ priceReady ? '✓' : '○' }} السعر", "text-xs", "{{ priceReady ? '#2E7D32' : '#757575' }}"),
-        text("{{ skuReady ? '✓' : '○' }} رمز SKU", "text-xs", "{{ skuReady ? '#2E7D32' : '#757575' }}"),
-        text("{{ stockReady ? '✓' : '○' }} المخزون", "text-xs", "{{ stockReady ? '#2E7D32' : '#757575' }}"),
-        text("{{ photosReady ? '✓' : '○' }} الصور", "text-xs", "{{ photosReady ? '#2E7D32' : '#757575' }}"),
+        text("{{ nameReady ? '✓' : '○' }} اسم المنتج", "text-xs", "{{ nameReady ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"),
+        text("{{ priceReady ? '✓' : '○' }} السعر", "text-xs", "{{ priceReady ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"),
+        text("{{ skuReady ? '✓' : '○' }} رمز SKU", "text-xs", "{{ skuReady ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"),
+        text("{{ stockReady ? '✓' : '○' }} المخزون", "text-xs", "{{ stockReady ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"),
+        text("{{ photosReady ? '✓' : '○' }} الصور", "text-xs", "{{ photosReady ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"),
         div(
             styles={
                 "display": "flex",
@@ -2458,16 +2458,16 @@ add_review_note = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "8px",
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "borderRadius": "12px",
         "padding": "14px",
     },
     children=[
         icon("lucide-shield-check", GREEN, {"fontSize": "22px"}),
-        text("ماذا يحدث بعد الإرسال؟", "text-sm", "#1B5E20", "700"),
-        text("• يراجع المنصة المنتج قبل النشر", "text-xs", "#2E7D32"),
-        text("• تصلك حالة الاعتماد في لوحة المنتجات", "text-xs", "#2E7D32"),
-        text("• المنتجات المعتمدة فقط يمكن تفعيلها", "text-xs", "#2E7D32"),
+        text("ماذا يحدث بعد الإرسال؟", "text-sm", "var(--souq-success-dark)", "700"),
+        text("• يراجع المنصة المنتج قبل النشر", "text-xs", "var(--souq-success)"),
+        text("• تصلك حالة الاعتماد في لوحة المنتجات", "text-xs", "var(--souq-success)"),
+        text("• المنتجات المعتمدة فقط يمكن تفعيلها", "text-xs", "var(--souq-success)"),
     ],
 )
 
@@ -2506,7 +2506,7 @@ add_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "20px 40px 0px",
@@ -2815,7 +2815,7 @@ approval_current = card(
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("{{ activeItem.icon }}", "#546E7A", {"fontSize": "28px"})
+                        icon("{{ activeItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "28px"})
                     ],
                 ),
                 div(
@@ -2867,7 +2867,7 @@ approval_current = card(
             children=[
                 div(
                     styles={
-                        "backgroundColor": "#F5F5F5",
+                        "backgroundColor": "var(--souq-surface-muted)",
                         "borderRadius": "8px",
                         "height": "60px",
                         "display": "flex",
@@ -2918,7 +2918,7 @@ approval_current = card(
         ),
         div(
             styles={
-                "backgroundColor": "#E3F2FD",
+                "backgroundColor": "var(--souq-primary-soft)",
                 "borderRadius": "8px",
                 "padding": "10px",
             },
@@ -2935,7 +2935,7 @@ approval_current = card(
 
 approval_empty = div(
     styles={
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "borderRadius": "12px",
         "padding": "24px 16px",
         "textAlign": "center",
@@ -2943,7 +2943,7 @@ approval_empty = div(
     },
     children=[
         icon("lucide-circle-check", GREEN, {"fontSize": "40px"}),
-        text("تمت مراجعة كل المنتجات", "text-sm", "#2E7D32", "700"),
+        text("تمت مراجعة كل المنتجات", "text-sm", "var(--souq-success)", "700"),
     ],
     visibility="{{ !activeItem }}",
 )
@@ -2970,7 +2970,7 @@ queue_card = div(
                 "justifyContent": "center",
                 "flexShrink": "0",
             },
-            children=[icon("{{ dataItem.icon }}", "#546E7A", {"fontSize": "20px"})],
+            children=[icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "20px"})],
         ),
         div(
             styles={
@@ -3021,7 +3021,7 @@ approval_intro = div(
         "justifyContent": "space-between",
         "flexWrap": "wrap",
         "gap": "10px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "14px",
         "padding": "14px 16px",
         "margin": "20px 40px 0px",
@@ -3069,7 +3069,7 @@ approval_help = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "8px",
-        "backgroundColor": "#FFF3E0",
+        "backgroundColor": "var(--souq-warning-soft)",
         "borderRadius": "12px",
         "padding": "14px",
     },
@@ -3150,10 +3150,10 @@ export default function setup() {
 	const checkPrice = ref(true)
 	const note = ref("")
 	const statusMap = {
-		pending: ["قيد مراجعة المنصة", "#E3F2FD", "#2196F3"],
-		approved: ["موافقة المنصة", "#E8F5E9", "#2E7D32"],
-		rejected: ["مرفوض", "#FFEBEE", "#C62828"],
-		needs_edit: ["يحتاج تعديل", "#FFF3E0", "#E65100"],
+		pending: ["قيد مراجعة المنصة", "var(--souq-primary-soft)", "var(--souq-primary)"],
+		approved: ["موافقة المنصة", "var(--souq-success-soft)", "var(--souq-success)"],
+		rejected: ["مرفوض", "var(--souq-danger-soft)", "var(--souq-danger)"],
+		needs_edit: ["يحتاج تعديل", "var(--souq-warning-soft)", "var(--souq-warning)"],
 	}
 	const allCount = computed(() => approvalQueue.length)
 	const pendingCount = computed(() => approvalQueue.filter((item) => item.status === 'pending').length)
@@ -3226,7 +3226,7 @@ kyc_status_badge = div(
         "justifyContent": "space-between",
         "gap": "10px",
         "margin": "0px 16px",
-        "backgroundColor": "{{ kycStatus === 'approved' ? '#E8F5E9' : kycStatus === 'rejected' ? '#FFEBEE' : '#FFF3E0' }}",
+        "backgroundColor": "{{ kycStatus === 'approved' ? 'var(--souq-success-soft)' : kycStatus === 'rejected' ? 'var(--souq-danger-soft)' : 'var(--souq-warning-soft)' }}",
         "borderRadius": "10px",
         "padding": "10px 12px",
     },
@@ -3236,13 +3236,13 @@ kyc_status_badge = div(
             children=[
                 icon(
                     "lucide-badge-check",
-                    "{{ kycStatus === 'approved' ? '#2E7D32' : kycStatus === 'rejected' ? '#C62828' : '#E65100' }}",
+                    "{{ kycStatus === 'approved' ? 'var(--souq-success)' : kycStatus === 'rejected' ? 'var(--souq-danger)' : 'var(--souq-warning)' }}",
                     {"fontSize": "20px"},
                 ),
                 text(
                     "{{ kycLabel }}",
                     "text-sm",
-                    "{{ kycStatus === 'approved' ? '#2E7D32' : kycStatus === 'rejected' ? '#C62828' : '#E65100' }}",
+                    "{{ kycStatus === 'approved' ? 'var(--souq-success)' : kycStatus === 'rejected' ? 'var(--souq-danger)' : 'var(--souq-warning)' }}",
                     "700",
                 ),
             ],
@@ -3333,12 +3333,12 @@ kyc_store_card = card(
                             children=[
                                 div(
                                     styles={
-                                        "backgroundColor": "#FFF3E0",
+                                        "backgroundColor": "var(--souq-warning-soft)",
                                         "borderRadius": "9999px",
                                         "padding": "2px 7px",
                                     },
                                     children=[
-                                        text("جديد", "text-2xs", "#E65100", "700")
+                                        text("جديد", "text-2xs", "var(--souq-warning)", "700")
                                     ],
                                 ),
                                 text("تأسس 4 أكتوبر 2025", "text-2xs", MUTED),
@@ -3446,7 +3446,7 @@ kyc_docs = card(
                             styles={
                                 "height": "96px",
                                 "borderRadius": "8px",
-                                "backgroundColor": "#ECEFF1",
+                                "backgroundColor": "var(--souq-surface-alt)",
                                 "display": "flex",
                                 "alignItems": "center",
                                 "justifyContent": "center",
@@ -3478,7 +3478,7 @@ kyc_docs = card(
                             styles={
                                 "height": "96px",
                                 "borderRadius": "8px",
-                                "backgroundColor": "#ECEFF1",
+                                "backgroundColor": "var(--souq-surface-alt)",
                                 "display": "flex",
                                 "alignItems": "center",
                                 "justifyContent": "center",
@@ -3656,7 +3656,7 @@ kyc_guide = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "8px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "borderRadius": "12px",
         "padding": "14px",
     },

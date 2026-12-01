@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed } from "vue"
 import { adminKycQueue, decideAdminKyc } from "@app/store.js"
 

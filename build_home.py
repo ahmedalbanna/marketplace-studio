@@ -53,7 +53,7 @@ def div(styles=None, children=None, mobile=None, bid=None, events=None, classes=
 def text(
     value,
     size="text-sm",
-    color="#212121",
+    color="var(--souq-ink)",
     weight=None,
     tag="span",
     styles=None,
@@ -69,7 +69,7 @@ def text(
     )
 
 
-def icon(name, color="#212121", styles=None):
+def icon(name, color="var(--souq-ink)", styles=None):
     s = {"color": color}
     if styles:
         s.update(styles)
@@ -84,17 +84,17 @@ def runstop(event, script):
     return {event: {"action": "Run Script", "event": event, "script": script}}
 
 
-BLUE = "#2196F3"
-BLUE_DARK = "#2196F3"
-GREEN = "#4CAF50"
-ORANGE = "#FF9800"
-RED = "#F44336"
-BG = "#F5F5F5"
-WHITE = "#FFFFFF"
-TEXT = "#212121"
-MUTED = "#757575"
-LIGHT = "#9E9E9E"
-BORDER = "#E0E0E0"
+BLUE = "var(--souq-primary)"
+BLUE_DARK = "var(--souq-primary)"
+GREEN = "var(--souq-success-bright)"
+ORANGE = "var(--souq-warning-bright)"
+RED = "var(--souq-danger-bright)"
+BG = "var(--souq-surface-muted)"
+WHITE = "var(--souq-surface)"
+TEXT = "var(--souq-ink)"
+MUTED = "var(--souq-ink-subtle)"
+LIGHT = "var(--souq-ink-faint)"
+BORDER = "var(--souq-border)"
 
 root = block(
     "div",
@@ -204,7 +204,7 @@ filter_btn = div(
         "width": "44px",
         "height": "44px",
         "borderRadius": "8px",
-        "backgroundColor": "#E3F2FD",
+        "backgroundColor": "var(--souq-primary-soft)",
         "flexShrink": 0,
     },
     children=[icon("lucide-sliders-horizontal", BLUE_DARK)],
@@ -239,11 +239,11 @@ search_row = div(
 hero_badge = div(
     styles={
         "alignSelf": "flex-start",
-        "backgroundColor": "#64B5F6",
+        "backgroundColor": "var(--souq-primary-light)",
         "borderRadius": "9999px",
         "padding": "4px 10px",
     },
-    children=[text("ضمان لك ولا للبيع", "text-sm", "#0D47A1", "600")],
+    children=[text("ضمان لك ولا للبيع", "text-sm", "var(--souq-primary-dark)", "600")],
 )
 
 hero_cta = div(
@@ -268,7 +268,7 @@ hero_image = div(
         "width": "42%",
         "height": "260px",
         "borderRadius": "12px",
-        "backgroundColor": "#0D47A1",
+        "backgroundColor": "var(--souq-primary-dark)",
         "alignItems": "center",
         "justifyContent": "center",
         "position": "relative",
@@ -276,7 +276,7 @@ hero_image = div(
     },
     mobile={"display": "none"},
     children=[
-        icon("lucide-shopping-basket", "#BBDEFB", {"fontSize": "90px"}),
+        icon("lucide-shopping-basket", "var(--souq-primary-soft)", {"fontSize": "90px"}),
         div(
             styles={
                 "position": "absolute",
@@ -298,7 +298,7 @@ hero_text = div(
         text(
             "سوق اليمن • من قلب اليمن للجميع",
             "text-lg",
-            "#BBDEFB",
+            "var(--souq-primary-soft)",
             "600",
         ),
         text(
@@ -312,7 +312,7 @@ hero_text = div(
         text(
             "تسوّق بثقة وسهولة من أفضل المتاجر، مع توصيل موثوق لكافة المناطق.",
             "text-base",
-            "#E3F2FD",
+            "var(--souq-primary-soft)",
             styles={"lineHeight": "1.7"},
         ),
         div(
@@ -378,11 +378,11 @@ def section_title(label, action=None, sub=None, action_route=None):
 # ---- Categories ----
 cat_cards = []
 for cat in [
-    {"id": "electronics", "label": "إلكترونيات", "icon": "lucide-smartphone", "tone": "#E3F2FD", "count": 2},
-    {"id": "fashion", "label": "أزياء", "icon": "lucide-shirt", "tone": "#E8F5E9", "count": 1},
-    {"id": "beauty", "label": "عناية وبشرة", "icon": "lucide-sparkles", "tone": "#FFF3E0", "count": 1},
-    {"id": "home", "label": "منتجات منزلية", "icon": "lucide-house", "tone": "#F3E5F5", "count": 1},
-    {"id": "coffee", "label": "بن ومشروبات", "icon": "lucide-coffee", "tone": "#EFEBE9", "count": 1},
+    {"id": "electronics", "label": "إلكترونيات", "icon": "lucide-smartphone", "tone": "var(--souq-primary-soft)", "count": 2},
+    {"id": "fashion", "label": "أزياء", "icon": "lucide-shirt", "tone": "var(--souq-success-soft)", "count": 1},
+    {"id": "beauty", "label": "عناية وبشرة", "icon": "lucide-sparkles", "tone": "var(--souq-warning-soft)", "count": 1},
+    {"id": "home", "label": "منتجات منزلية", "icon": "lucide-house", "tone": "var(--souq-accent-purple-soft)", "count": 1},
+    {"id": "coffee", "label": "بن ومشروبات", "icon": "lucide-coffee", "tone": "var(--souq-surface-warm)", "count": 1},
 ]:
     circle = div(
         styles={
@@ -394,7 +394,7 @@ for cat in [
             "alignItems": "center",
             "justifyContent": "center",
         },
-        children=[icon(cat["icon"], "#37474F", {"fontSize": "28px"})],
+        children=[icon(cat["icon"], "var(--souq-ink-strong)", {"fontSize": "28px"})],
     )
     cat_cards.append(
         div(
@@ -426,7 +426,7 @@ category_row = div(
 deal_badge = div(
     styles={
         "alignSelf": "flex-start",
-        "backgroundColor": "#FFEBEE",
+        "backgroundColor": "var(--souq-danger-soft)",
         "borderRadius": "4px",
         "padding": "2px 8px",
     },
@@ -477,13 +477,13 @@ deal_image = div(
         "width": "112px",
         "height": "112px",
         "borderRadius": "12px",
-        "backgroundColor": "#ECEFF1",
+        "backgroundColor": "var(--souq-surface-alt)",
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
         "flexShrink": 0,
     },
-    children=[icon("lucide-headphones", "#546E7A", {"fontSize": "48px"})],
+    children=[icon("lucide-headphones", "var(--souq-ink-muted)", {"fontSize": "48px"})],
 )
 
 deal_card = div(
@@ -516,7 +516,7 @@ product_image = div(
         block(
             "Icon",
             props={"icon": "{{ dataItem.icon }}"},
-            styles={"color": "#546E7A", "fontSize": "52px"},
+            styles={"color": "var(--souq-ink-muted)", "fontSize": "52px"},
         ),
         div(
             styles={
@@ -537,7 +537,7 @@ product_image = div(
                 "width": "28px",
                 "height": "28px",
                 "borderRadius": "9999px",
-                "backgroundColor": "{{ isWishlisted(dataItem.id) ? '#FFEBEE' : '#FFFFFF' }}",
+                "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -545,7 +545,7 @@ product_image = div(
             children=[
                 icon(
                     "lucide-heart",
-                    "{{ isWishlisted(dataItem.id) ? '#F44336' : '#90A4AE' }}",
+                    "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
                     {"fontSize": "16px"},
                 )
             ],
@@ -752,7 +752,7 @@ page = {
     "draft_blocks": json.dumps(tree, separators=(",", ":")),
     "resources": [],
     "variables": [],
-    "script": script,
+    "script": 'import "@app/theme.css"\n' + script,
 }
 (HERE / "home_page.json").write_text(json.dumps(page, indent=2), encoding="utf-8")
 print("home page json written")

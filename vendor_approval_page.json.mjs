@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
 import { approvalQueue, withdrawVendorProduct } from "@app/store.js"
@@ -11,10 +12,10 @@ export default function setup() {
 	const checkPrice = ref(true)
 	const note = ref("")
 	const statusMap = {
-		pending: ["قيد مراجعة المنصة", "#E3F2FD", "#2196F3"],
-		approved: ["موافقة المنصة", "#E8F5E9", "#2E7D32"],
-		rejected: ["مرفوض", "#FFEBEE", "#C62828"],
-		needs_edit: ["يحتاج تعديل", "#FFF3E0", "#E65100"],
+		pending: ["قيد مراجعة المنصة", "var(--souq-primary-soft)", "var(--souq-primary)"],
+		approved: ["موافقة المنصة", "var(--souq-success-soft)", "var(--souq-success)"],
+		rejected: ["مرفوض", "var(--souq-danger-soft)", "var(--souq-danger)"],
+		needs_edit: ["يحتاج تعديل", "var(--souq-warning-soft)", "var(--souq-warning)"],
 	}
 	const allCount = computed(() => approvalQueue.length)
 	const pendingCount = computed(() => approvalQueue.filter((item) => item.status === 'pending').length)

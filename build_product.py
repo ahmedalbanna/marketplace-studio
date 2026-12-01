@@ -87,7 +87,7 @@ gallery_dots = div(
                 "width": "{{ activeImage === " + str(i) + " ? '18px' : '6px' }}",
                 "height": "6px",
                 "borderRadius": "9999px",
-                "backgroundColor": "{{ activeImage === " + str(i) + " ? '#2196F3' : '#B0BEC5' }}",
+                "backgroundColor": "{{ activeImage === " + str(i) + " ? 'var(--souq-primary)' : 'var(--souq-border-strong)' }}",
             },
             events=run("click", "activeImage.value = " + str(i)),
         )
@@ -99,7 +99,7 @@ image_area = div(
     styles={
         "width": "50%",
         "height": "520px",
-        "backgroundColor": "#ECEFF1",
+        "backgroundColor": "var(--souq-surface-alt)",
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "center",
@@ -110,7 +110,7 @@ image_area = div(
     },
     mobile={"width": "100%", "height": "300px", "borderRadius": "0px"},
     children=[
-        icon("{{ galleryIcon }}", "#546E7A", {"fontSize": "110px"}),
+        icon("{{ galleryIcon }}", "var(--souq-ink-muted)", {"fontSize": "110px"}),
         gallery_dots,
     ],
 )
@@ -175,7 +175,7 @@ price_row = div(
         ),
         div(
             styles={
-                "backgroundColor": "#FFEBEE",
+                "backgroundColor": "var(--souq-danger-soft)",
                 "borderRadius": "4px",
                 "padding": "2px 6px",
             },
@@ -202,7 +202,7 @@ guarantee = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "10px",
-        "backgroundColor": "#E8F5E9",
+        "backgroundColor": "var(--souq-success-soft)",
         "borderRadius": "12px",
         "padding": "12px",
         "marginTop": "14px",
@@ -212,8 +212,8 @@ guarantee = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("ضمان لك ولا للبيع", "text-sm", "#1B5E20", "700"),
-                text("استرداد كامل إن لم يطابق المنتج الوصف", "text-sm", "#2E7D32"),
+                text("ضمان لك ولا للبيع", "text-sm", "var(--souq-success-dark)", "700"),
+                text("استرداد كامل إن لم يطابق المنتج الوصف", "text-sm", "var(--souq-success)"),
             ],
         ),
     ],
@@ -278,7 +278,7 @@ def chooser(label, selected_label, options, kind, state):
                 "height": "36px",
                 "borderRadius": "9999px",
                 "backgroundColor": value,
-                "border": "3px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
+                "border": "3px solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -289,7 +289,7 @@ def chooser(label, selected_label, options, kind, state):
                     children=[
                         icon(
                             "lucide-check",
-                            "{{ " + selected + " ? '#FFFFFF' : 'transparent' }}",
+                            "{{ " + selected + " ? 'var(--souq-surface)' : 'transparent' }}",
                             {"fontSize": "16px"},
                         )
                     ],
@@ -300,8 +300,8 @@ def chooser(label, selected_label, options, kind, state):
             st = {
                 "padding": "8px 14px",
                 "borderRadius": "8px",
-                "backgroundColor": "{{ " + selected + " ? '#2196F3' : '#FFFFFF' }}",
-                "border": "1px solid {{ " + selected + " ? '#2196F3' : '#E0E0E0' }}",
+                "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
+                "border": "1px solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -313,7 +313,7 @@ def chooser(label, selected_label, options, kind, state):
                         text(
                             opt_label,
                             "text-xs",
-                            "{{ " + selected + " ? '#FFFFFF' : '#212121' }}",
+                            "{{ " + selected + " ? 'var(--souq-surface)' : 'var(--souq-ink)' }}",
                             "700",
                         )
                     ],
@@ -506,7 +506,7 @@ def related_card(name, price, ic, tone):
                     "alignItems": "center",
                     "justifyContent": "center",
                 },
-                children=[icon(ic, "#546E7A", {"fontSize": "36px"})],
+                children=[icon(ic, "var(--souq-ink-muted)", {"fontSize": "36px"})],
             ),
             div(
                 styles={
@@ -527,12 +527,12 @@ def related_card(name, price, ic, tone):
 
 related_cards = [
     related_card(
-        "سماعات Galaxy Buds3 Pro", "48,000 ر.ي", "lucide-headphones", "#E3F2FD"
+        "سماعات Galaxy Buds3 Pro", "48,000 ر.ي", "lucide-headphones", "var(--souq-primary-soft)"
     ),
     related_card(
-        "شاحن سامسونج 45W الأصلي", "12,500 ر.ي", "lucide-battery-charging", "#FFF3E0"
+        "شاحن سامسونج 45W الأصلي", "12,500 ر.ي", "lucide-battery-charging", "var(--souq-warning-soft)"
     ),
-    related_card("ساعة سامسونج Galaxy Watch", "89,000 ر.ي", "lucide-watch", "#E8F5E9"),
+    related_card("ساعة سامسونج Galaxy Watch", "89,000 ر.ي", "lucide-watch", "var(--souq-success-soft)"),
 ]
 saved_review_card = div(
     styles={
@@ -640,7 +640,7 @@ content = div(
         chooser(
             "اللون",
             "selectedColorName",
-            [("#212121", "أسود"), ("#546E7A", "رمادي"), ("#B0BEC5", "فضي")],
+            [("var(--souq-ink)", "أسود"), ("var(--souq-ink-muted)", "رمادي"), ("var(--souq-border-strong)", "فضي")],
             "circle",
             "selectedColor",
         ),
@@ -711,7 +711,7 @@ bottom = div(
             children=[
                 icon(
                     "lucide-heart",
-                    "{{ isWishlisted(product.id) ? '#F44336' : '#757575' }}",
+                    "{{ isWishlisted(product.id) ? 'var(--souq-danger-bright)' : 'var(--souq-ink-subtle)' }}",
                     {"fontSize": "22px"},
                 )
             ],
@@ -758,15 +758,15 @@ import { reviews, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
 export default function setup({ route }) {
 	const id = route.query?.id || "s24-ultra"
 	const product = products.find((item) => item.id === id) || products[0]
-	const selectedColor = ref("#212121")
+	const selectedColor = ref("var(--souq-ink)")
 	const selectedSize = ref("256GB")
 	const qty = ref(1)
 	const activeImage = ref(0)
 	const cartFeedback = ref("")
 	const colorNames = {
-		'#212121': 'أسود',
-		'#546E7A': 'رمادي',
-		'#B0BEC5': 'فضي',
+		'var(--souq-ink)': 'أسود',
+		'var(--souq-ink-muted)': 'رمادي',
+		'var(--souq-border-strong)': 'فضي',
 	}
 	const galleryIcons = [
 		'lucide-smartphone',
@@ -800,7 +800,7 @@ export default function setup({ route }) {
 		}
 	}
 	function resetProduct() {
-		selectedColor.value = "#212121"
+		selectedColor.value = "var(--souq-ink)"
 		selectedSize.value = "256GB"
 		qty.value = 1
 		activeImage.value = 0

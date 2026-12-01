@@ -1,3 +1,4 @@
+import "@app/theme.css"
 import { ref, computed, onMounted, onUnmounted } from "vue"
 import { cartCount } from "@app/store.js"
 
