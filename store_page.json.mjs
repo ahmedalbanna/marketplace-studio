@@ -1,10 +1,10 @@
 import { ref, computed } from "vue"
 import { stores, products, formatPrice } from "@app/data.js"
-import { cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
+import { cartCount, addToCart, toggleWishlist, isWishlisted, isFollowingStore, toggleFollowStore } from "@app/store.js"
 
-export default function setup({ route }) {
+export default function setup({ route, router }) {
 	const activeStoreId = ref(route.query?.id || stores[0].id)
-	const following = ref(false)
+	const following = computed(() => isFollowingStore(activeStoreId.value))
 	const contactMessage = ref("")
 	const shareMessage = ref("")
 
@@ -26,12 +26,12 @@ export default function setup({ route }) {
 
 	function selectStore(id) {
 		activeStoreId.value = id
-		following.value = false
+		router.push('/store/' + id)
 		contactMessage.value = ""
 		shareMessage.value = ""
 	}
 	function toggleFollow() {
-		following.value = !following.value
+		toggleFollowStore(activeStoreId.value)
 	}
 	async function shareStore() {
 		try {
@@ -43,8 +43,7 @@ export default function setup({ route }) {
 		setTimeout(() => { shareMessage.value = "" }, 2200)
 	}
 	function contactStore() {
-		contactMessage.value = "سيتم توصيل رسالتك بفريق المتجر قريباً"
-		setTimeout(() => { contactMessage.value = "" }, 2200)
+		router.push('/messages?store=' + activeStoreId.value)
 	}
 
 	return {

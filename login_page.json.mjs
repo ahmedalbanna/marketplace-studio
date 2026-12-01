@@ -23,7 +23,8 @@ export default function setup({ router }) {
 	}
 
 	function forgotPassword() {
-		errorMessage.value = "سيتم إرسال رمز استعادة كلمة المرور عبر رسالة SMS إلى رقم هاتفك المسجل."
+		errorMessage.value = ""
+		router.push("/forgot-password")
 	}
 
 	return { phone, password, remember, showPassword, errorMessage, submitLogin, forgotPassword, cartCount }

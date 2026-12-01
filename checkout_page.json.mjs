@@ -1,10 +1,24 @@
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { cart, cartCount, cartTotal, address, placeOrder } from "@app/store.js"
+import { cart, cartCount, cartTotal, address, placeOrder, applyCoupon, removeCoupon, coupon, couponDiscount, cartGrandTotal } from "@app/store.js"
 
 export default function setup({ router }) {
 	const payment = ref("wallet")
-	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
+	const promoCode = ref("")
+	const promoMessage = ref("")
+	const promoLabel = computed(() => coupon.value ? coupon.value.code + " • " + coupon.value.label : "")
+	const discountLabel = computed(() => formatPrice(couponDiscount.value) + " ر.ي")
+	const grandTotalLabel = computed(() => formatPrice(cartGrandTotal.value) + " ر.ي")
+	function applyPromo() {
+		const result = applyCoupon(promoCode.value)
+		promoMessage.value = result.message
+	}
+	function clearPromo() {
+		removeCoupon()
+		promoCode.value = ""
+		promoMessage.value = "تمت إزالة الكود"
+	}
+	const totalLabel = computed(() => grandTotalLabel.value)
 	const checkoutItems = computed(() =>
 		cart.map((item) => ({
 			...item,
@@ -30,12 +44,14 @@ export default function setup({ router }) {
 			return
 		}
 		formError.value = ""
-		const order = placeOrder()
+		const order = placeOrder({ payment: payment.value, address: address.value })
 		if (order) router.push("/checkout/success?id=" + order.id)
 	}
 
 	return {
 		payment, cartCount, totalLabel, checkoutItems, addressLabel,
 		addressPhone, addressAction, formError, confirmOrder,
+		promoCode, promoMessage, promoLabel, discountLabel, grandTotalLabel,
+		applyPromo, clearPromo,
 	}
 }

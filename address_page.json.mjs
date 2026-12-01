@@ -1,9 +1,9 @@
 
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { cartCount, cartTotal, address, saveAddress } from "@app/store.js"
+import { cartCount, cartTotal, address, addresses, saveAddress } from "@app/store.js"
 
-export default function setup({ router }) {
+export default function setup({ route, router }) {
 	const addressType = ref("home")
 	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
 	const recipientName = ref("")
@@ -26,7 +26,9 @@ export default function setup({ router }) {
 		return "تغطية توصيل سريعة خلال 24 ساعة • نطاق " + (areas[city.value] || city.value)
 	})
 
-	const existing = address.value
+	const editingId = route.query?.id || ""
+	const editing = addresses.find((item) => item.id === editingId)
+	const existing = editing || address.value
 	if (existing) {
 		addressType.value = existing.addressType || "home"
 		recipientName.value = existing.recipientName || ""
@@ -53,6 +55,8 @@ export default function setup({ router }) {
 			return
 		}
 		saveAddress({
+			id: editingId || undefined,
+			label: editing?.label || (addressType.value === 'work' ? 'العمل' : 'المنزل'),
 			addressType: addressType.value,
 			recipientName: recipientName.value,
 			recipientPhone: recipientPhone.value,
@@ -64,12 +68,12 @@ export default function setup({ router }) {
 			isDefault: isDefault.value,
 		})
 		errorMessage.value = ""
-		router.push("/checkout")
+		router.push(editingId ? "/addresses" : "/checkout")
 	}
 
 	return {
 		addressType, recipientName, recipientPhone, city, district, street,
 		building, landmark, isDefault, errorMessage, totalLabel, coverageLabel,
-		saveDeliveryAddress, cartCount,
+		saveDeliveryAddress, cartCount, editingId,
 	}
 }

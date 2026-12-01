@@ -189,7 +189,7 @@ def vendor_header(title):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "10px"},
                 children=[
-                    icon("lucide-bell", TEXT, {"fontSize": "21px"}),
+                    div(children=[icon("lucide-bell", TEXT, {"fontSize": "21px"})], events=run("click", "router.push('/notifications')")),
                     div(
                         styles={
                             "width": "30px",
@@ -411,7 +411,7 @@ dash_actions = div(
             ),
             ("lucide-boxes", "المنتجات", "#E8F5E9", GREEN, "/vendor/products"),
             ("lucide-truck", "الطلبات", "#FFF3E0", ORANGE, "/vendor/orders"),
-            ("lucide-wallet", "الأرباح", "#F3E5F5", "#8E24AA", "/vendor/dashboard"),
+            ("lucide-wallet", "الأرباح", "#F3E5F5", "#8E24AA", "/vendor/earnings"),
         ]
     ],
 )
@@ -1243,7 +1243,7 @@ prod_card = div(
                                 "padding": "6px 10px",
                             },
                             children=[text("تحرير", "text-xs", BLUE_DARK, "700")],
-                            events=run("click", "router.push('/vendor/add-product')"),
+                            events=run("click", "router.push('/vendor/add-product?id=' + dataItem.id)"),
                         ),
                         div(
                             visibility="{{ dataItem.status === 'approved' || dataItem.status === 'active' }}",
@@ -1340,7 +1340,7 @@ prod_row = div(
                 div(
                     styles={"border": "1px solid " + BORDER, "borderRadius": "7px", "padding": "6px 10px"},
                     children=[text("تحرير", "text-xs", BLUE_DARK, "700")],
-                    events=run("click", "router.push('/vendor/add-product')"),
+                    events=run("click", "router.push('/vendor/add-product?id=' + dataItem.id)"),
                 ),
                 div(
                     visibility="{{ dataItem.status === 'approved' || dataItem.status === 'active' }}",
@@ -2561,9 +2561,9 @@ add_tree = vendor_shell(
 )
 
 add_script = """import { ref, computed } from "vue"
-import { addVendorProduct } from "@app/store.js"
+import { addVendorProduct, updateVendorProduct, vendorProducts } from "@app/store.js"
 
-export default function setup({ router }) {
+export default function setup({ route, router }) {
 	const name = ref("")
 	const category = ref("إلكترونيات")
 	const subcategory = ref("هواتف ذكية")
@@ -2582,6 +2582,27 @@ export default function setup({ router }) {
 		{ id: 2, label: "صورة 2" },
 	])
 	const errorMessage = ref("")
+\tconst editId = route.query?.id || route.params?.id || ""
+\tconst editing = editId ? vendorProducts.find((item) => item.id === editId) : null
+\tif (editing) {
+\t\tname.value = editing.name || ""
+\t\tcategory.value = editing.category || "إلكترونيات"
+\t\tsubcategory.value = editing.subcategory || "هواتف ذكية"
+\t\tbrand.value = editing.brand || ""
+\t\tdescription.value = editing.description || ""
+\t\tprice.value = String(editing.price || "")
+\t\toldPrice.value = String(editing.oldPrice || "")
+\t\tsku.value = editing.sku || ""
+\t\tbarcode.value = editing.barcode || ""
+\t\tstock.value = String(editing.stock || "")
+\t\tweight.value = editing.weight || ""
+\t\tdimensions.value = editing.dimensions || ""
+\t\tfragile.value = Boolean(editing.fragile)
+\t\tphotos.value = Array.isArray(editing.photos)
+\t\t\t? editing.photos.map((label, index) => ({ id: index + 1, label }))
+\t\t\t: [{ id: 1, label: "صورة 1" }]
+\t}
+\tconst isEditing = computed(() => !!editing)
 
 	const discountLabel = computed(() => {
 		const p = Number(price.value || 0)
@@ -2627,6 +2648,15 @@ export default function setup({ router }) {
 		}
 	}
 
+\tfunction persistProduct(status) {
+\t\tconst data = collect(status)
+\t\tif (editing) {
+\t\t\tupdateVendorProduct(editing.id, data)
+\t\t} else {
+\t\t\taddVendorProduct(data)
+\t\t}
+\t\trouter.push("/vendor/products")
+\t}
 	function submitProduct() {
 		errorMessage.value = ""
 		if (!name.value.trim()) {
@@ -2649,20 +2679,18 @@ export default function setup({ router }) {
 			errorMessage.value = "يرجى إضافة صورة واحدة على الأقل"
 			return
 		}
-		addVendorProduct(collect("pending_admin"))
-		router.push("/vendor/products")
+\t\tpersistProduct("pending_admin")
 	}
 
 	function saveDraft() {
-		addVendorProduct(collect("draft"))
-		router.push("/vendor/products")
+\t\tpersistProduct("draft")
 	}
 
 	return {
 		name, category, subcategory, brand, description, price, oldPrice, sku,
 		barcode, stock, weight, dimensions, fragile, photos, errorMessage, discountLabel,
 		nameReady, priceReady, skuReady, stockReady, photosReady, readyCount,
-		addPhoto, removePhoto, submitProduct, saveDraft,
+\t\taddPhoto, removePhoto, submitProduct, saveDraft, isEditing, editId,
 	}
 }
 """
@@ -3749,4 +3777,81 @@ write_page(
     "توثيق الهوية",
 )
 
+
+# ========================================================= Vendor earnings
+earnings_kpis = div(
+    styles={"display": "grid", "gridTemplateColumns": "repeat(3, minmax(0,1fr))", "gap": "10px"},
+    mobile={"gridTemplateColumns": "repeat(2, minmax(0,1fr))"},
+    children=[
+        card([text("{{ balanceLabel }}", "text-lg", BLUE_DARK, "700"), text("الرصيد المتاح", "text-2xs", MUTED)], margin="0px", padding="12px"),
+        card([text("{{ pendingLabel }}", "text-lg", ORANGE, "700"), text("بانتظار التسوية", "text-2xs", MUTED)], margin="0px", padding="12px"),
+        card([text("{{ paidLabel }}", "text-lg", GREEN, "700"), text("مدفوعات مكتملة", "text-2xs", MUTED)], margin="0px", padding="12px"),
+    ],
+)
+
+payout_row = div(
+    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "10px", "padding": "10px 0px", "borderBottom": "1px solid " + BORDER},
+    children=[
+        div(styles={"display": "flex", "flexDirection": "column", "gap": "2px"}, children=[
+            text("{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+            text("{{ dataItem.date }}", "text-2xs", MUTED),
+        ]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "flex-end", "gap": "2px"}, children=[
+            text("{{ dataItem.amountLabel }}", "text-sm", GREEN, "700"),
+            text("{{ dataItem.statusLabel }}", "text-2xs", MUTED),
+        ]),
+    ],
+)
+
+payout_list = block(
+    "Repeater",
+    props={"data": "{{ payouts }}", "dataKey": "id", "emptyStateMessage": "لا توجد تسويات بعد"},
+    styles={"display": "flex", "flexDirection": "column"},
+    slots={"default": {"slotName": "default", "slotContent": [payout_row]}},
+)
+
+settlement_rows = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    children=[
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("إجمالي المبيعات", "text-sm", MUTED), text("588,000 ر.ي", "text-sm", TEXT, "600")]),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("عمولة المنصة (8%)", "text-sm", MUTED), text("- 47,040 ر.ي", "text-sm", RED, "600")]),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("الشحن والضرائب", "text-sm", MUTED), text("- 12,500 ر.ي", "text-sm", RED, "600")]),
+        div(styles={"display": "flex", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "8px"}, children=[text("صافي التسوية", "text-sm", TEXT, "700"), text("528,460 ر.ي", "text-sm", GREEN, "700")]),
+    ],
+)
+
+earnings_tree = vendor_shell(
+    [
+        vendor_header("الأرباح والتسويات"),
+        page([
+            earnings_kpis,
+            card([text("سجل التسويات", "text-base", TEXT, "700"), payout_list]),
+            card([text("تفصيل التسوية", "text-base", TEXT, "700"), settlement_rows]),
+        ]),
+    ],
+    active="dashboard",
+)
+
+earnings_script = """import { formatPrice } from "@app/data.js"
+
+export default function setup() {
+\tconst balanceLabel = formatPrice(128400) + " ر.ي"
+\tconst pendingLabel = formatPrice(42700) + " ر.ي"
+\tconst paidLabel = formatPrice(946000) + " ر.ي"
+\tconst payouts = [
+\t\t{ id: "PO-2024-118", date: "12 يناير 2024", amount: 528460, status: "مكتملة" },
+\t\t{ id: "PO-2024-104", date: "5 يناير 2024", amount: 312800, status: "مكتملة" },
+\t\t{ id: "PO-2024-092", date: "28 ديسمبر 2023", amount: 104740, status: "قيد المعالجة" },
+\t].map((item) => ({ ...item, amountLabel: formatPrice(item.amount) + " ر.ي", statusLabel: item.status }))
+\treturn { balanceLabel, pendingLabel, paidLabel, payouts }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/vendor_earnings_page.json",
+    earnings_tree,
+    earnings_script,
+    "Vendor Earnings",
+    "/vendor/earnings",
+    "الأرباح والتسويات",
+)
 print("vendor suite pages json written")

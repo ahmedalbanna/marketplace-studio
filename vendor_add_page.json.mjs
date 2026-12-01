@@ -1,7 +1,7 @@
 import { ref, computed } from "vue"
-import { addVendorProduct } from "@app/store.js"
+import { addVendorProduct, updateVendorProduct, vendorProducts } from "@app/store.js"
 
-export default function setup({ router }) {
+export default function setup({ route, router }) {
 	const name = ref("")
 	const category = ref("إلكترونيات")
 	const subcategory = ref("هواتف ذكية")
@@ -20,6 +20,27 @@ export default function setup({ router }) {
 		{ id: 2, label: "صورة 2" },
 	])
 	const errorMessage = ref("")
+	const editId = route.query?.id || route.params?.id || ""
+	const editing = editId ? vendorProducts.find((item) => item.id === editId) : null
+	if (editing) {
+		name.value = editing.name || ""
+		category.value = editing.category || "إلكترونيات"
+		subcategory.value = editing.subcategory || "هواتف ذكية"
+		brand.value = editing.brand || ""
+		description.value = editing.description || ""
+		price.value = String(editing.price || "")
+		oldPrice.value = String(editing.oldPrice || "")
+		sku.value = editing.sku || ""
+		barcode.value = editing.barcode || ""
+		stock.value = String(editing.stock || "")
+		weight.value = editing.weight || ""
+		dimensions.value = editing.dimensions || ""
+		fragile.value = Boolean(editing.fragile)
+		photos.value = Array.isArray(editing.photos)
+			? editing.photos.map((label, index) => ({ id: index + 1, label }))
+			: [{ id: 1, label: "صورة 1" }]
+	}
+	const isEditing = computed(() => !!editing)
 
 	const discountLabel = computed(() => {
 		const p = Number(price.value || 0)
@@ -65,6 +86,15 @@ export default function setup({ router }) {
 		}
 	}
 
+	function persistProduct(status) {
+		const data = collect(status)
+		if (editing) {
+			updateVendorProduct(editing.id, data)
+		} else {
+			addVendorProduct(data)
+		}
+		router.push("/vendor/products")
+	}
 	function submitProduct() {
 		errorMessage.value = ""
 		if (!name.value.trim()) {
@@ -87,19 +117,17 @@ export default function setup({ router }) {
 			errorMessage.value = "يرجى إضافة صورة واحدة على الأقل"
 			return
 		}
-		addVendorProduct(collect("pending_admin"))
-		router.push("/vendor/products")
+		persistProduct("pending_admin")
 	}
 
 	function saveDraft() {
-		addVendorProduct(collect("draft"))
-		router.push("/vendor/products")
+		persistProduct("draft")
 	}
 
 	return {
 		name, category, subcategory, brand, description, price, oldPrice, sku,
 		barcode, stock, weight, dimensions, fragile, photos, errorMessage, discountLabel,
 		nameReady, priceReady, skuReady, stockReady, photosReady, readyCount,
-		addPhoto, removePhoto, submitProduct, saveDraft,
+		addPhoto, removePhoto, submitProduct, saveDraft, isEditing, editId,
 	}
 }

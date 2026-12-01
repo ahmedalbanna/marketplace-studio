@@ -1,4 +1,4 @@
-import { products } from "@app/data.js"
+import { products, formatPrice } from "@app/data.js"
 
 import { reactive, computed, ref } from "vue"
 
@@ -35,6 +35,71 @@ export const orders = reactive(Array.isArray(saved.orders) ? saved.orders : [])
 export const address = ref(saved.address || null)
 export const points = ref(Number(saved.points || 0))
 export const reviews = reactive(Array.isArray(saved.reviews) ? saved.reviews : [])
+const seedAddresses = [
+	{
+		id: 'addr-1',
+		label: 'المنزل',
+		addressType: 'home',
+		recipientName: 'أحمد محمد الكبسي',
+		recipientPhone: '771234567',
+		city: 'صنعاء',
+		district: 'صنعاء الجديدة',
+		street: 'شارع النصر',
+		building: 'عمارة 12',
+		landmark: 'بجوار مسجد السلام',
+		isDefault: true,
+	},
+	{
+		id: 'addr-2',
+		label: 'العمل',
+		addressType: 'work',
+		recipientName: 'أحمد محمد الكبسي',
+		recipientPhone: '771234567',
+		city: 'عدن',
+		district: 'المنصورة',
+		street: 'شارع الزعفران',
+		building: 'مكتب 4',
+		landmark: 'قرب البنك',
+		isDefault: false,
+	},
+]
+
+const seedNotifications = [
+	{ id: 'NT-1', title: 'تم تأكيد طلبك', detail: 'الطلب قيد التجهيز وسيصلك قريباً', icon: 'lucide-package-check', time: 'منذ 5 دقائق', read: false, route: '/orders' },
+	{ id: 'NT-2', title: 'خصم جديد', detail: 'خصم 10% على الطلبات فوق 20,000 ر.ي', icon: 'lucide-tag', time: 'منذ ساعة', read: false, route: '/explore' },
+	{ id: 'NT-3', title: 'مراجعة منتج', detail: 'يمكنك تقييم سماعات سبأ الآن', icon: 'lucide-star', time: 'أمس', read: true, route: '/review/earbuds' },
+]
+
+const seedMessageThreads = [
+	{
+		id: 'TH-1',
+		storeId: 'saba',
+		store: 'إلكترونيات سبأ',
+		subject: 'سماعات سبأ',
+		unread: 1,
+		messages: [
+			{ id: 'M-1', from: 'vendor', text: 'مرحباً، الضمان ساري لمدة سنة كاملة.', time: '10:30' },
+		],
+	},
+]
+
+const seedReturns = [
+	{ id: 'RET-1', order: 'ORD-2024-0001', product: 'سامسونج جالاكسي S24 Ultra 256GB', status: 'pickup', stage: 2, tracking: 'RET-44120', refund: 302500, updated: 'اليوم 09:20' },
+]
+
+export const addresses = reactive(Array.isArray(saved.addresses) ? saved.addresses : seedAddresses)
+export const followedStores = reactive(Array.isArray(saved.followedStores) ? saved.followedStores : [])
+export const notifications = reactive(Array.isArray(saved.notifications) ? saved.notifications : seedNotifications)
+export const messageThreads = reactive(Array.isArray(saved.messageThreads) ? saved.messageThreads : seedMessageThreads)
+export const returnRequests = reactive(Array.isArray(saved.returnRequests) ? saved.returnRequests : seedReturns)
+export const coupon = ref(saved.coupon || null)
+
+function syncPrimaryAddress() {
+	const primary = addresses.find((item) => item.isDefault) || addresses[0]
+	address.value = primary ? { ...primary } : null
+}
+
+if (!address.value && addresses.length) syncPrimaryAddress()
 
 const seedVendorProducts = [
 	{ id: 'vp-1', name: 'سامسونج جالاكسي S24 Ultra', sku: 'SAM-S24U-512-TI', price: 150000, oldPrice: 190000, stock: 15, status: 'active', icon: 'lucide-smartphone', tone: '#E3F2FD', views: 1240, orders: 6 },
@@ -131,6 +196,12 @@ function persist() {
 				adminApprovalQueue: adminApprovalQueue.slice(),
 				publishedProducts: publishedProducts.slice(),
 				reviews: reviews.slice(),
+				addresses: addresses.slice(),
+				followedStores: followedStores.slice(),
+				notifications: notifications.slice(),
+				messageThreads: messageThreads.slice(),
+				returnRequests: returnRequests.slice(),
+				coupon: coupon.value,
 			})
 		)
 	} catch (error) {
@@ -143,6 +214,11 @@ export const cartTotal = computed(() =>
 	cart.reduce((total, item) => total + Number(item.price || 0) * Number(item.qty || 0), 0)
 )
 export const wishlistCount = computed(() => wishlist.length)
+export const unreadNotificationCount = computed(() => notifications.filter((item) => !item.read).length)
+export const couponDiscount = computed(() =>
+	coupon.value ? Math.round(cartTotal.value * Number(coupon.value.rate || 0)) : 0
+)
+export const cartGrandTotal = computed(() => Math.max(0, cartTotal.value - couponDiscount.value))
 
 export function addToCart(product, qty = 1, variant = null) {
 	if (!product || !product.id) return
@@ -200,8 +276,63 @@ export function isWishlisted(id) {
 }
 
 export function saveAddress(data) {
-	address.value = { ...data }
+	if (!data) return null
+	if (data.id) {
+		updateAddress(data.id, data)
+		return addresses.find((item) => item.id === data.id) || null
+	}
+	return addAddress(data)
+}
+export function addAddress(data) {
+	const item = {
+		id: data.id || 'addr-' + String(Date.now()).slice(-6),
+		label: data.label || 'عنوان جديد',
+		addressType: data.addressType || 'home',
+		isDefault: Boolean(data.isDefault),
+		...data,
+	}
+	if (item.isDefault) addresses.forEach((entry) => { entry.isDefault = false })
+	addresses.push(item)
+	syncPrimaryAddress()
 	persist()
+	return item
+}
+
+export function updateAddress(id, data) {
+	const item = addresses.find((entry) => entry.id === id)
+	if (!item) return null
+	Object.assign(item, data)
+	if (item.isDefault) addresses.forEach((entry) => { if (entry.id !== id) entry.isDefault = false })
+	syncPrimaryAddress()
+	persist()
+	return item
+}
+
+export function removeAddress(id) {
+	const index = addresses.findIndex((entry) => entry.id === id)
+	if (index < 0) return
+	const wasDefault = addresses[index].isDefault
+	addresses.splice(index, 1)
+	if (wasDefault && addresses.length) addresses[0].isDefault = true
+	syncPrimaryAddress()
+	persist()
+}
+
+export function setDefaultAddress(id) {
+	addresses.forEach((entry) => { entry.isDefault = entry.id === id })
+	syncPrimaryAddress()
+	persist()
+}
+
+export function toggleFollowStore(id) {
+	const index = followedStores.indexOf(id)
+	if (index >= 0) followedStores.splice(index, 1)
+	else followedStores.push(id)
+	persist()
+}
+
+export function isFollowingStore(id) {
+	return followedStores.includes(id)
 }
 
 export function awardPoints(amount) {
@@ -391,17 +522,107 @@ export function decideAdminApproval(id, decision) {
 	persist()
 }
 
-export function placeOrder() {
+export function updateVendorProduct(id, data) {
+	const item = vendorProducts.find((entry) => entry.id === id)
+	if (!item) return null
+	Object.assign(item, data)
+	persist()
+	return item
+}
+
+export function applyCoupon(code) {
+	const normalized = String(code || '').trim().toUpperCase()
+	const rules = {
+		SOUQ10: { rate: 0.1, min: 20000, label: 'خصم 10%' },
+		YEMEN20: { rate: 0.2, min: 100000, label: 'خصم 20%' },
+		WELCOME5: { rate: 0.05, min: 0, label: 'خصم ترحيبي 5%' },
+	}
+	const rule = rules[normalized]
+	if (!rule) return { ok: false, message: 'كود الخصم غير صالح' }
+	if (cartTotal.value < rule.min) {
+		return { ok: false, message: 'الحد الأدنى للكود هو ' + formatPrice(rule.min) + ' ر.ي' }
+	}
+	coupon.value = { code: normalized, rate: rule.rate, label: rule.label }
+	persist()
+	return { ok: true, message: 'تم تطبيق ' + rule.label }
+}
+
+export function removeCoupon() {
+	coupon.value = null
+	persist()
+}
+
+export function markNotificationRead(id) {
+	const item = notifications.find((entry) => entry.id === id)
+	if (item) item.read = true
+	persist()
+}
+
+export function markAllNotificationsRead() {
+	notifications.forEach((item) => { item.read = true })
+	persist()
+}
+
+export function sendMessage(threadId, text) {
+	const thread = messageThreads.find((entry) => entry.id === threadId)
+	const body = String(text || '').trim()
+	if (!thread || !body) return null
+	const message = { id: 'M-' + String(Date.now()).slice(-5), from: 'buyer', text: body, time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) }
+	thread.messages.push(message)
+	thread.unread = 0
+	persist()
+	return message
+}
+
+export function addReturnRequest(data) {
+	const created = { id: 'RET-' + String(Date.now()).slice(-5), status: 'requested', stage: 1, updated: 'الآن', ...data }
+	returnRequests.unshift(created)
+	persist()
+	return created
+}
+
+export function requestPasswordReset(phone) {
+	const digits = String(phone || '').replace(/\D/g, '')
+	if (digits.length < 9) return { ok: false, message: 'يرجى إدخال رقم هاتف صحيح' }
+	return { ok: true, code: '482915', message: 'تم إرسال رمز الاستعادة إلى رقمك' }
+}
+
+export function resetPassword(code, password) {
+	if (String(code || '') !== '482915') return { ok: false, message: 'رمز الاستعادة غير صحيح' }
+	if (String(password || '').length < 6) return { ok: false, message: 'كلمة المرور يجب أن تكون 6 أحرف على الأقل' }
+	return { ok: true, message: 'تم تحديث كلمة المرور بنجاح' }
+}
+export function placeOrder(details = {}) {
 	if (!cart.length) return null
+	const appliedCoupon = coupon.value
+	const tracking = 'TRK-' + String(Date.now()).slice(-6)
 	const order = {
-		id: "SOQ-" + String(Date.now()).slice(-6),
-		date: new Date().toLocaleDateString("en-GB"),
+		id: 'SOQ-' + String(Date.now()).slice(-6),
+		date: new Date().toLocaleDateString('en-GB'),
+		placedAt: new Date().toLocaleString('en-GB'),
 		items: cart.slice(),
-		total: cartTotal.value,
-		status: "جاري التجهيز",
+		total: details.total ?? cartGrandTotal.value,
+		subtotal: cartTotal.value,
+		discount: couponDiscount.value,
+		couponCode: appliedCoupon?.code || '',
+		status: 'جاري التجهيز',
+		payment: details.payment || 'wallet',
+		paymentLabel: details.payment === 'cod' ? 'الدفع عند الاستلام' : 'المحفظة الإلكترونية',
+		cod: details.payment !== 'wallet',
+		address: details.address ? { ...details.address } : address.value ? { ...address.value } : null,
+		courier: 'سوق اليمن إكسبريس',
+		tracking,
+		timeline: [
+			{ title: 'تم استلام الطلب', detail: 'تم تأكيد الطلب بنجاح', done: true },
+			{ title: 'جاري التجهيز', detail: 'المتجر يجهز طلبك', done: true },
+			{ title: 'تم الشحن', detail: 'بانتظار استلام الشحنة من المتجر', done: false },
+			{ title: 'تم التسليم', detail: 'بانتظار التوصيل', done: false },
+		],
+		proofOfDelivery: null,
 	}
 	orders.unshift(order)
 	cart.splice(0, cart.length)
+	coupon.value = null
 	persist()
 	return order
 }

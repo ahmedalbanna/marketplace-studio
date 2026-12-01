@@ -783,9 +783,10 @@ export default function setup({ router }) {
 		router.push("/otp")
 	}
 
-	function forgotPassword() {
-		errorMessage.value = "سيتم إرسال رمز استعادة كلمة المرور عبر رسالة SMS إلى رقم هاتفك المسجل."
-	}
+\tfunction forgotPassword() {
+\t\terrorMessage.value = ""
+\t\trouter.push("/forgot-password")
+\t}
 
 	return { phone, password, remember, showPassword, errorMessage, submitLogin, forgotPassword, cartCount }
 }
@@ -2133,9 +2134,9 @@ address_tree = phone_shell(
 address_script = """
 import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { cartCount, cartTotal, address, saveAddress } from "@app/store.js"
+import { cartCount, cartTotal, address, addresses, saveAddress } from "@app/store.js"
 
-export default function setup({ router }) {
+export default function setup({ route, router }) {
 	const addressType = ref("home")
 	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
 	const recipientName = ref("")
@@ -2158,18 +2159,20 @@ export default function setup({ router }) {
 		return "تغطية توصيل سريعة خلال 24 ساعة • نطاق " + (areas[city.value] || city.value)
 	})
 
-	const existing = address.value
-	if (existing) {
-		addressType.value = existing.addressType || "home"
-		recipientName.value = existing.recipientName || ""
-		recipientPhone.value = existing.recipientPhone || ""
-		city.value = existing.city || "صنعاء"
-		district.value = existing.district || "صنعاء القديمة"
-		street.value = existing.street || ""
-		building.value = existing.building || ""
-		landmark.value = existing.landmark || ""
-		isDefault.value = existing.isDefault !== false
-	}
+\tconst editingId = route.query?.id || ""
+\tconst editing = addresses.find((item) => item.id === editingId)
+\tconst existing = editing || address.value
+\tif (existing) {
+\t\taddressType.value = existing.addressType || "home"
+\t\trecipientName.value = existing.recipientName || ""
+\t\trecipientPhone.value = existing.recipientPhone || ""
+\t\tcity.value = existing.city || "صنعاء"
+\t\tdistrict.value = existing.district || "صنعاء القديمة"
+\t\tstreet.value = existing.street || ""
+\t\tbuilding.value = existing.building || ""
+\t\tlandmark.value = existing.landmark || ""
+\t\tisDefault.value = existing.isDefault !== false
+\t}
 
 	function saveDeliveryAddress() {
 		if (!recipientName.value.trim()) {
@@ -2184,25 +2187,27 @@ export default function setup({ router }) {
 			errorMessage.value = "يرجى إدخال اسم الشارع أو الحي"
 			return
 		}
-		saveAddress({
-			addressType: addressType.value,
-			recipientName: recipientName.value,
-			recipientPhone: recipientPhone.value,
-			city: city.value,
-			district: district.value,
-			street: street.value,
-			building: building.value,
-			landmark: landmark.value,
-			isDefault: isDefault.value,
-		})
-		errorMessage.value = ""
-		router.push("/checkout")
+\t\tsaveAddress({
+\t\t\tid: editingId || undefined,
+\t\t\tlabel: editing?.label || (addressType.value === 'work' ? 'العمل' : 'المنزل'),
+\t\t\taddressType: addressType.value,
+\t\t\trecipientName: recipientName.value,
+\t\t\trecipientPhone: recipientPhone.value,
+\t\t\tcity: city.value,
+\t\t\tdistrict: district.value,
+\t\t\tstreet: street.value,
+\t\t\tbuilding: building.value,
+\t\t\tlandmark: landmark.value,
+\t\t\tisDefault: isDefault.value,
+\t\t})
+\t\terrorMessage.value = ""
+\t\trouter.push(editingId ? "/addresses" : "/checkout")
 	}
 
 	return {
 		addressType, recipientName, recipientPhone, city, district, street,
 		building, landmark, isDefault, errorMessage, totalLabel, coverageLabel,
-		saveDeliveryAddress, cartCount,
+\t\tsaveDeliveryAddress, cartCount, editingId,
 	}
 }
 """
@@ -2252,6 +2257,9 @@ for ic, label, detail, color, script in [
     ("lucide-package", "طلباتي", "متابعة الطلبات وتفاصيل التوصيل", BLUE_DARK, "router.push('/orders')"),
     ("lucide-map-pin", "عناويني", "إدارة عناوين التوصيل", GREEN, "router.push('/addresses')"),
     ("lucide-heart", "المفضلة", "المنتجات المحفوظة", RED, "router.push('/wishlist')"),
+    ("lucide-bell", "الإشعارات", "آخر التحديثات على طلباتك", ORANGE, "router.push('/notifications')"),
+    ("lucide-message-circle", "الرسائل", "محادثاتك مع المتاجر", BLUE_DARK, "router.push('/messages')"),
+    ("lucide-undo-2", "المرتجعات", "تتبع الإرجاع واسترداد المبلغ", GREEN, "router.push('/returns')"),
     ("lucide-scale", "نزاعاتي", "حالات التحكيم والشكاوى", ORANGE, "router.push('/dispute/new')"),
     ("lucide-store", "متجري", "صفحة المتجر العامة", BLUE_DARK, "router.push('/store')"),
 ]:
@@ -2303,26 +2311,34 @@ address_book_card = div(
         div(
             styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
             children=[
-                div(styles={"display": "flex", "alignItems": "center", "gap": "8px"}, children=[icon("lucide-house", BLUE_DARK, {"fontSize": "20px"}), text("العنوان الافتراضي", "text-sm", TEXT, "700")]),
-                div(styles={"backgroundColor": "#E8F5E9", "borderRadius": "9999px", "padding": "2px 8px"}, children=[text("افتراضي", "text-2xs", GREEN, "700")]),
+                div(styles={"display": "flex", "alignItems": "center", "gap": "8px"}, children=[icon("lucide-house", BLUE_DARK, {"fontSize": "20px"}), text("{{ dataItem.label }}", "text-sm", TEXT, "700")]),
+                div(styles={"backgroundColor": "#E8F5E9", "borderRadius": "9999px", "padding": "2px 8px"}, visibility="{{ dataItem.isDefault }}", children=[text("افتراضي", "text-2xs", GREEN, "700")]),
             ],
         ),
-        text("{{ recipientName }}", "text-base", TEXT, "700"),
-        text("+967 {{ recipientPhone }}", "text-sm", MUTED, styles={"direction": "ltr"}),
-        text("{{ addressText }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
+        text("{{ dataItem.recipientName }}", "text-base", TEXT, "700"),
+        text("+967 {{ dataItem.recipientPhone }}", "text-sm", MUTED, styles={"direction": "ltr"}),
+        text("{{ dataItem.addressText }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
         div(
-            styles={"display": "flex", "gap": "8px"},
+            styles={"display": "flex", "gap": "8px", "flexWrap": "wrap"},
             children=[
-                block("Button", props={"label": "تعديل", "variant": "outline", "theme": "blue", "size": "sm"}, styles={"flex": "1"}, events=run("click", "router.push('/address')")),
-                block("Button", props={"label": "حذف", "variant": "outline", "theme": "red", "size": "sm"}, styles={"flex": "1"}, events=run("click", "removeAddress()")),
+                block("Button", props={"label": "تعديل", "variant": "outline", "theme": "blue", "size": "sm"}, styles={"flex": "1"}, events=run("click", "openEdit(dataItem.id)")),
+                block("Button", props={"label": "افتراضي", "variant": "outline", "theme": "green", "size": "sm"}, styles={"flex": "1"}, visibility="{{ !dataItem.isDefault }}", events=run("click", "setDefaultAddress(dataItem.id)")),
+                block("Button", props={"label": "حذف", "variant": "outline", "theme": "red", "size": "sm"}, styles={"flex": "1"}, events=run("click", "removeAddress(dataItem.id)")),
             ],
         ),
     ],
 )
 
+address_book_list = block(
+    "Repeater",
+    props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد عناوين محفوظة"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    slots={"default": {"slotName": "default", "slotContent": [address_book_card]}},
+)
+
 address_book_empty = div(
     styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "12px", "padding": "64px 16px"},
-    visibility="{{ !savedAddress }}",
+    visibility="{{ !items.length }}",
     children=[
         div(styles={"width": "64px", "height": "64px", "borderRadius": "9999px", "backgroundColor": BG, "display": "flex", "alignItems": "center", "justifyContent": "center"}, children=[icon("lucide-map-pin", LIGHT, {"fontSize": "28px"})]),
         text("لا توجد عناوين محفوظة", "text-base", TEXT, "700"),
@@ -2334,11 +2350,10 @@ address_book_empty = div(
 address_book_content = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "14px", "maxWidth": "760px", "width": "100%", "margin": "0px auto", "padding": "20px 16px 28px"},
     children=[
-        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[text("عناويني", "text-xl", TEXT, "700"), text("{{ savedAddress ? 'عنوان واحد' : 'لا يوجد عناوين' }}", "text-xs", MUTED)]),
-        div(visibility="{{ !!savedAddress }}", children=[address_book_card]),
-        address_book_empty,
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[text("عناويني", "text-xl", TEXT, "700"), text("{{ items.length }} عناوين", "text-xs", MUTED)]),
+        address_book_list,
         div(
-            visibility="{{ !!savedAddress }}",
+        visibility="{{ true }}",
             children=[block("Button", props={"label": "إضافة عنوان آخر", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "router.push('/address')"))],
         ),
     ],
@@ -2349,23 +2364,23 @@ address_book_tree = phone_shell(
 )
 
 address_book_script = """import { computed } from "vue"
-import { address } from "@app/store.js"
+import { addresses, removeAddress, setDefaultAddress } from "@app/store.js"
 
 export default function setup({ router }) {
-	const savedAddress = computed(() => address.value || null)
-	const recipientName = computed(() => savedAddress.value?.recipientName || "—")
-	const recipientPhone = computed(() => savedAddress.value?.recipientPhone || "—")
-	const addressText = computed(() => {
-		const saved = savedAddress.value
-		if (!saved) return ""
-		return [saved.city, saved.district, saved.street, saved.building, saved.landmark].filter(Boolean).join("، ")
-	})
-
-	function removeAddress() {
-		address.value = null
-	}
-
-	return { savedAddress, recipientName, recipientPhone, addressText, removeAddress }
+\tconst items = computed(() => addresses.map((item) => ({
+\t\t...item,
+\t\taddressText: [item.city, item.district, item.street, item.building, item.landmark].filter(Boolean).join("، "),
+\t})))
+\tfunction openEdit(id) {
+\t\trouter.push("/address?id=" + id)
+\t}
+\tfunction remove(id) {
+\t\tremoveAddress(id)
+\t}
+\tfunction makeDefault(id) {
+\t\tsetDefaultAddress(id)
+\t}
+\treturn { addresses, items, openEdit, removeAddress: remove, setDefaultAddress: makeDefault }
 }
 """
 write_page(
@@ -2908,4 +2923,111 @@ write_page(
     "تقييم المنتج",
 )
 
+
+# ========================================================= Forgot / reset password
+forgot_tree = phone_shell(
+    [
+        mobile_header("استعادة كلمة المرور"),
+        page_intro("استعادة كلمة المرور", "سنرسل رمزاً مكوناً من 6 أرقام إلى رقمك المسجل", "lucide-key-round", "#E3F2FD"),
+        form_body([
+            labelled_input("رقم الهاتف", "phone", "771234567", "lucide-smartphone", "tel", "استخدم الرقم الذي سجلت به حسابك"),
+            error_line("errorMessage"),
+            div(styles={"backgroundColor": "#E8F5E9", "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "600")]),
+            div(styles={"backgroundColor": BG, "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!demoCode }}", children=[text("{{ demoCode }}", "text-sm", BLUE_DARK, "700", styles={"direction": "ltr"})]),
+            wide_button("إرسال رمز الاستعادة", "requestCode()"),
+            div(visibility="{{ codeSent }}", styles={"padding": "4px 0px"}, children=[wide_button("متابعة إعادة التعيين", "goReset()", outline=True)]),
+        ]),
+    ],
+    active="home",
+)
+
+forgot_script = """import { ref } from "vue"
+import { requestPasswordReset } from "@app/store.js"
+
+export default function setup({ router }) {
+\tconst phone = ref("")
+\tconst message = ref("")
+\tconst demoCode = ref("")
+\tconst errorMessage = ref("")
+\tconst codeSent = ref(false)
+
+\tfunction requestCode() {
+\t\terrorMessage.value = ""
+\t\tconst result = requestPasswordReset(phone.value)
+\t\tif (!result.ok) {
+\t\t\terrorMessage.value = result.message
+\t\t\tcodeSent.value = false
+\t\t\treturn
+\t\t}
+\t\tmessage.value = result.message
+\t\tdemoCode.value = "الرمز التجريبي: " + result.code
+\t\tcodeSent.value = true
+\t}
+
+\tfunction goReset() {
+\t\trouter.push("/reset-password?phone=" + encodeURIComponent(phone.value))
+\t}
+
+\treturn { phone, message, demoCode, errorMessage, codeSent, requestCode, goReset }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/forgot_password_page.json",
+    forgot_tree,
+    forgot_script,
+    "Forgot Password",
+    "/forgot-password",
+    "استعادة كلمة المرور",
+)
+
+reset_tree = phone_shell(
+    [
+        mobile_header("إعادة تعيين كلمة المرور"),
+        page_intro("كلمة مرور جديدة", "أدخل الرمز الذي وصلك وكلمة المرور الجديدة", "lucide-lock-keyhole", "#E8F5E9"),
+        form_body([
+            text("{{ phoneLabel }}", "text-xs", MUTED, styles={"direction": "ltr"}),
+            labelled_input("رمز الاستعادة", "code", "482915", "lucide-shield-check", "text", "الرمز المكون من 6 أرقام", "left"),
+            labelled_input("كلمة المرور الجديدة", "password", "6 أحرف على الأقل", "lucide-lock", "password"),
+            error_line("errorMessage"),
+            div(styles={"backgroundColor": "#E8F5E9", "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "600")]),
+            wide_button("تحديث كلمة المرور", "submitReset()"),
+            inline_button("العودة لتسجيل الدخول", "router.push('/login')"),
+        ]),
+    ],
+    active="home",
+)
+
+reset_script = """import { ref, computed } from "vue"
+import { resetPassword } from "@app/store.js"
+
+export default function setup({ route, router }) {
+\tconst code = ref("")
+\tconst password = ref("")
+\tconst errorMessage = ref("")
+\tconst message = ref("")
+\tconst phoneLabel = computed(() => route.query?.phone ? "رقم الهاتف: " + route.query.phone : "إعادة تعيين كلمة المرور")
+
+\tfunction submitReset() {
+\t\terrorMessage.value = ""
+\t\tmessage.value = ""
+\t\tconst result = resetPassword(code.value, password.value)
+\t\tif (!result.ok) {
+\t\t\terrorMessage.value = result.message
+\t\t\treturn
+\t\t}
+\t\tmessage.value = result.message
+\t\tsetTimeout(() => router.push("/login"), 900)
+\t}
+
+\treturn { code, password, errorMessage, message, phoneLabel, submitReset }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/reset_password_page.json",
+    reset_tree,
+    reset_script,
+    "Reset Password",
+    "/reset-password",
+    "إعادة تعيين كلمة المرور",
+)
 print("account pages json written")

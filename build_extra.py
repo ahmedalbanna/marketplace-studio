@@ -508,11 +508,11 @@ store_tree = phone_shell(
 
 store_script = """import { ref, computed } from "vue"
 import { stores, products, formatPrice } from "@app/data.js"
-import { cartCount, addToCart, toggleWishlist, isWishlisted } from "@app/store.js"
+import { cartCount, addToCart, toggleWishlist, isWishlisted, isFollowingStore, toggleFollowStore } from "@app/store.js"
 
-export default function setup({ route }) {
+export default function setup({ route, router }) {
 	const activeStoreId = ref(route.query?.id || stores[0].id)
-	const following = ref(false)
+\tconst following = computed(() => isFollowingStore(activeStoreId.value))
 	const contactMessage = ref("")
 	const shareMessage = ref("")
 
@@ -533,14 +533,14 @@ export default function setup({ route }) {
 	)
 
 	function selectStore(id) {
-		activeStoreId.value = id
-		following.value = false
+\t\tactiveStoreId.value = id
+\t\trouter.push('/store/' + id)
 		contactMessage.value = ""
 		shareMessage.value = ""
 	}
-	function toggleFollow() {
-		following.value = !following.value
-	}
+\tfunction toggleFollow() {
+\t\ttoggleFollowStore(activeStoreId.value)
+\t}
 	async function shareStore() {
 		try {
 			if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(window.location.href)
@@ -550,10 +550,9 @@ export default function setup({ route }) {
 		}
 		setTimeout(() => { shareMessage.value = "" }, 2200)
 	}
-	function contactStore() {
-		contactMessage.value = "سيتم توصيل رسالتك بفريق المتجر قريباً"
-		setTimeout(() => { contactMessage.value = "" }, 2200)
-	}
+\tfunction contactStore() {
+\t\trouter.push('/messages?store=' + activeStoreId.value)
+\t}
 
 	return {
 		stores, activeStoreId, activeStore, storeProducts, productsCount, reviewsCount,
@@ -736,6 +735,13 @@ summary = div(
             ],
         ),
         div(
+            styles={"display": "flex", "justifyContent": "space-between", "visibility": "{{ !!couponLabel }}"},
+            children=[
+                text("الخصم", "text-sm", MUTED),
+                text("- {{ discountLabel }}", "text-sm", GREEN, "700"),
+            ],
+        ),
+        div(
             styles={
                 "display": "flex",
                 "justifyContent": "space-between",
@@ -744,13 +750,43 @@ summary = div(
                 "marginTop": "6px",
             },
             children=[
-                text("الإجمالي", "text-sm", TEXT, "700"),
-                text("{{ totalLabel }}", "text-lg", BLUE_DARK, "700"),
+                text("الإجمالي بعد الخصم", "text-sm", TEXT, "700"),
+                text("{{ grandTotalLabel }}", "text-lg", BLUE_DARK, "700"),
             ],
         ),
     ],
 )
 
+promo = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "8px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        text("كود الخصم", "text-sm", TEXT, "700"),
+        div(
+            styles={"display": "flex", "gap": "8px"},
+            children=[
+                block("TextInput", props={"placeholder": "SOUQ10", "modelValue": {"$type": "variable", "name": "promoCode"}}, styles={"flex": "1"}),
+                block("Button", props={"label": "تطبيق", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "applyPromo()")),
+            ],
+        ),
+        div(visibility="{{ !!promoMessage }}", children=[text("{{ promoMessage }}", "text-xs", MUTED)]),
+        div(
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
+            visibility="{{ !!promoLabel }}",
+            children=[
+                text("{{ promoLabel }}", "text-xs", GREEN, "700"),
+                div(children=[text("إزالة", "text-xs", RED, "700")], events=run("click", "clearPromo()")),
+            ],
+        ),
+    ],
+)
 success = div(
     styles={
         "display": "flex",
@@ -842,7 +878,7 @@ checkout_sidebar = div(
 
 checkout_main = div(
     styles={"display": "flex", "flexDirection": "column", "flex": "1", "minWidth": "0"},
-    children=[address, payment],
+    children=[address, payment, promo],
 )
 
 checkout_content = div(
@@ -864,11 +900,25 @@ checkout_tree = phone_shell([checkout_header, checkout_content, place], action_b
 
 checkout_script = """import { ref, computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { cart, cartCount, cartTotal, address, placeOrder } from "@app/store.js"
+import { cart, cartCount, cartTotal, address, placeOrder, applyCoupon, removeCoupon, coupon, couponDiscount, cartGrandTotal } from "@app/store.js"
 
 export default function setup({ router }) {
 	const payment = ref("wallet")
-	const totalLabel = computed(() => formatPrice(cartTotal.value) + " ر.ي")
+\tconst promoCode = ref("")
+\tconst promoMessage = ref("")
+\tconst promoLabel = computed(() => coupon.value ? coupon.value.code + " • " + coupon.value.label : "")
+\tconst discountLabel = computed(() => formatPrice(couponDiscount.value) + " ر.ي")
+\tconst grandTotalLabel = computed(() => formatPrice(cartGrandTotal.value) + " ر.ي")
+\tfunction applyPromo() {
+\t\tconst result = applyCoupon(promoCode.value)
+\t\tpromoMessage.value = result.message
+\t}
+\tfunction clearPromo() {
+\t\tremoveCoupon()
+\t\tpromoCode.value = ""
+\t\tpromoMessage.value = "تمت إزالة الكود"
+\t}
+\tconst totalLabel = computed(() => grandTotalLabel.value)
 	const checkoutItems = computed(() =>
 		cart.map((item) => ({
 			...item,
@@ -894,14 +944,16 @@ export default function setup({ router }) {
 			return
 		}
 		formError.value = ""
-		const order = placeOrder()
-		if (order) router.push("/checkout/success?id=" + order.id)
+\t\tconst order = placeOrder({ payment: payment.value, address: address.value })
+\t\tif (order) router.push("/checkout/success?id=" + order.id)
 	}
 
-	return {
-		payment, cartCount, totalLabel, checkoutItems, addressLabel,
-		addressPhone, addressAction, formError, confirmOrder,
-	}
+\treturn {
+\t\tpayment, cartCount, totalLabel, checkoutItems, addressLabel,
+\t\taddressPhone, addressAction, formError, confirmOrder,
+\t\tpromoCode, promoMessage, promoLabel, discountLabel, grandTotalLabel,
+\t\tapplyPromo, clearPromo,
+\t}
 }
 """
 write_page(
@@ -946,6 +998,26 @@ success_summary = div(
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("حالة الطلب", "text-sm", MUTED), text("{{ statusLabel }}", "text-sm", GREEN, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("المجموع الفرعي", "text-sm", MUTED), text("{{ subtotalLabel }}", "text-sm", TEXT, "600")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("الخصم", "text-sm", MUTED), text("{{ discountLabel }}", "text-sm", GREEN, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("كود الخصم", "text-sm", MUTED), text("{{ couponLabel }}", "text-sm", TEXT, "600")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("رقم التتبع", "text-sm", MUTED), text("{{ trackingLabel }}", "text-sm", BLUE_DARK, "700", styles={"direction": "ltr"})],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
             children=[text("الإجمالي", "text-sm", MUTED), text("{{ totalLabel }}", "text-base", BLUE_DARK, "700")],
         ),
         div(
@@ -964,6 +1036,7 @@ success_actions = div(
     children=[
         block("Button", props={"label": "تتبع الطلب", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "trackOrder()")),
         block("Button", props={"label": "متابعة التسوق", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "router.push('/explore')")),
+        block("Button", props={"label": "كل طلباتي", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "router.push('/orders')")),
     ],
 )
 
@@ -991,24 +1064,29 @@ success_tree = phone_shell([simple_header("تم الطلب"), success_content], 
 
 success_script = """import { computed } from "vue"
 import { formatPrice } from "@app/data.js"
-import { orders, address } from "@app/store.js"
+\timport { orders, address } from "@app/store.js"
 
 export default function setup({ route, router }) {
-	const orderId = route.query?.id || orders[0]?.id || ""
-	const order = computed(() => orders.find((item) => item.id === orderId) || orders[0] || null)
-	const totalLabel = computed(() => formatPrice(order.value?.total || 0) + " ر.ي")
-	const paymentLabel = computed(() => order.value?.payment || "المحفظة الإلكترونية")
-	const addressLabel = computed(() => {
-		const saved = address.value
-		if (!saved) return "لم يتم حفظ عنوان"
-		return [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
-	})
+\tconst orderId = route.query?.id || orders[0]?.id || ""
+\tconst order = computed(() => orders.find((item) => item.id === orderId) || orders[0] || null)
+\tconst totalLabel = computed(() => formatPrice(order.value?.total || 0) + " ر.ي")
+\tconst subtotalLabel = computed(() => formatPrice(order.value?.subtotal || order.value?.total || 0) + " ر.ي")
+\tconst discountLabel = computed(() => formatPrice(order.value?.discount || 0) + " ر.ي")
+\tconst couponLabel = computed(() => order.value?.couponCode || "لا يوجد")
+\tconst paymentLabel = computed(() => order.value?.paymentLabel || "المحفظة الإلكترونية")
+\tconst addressLabel = computed(() => {
+\t\tconst saved = order.value?.address || address.value
+\t\tif (!saved) return "لم يتم حفظ عنوان"
+\t\treturn [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
+\t})
+\tconst statusLabel = computed(() => order.value?.status || "جاري التجهيز")
+\tconst trackingLabel = computed(() => order.value?.tracking || "—")
 
 	function trackOrder() {
 		router.push('/orders/' + (order.value?.id || orderId))
 	}
 
-	return { orderId, order, totalLabel, paymentLabel, addressLabel, trackOrder }
+\treturn { orderId, order, totalLabel, subtotalLabel, discountLabel, couponLabel, paymentLabel, addressLabel, statusLabel, trackingLabel, trackOrder }
 }
 """
 write_page(
@@ -1018,5 +1096,154 @@ write_page(
     "Checkout Success",
     "/checkout/success",
     "تم الطلب",
+)
+
+# ---------------- Store detail route ----------------
+store_detail_script = store_script.replace(
+    "route.query?.id || stores[0].id",
+    "route.params?.id || stores[0].id",
+).replace(
+    "export default function setup({ route, router }) {",
+    "export default function setup({ route, router }) {\n\tconst detail = true",
+)
+write_page(
+    r"/home/ahmed/marketplace-studio/store_detail_page.json",
+    store_tree,
+    store_detail_script,
+    "Store Detail",
+    "/store/:id",
+    "المتجر",
+)
+
+# ---------------- All reviews ----------------
+reviews_header = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "4px", "padding": "16px 16px 0px"},
+    children=[
+        text("{{ productName }}", "text-xl", TEXT, "700", "h1"),
+        text("تقييمات العملاء • {{ productRating }} من 5 • {{ items.length }} مراجعة", "text-xs", MUTED),
+    ],
+)
+
+reviews_filters = div(
+    styles={"display": "flex", "gap": "8px", "overflowX": "auto", "padding": "12px 16px"},
+    children=[
+        div(styles={"backgroundColor": "{{ filter === 'all' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("الكل", "text-xs", "#FFFFFF", "700")], events=run("click", "filter.value = 'all'")),
+        div(styles={"backgroundColor": "{{ filter === '5' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("5 نجوم", "text-xs", "{{ filter === '5' ? '#FFFFFF' : '#757575' }}", "700")], events=run("click", "filter.value = '5'")),
+        div(styles={"backgroundColor": "{{ filter === '4' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("4 نجوم", "text-xs", "{{ filter === '4' ? '#FFFFFF' : '#757575' }}", "700")], events=run("click", "filter.value = '4'")),
+        div(styles={"backgroundColor": "{{ filter === '3' ? '#2196F3' : '#F5F5F5' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("3 نجوم", "text-xs", "{{ filter === '3' ? '#FFFFFF' : '#757575' }}", "700")], events=run("click", "filter.value = '3'")),
+    ],
+)
+
+reviews_card = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+    children=[
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
+            text("{{ dataItem.author }}", "text-sm", TEXT, "700"),
+            text("{{ dataItem.stars }}", "text-sm", ORANGE, "700", styles={"direction": "ltr"}),
+        ]),
+        text("{{ dataItem.date }}", "text-2xs", MUTED),
+        text("{{ dataItem.text }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
+        div(visibility="{{ !!dataItem.photoLabel }}", children=[text("{{ dataItem.photoLabel }}", "text-xs", BLUE_DARK)]),
+        div(visibility="{{ !!dataItem.tagLabel }}", children=[text("{{ dataItem.tagLabel }}", "text-2xs", MUTED)]),
+    ],
+)
+
+reviews_list = block(
+    "Repeater",
+    props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد مراجعات تطابق هذا التصنيف"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "padding": "0px 16px 28px"},
+    slots={"default": {"slotName": "default", "slotContent": [reviews_card]}},
+)
+
+reviews_tree = phone_shell([simple_header("التقييمات"), reviews_header, reviews_filters, reviews_list], active="store")
+
+reviews_script = """import { ref, computed } from "vue"
+import { products } from "@app/data.js"
+import { reviews } from "@app/store.js"
+
+export default function setup({ route, router }) {
+\tconst productId = route.params?.id || "s24-ultra"
+\tconst product = computed(() => products.find((item) => item.id === productId) || products[0])
+\tconst productName = computed(() => product.value?.name || "المنتج")
+\tconst productRating = computed(() => Number(product.value?.rating || 0).toFixed(1))
+\tconst filter = ref("all")
+\tconst items = computed(() =>
+\t\treviews
+\t\t\t.filter((item) => item.productId === product.value?.id)
+\t\t\t.filter((item) => filter.value === "all" || String(item.rating) === filter.value)
+\t\t\t.map((item) => ({
+\t\t\t\t...item,
+\t\t\t\tauthor: "عميل سوق اليمن",
+\t\t\t\tstars: "★".repeat(Number(item.rating || 0)),
+\t\t\t\tphotoLabel: Array.isArray(item.photos) && item.photos.length ? "صور المرفقات: " + item.photos.join(" • ") : "",
+\t\t\t\ttagLabel: Array.isArray(item.tags) ? item.tags.join(" • ") : "",
+\t\t\t}))
+\t)
+\treturn { product, productName, productRating, filter, items }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/reviews_page.json",
+    reviews_tree,
+    reviews_script,
+    "All Reviews",
+    "/reviews/:id",
+    "تقييمات المنتج",
+)
+
+# ---------------- Notifications ----------------
+notifications_header = div(
+    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "10px", "padding": "16px 16px 0px"},
+    children=[
+        div(styles={"display": "flex", "flexDirection": "column", "gap": "2px"}, children=[text("الإشعارات", "text-xl", TEXT, "700"), text("{{ unread }} غير مقروء", "text-xs", MUTED)]),
+        div(children=[text("تعليم الكل كمقروء", "text-xs", BLUE_DARK, "700")], events=run("click", "readAll()")),
+    ],
+)
+
+notification_row = div(
+    styles={"display": "flex", "alignItems": "flex-start", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+    children=[
+        icon("{{ dataItem.icon }}", "{{ dataItem.read ? '#757575' : '#2196F3' }}", {"fontSize": "20px"}),
+        div(styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"}, children=[
+            text("{{ dataItem.title }}", "text-sm", TEXT, "700"),
+            text("{{ dataItem.detail }}", "text-xs", MUTED),
+            text("{{ dataItem.time }}", "text-2xs", LIGHT),
+        ]),
+        div(styles={"width": "8px", "height": "8px", "borderRadius": "9999px", "backgroundColor": "{{ dataItem.read ? '#E0E0E0' : '#2196F3' }}"}),
+    ],
+    events=run("click", "openNotification(dataItem)"),
+)
+
+notifications_list = block(
+    "Repeater",
+    props={"data": "{{ notifications }}", "dataKey": "id", "emptyStateMessage": "لا توجد إشعارات حالياً"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "padding": "14px 16px 28px"},
+    slots={"default": {"slotName": "default", "slotContent": [notification_row]}},
+)
+
+notifications_tree = phone_shell([simple_header("الإشعارات"), notifications_header, notifications_list], active="home")
+
+notifications_script = """import { computed } from "vue"
+import { notifications, unreadNotificationCount, markNotificationRead, markAllNotificationsRead } from "@app/store.js"
+
+export default function setup({ router }) {
+\tconst unread = computed(() => unreadNotificationCount.value)
+\tfunction openNotification(item) {
+\t\tmarkNotificationRead(item.id)
+\t\tif (item.route) router.push(item.route)
+\t}
+\tfunction readAll() {
+\t\tmarkAllNotificationsRead()
+\t}
+\treturn { notifications, unread, openNotification, readAll }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/notifications_page.json",
+    notifications_tree,
+    notifications_script,
+    "Notifications",
+    "/notifications",
+    "الإشعارات",
 )
 print("store and checkout page json written")

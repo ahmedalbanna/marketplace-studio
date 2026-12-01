@@ -832,6 +832,10 @@ order_card = div(
                     events=run("click", "router.push('/orders/' + dataItem.id)"),
                 ),
                 div(
+                    children=[text("المرتجعات", "text-xs", BLUE_DARK, "700")],
+                    events=run("click", "router.push('/returns?id=' + dataItem.id)"),
+                ),
+                div(
                     children=[text("فتح نزاع", "text-xs", RED, "700")],
                     events=run("click", "router.push('/dispute/new')"),
                 ),
@@ -1157,6 +1161,39 @@ detail_items = block(
     slots={"default": {"slotName": "default", "slotContent": [detail_item_row]}},
 )
 
+detail_tracking = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        text("تتبع الشحنة", "text-base", TEXT, "700"),
+        div(
+            styles={
+                "display": "flex",
+                "flexDirection": "column",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "gap": "6px",
+                "height": "150px",
+                "borderRadius": "10px",
+                "backgroundColor": BG,
+                "border": "1px dashed " + BORDER,
+            },
+            children=[
+                icon("lucide-map-pin", BLUE_DARK, {"fontSize": "30px"}),
+                text("{{ trackingLabel }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+                text("{{ courierLabel }}", "text-xs", MUTED),
+            ],
+        ),
+    ],
+)
+
 
 detail_info = div(
     styles={
@@ -1180,6 +1217,14 @@ detail_info = div(
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("شركة التوصيل", "text-sm", MUTED), text("{{ courierLabel }}", "text-sm", TEXT, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
+            children=[text("حالة الدفع", "text-sm", MUTED), text("{{ codLabel }}", "text-sm", TEXT, "700")],
+        ),
+        div(
+            styles={"display": "flex", "justifyContent": "space-between"},
             children=[text("رقم التتبع", "text-sm", MUTED), text("{{ trackingLabel }}", "text-sm", BLUE_DARK, "700", styles={"direction": "ltr"})],
         ),
     ],
@@ -1189,6 +1234,7 @@ detail_actions = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
     children=[
         block("Button", props={"label": "إعادة الطلب", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "reorder()")),
+        block("Button", props={"label": "تتبع المرتجعات", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "openReturns()")),
         div(
             styles={"display": "flex", "gap": "8px"},
             children=[
@@ -1196,6 +1242,23 @@ detail_actions = div(
                 block("Button", props={"label": "فتح نزاع", "variant": "outline", "theme": "red", "size": "md"}, styles={"flex": "1"}, events=run("click", "openDispute()")),
             ],
         ),
+    ],
+)
+
+detail_proof = div(
+    styles={
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "6px",
+        "backgroundColor": WHITE,
+        "border": "1px solid " + BORDER,
+        "borderRadius": "12px",
+        "padding": "14px",
+    },
+    children=[
+        text("إثبات التسليم", "text-sm", TEXT, "700"),
+        text("{{ proofLabel }}", "text-xs", MUTED),
+        text("{{ proofDetail }}", "text-2xs", LIGHT),
     ],
 )
 
@@ -1218,6 +1281,7 @@ detail_main = div(
             styles={"display": "flex", "flexDirection": "column", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
             children=[text("مسار الطلب", "text-base", TEXT, "700"), detail_timeline],
         ),
+        detail_tracking,
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "4px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
             children=[text("المنتجات", "text-base", TEXT, "700"), detail_items],
@@ -1229,7 +1293,7 @@ detail_side = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "14px", "width": "320px", "flexShrink": 0},
     mobile={"width": "100%"},
     visibility="{{ !!order }}",
-    children=[detail_info, detail_actions],
+    children=[detail_info, detail_proof, detail_actions],
 )
 
 detail_content = div(
@@ -1256,23 +1320,28 @@ export default function setup({ route, router }) {
 	const totalLabel = computed(() => formatPrice(order.value?.total || 0) + " ر.ي")
 	const orderDate = computed(() => order.value?.date || "—")
 	const paymentLabel = computed(() => order.value?.payment || "الدفع عند الاستلام")
-	const addressLabel = computed(() => {
-		const saved = address.value
-		if (!saved) return "لم يتم حفظ عنوان"
-		return [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
-	})
+\tconst addressLabel = computed(() => {
+\t\tconst saved = order.value?.address || address.value
+\t\tif (!saved) return "لم يتم حفظ عنوان"
+\t\treturn [saved.city, saved.district, saved.street].filter(Boolean).join("، ")
+\t})
+\tconst courierLabel = computed(() => order.value?.courier || "سوق اليمن إكسبريس")
+\tconst codLabel = computed(() => order.value?.cod ? "الدفع عند الاستلام" : (order.value?.paymentLabel || "دفع إلكتروني"))
+\tconst proofLabel = computed(() => order.value?.proofOfDelivery ? "تم رفع إثبات التسليم" : "لا يوجد إثبات تسليم بعد")
+\tconst proofDetail = computed(() => order.value?.proofOfDelivery || "سيظهر الإثبات بعد اكتمال التسليم")
 	const trackingLabel = computed(() => order.value?.tracking || "TRK-" + orderId.slice(-6))
 	const items = computed(() => (order.value?.items || []).map((item) => ({ ...item, priceLabel: formatPrice(item.price) })))
-	const timeline = computed(() => {
-		const delivered = status.value === 'تم التسليم'
-		const preparing = delivered || status.value === 'جاري التجهيز'
-		return [
-			{ title: 'تم استلام الطلب', detail: orderDate.value, done: true },
-			{ title: 'جاري التجهيز', detail: preparing ? 'تم تأكيد الطلب من المتجر' : 'بانتظار المتجر', done: preparing },
-			{ title: 'تم الشحن', detail: preparing ? 'الشحنة في الطريق' : 'لم يتم الشحن بعد', done: delivered },
-			{ title: 'تم التسليم', detail: delivered ? 'تم استلام الطلب بنجاح' : 'بانتظار التوصيل', done: delivered },
-		]
-	})
+\tconst timeline = computed(() => {
+\t\tif (Array.isArray(order.value?.timeline) && order.value.timeline.length) return order.value.timeline
+\t\tconst delivered = status.value === 'تم التسليم'
+\t\tconst preparing = delivered || status.value === 'جاري التجهيز'
+\t\treturn [
+\t\t\t{ title: 'تم استلام الطلب', detail: orderDate.value, done: true },
+\t\t\t{ title: 'جاري التجهيز', detail: preparing ? 'تم تأكيد الطلب من المتجر' : 'بانتظار المتجر', done: preparing },
+\t\t\t{ title: 'تم الشحن', detail: preparing ? 'الشحنة في الطريق' : 'لم يتم الشحن بعد', done: delivered },
+\t\t\t{ title: 'تم التسليم', detail: delivered ? 'تم استلام الطلب بنجاح' : 'بانتظار التوصيل', done: delivered },
+\t\t]
+\t})
 
 	function reorder() {
 		if (order.value) reorderOrder(order.value.id)
@@ -1285,11 +1354,15 @@ export default function setup({ route, router }) {
 	function openDispute() {
 		router.push('/dispute/new')
 	}
+\tfunction openReturns() {
+\t\trouter.push('/returns?id=' + (order.value?.id || orderId))
+\t}
 
 	return {
 		order, orderId, orderDate, statusLabel, statusColor, statusBg,
-		totalLabel, paymentLabel, addressLabel, trackingLabel, items, timeline,
-		reorder, openReview, openDispute,
+\t\ttotalLabel, paymentLabel, addressLabel, trackingLabel, items, timeline,
+\t\tcourierLabel, codLabel, proofLabel, proofDetail,
+\t\treorder, openReview, openDispute, openReturns,
 	}
 }
 """

@@ -190,7 +190,7 @@ def admin_header(title):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "10px"},
                 children=[
-                    icon("lucide-bell", TEXT, {"fontSize": "21px"}),
+                    div(children=[icon("lucide-bell", TEXT, {"fontSize": "21px"})], events=run("click", "router.push('/notifications')")),
                     div(
                         styles={
                             "width": "30px",
@@ -573,7 +573,7 @@ queue_card = card(
                         "غرفة التحكيم",
                         "بت النزاعات المفتوحة",
                         "{{ disputeCount }}",
-                        "router.push('/admin/disputes/DISP-004')",
+                        "router.push('/admin/disputes')",
                     ),
                 ]
             ],
@@ -620,7 +620,7 @@ alert_rows = [
         "تحكيم",
         RED,
         "#FFEBEE",
-        "router.push('/admin/disputes/DISP-004')",
+                        "router.push('/admin/disputes')",
     ),
 ]
 
