@@ -1044,6 +1044,7 @@ detail_status = div(
         "borderRadius": "var(--souq-radius-pill)",
         "padding": "var(--souq-space-1) var(--souq-space-3)",
     },
+    classes=["souq-badge", "souq-badge--info"],
     children=[text("{{ statusLabel }}", "text-xs", "{{ statusColor }}", "var(--souq-weight-bold)")],
 )
 

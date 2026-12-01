@@ -128,7 +128,7 @@ hero_actions = div(
         ),
         div(
             styles={
-                "backgroundColor": "rgba(255,255,255,0.14)",
+                "backgroundColor": "var(--souq-surface-inverse-soft)",
                 "borderRadius": "var(--souq-radius-md)",
                 "padding": "var(--souq-space-2) var(--souq-space-4)",
             },
@@ -174,6 +174,7 @@ store_hero = div(
                                 "borderRadius": "var(--souq-radius-pill)",
                                 "padding": "var(--souq-space-1) var(--souq-space-2)",
                             },
+                            classes=["souq-badge", "souq-badge--success"],
                             children=[text("موثق", "text-2xs", WHITE, "var(--souq-weight-bold)")],
                         ),
                     ],
@@ -999,7 +1000,7 @@ success_summary = div(
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("حالة الطلب", "text-sm", MUTED), text("{{ statusLabel }}", "text-sm", GREEN, "var(--souq-weight-bold)")],
+            children=[text("حالة الطلب", "text-sm", MUTED), div(classes=["souq-badge", "souq-badge--success"], children=[text("{{ statusLabel }}", "text-xs", GREEN, "var(--souq-weight-bold)")])],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
@@ -1121,7 +1122,7 @@ reviews_header = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "padding": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-0)"},
     children=[
         text("{{ productName }}", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
-        text("تقييمات العملاء • {{ productRating }} من 5 • {{ items.length }} مراجعة", "text-xs", MUTED),
+        div(classes=["souq-badge", "souq-badge--warning"], children=[text("تقييمات العملاء • {{ productRating }} من 5 • {{ items.length }} مراجعة", "text-xs", MUTED)]),
     ],
 )
 
@@ -1147,6 +1148,7 @@ reviews_card = div(
         div(visibility="{{ !!dataItem.photoLabel }}", children=[text("{{ dataItem.photoLabel }}", "text-xs", BLUE_DARK)]),
         div(visibility="{{ !!dataItem.tagLabel }}", children=[text("{{ dataItem.tagLabel }}", "text-2xs", MUTED)]),
     ],
+    classes=["souq-card"],
 )
 
 reviews_list = block(
@@ -1196,7 +1198,7 @@ write_page(
 notifications_header = div(
     styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-0)"},
     children=[
-        div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"}, children=[text("الإشعارات", "text-xl", TEXT, "var(--souq-weight-bold)"), text("{{ unread }} غير مقروء", "text-xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"}, children=[text("الإشعارات", "text-xl", TEXT, "var(--souq-weight-bold)"), div(classes=["souq-badge", "souq-badge--info"], children=[text("{{ unread }} غير مقروء", "text-xs", MUTED)])]),
         div(children=[text("تعليم الكل كمقروء", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")], events=run("click", "readAll()")),
     ],
 )

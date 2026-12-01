@@ -52,6 +52,7 @@
 	--souq-surface-subtle-2: #F7F7F7;
 	--souq-surface-alt: #ECEFF1;
 	--souq-surface-warm: #EFEBE9;
+	--souq-surface-inverse-soft: rgba(255, 255, 255, 0.14);
 
 	--souq-border: #E0E0E0;
 	--souq-border-light: #BDBDBD;

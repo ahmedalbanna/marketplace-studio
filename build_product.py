@@ -84,7 +84,7 @@ gallery_dots = div(
     children=[
         div(
             styles={
-                "width": "{{ activeImage === " + str(i) + " ? '18px' : '6px' }}",
+                "width": "{{ activeImage === " + str(i) + " ? 'var(--souq-size-18)' : 'var(--souq-size-6)' }}",
                 "height": "var(--souq-size-6)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ activeImage === " + str(i) + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-strong)' }}",
@@ -179,6 +179,7 @@ price_row = div(
                 "borderRadius": "var(--souq-radius-xs)",
                 "padding": "var(--souq-space-1) var(--souq-space-2)",
             },
+        classes=["souq-badge", "souq-badge--error"],
             children=[text("خصم {{ product.discount }}", "text-xs", RED, "var(--souq-weight-bold)")],
         ),
     ],

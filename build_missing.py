@@ -94,6 +94,7 @@ return_detail = div(
             ],
         ),
     ],
+    classes=["souq-card"],
 )
 
 return_form = div(
@@ -112,11 +113,7 @@ return_form = div(
         simple_field("رقم الطلب", "order", "SOQ-123456"),
         simple_field("المنتج", "product", "اسم المنتج"),
         simple_field("سبب الإرجاع", "reason", "منتج تالف"),
-        div(
-            styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"},
-            visibility="{{ !!message }}",
-            children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")],
-        ),
+        div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, classes=["souq-alert", "souq-alert--success"], visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")]),
         block(
             "Button",
             props={"label": "إرسال طلب الإرجاع", "variant": "solid", "theme": "blue", "size": "md"},
@@ -124,6 +121,7 @@ return_form = div(
             events=run("click", "submitReturn()"),
         ),
     ],
+    classes=["souq-card"],
 )
 
 returns_content = div(
@@ -244,6 +242,7 @@ thread_row = div(
         div(
             styles={"backgroundColor": BLUE_DARK, "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-1) var(--souq-space-2)"},
             visibility="{{ dataItem.unread > 0 }}",
+            classes=["souq-badge", "souq-badge--info"],
             children=[text("{{ dataItem.unread }}", "text-2xs", WHITE, "var(--souq-weight-bold)")],
         ),
     ],
@@ -373,7 +372,7 @@ my_dispute_row = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
-            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'open' ? 'var(--souq-warning-bright)' : 'var(--souq-success-bright)' }}", "var(--souq-weight-bold)"),
+            div(classes=["souq-badge", "{{ dataItem.status === 'open' ? 'souq-badge--warning' : 'souq-badge--success' }}"], children=[text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'open' ? 'var(--souq-warning-bright)' : 'var(--souq-success-bright)' }}", "var(--souq-weight-bold)")]),
         ]),
         text("{{ dataItem.product }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("{{ dataItem.reasonLabel }} • {{ dataItem.time }}", "text-xs", MUTED),
@@ -439,7 +438,7 @@ dispute_detail_card = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ caseId }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
-            text("{{ statusLabel }}", "text-xs", "{{ active.status === 'open' ? 'var(--souq-warning-bright)' : 'var(--souq-success-bright)' }}", "var(--souq-weight-bold)"),
+            div(classes=["souq-badge", "{{ active.status === 'open' ? 'souq-badge--warning' : 'souq-badge--success' }}"], children=[text("{{ statusLabel }}", "text-xs", "{{ active.status === 'open' ? 'var(--souq-warning-bright)' : 'var(--souq-success-bright)' }}", "var(--souq-weight-bold)")]),
         ]),
         text("{{ active.product }}", "text-base", TEXT, "var(--souq-weight-bold)"),
         text("الطلب {{ active.order }} • {{ active.time }}", "text-xs", MUTED),

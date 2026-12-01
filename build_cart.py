@@ -165,6 +165,7 @@ shipping_note = div(
         "padding": "var(--souq-space-3) var(--souq-space-3)",
         "marginTop": "var(--souq-space-4)",
     },
+    classes=["souq-alert", "souq-alert--success"],
     children=[
         icon("lucide-truck", GREEN, {"fontSize": "var(--souq-icon-18)"}),
         text("تهانينا! طلبك مؤهل للشحن المجاني", "text-sm", "var(--souq-success-dark)", "var(--souq-weight-bold)"),

@@ -2222,6 +2222,7 @@ add_pricing = card(
                 "borderRadius": "var(--souq-radius-md)",
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
+            classes=["souq-alert", "souq-alert--warning"],
             children=[
                 text("خصم تلقائي", "text-xs", "var(--souq-warning)", "var(--souq-weight-medium)"),
                 text("{{ discountLabel }}", "text-sm", "var(--souq-warning)", "var(--souq-weight-bold)"),
@@ -2932,6 +2933,7 @@ approval_current = card(
                 "borderRadius": "var(--souq-radius-md)",
                 "padding": "var(--souq-space-3)",
             },
+            classes=["souq-badge", "souq-badge--info"],
             children=[text("{{ statusLabel }}", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
         div(
@@ -3811,7 +3813,7 @@ payout_row = div(
         ]),
         div(styles={"display": "flex", "flexDirection": "column", "alignItems": "flex-end", "gap": "var(--souq-space-1)"}, children=[
             text("{{ dataItem.amountLabel }}", "text-sm", GREEN, "var(--souq-weight-bold)"),
-            text("{{ dataItem.statusLabel }}", "text-2xs", MUTED),
+            div(classes=["souq-badge", "souq-badge--info"], children=[text("{{ dataItem.statusLabel }}", "text-2xs", MUTED, "var(--souq-weight-bold)")]),
         ]),
     ],
 )

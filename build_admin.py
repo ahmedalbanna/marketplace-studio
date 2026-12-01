@@ -2532,6 +2532,7 @@ dispute_list_row = div(
                 ),
                 div(
                     styles={"backgroundColor": "{{ dataItem.statusBg }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-1) var(--souq-space-2)"},
+                    classes=["souq-badge", "souq-badge--warning"],
                     children=[text("{{ dataItem.statusLabel }}", "text-2xs", "{{ dataItem.statusColor }}", "var(--souq-weight-bold)")],
                 ),
             ],
@@ -3811,7 +3812,7 @@ payout_row = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
-            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'approved' ? 'var(--souq-success-bright)' : dataItem.status === 'rejected' ? 'var(--souq-danger-bright)' : 'var(--souq-warning-bright)' }}", "var(--souq-weight-bold)"),
+            div(classes=["souq-badge", "{{ dataItem.status === 'approved' ? 'souq-badge--success' : dataItem.status === 'rejected' ? 'souq-badge--error' : 'souq-badge--warning' }}"], children=[text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'approved' ? 'var(--souq-success-bright)' : dataItem.status === 'rejected' ? 'var(--souq-danger-bright)' : 'var(--souq-warning-bright)' }}", "var(--souq-weight-bold)")]),
         ]),
         text("{{ dataItem.vendor }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("{{ dataItem.bank }}", "text-xs", MUTED),
@@ -3872,7 +3873,7 @@ admin_return_row = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
-            text("{{ dataItem.stageLabel }}", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
+            div(classes=["souq-badge", "souq-badge--info"], children=[text("{{ dataItem.stageLabel }}", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")]),
         ]),
         text("{{ dataItem.product }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("الطلب {{ dataItem.order }} • {{ dataItem.updated }}", "text-xs", MUTED),
