@@ -6,6 +6,8 @@ ADMIN_NAV = [
     ("lucide-gavel", "النزاعات", "disputes", "/admin/disputes"),
     ("lucide-badge-check", "التوثيق", "kyc", "/admin/kyc"),
     ("lucide-package-check", "الاعتماد", "approval", "/admin/approval"),
+    ("lucide-wallet", "التسويات", "payouts", "/admin/payouts"),
+    ("lucide-undo-2", "المرتجعات", "returns", "/admin/returns"),
 ]
 
 
@@ -610,7 +612,7 @@ alert_rows = [
         "مالية",
         BLUE_DARK,
         "#E3F2FD",
-        "router.push('/admin/dashboard')",
+        "router.push('/admin/payouts')",
     ),
     (
         "lucide-gavel",
@@ -1684,7 +1686,7 @@ export default function setup({ router }) {
 			evidence: evidence.value.slice(),
 			tracking: "TRK-889021",
 		})
-		router.push("/admin/disputes/" + created.id)
+\t\trouter.push("/disputes/" + created.id)
 	}
 
 	return {
@@ -3797,4 +3799,112 @@ write_page(
     "مراجعة المنتجات",
 )
 
+
+# ========================================================= Admin payouts
+payout_row = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+    children=[
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
+            text("{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'approved' ? '#4CAF50' : dataItem.status === 'rejected' ? '#F44336' : '#FF9800' }}", "700"),
+        ]),
+        text("{{ dataItem.vendor }}", "text-sm", TEXT, "700"),
+        text("{{ dataItem.bank }}", "text-xs", MUTED),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[
+            text("المبلغ", "text-xs", MUTED),
+            text("{{ dataItem.amountLabel }}", "text-sm", BLUE_DARK, "700"),
+        ]),
+        div(styles={"display": "flex", "gap": "8px"}, visibility="{{ dataItem.status === 'pending' }}", children=[
+            div(styles={"flex": "1", "backgroundColor": GREEN, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, children=[text("اعتماد التحويل", "text-xs", WHITE, "700")], events=run("click", "approve(dataItem.id)")),
+            div(styles={"flex": "1", "border": "1px solid " + BORDER, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, children=[text("رفض", "text-xs", RED, "700")], events=run("click", "reject(dataItem.id)")),
+        ]),
+    ],
+)
+
+payout_list = block(
+    "Repeater",
+    props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد طلبات تسوية"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    slots={"default": {"slotName": "default", "slotContent": [payout_row]}},
+)
+
+payout_tree = admin_shell(
+    [admin_header("طلبات التسويات"), page([
+        card([text("{{ pendingCount }} طلبات بانتظار المراجعة", "text-sm", TEXT, "700")]),
+        payout_list,
+    ])],
+    active="payouts",
+)
+
+payout_script = """import { computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { payoutRequests, decidePayout } from "@app/store.js"
+
+export default function setup() {
+\tconst items = computed(() => payoutRequests.map((item) => ({
+\t\t...item,
+\t\tamountLabel: formatPrice(item.amount) + " ر.ي",
+\t\tstatusLabel: item.status === 'approved' ? 'معتمدة' : item.status === 'rejected' ? 'مرفوضة' : 'بانتظار المراجعة',
+\t})))
+\tconst pendingCount = computed(() => payoutRequests.filter((item) => item.status === 'pending').length)
+\tfunction approve(id) { decidePayout(id, 'approved') }
+\tfunction reject(id) { decidePayout(id, 'rejected') }
+\treturn { items, pendingCount, approve, reject }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/admin_payouts_page.json",
+    payout_tree,
+    payout_script,
+    "Admin Payouts",
+    "/admin/payouts",
+    "طلبات التسويات",
+)
+
+# ========================================================= Admin returns
+admin_return_row = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+    children=[
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
+            text("{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+            text("المرحلة {{ dataItem.stage }} من 4", "text-xs", BLUE_DARK, "700"),
+        ]),
+        text("{{ dataItem.product }}", "text-sm", TEXT, "700"),
+        text("الطلب {{ dataItem.order }} • {{ dataItem.updated }}", "text-xs", MUTED),
+        div(styles={"display": "flex", "gap": "8px"}, children=[
+            div(styles={"flex": "1", "backgroundColor": BLUE_DARK, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, visibility="{{ dataItem.stage < 2 }}", children=[text("تم الاستلام", "text-xs", WHITE, "700")], events=run("click", "advance(dataItem.id, 2)")),
+            div(styles={"flex": "1", "backgroundColor": BLUE_DARK, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, visibility="{{ dataItem.stage === 2 }}", children=[text("تم الفحص", "text-xs", WHITE, "700")], events=run("click", "advance(dataItem.id, 3)")),
+            div(styles={"flex": "1", "backgroundColor": GREEN, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, visibility="{{ dataItem.stage === 3 }}", children=[text("تم الاسترداد", "text-xs", WHITE, "700")], events=run("click", "advance(dataItem.id, 4)")),
+        ]),
+    ],
+)
+
+admin_return_list = block(
+    "Repeater",
+    props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد طلبات إرجاع"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    slots={"default": {"slotName": "default", "slotContent": [admin_return_row]}},
+)
+
+admin_returns_tree = admin_shell(
+    [admin_header("مراجعة المرتجعات"), page([admin_return_list])],
+    active="returns",
+)
+
+admin_returns_script = """import { returnRequests, updateReturnStatus } from "@app/store.js"
+
+export default function setup() {
+\tconst items = returnRequests
+\tfunction advance(id, stage) { updateReturnStatus(id, stage) }
+\treturn { items, advance }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/admin_returns_page.json",
+    admin_returns_tree,
+    admin_returns_script,
+    "Admin Returns",
+    "/admin/returns",
+    "مراجعة المرتجعات",
+)
 print("admin suite pages json written")

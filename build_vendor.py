@@ -1773,8 +1773,8 @@ ord_card = div(
                         "padding": "9px",
                         "textAlign": "center",
                     },
-                    children=[text("تتبع الشحنة", "text-xs", GREEN, "700")],
-                    visibility="{{ dataItem.status === 'shipped' }}",
+                    children=[text("تأكيد التسليم", "text-xs", GREEN, "700")],
+                    events=run("click", "deliver(dataItem.id)"),
                 ),
                 div(
                     styles={
@@ -1973,10 +1973,11 @@ export default function setup() {
 	function accept(id) { setVendorOrderStatus(id, 'preparing') }
 	function reject(id) { setVendorOrderStatus(id, 'rejected') }
 	function ship(id) { setVendorOrderStatus(id, 'shipped') }
+\tfunction deliver(id) { setVendorOrderStatus(id, 'delivered') }
 	return {
 		filter, allCount, newCount, preparingCount, shippedCount, deliveredCount,
 		rejectedCount, salesLabel, avgOrderLabel, alertText,
-		items, accept, reject, ship,
+\t\titems, accept, reject, ship, deliver,
 	}
 }
 """

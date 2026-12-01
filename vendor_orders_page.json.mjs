@@ -22,9 +22,10 @@ export default function setup() {
 	function accept(id) { setVendorOrderStatus(id, 'preparing') }
 	function reject(id) { setVendorOrderStatus(id, 'rejected') }
 	function ship(id) { setVendorOrderStatus(id, 'shipped') }
+	function deliver(id) { setVendorOrderStatus(id, 'delivered') }
 	return {
 		filter, allCount, newCount, preparingCount, shippedCount, deliveredCount,
 		rejectedCount, salesLabel, avgOrderLabel, alertText,
-		items, accept, reject, ship,
+		items, accept, reject, ship, deliver,
 	}
 }

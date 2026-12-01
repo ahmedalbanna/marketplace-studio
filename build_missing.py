@@ -227,7 +227,7 @@ thread_row = div(
         "display": "flex",
         "alignItems": "center",
         "gap": "10px",
-        "backgroundColor": "{{ dataItem.id === selectedId ? '#E3F2FD' : WHITE }}",
+        "backgroundColor": "{{ dataItem.id === selectedId ? '#E3F2FD' : '#FFFFFF' }}",
         "border": "1px solid " + BORDER,
         "borderRadius": "10px",
         "padding": "10px 12px",
@@ -366,4 +366,124 @@ write_page(
     "الرسائل",
 )
 
+
+# ========================================================= Buyer disputes
+my_dispute_row = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "6px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+    children=[
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
+            text("{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+            text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.status === 'open' ? '#FF9800' : '#4CAF50' }}", "700"),
+        ]),
+        text("{{ dataItem.product }}", "text-sm", TEXT, "700"),
+        text("{{ dataItem.reasonLabel }} • {{ dataItem.time }}", "text-xs", MUTED),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[
+            text("المبلغ", "text-xs", MUTED),
+            text("{{ dataItem.amountLabel }}", "text-sm", BLUE_DARK, "700"),
+        ]),
+    ],
+    events=run("click", "router.push('/disputes/' + dataItem.id)"),
+)
+
+my_dispute_list = block(
+    "Repeater",
+    props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد نزاعات مسجلة"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "padding": "0px 16px 24px"},
+    slots={"default": {"slotName": "default", "slotContent": [my_dispute_row]}},
+)
+
+my_disputes_content = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "maxWidth": "720px", "width": "100%", "margin": "0px auto", "padding": "16px 16px 28px"},
+    children=[
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
+            div(styles={"display": "flex", "flexDirection": "column", "gap": "2px"}, children=[text("نزاعاتي", "text-xl", TEXT, "700"), text("تابع حالات التحكيم لطلباتك", "text-xs", MUTED)]),
+            div(styles={"backgroundColor": BLUE_DARK, "borderRadius": "8px", "padding": "8px 12px"}, children=[text("نزاع جديد", "text-xs", WHITE, "700")], events=run("click", "router.push('/dispute/new')")),
+        ]),
+        my_dispute_list,
+    ],
+)
+
+my_disputes_tree = phone_shell([simple_header("نزاعاتي"), my_disputes_content], active="store")
+
+my_disputes_script = """import { computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { disputes } from "@app/store.js"
+
+export default function setup({ router }) {
+\tconst reasons = {
+\t\t'Product Damaged': 'منتج تالف',
+\t\t'Not As Described': 'مختلف عن الوصف',
+\t\t'Delayed Delivery': 'تأخر التوصيل',
+\t}
+\tconst items = computed(() => disputes.map((item) => ({
+\t\t...item,
+\t\tamountLabel: formatPrice(item.amount) + " ر.ي",
+\t\treasonLabel: reasons[item.reason] || item.reason,
+\t\tstatusLabel: item.status === 'open' ? 'قيد المراجعة' : 'تمت التسوية',
+\t})))
+\treturn { items }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/disputes_page.json",
+    my_disputes_tree,
+    my_disputes_script,
+    "My Disputes",
+    "/disputes",
+    "نزاعاتي",
+)
+
+dispute_detail_card = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "14px", "padding": "16px", "width": "100%"},
+    visibility="{{ !!active }}",
+    children=[
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
+            text("{{ caseId }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+            text("{{ statusLabel }}", "text-xs", "{{ active.status === 'open' ? '#FF9800' : '#4CAF50' }}", "700"),
+        ]),
+        text("{{ active.product }}", "text-base", TEXT, "700"),
+        text("الطلب {{ active.order }} • {{ active.time }}", "text-xs", MUTED),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("المبلغ", "text-sm", MUTED), text("{{ amountLabel }}", "text-base", BLUE_DARK, "700")]),
+        text("{{ active.detail }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
+        div(styles={"backgroundColor": "#F5F5F5", "borderRadius": "8px", "padding": "10px"}, children=[text("{{ resolutionLabel }}", "text-xs", TEXT, "600")]),
+    ],
+)
+
+dispute_detail_content = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "maxWidth": "720px", "width": "100%", "margin": "0px auto", "padding": "16px 16px 28px"},
+    children=[
+        text("تفاصيل النزاع", "text-xl", TEXT, "700", "h1"),
+        dispute_detail_card,
+        div(children=[text("العودة لنزاعاتي ←", "text-sm", BLUE_DARK, "700")], events=run("click", "router.push('/disputes')")),
+    ],
+)
+
+dispute_detail_tree = phone_shell([simple_header("تفاصيل النزاع"), dispute_detail_content], active="store")
+
+dispute_detail_script = """import { computed } from "vue"
+import { formatPrice } from "@app/data.js"
+import { disputes } from "@app/store.js"
+
+export default function setup({ route }) {
+\tconst caseId = route.params?.id || disputes[0]?.id || ""
+\tconst active = computed(() => disputes.find((item) => item.id === caseId) || null)
+\tconst amountLabel = computed(() => formatPrice(active.value?.amount || 0) + " ر.ي")
+\tconst statusLabel = computed(() => active.value?.status === 'open' ? 'قيد المراجعة' : 'تمت التسوية')
+\tconst resolutionLabel = computed(() => {
+\t\tconst item = active.value
+\t\tif (!item) return ""
+\t\tif (item.status === 'open') return "بانتظار قرار المنصة"
+\t\treturn item.resolutionLabel || "تم إتمام التسوية"
+\t})
+\treturn { caseId, active, amountLabel, statusLabel, resolutionLabel }
+}
+"""
+write_page(
+    r"/home/ahmed/marketplace-studio/dispute_detail_page.json",
+    dispute_detail_tree,
+    dispute_detail_script,
+    "Dispute Detail",
+    "/disputes/:id",
+    "تفاصيل النزاع",
+)
 print("missing pages json written")

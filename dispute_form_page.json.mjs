@@ -74,7 +74,7 @@ export default function setup({ router }) {
 			evidence: evidence.value.slice(),
 			tracking: "TRK-889021",
 		})
-		router.push("/admin/disputes/" + created.id)
+		router.push("/disputes/" + created.id)
 	}
 
 	return {

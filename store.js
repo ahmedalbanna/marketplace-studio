@@ -86,6 +86,12 @@ const seedMessageThreads = [
 const seedReturns = [
 	{ id: 'RET-1', order: 'ORD-2024-0001', product: 'سامسونج جالاكسي S24 Ultra 256GB', status: 'pickup', stage: 2, tracking: 'RET-44120', refund: 302500, updated: 'اليوم 09:20' },
 ]
+const seedPayoutRequests = [
+	{ id: 'PAY-001', vendor: 'متجر محمد للإلكترونيات', bank: 'بنك الكريمي الإسلامي', amount: 528460, status: 'pending', date: '12 يناير 2024' },
+	{ id: 'PAY-002', vendor: 'أزياء صنعاء', bank: 'بنك التضامن الإسلامي', amount: 312800, status: 'pending', date: '5 يناير 2024' },
+]
+
+export const payoutRequests = reactive(Array.isArray(saved.payoutRequests) ? saved.payoutRequests : seedPayoutRequests)
 
 export const addresses = reactive(Array.isArray(saved.addresses) ? saved.addresses : seedAddresses)
 export const followedStores = reactive(Array.isArray(saved.followedStores) ? saved.followedStores : [])
@@ -201,6 +207,7 @@ function persist() {
 				notifications: notifications.slice(),
 				messageThreads: messageThreads.slice(),
 				returnRequests: returnRequests.slice(),
+				payoutRequests: payoutRequests.slice(),
 				coupon: coupon.value,
 			})
 		)
@@ -415,8 +422,29 @@ export function setVendorProductStatus(id, status) {
 }
 
 export function setVendorOrderStatus(id, status) {
-	const order = vendorOrders.find((entry) => entry.id === id)
-	if (order) order.status = status
+	const vendorOrder = vendorOrders.find((entry) => entry.id === id)
+	if (vendorOrder) vendorOrder.status = status
+	const buyerOrder = orders.find((entry) => entry.id === id)
+	if (buyerOrder) {
+		const labels = {
+			preparing: 'جاري التجهيز',
+			shipped: 'تم الشحن',
+			delivered: 'تم التسليم',
+			rejected: 'ملغي',
+		}
+		buyerOrder.status = labels[status] || buyerOrder.status
+		const delivered = status === 'delivered'
+		const shipped = delivered || status === 'shipped'
+		buyerOrder.timeline = [
+			{ title: 'تم استلام الطلب', detail: 'تم تأكيد الطلب بنجاح', done: true },
+			{ title: 'جاري التجهيز', detail: 'المتجر يجهز طلبك', done: true },
+			{ title: 'تم الشحن', detail: shipped ? 'الشحنة في الطريق' : 'بانتظار استلام الشحنة من المتجر', done: shipped },
+			{ title: 'تم التسليم', detail: delivered ? 'تم استلام الطلب بنجاح' : 'بانتظار التوصيل', done: delivered },
+		]
+		if (delivered) buyerOrder.proofOfDelivery = 'تم التسليم بواسطة المندوب • صورة مرفقة'
+	}
+	if (status === 'shipped') pushNotification('تم شحن طلبك', 'الطلب ' + id + ' في الطريق الآن', 'lucide-truck', '/orders/' + id)
+	if (status === 'delivered') pushNotification('تم تسليم طلبك', 'الطلب ' + id + ' وصل بنجاح', 'lucide-package-check', '/orders/' + id)
 	persist()
 }
 
@@ -458,6 +486,7 @@ export function addDispute(data) {
 		...data,
 	}
 	disputes.unshift(created)
+	pushNotification('تم تسجيل النزاع', 'رقم الحالة ' + created.id + ' قيد المراجعة', 'lucide-scale', '/disputes/' + created.id)
 	persist()
 	return created
 }
@@ -467,6 +496,7 @@ export function resolveDispute(id, decision, note) {
 	if (item) {
 		item.status = decision
 		if (note) item.resolutionNote = note
+		pushNotification('تمت تسوية النزاع', 'الحالة ' + id + ' تمت تسويتها', 'lucide-check-circle', '/disputes/' + id)
 	}
 	persist()
 }
@@ -478,6 +508,7 @@ export function decideAdminKyc(id, decision) {
 	if (item.sourceId === 'vendor-kyc') {
 		kycStatus.value = decision === 'approved' ? 'approved' : decision === 'rejected' ? 'rejected' : 'needs_info'
 	}
+	pushNotification('قرار التوثيق', 'تم تحديث حالة توثيق المتجر إلى ' + decision, 'lucide-badge-check', '/vendor/kyc')
 	persist()
 }
 
@@ -519,6 +550,7 @@ export function decideAdminApproval(id, decision) {
 		if (mirror) mirror.status = decision
 		if (decision === 'approved' && linked) publishApprovedProduct(linked)
 	}
+	pushNotification('قرار مراجعة المنتج', 'تم تحديث حالة المنتج إلى ' + decision, 'lucide-package-check', '/vendor/products')
 	persist()
 }
 
@@ -562,6 +594,17 @@ export function markAllNotificationsRead() {
 	notifications.forEach((item) => { item.read = true })
 	persist()
 }
+function pushNotification(title, detail, icon, route) {
+	notifications.unshift({
+		id: 'NT-' + String(Date.now()).slice(-6),
+		title,
+		detail,
+		icon,
+		time: 'الآن',
+		read: false,
+		route,
+	})
+}
 
 export function sendMessage(threadId, text) {
 	const thread = messageThreads.find((entry) => entry.id === threadId)
@@ -577,8 +620,30 @@ export function sendMessage(threadId, text) {
 export function addReturnRequest(data) {
 	const created = { id: 'RET-' + String(Date.now()).slice(-5), status: 'requested', stage: 1, updated: 'الآن', ...data }
 	returnRequests.unshift(created)
+	pushNotification('تم إنشاء طلب إرجاع', 'رقم الطلب ' + created.id + ' بانتظار المراجعة', 'lucide-undo-2', '/returns?id=' + created.id)
 	persist()
 	return created
+}
+
+export function updateReturnStatus(id, stage) {
+	const item = returnRequests.find((entry) => entry.id === id)
+	if (!item) return null
+	const labels = { 2: 'pickup', 3: 'inspecting', 4: 'refunded' }
+	item.stage = Math.max(Number(item.stage || 1), Number(stage || 1))
+	item.status = labels[item.stage] || item.status
+	item.updated = 'الآن'
+	pushNotification('تحديث طلب الإرجاع', 'الطلب ' + id + ' انتقل إلى المرحلة ' + item.stage, 'lucide-undo-2', '/returns?id=' + id)
+	persist()
+	return item
+}
+
+export function decidePayout(id, decision) {
+	const item = payoutRequests.find((entry) => entry.id === id)
+	if (!item) return null
+	item.status = decision
+	pushNotification('قرار التسوية', 'تم تحديث طلب التحويل ' + id + ' إلى ' + decision, 'lucide-wallet', '/vendor/earnings')
+	persist()
+	return item
 }
 
 export function requestPasswordReset(phone) {
@@ -596,6 +661,7 @@ export function placeOrder(details = {}) {
 	if (!cart.length) return null
 	const appliedCoupon = coupon.value
 	const tracking = 'TRK-' + String(Date.now()).slice(-6)
+	const firstItem = cart[0]
 	const order = {
 		id: 'SOQ-' + String(Date.now()).slice(-6),
 		date: new Date().toLocaleDateString('en-GB'),
@@ -621,8 +687,21 @@ export function placeOrder(details = {}) {
 		proofOfDelivery: null,
 	}
 	orders.unshift(order)
+	vendorOrders.unshift({
+		id: order.id,
+		customer: order.address?.recipientName || 'أحمد محمد الكبسي',
+		city: order.address?.city || 'صنعاء',
+		product: firstItem?.name || 'منتجات متعددة',
+		total: order.total,
+		status: 'new',
+		time: 'الآن',
+		phone: order.address?.recipientPhone || '+967 771 234 567',
+		cod: order.cod,
+		tracking,
+	})
 	cart.splice(0, cart.length)
 	coupon.value = null
+	pushNotification('تم تأكيد طلبك', 'الطلب ' + order.id + ' قيد التجهيز', 'lucide-package-check', '/orders/' + order.id)
 	persist()
 	return order
 }

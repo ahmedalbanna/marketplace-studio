@@ -43,6 +43,10 @@ for name in [
     "vendor_earnings",
     "returns",
     "messages",
+    "admin_payouts",
+    "admin_returns",
+    "disputes",
+    "dispute_detail",
 ]:
     page = json.loads((HERE / f"{name}_page.json").read_text(encoding="utf-8"))
     update = {

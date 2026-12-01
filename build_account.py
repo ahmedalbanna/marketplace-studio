@@ -47,7 +47,7 @@ def mobile_header(title):
                         children=[
                             icon("lucide-user-round", TEXT, {"fontSize": "21px"})
                         ],
-                        events=run("click", "router.push('/login')"),
+                        events=run("click", "router.push('/account')"),
                     ),
                     div(
                         styles={
@@ -2260,7 +2260,7 @@ for ic, label, detail, color, script in [
     ("lucide-bell", "الإشعارات", "آخر التحديثات على طلباتك", ORANGE, "router.push('/notifications')"),
     ("lucide-message-circle", "الرسائل", "محادثاتك مع المتاجر", BLUE_DARK, "router.push('/messages')"),
     ("lucide-undo-2", "المرتجعات", "تتبع الإرجاع واسترداد المبلغ", GREEN, "router.push('/returns')"),
-    ("lucide-scale", "نزاعاتي", "حالات التحكيم والشكاوى", ORANGE, "router.push('/dispute/new')"),
+    ("lucide-scale", "نزاعاتي", "حالات التحكيم والشكاوى", ORANGE, "router.push('/disputes')"),
     ("lucide-store", "متجري", "صفحة المتجر العامة", BLUE_DARK, "router.push('/store')"),
 ]:
     account_rows.append(
