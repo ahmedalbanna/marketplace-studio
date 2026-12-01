@@ -62,8 +62,8 @@ store_chip = div(
         "minWidth": "150px",
         "padding": "var(--souq-space-2) var(--souq-space-3)",
         "borderRadius": "var(--souq-radius-xl)",
-        "backgroundColor": "{{ activeStoreId === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-        "border": "var(--souq-border-width-1) solid {{ activeStoreId === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+        "backgroundColor": "{{ activeStoreId === dataItem.id ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
+        "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ activeStoreId === dataItem.id ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
     },
     children=[
         text(
@@ -622,7 +622,7 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "var(--souq-space-3)",
-                "border": "var(--souq-border-width-1) solid {{ payment === 'wallet' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ payment === 'wallet' ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ payment === 'wallet' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "padding": "var(--souq-space-3)",
@@ -632,7 +632,7 @@ payment = div(
                 text("المحفظة الإلكترونية", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
-                    "{{ payment === 'wallet' ? 'var(--souq-primary)' : 'transparent' }}",
+                    "{{ payment === 'wallet' ? 'var(--souq-border-active-color)' : 'transparent' }}",
                     {"fontSize": "18px"},
                 ),
             ],
@@ -643,7 +643,7 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "var(--souq-space-3)",
-                "border": "var(--souq-border-width-1) solid {{ payment === 'cod' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ payment === 'cod' ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ payment === 'cod' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "padding": "var(--souq-space-3)",
@@ -653,7 +653,7 @@ payment = div(
                 text("الدفع عند الاستلام", "text-sm", TEXT, "var(--souq-weight-medium)", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
-                    "{{ payment === 'cod' ? 'var(--souq-primary)' : 'transparent' }}",
+                    "{{ payment === 'cod' ? 'var(--souq-border-active-color)' : 'transparent' }}",
                     {"fontSize": "18px"},
                 ),
             ],
@@ -1128,10 +1128,10 @@ reviews_header = div(
 reviews_filters = div(
     styles={"display": "flex", "gap": "var(--souq-space-2)", "overflowX": "auto", "padding": "var(--souq-space-3) var(--souq-space-4)"},
     children=[
-        div(styles={"backgroundColor": "{{ filter === 'all' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("الكل", "text-xs", "var(--souq-surface)", "var(--souq-weight-bold)")], events=run("click", "filter.value = 'all'")),
-        div(styles={"backgroundColor": "{{ filter === '5' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("5 نجوم", "text-xs", "{{ filter === '5' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '5'")),
-        div(styles={"backgroundColor": "{{ filter === '4' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("4 نجوم", "text-xs", "{{ filter === '4' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '4'")),
-        div(styles={"backgroundColor": "{{ filter === '3' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("3 نجوم", "text-xs", "{{ filter === '3' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '3'")),
+        div(styles={"backgroundColor": "{{ filter === 'all' ? 'var(--souq-border-active-color)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("الكل", "text-xs", "var(--souq-surface)", "var(--souq-weight-bold)")], events=run("click", "filter.value = 'all'")),
+        div(styles={"backgroundColor": "{{ filter === '5' ? 'var(--souq-border-active-color)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("5 نجوم", "text-xs", "{{ filter === '5' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '5'")),
+        div(styles={"backgroundColor": "{{ filter === '4' ? 'var(--souq-border-active-color)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("4 نجوم", "text-xs", "{{ filter === '4' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '4'")),
+        div(styles={"backgroundColor": "{{ filter === '3' ? 'var(--souq-border-active-color)' : 'var(--souq-surface-muted)' }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("3 نجوم", "text-xs", "{{ filter === '3' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '3'")),
     ],
 )
 
@@ -1204,13 +1204,13 @@ notifications_header = div(
 notification_row = div(
     styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
     children=[
-        icon("{{ dataItem.icon }}", "{{ dataItem.read ? 'var(--souq-ink-subtle)' : 'var(--souq-primary)' }}", {"fontSize": "20px"}),
+        icon("{{ dataItem.icon }}", "{{ dataItem.read ? 'var(--souq-ink-subtle)' : 'var(--souq-border-active-color)' }}", {"fontSize": "20px"}),
         div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1"}, children=[
             text("{{ dataItem.title }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
             text("{{ dataItem.detail }}", "text-xs", MUTED),
             text("{{ dataItem.time }}", "text-2xs", LIGHT),
         ]),
-        div(styles={"width": "8px", "height": "8px", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": "{{ dataItem.read ? 'var(--souq-border)' : 'var(--souq-primary)' }}"}),
+        div(styles={"width": "8px", "height": "8px", "borderRadius": "var(--souq-radius-pill)", "backgroundColor": "{{ dataItem.read ? 'var(--souq-border-inactive-color)' : 'var(--souq-border-active-color)' }}"}),
     ],
     events=run("click", "openNotification(dataItem)"),
 )

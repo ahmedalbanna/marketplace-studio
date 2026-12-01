@@ -266,8 +266,8 @@ def chip(label, expr, script):
             "padding": "var(--souq-space-0) var(--souq-space-3)",
             "borderRadius": "var(--souq-radius-pill)",
             "flexShrink": "0",
-            "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-            "border": "var(--souq-border-width-1) solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+            "backgroundColor": "{{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
+            "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
         },
         children=[
             text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-medium)")
@@ -1638,7 +1638,7 @@ ord_filters = chip_row(
 )
 
 ord_status_bg = "{{ dataItem.status === 'new' ? 'var(--souq-primary-soft)' : dataItem.status === 'preparing' ? 'var(--souq-warning-soft)' : dataItem.status === 'shipped' ? 'var(--souq-success-soft)' : 'var(--souq-surface-alt)' }}"
-ord_status_fg = "{{ dataItem.status === 'new' ? 'var(--souq-primary)' : dataItem.status === 'preparing' ? 'var(--souq-warning)' : dataItem.status === 'shipped' ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"
+ord_status_fg = "{{ dataItem.status === 'new' ? 'var(--souq-border-active-color)' : dataItem.status === 'preparing' ? 'var(--souq-warning)' : dataItem.status === 'shipped' ? 'var(--souq-success)' : 'var(--souq-ink-subtle)' }}"
 ord_status_label = "{{ dataItem.status === 'new' ? 'طلب جديد' : dataItem.status === 'preparing' ? 'قيد التجهيز' : dataItem.status === 'shipped' ? 'تم الشحن' : dataItem.status === 'delivered' ? 'تم التسليم' : 'مرفوض' }}"
 
 ord_card = div(
@@ -2428,7 +2428,7 @@ add_checklist = div(
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": "{{ readyCount >= "
                         + str(i)
-                        + " ? 'var(--souq-success-bright)' : 'var(--souq-border)' }}",
+                        + " ? 'var(--souq-success-bright)' : 'var(--souq-border-inactive-color)' }}",
                     }
                 )
                 for i in range(1, 6)

@@ -268,8 +268,8 @@ def chip(label, expr, script):
             "padding": "var(--souq-space-0) var(--souq-space-3)",
             "borderRadius": "var(--souq-radius-pill)",
             "flexShrink": "0",
-            "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-            "border": "var(--souq-border-width-1) solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+            "backgroundColor": "{{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
+            "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
         },
         children=[
             text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-medium)")
@@ -1282,9 +1282,9 @@ dispute_evidence = card(
                         "backgroundColor": "{{ evidence.includes("
                         + str(i)
                         + ") ? 'var(--souq-primary-soft)' : 'var(--souq-surface-muted)' }}",
-                        "border": "var(--souq-border-width-2) solid {{ evidence.includes("
+                        "border": "var(--souq-border-width-2) var(--souq-border-pattern-solid) {{ evidence.includes("
                         + str(i)
-                        + ") ? 'var(--souq-primary)' : 'transparent' }}",
+                        + ") ? 'var(--souq-border-active-color)' : 'transparent' }}",
                         "display": "flex",
                         "alignItems": "center",
                         "justifyContent": "center",
@@ -1359,7 +1359,7 @@ def resolution_card(title, desc, value, badge=None):
             "alignItems": "center",
             "gap": "var(--souq-space-2)",
             "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-            "border": "var(--souq-border-width-1) solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+            "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
             "borderRadius": "var(--souq-radius-xl)",
             "padding": "var(--souq-space-3)",
         },
@@ -1369,10 +1369,10 @@ def resolution_card(title, desc, value, badge=None):
                     "width": "18px",
                     "height": "18px",
                     "borderRadius": "var(--souq-radius-pill)",
-                    "border": "var(--souq-border-width-2) solid {{ "
+                    "border": "var(--souq-border-width-2) var(--souq-border-pattern-solid) {{ "
                     + selected
-                    + " ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
-                    "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
+                    + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-soft-color)' }}",
+                    "backgroundColor": "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
                     "display": "flex",
                     "alignItems": "center",
                     "justifyContent": "center",
@@ -1722,10 +1722,10 @@ case_switcher = div(
                 "gap": "var(--souq-space-1)",
                 "flexShrink": "0",
                 "minWidth": "150px",
-                "backgroundColor": "{{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
+                "backgroundColor": "{{ active.id === dataItem.id ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
                 "borderRadius": "var(--souq-radius-xl)",
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
-                "border": "var(--souq-border-width-1) solid {{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ active.id === dataItem.id ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
             },
             children=[
                 text(
@@ -1800,7 +1800,7 @@ case_header = card(
                                 text(
                                     "{{ active.status === 'open' ? 'قيد التحكيم' : 'تم التسوية' }}",
                                     "text-2xs",
-                                    "{{ active.status === 'open' ? 'var(--souq-primary)' : 'var(--souq-success)' }}",
+                                    "{{ active.status === 'open' ? 'var(--souq-border-active-color)' : 'var(--souq-success)' }}",
                                     "var(--souq-weight-bold)",
                                 )
                             ],
@@ -1966,7 +1966,7 @@ case_timeline = card(
                                 "width": "20px",
                                 "height": "20px",
                                 "borderRadius": "var(--souq-radius-pill)",
-                                "backgroundColor": "{{ active.status === 'open' ? 'var(--souq-border)' : 'var(--souq-success-bright)' }}",
+                                "backgroundColor": "{{ active.status === 'open' ? 'var(--souq-border-inactive-color)' : 'var(--souq-success-bright)' }}",
                                 "display": "flex",
                                 "alignItems": "center",
                                 "justifyContent": "center",
@@ -2151,9 +2151,9 @@ case_options = card(
                         "backgroundColor": "{{ decision === '"
                         + value
                         + "' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-                        "border": "var(--souq-border-width-1) solid {{ decision === '"
+                        "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ decision === '"
                         + value
-                        + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                        + "' ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                         "borderRadius": "var(--souq-radius-xl)",
                         "padding": "var(--souq-space-3)",
                     },
@@ -2163,9 +2163,9 @@ case_options = card(
                                 "width": "16px",
                                 "height": "16px",
                                 "borderRadius": "var(--souq-radius-pill)",
-                                "border": "var(--souq-border-width-2) solid {{ decision === '"
+                                "border": "var(--souq-border-width-2) var(--souq-border-pattern-solid) {{ decision === '"
                                 + value
-                                + "' ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
+                                + "' ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-soft-color)' }}",
                                 "flexShrink": "0",
                                 "display": "flex",
                                 "alignItems": "center",

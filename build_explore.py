@@ -83,7 +83,7 @@ for label, ic, color, expr in [
                 "padding": "var(--souq-space-0) var(--souq-space-3)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-                "border": "var(--souq-border-width-1) solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "flexShrink": 0,
             },
             children=[
@@ -91,7 +91,7 @@ for label, ic, color, expr in [
                 text(
                     label,
                     "text-sm",
-                    "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink)' }}",
+                    "{{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink)' }}",
                     "var(--souq-weight-medium)",
                 ),
             ],
@@ -135,13 +135,13 @@ for cat_id, label, ic in side_cats:
             children=[
                 icon(
                     ic,
-                    "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
+                    "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}",
                     {"fontSize": "20px"},
                 ),
                 text(
                     label,
                     "text-sm",
-                    "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
+                    "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}",
                     "{{ " + selected + " ? 'var(--souq-weight-bold)' : 'var(--souq-weight-semibold)' }}",
                     styles={"flex": "1", "whiteSpace": "nowrap"},
                 ),
@@ -230,7 +230,7 @@ subcat_card = div(
                 "height": "76px",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "backgroundColor": "{{ dataItem.tone }}",
-                "border": "var(--souq-border-width-2) solid {{ subCategory === dataItem.label ? 'var(--souq-primary)' : 'transparent' }}",
+                "border": "var(--souq-border-width-2) var(--souq-border-pattern-solid) {{ subCategory === dataItem.label ? 'var(--souq-border-active-color)' : 'transparent' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -246,7 +246,7 @@ subcat_card = div(
         text(
             "{{ dataItem.label }}",
             "text-sm",
-            "{{ subCategory === dataItem.label ? 'var(--souq-primary)' : 'var(--souq-ink)' }}",
+            "{{ subCategory === dataItem.label ? 'var(--souq-border-active-color)' : 'var(--souq-ink)' }}",
             "{{ subCategory === dataItem.label ? 'var(--souq-weight-bold)' : 'var(--souq-weight-medium)' }}",
         ),
     ],

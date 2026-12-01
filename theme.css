@@ -147,17 +147,39 @@
 	--souq-elevation-3: 0 8px 24px rgba(var(--souq-shadow-rgb), 0.12);
 	--souq-elevation-overlay: 0 16px 40px rgba(var(--souq-shadow-rgb), 0.18);
 
+	--souq-border-pattern-solid: solid;
+	--souq-border-pattern-dashed: dashed;
+	--souq-border-active-color: var(--souq-primary);
+	--souq-border-inactive-color: var(--souq-border);
+	--souq-border-inactive-soft-color: var(--souq-border-light);
+	--souq-border-active: var(--souq-border-width-2) var(--souq-border-pattern-solid) var(--souq-border-active-color);
+	--souq-divider-width: var(--souq-border-width-1);
+	--souq-divider-style: var(--souq-border-pattern-solid);
+	--souq-divider-color: var(--souq-border);
+	--souq-divider: var(--souq-divider-width) var(--souq-divider-style) var(--souq-divider-color);
+	--souq-divider-strong: var(--souq-divider-width) var(--souq-divider-style) var(--souq-border-strong);
+	--souq-divider-accent: var(--souq-divider-width) var(--souq-divider-style) var(--souq-primary);
+	--souq-divider-spacing: var(--souq-space-4);
 	--souq-border-width-0: 0px;
 	--souq-border-width-1: 1px;
 	--souq-border-width-2: 2px;
 	--souq-border-width-3: 3px;
 	--souq-border-none: none;
-	--souq-border-hairline: var(--souq-border-width-1) solid var(--souq-border);
-	--souq-border-hairline-light: var(--souq-border-width-1) solid var(--souq-border-light);
-	--souq-border-hairline-strong: var(--souq-border-width-1) solid var(--souq-border-strong);
-	--souq-border-accent: var(--souq-border-width-1) solid var(--souq-primary);
-	--souq-border-thick: var(--souq-border-width-2) solid var(--souq-border-light);
-	--souq-border-dashed: var(--souq-border-width-1) dashed var(--souq-border);
+	--souq-border-hairline: var(--souq-divider);
+	--souq-border-hairline-light: var(--souq-border-width-1) var(--souq-border-pattern-solid) var(--souq-border-light);
+	--souq-border-hairline-strong: var(--souq-border-width-1) var(--souq-border-pattern-solid) var(--souq-border-strong);
+	--souq-border-accent: var(--souq-border-width-1) var(--souq-border-pattern-solid) var(--souq-border-active-color);
+	--souq-border-thick: var(--souq-border-width-2) var(--souq-border-pattern-solid) var(--souq-border-inactive-soft-color);
+	--souq-border-dashed: var(--souq-border-width-1) var(--souq-border-pattern-dashed) var(--souq-border-inactive-color);
+	--souq-radius-sharp: var(--souq-radius-none);
+	--souq-radius-slight: var(--souq-radius-md);
+	--souq-radius-rounded: var(--souq-radius-2xl);
+	--souq-radius-fully: var(--souq-radius-pill);
+	--souq-radius-button: var(--souq-radius-slight);
+	--souq-radius-input: var(--souq-radius-slight);
+	--souq-radius-card: var(--souq-radius-rounded);
+	--souq-radius-menu: var(--souq-radius-rounded);
+	--souq-radius-popup: var(--souq-radius-4xl);
 	--souq-radius-top: var(--souq-radius-xs) var(--souq-radius-xs) 0 0;
 	--souq-radius-bottom: var(--souq-radius-none) var(--souq-radius-none) var(--souq-radius-2xl) var(--souq-radius-2xl);
 }
@@ -199,6 +221,41 @@ select {
 	}
 }
 
+
+.souq-divider {
+	border-top: var(--souq-divider);
+	margin-block: var(--souq-divider-spacing);
+}
+
+.souq-divider-strong {
+	border-top: var(--souq-divider-strong);
+	margin-block: var(--souq-divider-spacing);
+}
+
+.souq-menu,
+.souq-popover,
+[role="menu"],
+[role="listbox"] {
+	background-color: var(--souq-surface);
+	border: var(--souq-divider);
+	border-radius: var(--souq-radius-menu);
+	box-shadow: var(--souq-elevation-overlay);
+}
+
+.souq-dialog {
+	background-color: var(--souq-surface);
+	border-radius: var(--souq-radius-popup);
+	box-shadow: var(--souq-elevation-overlay);
+}
+
+[role="dialog"] {
+	box-shadow: var(--souq-elevation-overlay);
+}
+
+.souq-button { border-radius: var(--souq-radius-button); }
+.souq-card { border-radius: var(--souq-radius-card); }
+.souq-input { border-radius: var(--souq-radius-input); }
+.souq-pill { border-radius: var(--souq-radius-fully); }
 .text-2xs { font-size: var(--souq-text-2xs) !important; line-height: var(--souq-leading-normal); letter-spacing: var(--souq-tracking-normal); }
 .text-xs { font-size: var(--souq-body-sm) !important; line-height: var(--souq-leading-normal); letter-spacing: var(--souq-tracking-normal); }
 .text-sm { font-size: var(--souq-body-md) !important; line-height: var(--souq-leading-normal); letter-spacing: var(--souq-tracking-normal); }

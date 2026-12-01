@@ -1388,7 +1388,7 @@ strength = div(
                         "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": "{{ passwordScore >= "
                         + str(i)
-                        + " ? 'var(--souq-success-bright)' : 'var(--souq-border)' }}",
+                        + " ? 'var(--souq-success-bright)' : 'var(--souq-border-inactive-color)' }}",
                     }
                 )
                 for i in range(1, 5)
@@ -1750,10 +1750,10 @@ address_type_row = div(
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ addressType === '"
                 + key
-                + "' ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-                "border": "var(--souq-border-width-1) solid {{ addressType === '"
+                + "' ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ addressType === '"
                 + key
-                + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                + "' ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
             },
             children=[
                 icon(
@@ -2538,7 +2538,7 @@ review_tags_card = card(
                         "padding": "var(--souq-space-2) var(--souq-space-3)",
                         "backgroundColor": "{{ tagActive('"
                         + tag
-                        + "') ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}",
+                        + "') ? 'var(--souq-border-active-color)' : 'var(--souq-surface-muted)' }}",
                         "color": "{{ tagActive('"
                         + tag
                         + "') ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}",
@@ -2708,7 +2708,7 @@ recommend_row = div(
                 "width": "46px",
                 "height": "26px",
                 "borderRadius": "var(--souq-radius-pill)",
-                "backgroundColor": "{{ recommend ? 'var(--souq-success-bright)' : 'var(--souq-border)' }}",
+                "backgroundColor": "{{ recommend ? 'var(--souq-success-bright)' : 'var(--souq-border-inactive-color)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "padding": "var(--souq-space-1)",

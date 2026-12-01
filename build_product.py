@@ -87,7 +87,7 @@ gallery_dots = div(
                 "width": "{{ activeImage === " + str(i) + " ? '18px' : '6px' }}",
                 "height": "6px",
                 "borderRadius": "var(--souq-radius-pill)",
-                "backgroundColor": "{{ activeImage === " + str(i) + " ? 'var(--souq-primary)' : 'var(--souq-border-strong)' }}",
+                "backgroundColor": "{{ activeImage === " + str(i) + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-strong)' }}",
             },
             events=run("click", "activeImage.value = " + str(i)),
         )
@@ -278,7 +278,7 @@ def chooser(label, selected_label, options, kind, state):
                 "height": "36px",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": value,
-                "border": "var(--souq-border-width-3) solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-3) var(--souq-border-pattern-solid) {{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -300,8 +300,8 @@ def chooser(label, selected_label, options, kind, state):
             st = {
                 "padding": "var(--souq-space-2) var(--souq-space-4)",
                 "borderRadius": "var(--souq-radius-md)",
-                "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-                "border": "var(--souq-border-width-1) solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "backgroundColor": "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-surface)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",

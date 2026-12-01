@@ -27,7 +27,7 @@ return_stage_row = div(
                 "width": "22px",
                 "height": "22px",
                 "borderRadius": "var(--souq-radius-pill)",
-                "backgroundColor": "{{ dataItem.done ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "backgroundColor": "{{ dataItem.done ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -267,7 +267,7 @@ message_row = div(
     children=[
         div(
             styles={
-                "backgroundColor": "{{ dataItem.from === 'buyer' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}",
+                "backgroundColor": "{{ dataItem.from === 'buyer' ? 'var(--souq-border-active-color)' : 'var(--souq-surface-muted)' }}",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
                 "maxWidth": "82%",

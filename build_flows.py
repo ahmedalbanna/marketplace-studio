@@ -97,12 +97,12 @@ def filter_chip(label, expr, setter):
             "borderRadius": "var(--souq-radius-pill)",
             "border": "var(--souq-border-hairline)",
             "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-            "color": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
+            "color": "{{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}",
             "flexShrink": "0",
             "fontWeight": "var(--souq-weight-medium)",
         },
         children=[
-            text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-medium)")
+            text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-medium)")
         ],
         events=run("click", setter),
     )
@@ -337,11 +337,11 @@ for cid, label, ic in cat_nav_items:
                 "padding": "var(--souq-space-3) var(--souq-space-3)",
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-                "border": "var(--souq-border-width-1) solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
             },
             children=[
-                icon(ic, "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}", {"fontSize": "18px"}),
-                text(label, "text-sm", "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink)' }}", "var(--souq-weight-bold)"),
+                icon(ic, "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}", {"fontSize": "18px"}),
+                text(label, "text-sm", "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink)' }}", "var(--souq-weight-bold)"),
             ],
             events=run("click", "router.push('/category/" + cid + "')"),
         )
@@ -378,7 +378,7 @@ cat_mobile_nav = div(
                 "height": "34px",
                 "padding": "var(--souq-space-0) var(--souq-space-3)",
                 "borderRadius": "var(--souq-radius-pill)",
-                "border": "var(--souq-border-width-1) solid {{ activeCategory === '" + cid + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ activeCategory === '" + cid + "' ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "backgroundColor": "{{ activeCategory === '" + cid + "' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "flexShrink": 0,
             },
@@ -1085,7 +1085,7 @@ timeline_row = div(
                 "width": "22px",
                 "height": "22px",
                 "borderRadius": "var(--souq-radius-pill)",
-                "backgroundColor": "{{ dataItem.done ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "backgroundColor": "{{ dataItem.done ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
