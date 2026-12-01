@@ -1,6 +1,6 @@
 import { products, formatPrice } from "@app/data.js"
 
-import { reactive, computed, ref } from "vue"
+import { reactive, computed, ref, watch } from "vue"
 
 const CATEGORY_IDS = {
 	'إلكترونيات': 'electronics',
@@ -99,6 +99,22 @@ export const notifications = reactive(Array.isArray(saved.notifications) ? saved
 export const messageThreads = reactive(Array.isArray(saved.messageThreads) ? saved.messageThreads : seedMessageThreads)
 export const returnRequests = reactive(Array.isArray(saved.returnRequests) ? saved.returnRequests : seedReturns)
 export const coupon = ref(saved.coupon || null)
+export const themeMode = ref(saved.themeMode === 'dark' ? 'dark' : 'light')
+
+if (typeof document !== 'undefined') {
+	watch(themeMode, (mode) => {
+		document.documentElement.dataset.theme = mode
+	}, { immediate: true })
+}
+
+export function setThemeMode(mode) {
+	themeMode.value = mode === 'dark' ? 'dark' : 'light'
+	persist()
+}
+
+export function toggleThemeMode() {
+	setThemeMode(themeMode.value === 'dark' ? 'light' : 'dark')
+}
 
 function syncPrimaryAddress() {
 	const primary = addresses.find((item) => item.isDefault) || addresses[0]
@@ -209,6 +225,7 @@ function persist() {
 				returnRequests: returnRequests.slice(),
 				payoutRequests: payoutRequests.slice(),
 				coupon: coupon.value,
+				themeMode: themeMode.value,
 			})
 		)
 	} catch (error) {

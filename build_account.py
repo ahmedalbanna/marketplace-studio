@@ -2252,6 +2252,20 @@ account_stats = div(
     ],
 )
 
+appearance_card = div(
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-3xl)", "padding": "var(--souq-space-4)", "margin": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-0)"},
+    children=[
+        div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"}, children=[
+            text("المظهر", "text-base", TEXT, "var(--souq-weight-bold)"),
+            text("اختر نمط العرض المناسب لك", "text-xs", MUTED),
+        ]),
+        div(styles={"display": "flex", "gap": "var(--souq-space-2)"}, children=[
+            block("Button", props={"label": "فاتح", "icon": "lucide-sun", "variant": "{{ themeMode === 'light' ? 'solid' : 'outline' }}", "theme": "blue", "size": "md"}, styles={"flex": "1"}, events=run("click", "setThemeMode('light')")),
+            block("Button", props={"label": "داكن", "icon": "lucide-moon", "variant": "{{ themeMode === 'dark' ? 'solid' : 'outline' }}", "theme": "blue", "size": "md"}, styles={"flex": "1"}, events=run("click", "setThemeMode('dark')")),
+        ]),
+    ],
+)
+
 account_rows = []
 for ic, label, detail, color, script in [
     ("lucide-package", "طلباتي", "متابعة الطلبات وتفاصيل التوصيل", BLUE_DARK, "router.push('/orders')"),
@@ -2281,17 +2295,17 @@ account_list = div(
 )
 
 account_tree = phone_shell(
-    [mobile_header("حسابي"), account_hero, account_stats, account_list],
+    [mobile_header("حسابي"), account_hero, account_stats, appearance_card, account_list],
     active="store",
 )
 
 account_script = """import { computed } from "vue"
-import { cartCount, points, orders, wishlist } from "@app/store.js"
+import { cartCount, points, orders, wishlist, themeMode, setThemeMode } from "@app/store.js"
 
 export default function setup() {
 	const ordersCount = computed(() => Array.isArray(orders) ? orders.length : 0)
 	const wishlistCount = computed(() => Array.isArray(wishlist) ? wishlist.length : 0)
-	return { cartCount, points, ordersCount, wishlistCount }
+	return { cartCount, points, ordersCount, wishlistCount, themeMode, setThemeMode }
 }
 """
 write_page(

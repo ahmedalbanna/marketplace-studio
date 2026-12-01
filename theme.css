@@ -583,7 +583,7 @@ input[type="radio"][data-component-id] {
 }
 
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:not([data-theme="light"]) {
 		--souq-primary: #64B5F6;
 		--souq-primary-strong: #42A5F5;
 		--souq-primary-dark: #2196F3;
