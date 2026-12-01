@@ -106,13 +106,13 @@ def reset_demo_button():
             "zIndex": "30",
             "display": "flex",
             "alignItems": "center",
-            "gap": "6px",
-            "padding": "7px 10px",
-            "borderRadius": "9999px",
+            "gap": "var(--souq-space-2)",
+            "padding": "var(--souq-space-2) var(--souq-space-3)",
+            "borderRadius": "var(--souq-radius-pill)",
             "backgroundColor": WHITE,
             "border": "1px solid " + BORDER,
         },
-        mobile={"left": "12px", "bottom": "140px", "padding": "6px 8px"},
+        mobile={"left": "12px", "bottom": "140px", "padding": "var(--souq-space-2) var(--souq-space-2)"},
         children=[
             icon("lucide-rotate-ccw", MUTED, {"fontSize": "15px"}),
             text("إعادة تعيين", "text-2xs", MUTED, "var(--souq-weight-bold)"),
@@ -147,15 +147,15 @@ def phone_shell(children, active=None, action_bar=False):
             "display": "flex",
             "flexDirection": "column",
             "width": "100%",
-            "maxWidth": "1280px",
+            "maxWidth": "var(--souq-container-wide)",
             "minHeight": "100vh",
             "backgroundColor": WHITE,
-            "padding": "0px 40px 40px",
+            "padding": "var(--souq-space-0) var(--souq-space-10) var(--souq-space-10)",
             "position": "relative",
         },
         mobile={
-            "maxWidth": "480px",
-            "padding": "0px 0px 140px" if action_bar else "0px 0px 84px",
+            "maxWidth": "var(--souq-phone-width)",
+            "padding": "var(--souq-space-0) var(--souq-space-0) var(--souq-space-35)" if action_bar else "var(--souq-space-0) var(--souq-space-0) var(--souq-space-35)",
         },
     )
 
@@ -165,9 +165,9 @@ def phone_shell(children, active=None, action_bar=False):
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "4px",
+                "gap": "var(--souq-space-1)",
                 "flex": "1",
-                "padding": "4px 0px",
+                "padding": "var(--souq-space-1) var(--souq-space-0)",
             },
             children=[
                 icon(ic, color, {"fontSize": "22px"}),
@@ -182,7 +182,7 @@ def phone_shell(children, active=None, action_bar=False):
             "flexDirection": "row",
             "backgroundColor": WHITE,
             "borderTop": "1px solid " + BORDER,
-            "padding": "8px 4px",
+            "padding": "var(--souq-space-2) var(--souq-space-1)",
             "position": "sticky",
             "bottom": "0",
             "zIndex": "10",
@@ -231,7 +231,7 @@ def phone_shell(children, active=None, action_bar=False):
 
     def top_link(label, script):
         return div(
-            styles={"padding": "6px 4px"},
+            styles={"padding": "var(--souq-space-2) var(--souq-space-1)"},
             children=[text(label, "text-sm", MUTED, "var(--souq-weight-medium)")],
             events=run("click", script) if script else None,
         )
@@ -241,21 +241,21 @@ def phone_shell(children, active=None, action_bar=False):
             "display": "flex",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "gap": "16px",
-            "padding": "14px 0px",
+            "gap": "var(--souq-space-4)",
+            "padding": "var(--souq-space-4) var(--souq-space-0)",
             "borderBottom": "1px solid " + BORDER,
         },
         mobile={"display": "none"},
         children=[
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                 children=[
                     icon("lucide-store", BLUE_DARK, {"fontSize": "24px"}),
                     div(
                         styles={
                             "display": "flex",
                             "flexDirection": "column",
-                            "gap": "2px",
+                            "gap": "var(--souq-space-1)",
                         },
                         children=[
                             text("سوق اليمن", "text-base", TEXT, "var(--souq-weight-bold)"),
@@ -265,7 +265,7 @@ def phone_shell(children, active=None, action_bar=False):
                 ],
             ),
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "18px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-5)"},
                 children=[
                     top_link("الرئيسية", "router.push('/home')"),
                     top_link("استكشاف", "router.push('/explore')"),
@@ -276,16 +276,16 @@ def phone_shell(children, active=None, action_bar=False):
                 ],
             ),
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "12px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
                 children=[
                     div(
                         styles={
                             "display": "flex",
                             "alignItems": "center",
-                            "gap": "8px",
+                            "gap": "var(--souq-space-2)",
                             "backgroundColor": BG,
-                            "borderRadius": "8px",
-                            "padding": "8px 12px",
+                            "borderRadius": "var(--souq-radius-md)",
+                            "padding": "var(--souq-space-2) var(--souq-space-3)",
                             "minWidth": "240px",
                         },
                         children=[
@@ -303,8 +303,8 @@ def phone_shell(children, active=None, action_bar=False):
                     div(
                         styles={
                             "backgroundColor": BLUE_DARK,
-                            "borderRadius": "8px",
-                            "padding": "8px 14px",
+                            "borderRadius": "var(--souq-radius-md)",
+                            "padding": "var(--souq-space-2) var(--souq-space-4)",
                         },
                         children=[text("حسابي", "text-xs", WHITE, "var(--souq-weight-bold)")],
                         events=run("click", "router.push('/account')"),
@@ -319,9 +319,9 @@ def phone_shell(children, active=None, action_bar=False):
             "display": "flex",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "gap": "24px",
-            "marginTop": "40px",
-            "padding": "24px 0px",
+            "gap": "var(--souq-space-6)",
+            "marginTop": "var(--souq-space-10)",
+            "padding": "var(--souq-space-6) var(--souq-space-0)",
             "borderTop": "1px solid " + BORDER,
         },
         mobile={"display": "none"},
@@ -343,22 +343,22 @@ def simple_header(title, icon_left="lucide-arrow-right"):
             "display": "none",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "padding": "14px 16px",
+            "padding": "var(--souq-space-4) var(--souq-space-4)",
             "minHeight": "56px",
-            "gap": "8px",
+            "gap": "var(--souq-space-2)",
             "borderBottom": "1px solid " + BORDER,
         },
         mobile={"display": "flex"},
         children=[
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                 children=[
                     icon(icon_left, TEXT, {"fontSize": "22px"}),
                     text(title, "text-lg", TEXT, "var(--souq-weight-bold)"),
                 ],
             ),
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
                 children=[
                     div(
                         styles={

@@ -8,7 +8,7 @@ def runstop(event, script):
 def mobile_header(title_bind, back=True, trail=True):
     kids = [
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
             children=(
                 [
                     div(
@@ -34,7 +34,7 @@ def mobile_header(title_bind, back=True, trail=True):
     if trail:
         kids.append(
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "12px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
                 children=[
                     div(
                         styles={
@@ -54,12 +54,12 @@ def mobile_header(title_bind, back=True, trail=True):
                                     "left": "-8px",
                                     "minWidth": "17px",
                                     "height": "17px",
-                                    "borderRadius": "9999px",
+                                    "borderRadius": "var(--souq-radius-pill)",
                                     "backgroundColor": BLUE,
                                     "display": "flex",
                                     "alignItems": "center",
                                     "justifyContent": "center",
-                                    "padding": "0px 4px",
+                                    "padding": "var(--souq-space-0) var(--souq-space-1)",
                                 },
                                 children=[
                                     text("{{ cartCount }}", "text-2xs", WHITE, "var(--souq-weight-bold)")
@@ -76,9 +76,9 @@ def mobile_header(title_bind, back=True, trail=True):
             "display": "none",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "padding": "12px 16px",
+            "padding": "var(--souq-space-3) var(--souq-space-4)",
             "minHeight": "56px",
-            "gap": "8px",
+            "gap": "var(--souq-space-2)",
             "borderBottom": "1px solid " + BORDER,
         },
         mobile={"display": "flex"},
@@ -91,10 +91,10 @@ def filter_chip(label, expr, setter):
         styles={
             "display": "flex",
             "alignItems": "center",
-            "gap": "4px",
+            "gap": "var(--souq-space-1)",
             "height": "34px",
-            "padding": "0px 12px",
-            "borderRadius": "9999px",
+            "padding": "var(--souq-space-0) var(--souq-space-3)",
+            "borderRadius": "var(--souq-radius-pill)",
             "border": "1px solid " + BORDER,
             "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             "color": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
@@ -130,8 +130,8 @@ def product_card(heart=True):
                     "top": "8px",
                     "right": "8px",
                     "backgroundColor": ORANGE,
-                    "borderRadius": "4px",
-                    "padding": "2px 6px",
+                    "borderRadius": "var(--souq-radius-xs)",
+                    "padding": "var(--souq-space-1) var(--souq-space-2)",
                 },
                 children=[text("{{ dataItem.discount }}", "text-2xs", WHITE, "var(--souq-weight-bold)")],
             ),
@@ -145,7 +145,7 @@ def product_card(heart=True):
                         "left": "8px",
                         "width": "28px",
                         "height": "28px",
-                        "borderRadius": "9999px",
+                        "borderRadius": "var(--souq-radius-pill)",
                         "backgroundColor": "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-soft)' : 'var(--souq-surface)' }}",
                         "display": "flex",
                         "alignItems": "center",
@@ -169,8 +169,8 @@ def product_card(heart=True):
         styles={
             "display": "flex",
             "flexDirection": "column",
-            "gap": "6px",
-            "padding": "10px",
+            "gap": "var(--souq-space-2)",
+            "padding": "var(--souq-space-3)",
         },
         children=[
             text("{{ dataItem.category }}", "text-2xs", MUTED),
@@ -182,7 +182,7 @@ def product_card(heart=True):
                 styles={"minHeight": "38px", "lineHeight": "1.4"},
             ),
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "4px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                 children=[
                     icon("lucide-star", ORANGE, {"fontSize": "14px"}),
                     text(
@@ -209,7 +209,7 @@ def product_card(heart=True):
         styles={
             "display": "flex",
             "flexDirection": "column",
-            "borderRadius": "14px",
+            "borderRadius": "var(--souq-radius-3xl)",
             "border": "1px solid " + BORDER,
             "backgroundColor": WHITE,
             "overflow": "hidden",
@@ -232,11 +232,11 @@ def product_grid(
         styles={
             "display": "grid",
             "gridTemplateColumns": "repeat(" + str(cols) + ", minmax(0, 1fr))",
-            "gap": "16px",
+            "gap": "var(--souq-space-4)",
         },
         mobile={
             "gridTemplateColumns": "repeat(" + str(mobile_cols) + ", minmax(0, 1fr))",
-            "gap": "12px",
+            "gap": "var(--souq-space-3)",
         },
         slots={"default": {"slotName": "default", "slotContent": [product_card()]}},
     )
@@ -251,7 +251,7 @@ def section_head(label, action=None):
             "display": "flex",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "padding": "18px 0px 8px",
+            "padding": "var(--souq-space-5) var(--souq-space-0) var(--souq-space-2)",
         },
         children=kids,
     )
@@ -264,18 +264,18 @@ cat_banner = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "16px",
-        "padding": "28px",
-        "borderRadius": "16px",
+        "gap": "var(--souq-space-4)",
+        "padding": "var(--souq-space-7)",
+        "borderRadius": "var(--souq-radius-4xl)",
         "backgroundColor": "{{ category.tone }}",
     },
-    mobile={"padding": "20px 16px", "borderRadius": "0px"},
+    mobile={"padding": "var(--souq-space-5) var(--souq-space-4)", "borderRadius": "var(--souq-radius-none)"},
     children=[
         div(
             styles={
                 "width": "72px",
                 "height": "72px",
-                "borderRadius": "9999px",
+                "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": WHITE,
                 "display": "flex",
                 "alignItems": "center",
@@ -291,7 +291,7 @@ cat_banner = div(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("تصفح قسم", "text-xs", MUTED, "var(--souq-weight-medium)"),
                 text("{{ category.label }}", "text-3xl", TEXT, "var(--souq-weight-bold)", "h1"),
@@ -302,8 +302,8 @@ cat_banner = div(
 )
 
 cat_search = div(
-    styles={"display": "block", "padding": "16px 0px 8px"},
-    mobile={"padding": "16px 16px 8px"},
+    styles={"display": "block", "padding": "var(--souq-space-4) var(--souq-space-0) var(--souq-space-2)"},
+    mobile={"padding": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-2)"},
     children=[
         block(
             "TextInput",
@@ -333,9 +333,9 @@ for cid, label, ic in cat_nav_items:
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "9px",
-                "padding": "10px 12px",
-                "borderRadius": "10px",
+                "gap": "var(--souq-space-2)",
+                "padding": "var(--souq-space-3) var(--souq-space-3)",
+                "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "border": "1px solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             },
@@ -351,7 +351,7 @@ cat_sidebar = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "width": "220px",
         "flexShrink": 0,
         "position": "sticky",
@@ -365,19 +365,19 @@ cat_mobile_nav = div(
     styles={"display": "none"},
     mobile={
         "display": "flex",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "overflowX": "auto",
-        "padding": "0px 16px 8px",
+        "padding": "var(--souq-space-0) var(--souq-space-4) var(--souq-space-2)",
     },
     children=[
         div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "height": "34px",
-                "padding": "0px 10px",
-                "borderRadius": "9999px",
+                "padding": "var(--souq-space-0) var(--souq-space-3)",
+                "borderRadius": "var(--souq-radius-pill)",
                 "border": "1px solid {{ activeCategory === '" + cid + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "backgroundColor": "{{ activeCategory === '" + cid + "' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "flexShrink": 0,
@@ -393,12 +393,12 @@ cat_filters = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "8px",
-        "padding": "8px 0px 12px",
+        "gap": "var(--souq-space-2)",
+        "padding": "var(--souq-space-2) var(--souq-space-0) var(--souq-space-3)",
         "overflowX": "auto",
         "flexWrap": "nowrap",
     },
-    mobile={"padding": "8px 16px 12px"},
+    mobile={"padding": "var(--souq-space-2) var(--souq-space-4) var(--souq-space-3)"},
     children=[
         filter_chip("الكل", "sort === 'recommended'", "sort.value = 'recommended'"),
         filter_chip("الأقل سعراً", "sort === 'price-asc'", "sort.value = 'price-asc'"),
@@ -415,7 +415,7 @@ cat_count = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "space-between",
-        "padding": "4px 0px 10px",
+        "padding": "var(--souq-space-1) var(--souq-space-0) var(--souq-space-3)",
     },
     children=[
         text("النتائج", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -433,13 +433,13 @@ cat_layout = div(
         "display": "flex",
         "flexDirection": "row",
         "alignItems": "flex-start",
-        "gap": "24px",
+        "gap": "var(--souq-space-6)",
         "width": "100%",
-        "maxWidth": "1180px",
-        "margin": "0px auto",
-        "padding": "0px 0px 28px",
+        "maxWidth": "var(--souq-container)",
+        "margin": "var(--souq-space-0) auto",
+        "padding": "var(--souq-space-0) var(--souq-space-0) var(--souq-space-7)",
     },
-    mobile={"flexDirection": "column", "padding": "0px"},
+    mobile={"flexDirection": "column", "padding": "var(--souq-space-0)"},
     children=[cat_main, cat_sidebar],
 )
 
@@ -501,20 +501,20 @@ wish_header = div(
         "display": "flex",
         "alignItems": "flex-start",
         "justifyContent": "space-between",
-        "gap": "16px",
-        "padding": "16px 40px 8px",
+        "gap": "var(--souq-space-4)",
+        "padding": "var(--souq-space-4) var(--souq-space-10) var(--souq-space-2)",
     },
-    mobile={"padding": "16px 16px 8px", "flexDirection": "column", "gap": "8px"},
+    mobile={"padding": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-2)", "flexDirection": "column", "gap": "var(--souq-space-2)"},
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("منتجاتك المفضلة", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
                 text("{{ items.length }} منتجات محفوظة", "text-xs", MUTED),
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "14px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-4)"},
             children=[
                 div(
                     children=[text("متابعة التسوق ←", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
@@ -537,8 +537,8 @@ wish_row = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "12px",
-        "padding": "12px 0px",
+        "gap": "var(--souq-space-3)",
+        "padding": "var(--souq-space-3) var(--souq-space-0)",
         "borderBottom": "1px solid " + BORDER,
     },
     mobile={"display": "none"},
@@ -547,7 +547,7 @@ wish_row = div(
             styles={
                 "width": "76px",
                 "height": "76px",
-                "borderRadius": "10px",
+                "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -563,7 +563,7 @@ wish_row = div(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px", "flex": "1"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1"},
             children=[
                 text("{{ dataItem.category }}", "text-2xs", MUTED),
                 text("{{ dataItem.name }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -576,14 +576,14 @@ wish_row = div(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px", "minWidth": "120px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "minWidth": "120px"},
             children=[
                 text("{{ dataItem.priceLabel }} ر.ي", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("شامل الضريبة", "text-2xs", MUTED),
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 block(
                     "Button",
@@ -609,12 +609,12 @@ wish_row = div(
 wish_rows = block(
     "Repeater",
     props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": ""},
-    styles={"display": "flex", "flexDirection": "column", "padding": "0px 40px"},
+    styles={"display": "flex", "flexDirection": "column", "padding": "var(--souq-space-0) var(--souq-space-10)"},
     slots={"default": {"slotName": "default", "slotContent": [wish_row]}},
 )
 
 wish_mobile_grid = div(
-    styles={"display": "none", "padding": "8px 16px 24px"},
+    styles={"display": "none", "padding": "var(--souq-space-2) var(--souq-space-4) var(--souq-space-6)"},
     mobile={"display": "flex"},
     children=[
         product_grid(data="{{ items }}", cols=2, mobile_cols=2, empty="")
@@ -627,8 +627,8 @@ wish_empty = div(
         "display": "flex",
         "flexDirection": "column",
         "alignItems": "center",
-        "gap": "12px",
-        "padding": "64px 16px",
+        "gap": "var(--souq-space-3)",
+        "padding": "var(--souq-space-16) var(--souq-space-4)",
     },
     children=[
         div(
@@ -638,7 +638,7 @@ wish_empty = div(
                 "justifyContent": "center",
                 "width": "64px",
                 "height": "64px",
-                "borderRadius": "9999px",
+                "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": BG,
             },
             children=[icon("lucide-heart", LIGHT, {"fontSize": "28px"})],
@@ -705,8 +705,8 @@ write_page(
 order_status = div(
     styles={
         "backgroundColor": "{{ dataItem.statusBg }}",
-        "borderRadius": "4px",
-        "padding": "3px 8px",
+        "borderRadius": "var(--souq-radius-xs)",
+        "padding": "var(--souq-space-1) var(--souq-space-2)",
     },
     children=[
         text("{{ dataItem.status }}", "text-xs", "{{ dataItem.statusColor }}", "var(--souq-weight-bold)")
@@ -717,8 +717,8 @@ order_item_row = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "10px",
-        "padding": "8px 0px",
+        "gap": "var(--souq-space-3)",
+        "padding": "var(--souq-space-2) var(--souq-space-0)",
         "borderBottom": "1px solid " + BORDER,
     },
     children=[
@@ -726,7 +726,7 @@ order_item_row = div(
             styles={
                 "width": "34px",
                 "height": "34px",
-                "borderRadius": "8px",
+                "borderRadius": "var(--souq-radius-md)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -745,7 +745,7 @@ order_item_row = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "2px",
+                "gap": "var(--souq-space-1)",
                 "flex": "1",
                 "minWidth": "0",
             },
@@ -769,10 +769,10 @@ order_card = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "border": "1px solid " + BORDER,
-        "borderRadius": "14px",
-        "padding": "14px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4)",
         "backgroundColor": WHITE,
     },
     children=[
@@ -784,7 +784,7 @@ order_card = div(
             },
             children=[
                 div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
                         text("{{ dataItem.id }}", "text-base", TEXT, "var(--souq-weight-bold)"),
                         text("{{ dataItem.date }}", "text-2xs", MUTED),
@@ -799,7 +799,7 @@ order_card = div(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "paddingTop": "6px",
+                "paddingTop": "var(--souq-space-2)",
             },
             children=[
                 text("الإجمالي", "text-xs", MUTED),
@@ -810,10 +810,10 @@ order_card = div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "8px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": "{{ dataItem.statusBg }}",
-                "borderRadius": "8px",
-                "padding": "8px 10px",
+                "borderRadius": "var(--souq-radius-md)",
+                "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
                 icon("lucide-truck", "{{ dataItem.statusColor }}", {"fontSize": "16px"}),
@@ -821,7 +821,7 @@ order_card = div(
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "14px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-4)"},
             children=[
                 div(
                     children=[text("إعادة الطلب ←", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
@@ -851,12 +851,12 @@ orders_list = block(
         "dataKey": "id",
         "emptyStateMessage": "لا توجد طلبات في هذا التصنيف",
     },
-    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)"},
     slots={"default": {"slotName": "default", "slotContent": [order_card]}},
 )
 
 orders_header = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
     children=[
         text("طلباتي", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
         text("تابع حالة طلباتك من متاجر اليمن", "text-xs", MUTED),
@@ -864,7 +864,7 @@ orders_header = div(
 )
 
 orders_filters = div(
-    styles={"display": "flex", "gap": "8px", "overflowX": "auto", "padding": "4px 0px 12px"},
+    styles={"display": "flex", "gap": "var(--souq-space-2)", "overflowX": "auto", "padding": "var(--souq-space-1) var(--souq-space-0) var(--souq-space-3)"},
     children=[
         filter_chip("الكل ({{ allCount }})", "filter === 'all'", "filter.value = 'all'"),
         filter_chip("قيد التجهيز", "filter === 'preparing'", "filter.value = 'preparing'"),
@@ -877,18 +877,18 @@ review_card = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "space-between",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-soft)",
-        "borderRadius": "10px",
-        "padding": "10px 12px",
+        "borderRadius": "var(--souq-radius-xl)",
+        "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-pen-line", BLUE_DARK, {"fontSize": "18px"}),
                 div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
                         text("استلمت طلبك؟ شاركنا رأيك", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         text("احصل على 50 نقطة عند كتابة تقييم", "text-2xs", MUTED),
@@ -906,18 +906,18 @@ dispute_card = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "space-between",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-warning-soft)",
-        "borderRadius": "10px",
-        "padding": "10px 12px",
+        "borderRadius": "var(--souq-radius-xl)",
+        "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-scale", "var(--souq-warning)", {"fontSize": "18px"}),
                 div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
                         text("لديك مشكلة في طلبك؟", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         text("افتح نزاعاً واطلب تحكيماً من المنصة", "text-2xs", MUTED),
@@ -937,12 +937,12 @@ points_card = div(
         "justifyContent": "space-between",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "12px",
-        "padding": "12px",
+        "borderRadius": "var(--souq-radius-2xl)",
+        "padding": "var(--souq-space-3)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("{{ points }}", "text-xl", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("نقاط المكافآت", "text-2xs", MUTED),
@@ -953,7 +953,7 @@ points_card = div(
 )
 
 orders_sidebar = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "width": "320px", "flexShrink": 0},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "width": "320px", "flexShrink": 0},
     mobile={"width": "100%"},
     children=[review_card, dispute_card, points_card],
 )
@@ -968,13 +968,13 @@ orders_content = div(
         "display": "flex",
         "flexDirection": "row",
         "alignItems": "flex-start",
-        "gap": "24px",
-        "maxWidth": "1180px",
+        "gap": "var(--souq-space-6)",
+        "maxWidth": "var(--souq-container)",
         "width": "100%",
-        "margin": "0px auto",
-        "padding": "20px 40px 24px",
+        "margin": "var(--souq-space-0) auto",
+        "padding": "var(--souq-space-5) var(--souq-space-10) var(--souq-space-6)",
     },
-    mobile={"flexDirection": "column", "padding": "16px"},
+    mobile={"flexDirection": "column", "padding": "var(--souq-space-4)"},
     children=[orders_sidebar, orders_main],
 )
 
@@ -1041,8 +1041,8 @@ write_page(
 detail_status = div(
     styles={
         "backgroundColor": "{{ statusBg }}",
-        "borderRadius": "9999px",
-        "padding": "4px 10px",
+        "borderRadius": "var(--souq-radius-pill)",
+        "padding": "var(--souq-space-1) var(--souq-space-3)",
     },
     children=[text("{{ statusLabel }}", "text-xs", "{{ statusColor }}", "var(--souq-weight-bold)")],
 )
@@ -1052,15 +1052,15 @@ detail_header = div(
         "display": "flex",
         "alignItems": "flex-start",
         "justifyContent": "space-between",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "14px",
-        "padding": "16px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("#{{ orderId }}", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
                 text("{{ orderDate }}", "text-xs", MUTED),
@@ -1068,7 +1068,7 @@ detail_header = div(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "alignItems": "flex-end", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "flex-end", "gap": "var(--souq-space-1)"},
             children=[
                 text("{{ totalLabel }}", "text-xl", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("شامل الضريبة", "text-2xs", MUTED),
@@ -1078,13 +1078,13 @@ detail_header = div(
 )
 
 timeline_row = div(
-    styles={"display": "flex", "alignItems": "flex-start", "gap": "10px"},
+    styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-3)"},
     children=[
         div(
             styles={
                 "width": "22px",
                 "height": "22px",
-                "borderRadius": "9999px",
+                "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ dataItem.done ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -1100,7 +1100,7 @@ timeline_row = div(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("{{ dataItem.title }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("{{ dataItem.detail }}", "text-xs", MUTED),
@@ -1112,7 +1112,7 @@ timeline_row = div(
 detail_timeline = block(
     "Repeater",
     props={"data": "{{ timeline }}", "dataKey": "title"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)"},
     slots={"default": {"slotName": "default", "slotContent": [timeline_row]}},
 )
 
@@ -1120,8 +1120,8 @@ detail_item_row = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "10px",
-        "padding": "9px 0px",
+        "gap": "var(--souq-space-3)",
+        "padding": "var(--souq-space-2) var(--souq-space-0)",
         "borderBottom": "1px solid " + BORDER,
     },
     children=[
@@ -1129,7 +1129,7 @@ detail_item_row = div(
             styles={
                 "width": "40px",
                 "height": "40px",
-                "borderRadius": "8px",
+                "borderRadius": "var(--souq-radius-md)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -1144,7 +1144,7 @@ detail_item_row = div(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1", "minWidth": "0"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1", "minWidth": "0"},
             children=[
                 text("{{ dataItem.name }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("الكمية {{ dataItem.qty }}", "text-xs", MUTED),
@@ -1165,11 +1165,11 @@ detail_tracking = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "12px",
-        "padding": "14px",
+        "borderRadius": "var(--souq-radius-2xl)",
+        "padding": "var(--souq-space-4)",
     },
     children=[
         text("تتبع الشحنة", "text-base", TEXT, "var(--souq-weight-bold)"),
@@ -1179,9 +1179,9 @@ detail_tracking = div(
                 "flexDirection": "column",
                 "alignItems": "center",
                 "justifyContent": "center",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "height": "150px",
-                "borderRadius": "10px",
+                "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": BG,
                 "border": "1px dashed " + BORDER,
             },
@@ -1199,11 +1199,11 @@ detail_info = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "12px",
-        "padding": "14px",
+        "borderRadius": "var(--souq-radius-2xl)",
+        "padding": "var(--souq-space-4)",
     },
     children=[
         text("تفاصيل الطلب", "text-base", TEXT, "var(--souq-weight-bold)"),
@@ -1231,12 +1231,12 @@ detail_info = div(
 )
 
 detail_actions = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
     children=[
         block("Button", props={"label": "إعادة الطلب", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "reorder()")),
         block("Button", props={"label": "تتبع المرتجعات", "variant": "outline", "theme": "blue", "size": "md"}, events=run("click", "openReturns()")),
         div(
-            styles={"display": "flex", "gap": "8px"},
+            styles={"display": "flex", "gap": "var(--souq-space-2)"},
             children=[
                 block("Button", props={"label": "اكتب تقييماً", "variant": "outline", "theme": "blue", "size": "md"}, styles={"flex": "1"}, events=run("click", "openReview()")),
                 block("Button", props={"label": "فتح نزاع", "variant": "outline", "theme": "red", "size": "md"}, styles={"flex": "1"}, events=run("click", "openDispute()")),
@@ -1249,11 +1249,11 @@ detail_proof = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "6px",
+        "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "12px",
-        "padding": "14px",
+        "borderRadius": "var(--souq-radius-2xl)",
+        "padding": "var(--souq-space-4)",
     },
     children=[
         text("إثبات التسليم", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -1263,7 +1263,7 @@ detail_proof = div(
 )
 
 detail_empty = div(
-    styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "10px", "padding": "64px 16px"},
+    styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-16) var(--souq-space-4)"},
     visibility="{{ !order }}",
     children=[
         icon("lucide-package", LIGHT, {"fontSize": "36px"}),
@@ -1273,32 +1273,32 @@ detail_empty = div(
 )
 
 detail_main = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "flex": "1", "minWidth": "0"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-4)", "flex": "1", "minWidth": "0"},
     visibility="{{ !!order }}",
     children=[
         detail_header,
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
             children=[text("مسار الطلب", "text-base", TEXT, "var(--souq-weight-bold)"), detail_timeline],
         ),
         detail_tracking,
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
             children=[text("المنتجات", "text-base", TEXT, "var(--souq-weight-bold)"), detail_items],
         ),
     ],
 )
 
 detail_side = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "width": "320px", "flexShrink": 0},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-4)", "width": "320px", "flexShrink": 0},
     mobile={"width": "100%"},
     visibility="{{ !!order }}",
     children=[detail_info, detail_proof, detail_actions],
 )
 
 detail_content = div(
-    styles={"display": "flex", "alignItems": "flex-start", "gap": "24px", "maxWidth": "1180px", "width": "100%", "margin": "0px auto", "padding": "20px 40px 28px"},
-    mobile={"flexDirection": "column", "padding": "16px"},
+    styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-6)", "maxWidth": "var(--souq-container)", "width": "100%", "margin": "var(--souq-space-0) auto", "padding": "var(--souq-space-5) var(--souq-space-10) var(--souq-space-7)"},
+    mobile={"flexDirection": "column", "padding": "var(--souq-space-4)"},
     children=[detail_main, detail_side, detail_empty],
 )
 
@@ -1381,7 +1381,7 @@ write_page(
 # =========================================================
 def form_field(label, placeholder, variable):
     return div(
-        styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+        styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
         children=[
             text(label, "text-sm", TEXT, "var(--souq-weight-bold)"),
             block(
@@ -1399,8 +1399,8 @@ def form_field(label, placeholder, variable):
 vendor_error = div(
     styles={
         "backgroundColor": "var(--souq-danger-soft)",
-        "borderRadius": "8px",
-        "padding": "8px 10px",
+        "borderRadius": "var(--souq-radius-md)",
+        "padding": "var(--souq-space-2) var(--souq-space-3)",
     },
     children=[text("{{ errorMessage }}", "text-xs", RED, "var(--souq-weight-medium)")],
     visibility="{{ errorMessage }}",
@@ -1410,32 +1410,32 @@ vendor_benefits = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "12px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "16px",
-        "padding": "18px",
+        "borderRadius": "var(--souq-radius-4xl)",
+        "padding": "var(--souq-space-5)",
     },
     children=[
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-sparkles", BLUE_DARK, {"fontSize": "18px"}),
                 text("لماذا تبيع في سوق اليمن؟", "text-base", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)"},
             children=[
                 div(
-                    styles={"display": "flex", "alignItems": "flex-start", "gap": "9px"},
+                    styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-2)"},
                     children=[
                         icon(ic, GREEN, {"fontSize": "17px"}),
                         div(
                             styles={
                                 "display": "flex",
                                 "flexDirection": "column",
-                                "gap": "2px",
+                                "gap": "var(--souq-space-1)",
                             },
                             children=[
                                 text(title, "text-xs", TEXT, "var(--souq-weight-bold)"),
@@ -1475,29 +1475,29 @@ vendor_steps = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-soft)",
-        "borderRadius": "16px",
-        "padding": "18px",
+        "borderRadius": "var(--souq-radius-4xl)",
+        "padding": "var(--souq-space-5)",
     },
     children=[
         text("ماذا يحدث بعد الطلب؟", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 text("1", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("مراجعة أولية خلال يومي عمل", "text-xs", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 text("2", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("توثيق الهوية والبنك عبر KYC", "text-xs", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 text("3", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("تفعيل المتجر وبدء إضافة المنتجات", "text-xs", TEXT, "var(--souq-weight-bold)"),
@@ -1510,20 +1510,20 @@ vendor_form = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "16px",
+        "gap": "var(--souq-space-4)",
         "maxWidth": "100%",
         "width": "100%",
-        "margin": "0px",
+        "margin": "var(--souq-space-0)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "16px",
-        "padding": "20px",
-        "marginTop": "0px",
+        "borderRadius": "var(--souq-radius-4xl)",
+        "padding": "var(--souq-space-5)",
+        "marginTop": "var(--souq-space-0)",
     },
-    mobile={"margin": "16px", "padding": "16px"},
+    mobile={"margin": "var(--souq-space-4)", "padding": "var(--souq-space-4)"},
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("انضم كبائع", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
                 text("أخبرنا عن متجرك وسنتواصل معك خلال يومين عمل", "text-xs", MUTED),
@@ -1554,16 +1554,16 @@ vendor_success = div(
         "display": "flex",
         "flexDirection": "column",
         "alignItems": "center",
-        "gap": "10px",
-        "maxWidth": "560px",
+        "gap": "var(--souq-space-3)",
+        "maxWidth": "var(--souq-form-width)",
         "width": "100%",
-        "margin": "40px auto",
+        "margin": "var(--souq-space-10) auto",
         "backgroundColor": "var(--souq-success-soft)",
-        "borderRadius": "16px",
-        "padding": "32px 20px",
+        "borderRadius": "var(--souq-radius-4xl)",
+        "padding": "var(--souq-space-8) var(--souq-space-5)",
         "textAlign": "center",
     },
-    mobile={"margin": "24px 16px"},
+    mobile={"margin": "var(--souq-space-6) var(--souq-space-4)"},
     children=[
         icon("lucide-circle-check", GREEN, {"fontSize": "56px"}),
         text("تم استلام طلبك من {{ storeName }}!", "text-xl", "var(--souq-success-dark)", "var(--souq-weight-bold)", "h2"),
@@ -1571,10 +1571,10 @@ vendor_success = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
                 "width": "100%",
             },
             children=[
@@ -1602,7 +1602,7 @@ vendor_form_column = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "16px",
+        "gap": "var(--souq-space-4)",
         "flex": "1",
         "minWidth": "0",
     },
@@ -1613,7 +1613,7 @@ vendor_side = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "16px",
+        "gap": "var(--souq-space-4)",
         "flex": "1",
         "minWidth": "300px",
     },
@@ -1624,13 +1624,13 @@ vendor_apply_layout = div(
     styles={
         "display": "flex",
         "alignItems": "flex-start",
-        "gap": "24px",
+        "gap": "var(--souq-space-6)",
         "width": "100%",
-        "maxWidth": "1120px",
-        "margin": "0px auto",
-        "padding": "20px 40px 28px",
+        "maxWidth": "var(--souq-container-mid)",
+        "margin": "var(--souq-space-0) auto",
+        "padding": "var(--souq-space-5) var(--souq-space-10) var(--souq-space-7)",
     },
-    mobile={"flexDirection": "column", "padding": "16px 0px 28px"},
+    mobile={"flexDirection": "column", "padding": "var(--souq-space-4) var(--souq-space-0) var(--souq-space-7)"},
     visibility="{{ !submitted }}",
     children=[vendor_form_column, vendor_side],
 )

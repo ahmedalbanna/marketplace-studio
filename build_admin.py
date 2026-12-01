@@ -32,13 +32,13 @@ def admin_shell(children, active=None):
             "display": "flex",
             "flexDirection": "column",
             "width": "100%",
-            "maxWidth": "1280px",
+            "maxWidth": "var(--souq-container-wide)",
             "minHeight": "100vh",
             "backgroundColor": WHITE,
-            "padding": "0px 40px 40px",
+            "padding": "var(--souq-space-0) var(--souq-space-10) var(--souq-space-10)",
             "position": "relative",
         },
-        mobile={"maxWidth": "480px", "padding": "0px 0px 84px"},
+        mobile={"maxWidth": "var(--souq-phone-width)", "padding": "var(--souq-space-0) var(--souq-space-0) var(--souq-space-21)"},
     )
 
     def nav_item(ic, label, color, script=None):
@@ -47,9 +47,9 @@ def admin_shell(children, active=None):
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "4px",
+                "gap": "var(--souq-space-1)",
                 "flex": "1",
-                "padding": "4px 0px",
+                "padding": "var(--souq-space-1) var(--souq-space-0)",
             },
             children=[
                 icon(ic, color, {"fontSize": "21px"}),
@@ -63,7 +63,7 @@ def admin_shell(children, active=None):
             "display": "none",
             "backgroundColor": WHITE,
             "borderTop": "1px solid " + BORDER,
-            "padding": "8px 4px",
+            "padding": "var(--souq-space-2) var(--souq-space-1)",
         },
         mobile={
             "display": "flex",
@@ -86,7 +86,7 @@ def admin_shell(children, active=None):
 
     def top_link(label, route):
         return div(
-            styles={"padding": "6px 4px"},
+            styles={"padding": "var(--souq-space-2) var(--souq-space-1)"},
             children=[text(label, "text-sm", MUTED, "var(--souq-weight-medium)")],
             events=run("click", f"router.push('{route}')"),
         )
@@ -96,21 +96,21 @@ def admin_shell(children, active=None):
             "display": "flex",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "gap": "16px",
-            "padding": "14px 0px",
+            "gap": "var(--souq-space-4)",
+            "padding": "var(--souq-space-4) var(--souq-space-0)",
             "borderBottom": "1px solid " + BORDER,
         },
         mobile={"display": "none"},
         children=[
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                 children=[
                     icon("lucide-shield-check", BLUE_DARK, {"fontSize": "24px"}),
                     div(
                         styles={
                             "display": "flex",
                             "flexDirection": "column",
-                            "gap": "2px",
+                            "gap": "var(--souq-space-1)",
                         },
                         children=[
                             text("لوحة الإدارة العامة", "text-base", TEXT, "var(--souq-weight-bold)"),
@@ -120,7 +120,7 @@ def admin_shell(children, active=None):
                 ],
             ),
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "14px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-4)"},
                 children=[top_link(label, route) for _, label, _, route in ADMIN_NAV]
                 + [
                     top_link("المتجر", "/store"),
@@ -130,8 +130,8 @@ def admin_shell(children, active=None):
             div(
                 styles={
                     "backgroundColor": BLUE_DARK,
-                    "borderRadius": "8px",
-                    "padding": "8px 14px",
+                    "borderRadius": "var(--souq-radius-md)",
+                    "padding": "var(--souq-space-2) var(--souq-space-4)",
                 },
                 children=[text("المدير العام", "text-xs", WHITE, "var(--souq-weight-bold)")],
             ),
@@ -142,8 +142,8 @@ def admin_shell(children, active=None):
             "display": "flex",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "marginTop": "40px",
-            "padding": "24px 0px",
+            "marginTop": "var(--souq-space-10)",
+            "padding": "var(--souq-space-6) var(--souq-space-0)",
             "borderTop": "1px solid " + BORDER,
         },
         mobile={"display": "none"},
@@ -163,15 +163,15 @@ def admin_header(title):
             "display": "none",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "padding": "12px 16px",
+            "padding": "var(--souq-space-3) var(--souq-space-4)",
             "minHeight": "56px",
-            "gap": "8px",
+            "gap": "var(--souq-space-2)",
             "borderBottom": "1px solid " + BORDER,
         },
         mobile={"display": "flex"},
         children=[
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
                 children=[
                     div(
                         styles={
@@ -190,14 +190,14 @@ def admin_header(title):
                 ],
             ),
             div(
-                styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+                styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
                 children=[
                     div(children=[icon("lucide-bell", TEXT, {"fontSize": "21px"})], events=run("click", "router.push('/notifications')")),
                     div(
                         styles={
                             "width": "30px",
                             "height": "30px",
-                            "borderRadius": "9999px",
+                            "borderRadius": "var(--souq-radius-pill)",
                             "backgroundColor": BLUE_DARK,
                             "display": "flex",
                             "alignItems": "center",
@@ -211,15 +211,15 @@ def admin_header(title):
     )
 
 
-def card(children, margin="0px 16px", padding="14px"):
+def card(children, margin="var(--souq-space-0) var(--souq-space-4)", padding="var(--souq-space-4)"):
     return div(
         styles={
             "display": "flex",
             "flexDirection": "column",
-            "gap": "12px",
+            "gap": "var(--souq-space-3)",
             "backgroundColor": WHITE,
             "border": "1px solid " + BORDER,
-            "borderRadius": "14px",
+            "borderRadius": "var(--souq-radius-3xl)",
             "padding": padding,
             "margin": margin,
         },
@@ -227,18 +227,18 @@ def card(children, margin="0px 16px", padding="14px"):
     )
 
 
-def page(children, max_width="1000px"):
+def page(children, max_width="var(--souq-panel-width)"):
     return div(
         styles={
             "display": "flex",
             "flexDirection": "column",
-            "gap": "14px",
+            "gap": "var(--souq-space-4)",
             "width": "100%",
             "maxWidth": max_width,
-            "margin": "0px auto",
-            "padding": "20px 40px 28px",
+            "margin": "var(--souq-space-0) auto",
+            "padding": "var(--souq-space-5) var(--souq-space-10) var(--souq-space-7)",
         },
-        mobile={"padding": "16px 0px 28px"},
+        mobile={"padding": "var(--souq-space-4) var(--souq-space-0) var(--souq-space-7)"},
         children=children,
     )
 
@@ -264,8 +264,8 @@ def chip(label, expr, script):
             "alignItems": "center",
             "justifyContent": "center",
             "height": "34px",
-            "padding": "0px 12px",
-            "borderRadius": "9999px",
+            "padding": "var(--souq-space-0) var(--souq-space-3)",
+            "borderRadius": "var(--souq-radius-pill)",
             "flexShrink": "0",
             "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
             "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
@@ -281,9 +281,9 @@ def chip_row(children):
     return div(
         styles={
             "display": "flex",
-            "gap": "8px",
+            "gap": "var(--souq-space-2)",
             "overflowX": "auto",
-            "padding": "4px 16px",
+            "padding": "var(--souq-space-1) var(--souq-space-4)",
         },
         children=children,
     )
@@ -300,17 +300,17 @@ def field(label, variable, placeholder, input_type=None, icon_name=None):
     if icon_name:
         inner.insert(0, icon(icon_name, MUTED, {"fontSize": "19px"}))
     return div(
-        styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+        styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
         children=[
             text(label, "text-sm", TEXT, "var(--souq-weight-bold)"),
             div(
                 styles={
                     "display": "flex",
                     "alignItems": "center",
-                    "gap": "8px",
+                    "gap": "var(--souq-space-2)",
                     "backgroundColor": "var(--souq-surface-muted)",
-                    "borderRadius": "10px",
-                    "padding": "0px 10px",
+                    "borderRadius": "var(--souq-radius-xl)",
+                    "padding": "var(--souq-space-0) var(--souq-space-3)",
                     "minHeight": "48px",
                 },
                 children=inner,
@@ -325,7 +325,7 @@ def section_title(title, action=None, script=None):
             "display": "flex",
             "alignItems": "center",
             "justifyContent": "space-between",
-            "margin": "0px 16px",
+            "margin": "var(--souq-space-0) var(--souq-space-4)",
         },
         children=[
             text(title, "text-base", TEXT, "var(--souq-weight-bold)"),
@@ -337,11 +337,11 @@ def section_title(title, action=None, script=None):
 
 def check_row(label, detail):
     return div(
-        styles={"display": "flex", "alignItems": "flex-start", "gap": "8px"},
+        styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-2)"},
         children=[
             icon("lucide-circle-check", GREEN, {"fontSize": "16px"}),
             div(
-                styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                 children=[
                     text(label, "text-xs", TEXT, "var(--souq-weight-bold)"),
                     text(detail, "text-2xs", MUTED),
@@ -357,15 +357,15 @@ dash_intro = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "flexWrap": "wrap",
-        "gap": "12px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-soft)",
-        "borderRadius": "14px",
-        "padding": "16px",
-        "margin": "0px 16px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "4px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("لوحة المراقبة العامة", "text-lg", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
@@ -379,10 +379,10 @@ dash_intro = div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "borderRadius": "9999px",
-                "padding": "6px 10px",
+                "borderRadius": "var(--souq-radius-pill)",
+                "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
                 icon("lucide-circle-check", GREEN, {"fontSize": "15px"}),
@@ -397,19 +397,19 @@ dash_stats = div(
     styles={
         "display": "grid",
         "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
-        "gap": "8px",
-        "margin": "0px 16px",
+        "gap": "var(--souq-space-2)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
         div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 div(
@@ -431,11 +431,11 @@ dash_stats = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             events=run("click", "router.push('/admin/kyc')"),
             children=[
@@ -458,11 +458,11 @@ dash_stats = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             events=run("click", "router.push('/admin/approval')"),
             children=[
@@ -485,11 +485,11 @@ dash_stats = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 div(
@@ -513,23 +513,23 @@ dash_stats = div(
 queue_card = card(
     [
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-list-checks", BLUE_DARK, {"fontSize": "18px"}),
                 text("مركز الإجراءات", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "7px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
             children=[
                 div(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "9px",
+                        "gap": "var(--souq-space-2)",
                         "backgroundColor": tone,
-                        "borderRadius": "9px",
-                        "padding": "9px",
+                        "borderRadius": "var(--souq-radius-lg)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         icon(ic, color, {"fontSize": "17px"}),
@@ -537,7 +537,7 @@ queue_card = card(
                             styles={
                                 "display": "flex",
                                 "flexDirection": "column",
-                                "gap": "2px",
+                                "gap": "var(--souq-space-1)",
                                 "flex": "1",
                             },
                             children=[
@@ -629,23 +629,23 @@ alert_rows = [
 alert_card = card(
     [
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-triangle-alert", RED, {"fontSize": "19px"}),
                 text("التنبيهات المستعجلة والرقابة التشغيلية", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
             children=[
                 div(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "9px",
+                        "gap": "var(--souq-space-2)",
                         "backgroundColor": tone,
-                        "borderRadius": "10px",
-                        "padding": "10px",
+                        "borderRadius": "var(--souq-radius-xl)",
+                        "padding": "var(--souq-space-3)",
                     },
                     children=[
                         icon(ic, color, {"fontSize": "20px"}),
@@ -653,7 +653,7 @@ alert_card = card(
                             styles={
                                 "display": "flex",
                                 "flexDirection": "column",
-                                "gap": "2px",
+                                "gap": "var(--souq-space-1)",
                                 "flex": "1",
                             },
                             children=[
@@ -661,7 +661,7 @@ alert_card = card(
                                     styles={
                                         "display": "flex",
                                         "alignItems": "center",
-                                        "gap": "6px",
+                                        "gap": "var(--souq-space-2)",
                                     },
                                     children=[
                                         text(title, "text-xs", TEXT, "var(--souq-weight-bold)"),
@@ -672,8 +672,8 @@ alert_card = card(
                                             "var(--souq-weight-bold)",
                                             styles={
                                                 "backgroundColor": WHITE,
-                                                "borderRadius": "9999px",
-                                                "padding": "1px 6px",
+                                                "borderRadius": "var(--souq-radius-pill)",
+                                                "padding": "var(--souq-space-1) var(--souq-space-2)",
                                             },
                                         ),
                                     ],
@@ -708,14 +708,14 @@ revenue_card = card(
             styles={
                 "display": "grid",
                 "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
-                "gap": "8px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "10px",
-                        "padding": "10px",
+                        "borderRadius": "var(--souq-radius-xl)",
+                        "padding": "var(--souq-space-3)",
                     },
                     children=[
                         text("إجمالي التداول (GMV)", "text-2xs", MUTED),
@@ -725,8 +725,8 @@ revenue_card = card(
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "10px",
-                        "padding": "10px",
+                        "borderRadius": "var(--souq-radius-xl)",
+                        "padding": "var(--souq-space-3)",
                     },
                     children=[
                         text("صافي عمولة المنصة", "text-2xs", MUTED),
@@ -739,11 +739,11 @@ revenue_card = card(
             styles={
                 "display": "flex",
                 "alignItems": "flex-end",
-                "gap": "7px",
+                "gap": "var(--souq-space-2)",
                 "height": "86px",
                 "direction": "ltr",
                 "borderBottom": "1px solid " + BORDER,
-                "paddingBottom": "4px",
+                "paddingBottom": "var(--souq-space-1)",
             },
             children=[
                 div(
@@ -751,7 +751,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "22px",
                         "backgroundColor": "var(--souq-primary-soft)",
-                        "borderRadius": "4px 4px 0 0",
+                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
                     }
                 ),
                 div(
@@ -759,7 +759,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "34px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "4px 4px 0 0",
+                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
                     }
                 ),
                 div(
@@ -767,7 +767,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "28px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "4px 4px 0 0",
+                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
                     }
                 ),
                 div(
@@ -775,7 +775,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "52px",
                         "backgroundColor": "var(--souq-primary-mid)",
-                        "borderRadius": "4px 4px 0 0",
+                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
                     }
                 ),
                 div(
@@ -783,7 +783,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "44px",
                         "backgroundColor": "var(--souq-primary)",
-                        "borderRadius": "4px 4px 0 0",
+                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
                     }
                 ),
                 div(
@@ -791,7 +791,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "74px",
                         "backgroundColor": BLUE_DARK,
-                        "borderRadius": "4px 4px 0 0",
+                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
                     }
                 ),
             ],
@@ -811,18 +811,18 @@ revenue_card = card(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "10px",
+                "gap": "var(--souq-space-3)",
                 "flexWrap": "wrap",
             },
             children=[
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "4px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                     children=[
                         div(
                             styles={
                                 "width": "8px",
                                 "height": "8px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": BLUE_DARK,
                             }
                         ),
@@ -830,13 +830,13 @@ revenue_card = card(
                     ],
                 ),
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "4px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                     children=[
                         div(
                             styles={
                                 "width": "8px",
                                 "height": "8px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": GREEN,
                             }
                         ),
@@ -844,13 +844,13 @@ revenue_card = card(
                     ],
                 ),
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "4px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                     children=[
                         div(
                             styles={
                                 "width": "8px",
                                 "height": "8px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": ORANGE,
                             }
                         ),
@@ -866,16 +866,16 @@ vendors_card = card(
     [
         text("أفضل المتاجر أداءً", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "7px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
             children=[
                 div(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "9px",
+                        "gap": "var(--souq-space-2)",
                         "backgroundColor": BG,
-                        "borderRadius": "9px",
-                        "padding": "9px",
+                        "borderRadius": "var(--souq-radius-lg)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         text(str(i), "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
@@ -883,7 +883,7 @@ vendors_card = card(
                             styles={
                                 "display": "flex",
                                 "flexDirection": "column",
-                                "gap": "2px",
+                                "gap": "var(--souq-space-1)",
                                 "flex": "1",
                             },
                             children=[
@@ -916,20 +916,20 @@ activity_card = card(
     [
         text("سجل العمليات الأخيرة", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "9px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
             children=[
                 div(
                     styles={
                         "display": "flex",
                         "alignItems": "flex-start",
-                        "gap": "9px",
+                        "gap": "var(--souq-space-2)",
                     },
                     children=[
                         div(
                             styles={
                                 "width": "30px",
                                 "height": "30px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": tone,
                                 "display": "flex",
                                 "alignItems": "center",
@@ -942,7 +942,7 @@ activity_card = card(
                             styles={
                                 "display": "flex",
                                 "flexDirection": "column",
-                                "gap": "2px",
+                                "gap": "var(--souq-space-1)",
                                 "flex": "1",
                             },
                             children=[
@@ -1010,7 +1010,7 @@ dash_grid = div(
     styles={
         "display": "flex",
         "alignItems": "flex-start",
-        "gap": "16px",
+        "gap": "var(--souq-space-4)",
     },
     mobile={"flexDirection": "column"},
     children=[
@@ -1018,7 +1018,7 @@ dash_grid = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "14px",
+                "gap": "var(--souq-space-4)",
                 "flex": "2",
                 "minWidth": "0",
             },
@@ -1034,7 +1034,7 @@ dash_grid = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "14px",
+                "gap": "var(--souq-space-4)",
                 "flex": "1",
                 "minWidth": "270px",
             },
@@ -1056,7 +1056,7 @@ admin_dash_tree = admin_shell(
         admin_header("لوحة الإدارة"),
         page(
             [dash_intro, dash_grid],
-            "1180px",
+            "var(--souq-container)",
         ),
     ],
     active="dashboard",
@@ -1096,16 +1096,16 @@ dispute_intro = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-soft)",
-        "borderRadius": "12px",
-        "padding": "12px",
-        "margin": "0px 16px",
+        "borderRadius": "var(--souq-radius-2xl)",
+        "padding": "var(--souq-space-3)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
         icon("lucide-shield-check", BLUE_DARK, {"fontSize": "24px"}),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("فتح نزاع وطلب تحكيم", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
@@ -1117,8 +1117,8 @@ dispute_intro = div(
                 div(
                     styles={
                         "backgroundColor": "var(--souq-warning-soft)",
-                        "borderRadius": "9999px",
-                        "padding": "2px 8px",
+                        "borderRadius": "var(--souq-radius-pill)",
+                        "padding": "var(--souq-space-1) var(--souq-space-2)",
                         "alignSelf": "flex-start",
                     },
                     children=[text("ضمان حماية المشتري", "text-2xs", "var(--souq-warning)", "var(--souq-weight-bold)")],
@@ -1145,16 +1145,16 @@ dispute_order = card(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "10px",
+                "gap": "var(--souq-space-3)",
                 "borderTop": "1px solid " + BORDER,
-                "paddingTop": "10px",
+                "paddingTop": "var(--souq-space-3)",
             },
             children=[
                 div(
                     styles={
                         "width": "54px",
                         "height": "54px",
-                        "borderRadius": "9px",
+                        "borderRadius": "var(--souq-radius-lg)",
                         "backgroundColor": "{{ disputeOrder.tone }}",
                         "display": "flex",
                         "alignItems": "center",
@@ -1169,13 +1169,13 @@ dispute_order = card(
                     styles={
                         "display": "flex",
                         "flexDirection": "column",
-                        "gap": "3px",
+                        "gap": "var(--souq-space-1)",
                         "flex": "1",
                     },
                     children=[
                         text("{{ disputeOrder.product }}", "text-xs", TEXT, "var(--souq-weight-bold)"),
                         div(
-                            styles={"display": "flex", "alignItems": "center", "gap": "5px"},
+                            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                             children=[
                                 icon("lucide-store", MUTED, {"fontSize": "13px"}),
                                 text("{{ disputeOrder.vendor }}", "text-2xs", MUTED),
@@ -1188,7 +1188,7 @@ dispute_order = card(
             ],
         ),
     ],
-    margin="0px",
+    margin="var(--souq-space-0)",
 )
 
 dispute_reason = card(
@@ -1222,7 +1222,7 @@ dispute_reason = card(
             styles={"width": "100%"},
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-triangle-alert", ORANGE, {"fontSize": "16px"}),
                 text("يرجى تحديد السبب بدقة لتسريع قرار التحكيم", "text-2xs", MUTED),
@@ -1271,13 +1271,13 @@ dispute_evidence = card(
             ],
         ),
         div(
-            styles={"display": "flex", "gap": "8px", "flexWrap": "wrap"},
+            styles={"display": "flex", "gap": "var(--souq-space-2)", "flexWrap": "wrap"},
             children=[
                 div(
                     styles={
                         "width": "62px",
                         "height": "62px",
-                        "borderRadius": "9px",
+                        "borderRadius": "var(--souq-radius-lg)",
                         "backgroundColor": "{{ evidence.includes("
                         + str(i)
                         + ") ? 'var(--souq-primary-soft)' : 'var(--souq-surface-muted)' }}",
@@ -1307,7 +1307,7 @@ dispute_evidence = card(
                                 "left": "-5px",
                                 "width": "18px",
                                 "height": "18px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": "var(--souq-primary)",
                                 "display": "flex",
                                 "alignItems": "center",
@@ -1346,8 +1346,8 @@ def resolution_card(title, desc, value, badge=None):
             div(
                 styles={
                     "backgroundColor": "var(--souq-warning-soft)",
-                    "borderRadius": "9999px",
-                    "padding": "1px 6px",
+                    "borderRadius": "var(--souq-radius-pill)",
+                    "padding": "var(--souq-space-1) var(--souq-space-2)",
                 },
                 children=[text(badge, "text-2xs", "var(--souq-warning)", "var(--souq-weight-bold)")],
             )
@@ -1356,18 +1356,18 @@ def resolution_card(title, desc, value, badge=None):
         styles={
             "display": "flex",
             "alignItems": "center",
-            "gap": "9px",
+            "gap": "var(--souq-space-2)",
             "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             "border": "1px solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
-            "borderRadius": "10px",
-            "padding": "11px",
+            "borderRadius": "var(--souq-radius-xl)",
+            "padding": "var(--souq-space-3)",
         },
         children=[
             div(
                 styles={
                     "width": "18px",
                     "height": "18px",
-                    "borderRadius": "9999px",
+                    "borderRadius": "var(--souq-radius-pill)",
                     "border": "2px solid {{ "
                     + selected
                     + " ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
@@ -1382,7 +1382,7 @@ def resolution_card(title, desc, value, badge=None):
                         styles={
                             "width": "6px",
                             "height": "6px",
-                            "borderRadius": "9999px",
+                            "borderRadius": "var(--souq-radius-pill)",
                             "backgroundColor": WHITE,
                             "visibility": "{{ "
                             + selected
@@ -1395,7 +1395,7 @@ def resolution_card(title, desc, value, badge=None):
                 styles={
                     "display": "flex",
                     "flexDirection": "column",
-                    "gap": "3px",
+                    "gap": "var(--souq-space-1)",
                     "flex": "1",
                 },
                 children=[
@@ -1403,7 +1403,7 @@ def resolution_card(title, desc, value, badge=None):
                         styles={
                             "display": "flex",
                             "alignItems": "center",
-                            "gap": "6px",
+                            "gap": "var(--souq-space-2)",
                         },
                         children=label_children,
                     ),
@@ -1437,8 +1437,8 @@ dispute_actions = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "8px",
-        "margin": "0px 16px",
+        "gap": "var(--souq-space-2)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     mobile={"display": "none"},
     children=[
@@ -1457,9 +1457,9 @@ dispute_error = div(
     styles={
         "display": "flex",
         "backgroundColor": "var(--souq-danger-soft)",
-        "borderRadius": "8px",
-        "padding": "8px 10px",
-        "margin": "0px 16px",
+        "borderRadius": "var(--souq-radius-md)",
+        "padding": "var(--souq-space-2) var(--souq-space-3)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[text("{{ errorMessage }}", "text-xs", RED, "var(--souq-weight-medium)")],
     visibility="{{ errorMessage }}",
@@ -1469,10 +1469,10 @@ dispute_submit_bar = div(
     styles={
         "display": "none",
         "alignItems": "center",
-        "gap": "12px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "borderTop": "1px solid " + BORDER,
-        "padding": "12px",
+        "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",
         "right": "0",
@@ -1482,7 +1482,7 @@ dispute_submit_bar = div(
     mobile={"display": "flex"},
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("خلال 24 ساعة", "text-xs", GREEN, "var(--souq-weight-bold)"),
                 text("مراجعة التحكيم", "text-2xs", MUTED),
@@ -1505,19 +1505,19 @@ dispute_timeline = card(
         text("3 • إصدار قرار التحكيم", "text-xs", MUTED),
         text("4 • تنفيذ القرار وإغلاق النزاع", "text-xs", MUTED),
     ],
-    margin="0px 16px",
+    margin="var(--souq-space-0) var(--souq-space-4)",
 )
 dispute_policy = card(
     [
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-scale", BLUE_DARK, {"fontSize": "18px"}),
                 text("قواعد التحكيم", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "flex-start", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-clock", BLUE_DARK, {"fontSize": "15px"}),
                 text(
@@ -1528,7 +1528,7 @@ dispute_policy = card(
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "flex-start", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-image", BLUE_DARK, {"fontSize": "15px"}),
                 text(
@@ -1539,7 +1539,7 @@ dispute_policy = card(
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "flex-start", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-shield-check", GREEN, {"fontSize": "15px"}),
                 text(
@@ -1550,14 +1550,14 @@ dispute_policy = card(
             ],
         ),
     ],
-    margin="0px 16px",
+    margin="var(--souq-space-0) var(--souq-space-4)",
 )
 
 dispute_sidebar = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "14px",
+        "gap": "var(--souq-space-4)",
         "width": "320px",
         "flexShrink": 0,
         "position": "sticky",
@@ -1576,7 +1576,7 @@ dispute_form_column = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "14px",
+        "gap": "var(--souq-space-4)",
         "flex": "1",
         "minWidth": "0",
     },
@@ -1595,13 +1595,13 @@ dispute_layout = div(
         "display": "flex",
         "flexDirection": "row",
         "alignItems": "flex-start",
-        "gap": "24px",
+        "gap": "var(--souq-space-6)",
         "width": "100%",
-        "maxWidth": "1180px",
-        "margin": "0px auto",
-        "padding": "0px 0px 28px",
+        "maxWidth": "var(--souq-container)",
+        "margin": "var(--souq-space-0) auto",
+        "padding": "var(--souq-space-0) var(--souq-space-0) var(--souq-space-7)",
     },
-    mobile={"flexDirection": "column-reverse", "gap": "0px"},
+    mobile={"flexDirection": "column-reverse", "gap": "var(--souq-space-0)"},
     children=[dispute_form_column, dispute_sidebar],
 )
 
@@ -1709,21 +1709,21 @@ write_page(
 case_switcher = div(
     styles={
         "display": "flex",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "overflowX": "auto",
-        "padding": "4px 16px",
+        "padding": "var(--souq-space-1) var(--souq-space-4)",
     },
     children=[
         div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "2px",
+                "gap": "var(--souq-space-1)",
                 "flexShrink": "0",
                 "minWidth": "150px",
                 "backgroundColor": "{{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-                "borderRadius": "10px",
-                "padding": "9px 11px",
+                "borderRadius": "var(--souq-radius-xl)",
+                "padding": "var(--souq-space-2) var(--souq-space-3)",
                 "border": "1px solid {{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             },
             children=[
@@ -1755,9 +1755,9 @@ case_repeater = block(
     },
     styles={
         "display": "flex",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "overflowX": "auto",
-        "padding": "4px 16px",
+        "padding": "var(--souq-space-1) var(--souq-space-4)",
         "width": "100%",
     },
     slots={"default": {"slotName": "default", "slotContent": [case_switcher]}},
@@ -1770,11 +1770,11 @@ case_header = card(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "gap": "8px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "7px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
                         icon("lucide-gavel", BLUE_DARK, {"fontSize": "19px"}),
                         text(
@@ -1787,13 +1787,13 @@ case_header = card(
                     ],
                 ),
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
                         div(
                             styles={
                                 "backgroundColor": "{{ active.status === 'open' ? 'var(--souq-primary-soft)' : 'var(--souq-success-soft)' }}",
-                                "borderRadius": "9999px",
-                                "padding": "2px 9px",
+                                "borderRadius": "var(--souq-radius-pill)",
+                                "padding": "var(--souq-space-1) var(--souq-space-2)",
                             },
                             children=[
                                 text(
@@ -1810,13 +1810,13 @@ case_header = card(
             ],
         ),
         div(
-            styles={"display": "flex", "gap": "9px", "alignItems": "center"},
+            styles={"display": "flex", "gap": "var(--souq-space-2)", "alignItems": "center"},
             children=[
                 div(
                     styles={
                         "width": "52px",
                         "height": "52px",
-                        "borderRadius": "9px",
+                        "borderRadius": "var(--souq-radius-lg)",
                         "backgroundColor": "var(--souq-primary-soft)",
                         "display": "flex",
                         "alignItems": "center",
@@ -1831,7 +1831,7 @@ case_header = card(
                     styles={
                         "display": "flex",
                         "flexDirection": "column",
-                        "gap": "3px",
+                        "gap": "var(--souq-space-1)",
                         "flex": "1",
                     },
                     children=[
@@ -1852,14 +1852,14 @@ case_header = card(
             styles={
                 "display": "grid",
                 "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
-                "gap": "7px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "8px",
-                        "padding": "8px",
+                        "borderRadius": "var(--souq-radius-md)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         text("المشتري", "text-2xs", MUTED),
@@ -1869,8 +1869,8 @@ case_header = card(
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "8px",
-                        "padding": "8px",
+                        "borderRadius": "var(--souq-radius-md)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         text("البائع", "text-2xs", MUTED),
@@ -1886,13 +1886,13 @@ case_timeline = card(
     [
         text("مسار القضية", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "7px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 div(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "5px",
+                        "gap": "var(--souq-space-1)",
                         "flex": "1",
                     },
                     children=[
@@ -1900,7 +1900,7 @@ case_timeline = card(
                             styles={
                                 "width": "20px",
                                 "height": "20px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": BLUE_DARK,
                                 "display": "flex",
                                 "alignItems": "center",
@@ -1924,7 +1924,7 @@ case_timeline = card(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "5px",
+                        "gap": "var(--souq-space-1)",
                         "flex": "1",
                     },
                     children=[
@@ -1932,7 +1932,7 @@ case_timeline = card(
                             styles={
                                 "width": "20px",
                                 "height": "20px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": BLUE_DARK,
                                 "display": "flex",
                                 "alignItems": "center",
@@ -1956,7 +1956,7 @@ case_timeline = card(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "5px",
+                        "gap": "var(--souq-space-1)",
                         "flex": "1",
                     },
                     children=[
@@ -1964,7 +1964,7 @@ case_timeline = card(
                             styles={
                                 "width": "20px",
                                 "height": "20px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "backgroundColor": "{{ active.status === 'open' ? 'var(--souq-border)' : 'var(--souq-success-bright)' }}",
                                 "display": "flex",
                                 "alignItems": "center",
@@ -1987,10 +1987,10 @@ case_timeline = card(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "7px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": "var(--souq-success-soft)",
-                "borderRadius": "9px",
-                "padding": "8px",
+                "borderRadius": "var(--souq-radius-lg)",
+                "padding": "var(--souq-space-2)",
             },
             children=[
                 icon("lucide-shield-check", GREEN, {"fontSize": "17px"}),
@@ -2008,7 +2008,7 @@ case_timeline = card(
 case_statement = card(
     [
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "7px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-user-round", BLUE_DARK, {"fontSize": "18px"}),
                 text("شكوى المشتري", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -2017,20 +2017,20 @@ case_statement = card(
         div(
             styles={
                 "backgroundColor": BG,
-                "borderRadius": "9px",
-                "padding": "10px",
+                "borderRadius": "var(--souq-radius-lg)",
+                "padding": "var(--souq-space-3)",
                 "lineHeight": "1.7",
             },
             children=[text("{{ active.detail }}", "text-xs", TEXT)],
         ),
         div(
-            styles={"display": "flex", "gap": "7px"},
+            styles={"display": "flex", "gap": "var(--souq-space-2)"},
             children=[
                 div(
                     styles={
                         "width": "54px",
                         "height": "48px",
-                        "borderRadius": "7px",
+                        "borderRadius": "var(--souq-radius-sm)",
                         "backgroundColor": "var(--souq-warning-soft)",
                         "display": "flex",
                         "alignItems": "center",
@@ -2042,7 +2042,7 @@ case_statement = card(
                     styles={
                         "width": "54px",
                         "height": "48px",
-                        "borderRadius": "7px",
+                        "borderRadius": "var(--souq-radius-sm)",
                         "backgroundColor": "var(--souq-primary-soft)",
                         "display": "flex",
                         "alignItems": "center",
@@ -2068,7 +2068,7 @@ case_response = card(
             },
             children=[
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "7px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
                         icon("lucide-store", ORANGE, {"fontSize": "18px"}),
                         text("رد البائع", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -2080,8 +2080,8 @@ case_response = card(
         div(
             styles={
                 "backgroundColor": "var(--souq-warning-soft-2)",
-                "borderRadius": "9px",
-                "padding": "10px",
+                "borderRadius": "var(--souq-radius-lg)",
+                "padding": "var(--souq-space-3)",
                 "lineHeight": "1.7",
             },
             children=[
@@ -2093,7 +2093,7 @@ case_response = card(
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-file-text", MUTED, {"fontSize": "15px"}),
                 text("تقرير مركز الصيانة • مرفق PDF", "text-2xs", BLUE_DARK, "var(--souq-weight-bold)"),
@@ -2105,7 +2105,7 @@ case_response = card(
 case_expert = card(
     [
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "7px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-badge-check", GREEN, {"fontSize": "18px"}),
                 text("رأي الخبير الفني", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -2114,8 +2114,8 @@ case_expert = card(
         div(
             styles={
                 "backgroundColor": "var(--souq-success-soft)",
-                "borderRadius": "9px",
-                "padding": "10px",
+                "borderRadius": "var(--souq-radius-lg)",
+                "padding": "var(--souq-space-3)",
                 "lineHeight": "1.7",
             },
             children=[
@@ -2127,7 +2127,7 @@ case_expert = card(
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-user-check", GREEN, {"fontSize": "15px"}),
                 text("خبير معتمد • قسم الامتثال الفني", "text-2xs", "var(--souq-success)", "var(--souq-weight-bold)"),
@@ -2140,28 +2140,28 @@ case_options = card(
     [
         text("قرار التحكيم", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "7px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
             children=[
                 div(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "9px",
+                        "gap": "var(--souq-space-2)",
                         "backgroundColor": "{{ decision === '"
                         + value
                         + "' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                         "border": "1px solid {{ decision === '"
                         + value
                         + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
-                        "borderRadius": "10px",
-                        "padding": "10px",
+                        "borderRadius": "var(--souq-radius-xl)",
+                        "padding": "var(--souq-space-3)",
                     },
                     children=[
                         div(
                             styles={
                                 "width": "16px",
                                 "height": "16px",
-                                "borderRadius": "9999px",
+                                "borderRadius": "var(--souq-radius-pill)",
                                 "border": "2px solid {{ decision === '"
                                 + value
                                 + "' ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
@@ -2175,7 +2175,7 @@ case_options = card(
                                     styles={
                                         "width": "6px",
                                         "height": "6px",
-                                        "borderRadius": "9999px",
+                                        "borderRadius": "var(--souq-radius-pill)",
                                         "backgroundColor": WHITE,
                                         "visibility": "{{ decision === '"
                                         + value
@@ -2188,7 +2188,7 @@ case_options = card(
                             styles={
                                 "display": "flex",
                                 "flexDirection": "column",
-                                "gap": "2px",
+                                "gap": "var(--souq-space-1)",
                                 "flex": "1",
                             },
                             children=[
@@ -2216,7 +2216,7 @@ case_options = card(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("ملاحظات القرار", "text-xs", TEXT, "var(--souq-weight-bold)"),
                 block(
@@ -2241,15 +2241,15 @@ case_intro = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "flexWrap": "wrap",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-soft)",
-        "borderRadius": "14px",
-        "padding": "14px 16px",
-        "margin": "0px 16px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4) var(--souq-space-4)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("غرفة تسوية النزاعات", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
@@ -2263,10 +2263,10 @@ case_intro = div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "borderRadius": "9999px",
-                "padding": "6px 10px",
+                "borderRadius": "var(--souq-radius-pill)",
+                "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
                 icon("lucide-gavel", BLUE_DARK, {"fontSize": "15px"}),
@@ -2284,7 +2284,7 @@ case_intro = div(
 case_result = card(
     [
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
                 icon("lucide-circle-check", GREEN, {"fontSize": "19px"}),
                 text("تمت تسوية القضية", "text-sm", GREEN, "var(--souq-weight-bold)"),
@@ -2296,8 +2296,8 @@ case_result = card(
                 "alignItems": "center",
                 "justifyContent": "space-between",
                 "backgroundColor": BG,
-                "borderRadius": "9px",
-                "padding": "9px",
+                "borderRadius": "var(--souq-radius-lg)",
+                "padding": "var(--souq-space-2)",
             },
             children=[
                 text("القرار المعتمد", "text-2xs", MUTED),
@@ -2334,14 +2334,14 @@ case_mobile_actions = div(
         "right": "0",
         "bottom": "67px",
         "zIndex": "9",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "borderTop": "1px solid " + BORDER,
-        "padding": "10px 12px",
+        "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("{{ priceLabel }} ر.ي", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("مبلغ النزاع", "text-2xs", MUTED),
@@ -2365,7 +2365,7 @@ case_layout = div(
     styles={
         "display": "flex",
         "alignItems": "flex-start",
-        "gap": "16px",
+        "gap": "var(--souq-space-4)",
     },
     mobile={"flexDirection": "column"},
     children=[
@@ -2373,7 +2373,7 @@ case_layout = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "14px",
+                "gap": "var(--souq-space-4)",
                 "flex": "2",
                 "minWidth": "0",
             },
@@ -2390,7 +2390,7 @@ case_layout = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "14px",
+                "gap": "var(--souq-space-4)",
                 "flex": "1",
                 "minWidth": "300px",
                 "position": "sticky",
@@ -2420,7 +2420,7 @@ dispute_resolution_tree = admin_shell(
                 case_intro,
                 case_layout,
             ],
-            "1180px",
+            "var(--souq-container)",
         ),
     ],
     active="disputes",
@@ -2489,18 +2489,18 @@ write_page(
 
 # =================================================================== Admin disputes list
 dispute_list_stats = div(
-    styles={"display": "grid", "gridTemplateColumns": "repeat(3, minmax(0,1fr))", "gap": "8px", "margin": "0px 16px"},
+    styles={"display": "grid", "gridTemplateColumns": "repeat(3, minmax(0,1fr))", "gap": "var(--souq-space-2)", "margin": "var(--souq-space-0) var(--souq-space-4)"},
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
             children=[text("{{ openCount }}", "text-xl", RED, "var(--souq-weight-bold)"), text("نزاعات مفتوحة", "text-2xs", MUTED)],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
             children=[text("{{ resolvedCount }}", "text-xl", GREEN, "var(--souq-weight-bold)"), text("تمت التسوية", "text-2xs", MUTED)],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
             children=[text("{{ totalAmountLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"), text("قيمة النزاعات", "text-2xs", MUTED)],
         ),
     ],
@@ -2515,20 +2515,20 @@ dispute_list_filters = chip_row(
 )
 
 dispute_list_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "13px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
     children=[
         div(
             styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
             children=[
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "7px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
                         icon("lucide-gavel", BLUE_DARK, {"fontSize": "17px"}),
                         text("#{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
                     ],
                 ),
                 div(
-                    styles={"backgroundColor": "{{ dataItem.statusBg }}", "borderRadius": "9999px", "padding": "2px 8px"},
+                    styles={"backgroundColor": "{{ dataItem.statusBg }}", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-1) var(--souq-space-2)"},
                     children=[text("{{ dataItem.statusLabel }}", "text-2xs", "{{ dataItem.statusColor }}", "var(--souq-weight-bold)")],
                 ),
             ],
@@ -2543,7 +2543,7 @@ dispute_list_row = div(
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "8px"},
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "var(--souq-space-2)"},
             children=[
                 text("{{ dataItem.reasonLabel }}", "text-xs", ORANGE, "var(--souq-weight-bold)"),
                 text("فتح التحكيم ←", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
@@ -2556,18 +2556,18 @@ dispute_list_row = div(
 dispute_list_repeater = block(
     "Repeater",
     props={"data": "{{ cases }}", "dataKey": "id", "emptyStateMessage": "لا توجد نزاعات في هذا التصنيف"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "margin": "0px 16px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "margin": "var(--souq-space-0) var(--souq-space-4)"},
     slots={"default": {"slotName": "default", "slotContent": [dispute_list_row]}},
 )
 
 dispute_list_intro = div(
-    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "8px", "margin": "16px 16px 0px"},
+    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "var(--souq-space-2)", "margin": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-0)"},
     children=[text("قضايا التحكيم", "text-lg", TEXT, "var(--souq-weight-bold)"), text("مراجعة وحسم نزاعات المتسوقين", "text-xs", MUTED)],
 )
 
 dispute_list_content = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "12px", "maxWidth": "1000px", "width": "100%", "margin": "0px auto", "padding": "20px 40px 28px"},
-    mobile={"padding": "16px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "maxWidth": "var(--souq-panel-width)", "width": "100%", "margin": "var(--souq-space-0) auto", "padding": "var(--souq-space-5) var(--souq-space-10) var(--souq-space-7)"},
+    mobile={"padding": "var(--souq-space-4)"},
     children=[dispute_list_intro, dispute_list_stats, dispute_list_filters, dispute_list_repeater],
 )
 
@@ -2627,15 +2627,15 @@ admin_kyc_intro = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "flexWrap": "wrap",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-soft)",
-        "borderRadius": "14px",
-        "padding": "14px 16px",
-        "margin": "0px 16px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4) var(--souq-space-4)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("مراجعة طلبات التوثيق", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
@@ -2649,10 +2649,10 @@ admin_kyc_intro = div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "borderRadius": "9999px",
-                "padding": "6px 10px",
+                "borderRadius": "var(--souq-radius-pill)",
+                "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
                 icon("lucide-file-check", BLUE_DARK, {"fontSize": "15px"}),
@@ -2667,8 +2667,8 @@ admin_kyc_stats = div(
     styles={
         "display": "grid",
         "gridTemplateColumns": "repeat(4, minmax(0,1fr))",
-        "gap": "8px",
-        "margin": "0px 16px",
+        "gap": "var(--souq-space-2)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     mobile={"gridTemplateColumns": "repeat(2, minmax(0,1fr))"},
     children=[
@@ -2677,11 +2677,11 @@ admin_kyc_stats = div(
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 text("{{ pendingCount }}", "text-xl", ORANGE, "var(--souq-weight-bold)"),
@@ -2693,11 +2693,11 @@ admin_kyc_stats = div(
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 text("{{ approvedCount }}", "text-xl", GREEN, "var(--souq-weight-bold)"),
@@ -2709,11 +2709,11 @@ admin_kyc_stats = div(
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 text("{{ rejectedCount }}", "text-xl", RED, "var(--souq-weight-bold)"),
@@ -2725,11 +2725,11 @@ admin_kyc_stats = div(
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 text("94.8%", "text-xl", BLUE_DARK, "var(--souq-weight-bold)"),
@@ -2758,11 +2758,11 @@ admin_kyc_current = card(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "gap": "8px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "8px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
                         icon("lucide-badge-check", BLUE_DARK, {"fontSize": "20px"}),
                         text("{{ active.store }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -2771,8 +2771,8 @@ admin_kyc_current = card(
                 div(
                     styles={
                         "backgroundColor": "{{ active.status === 'pending' ? 'var(--souq-warning-soft)' : active.status === 'approved' ? 'var(--souq-success-soft)' : 'var(--souq-danger-soft)' }}",
-                        "borderRadius": "9999px",
-                        "padding": "3px 8px",
+                        "borderRadius": "var(--souq-radius-pill)",
+                        "padding": "var(--souq-space-1) var(--souq-space-2)",
                     },
                     children=[
                         text(
@@ -2789,14 +2789,14 @@ admin_kyc_current = card(
             styles={
                 "display": "grid",
                 "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
-                "gap": "7px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "8px",
-                        "padding": "8px",
+                        "borderRadius": "var(--souq-radius-md)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         text("المالك المسجل", "text-2xs", MUTED),
@@ -2806,8 +2806,8 @@ admin_kyc_current = card(
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "8px",
-                        "padding": "8px",
+                        "borderRadius": "var(--souq-radius-md)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         text("الهاتف", "text-2xs", MUTED),
@@ -2823,8 +2823,8 @@ admin_kyc_current = card(
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "8px",
-                        "padding": "8px",
+                        "borderRadius": "var(--souq-radius-md)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         text("المحافظة", "text-2xs", MUTED),
@@ -2834,8 +2834,8 @@ admin_kyc_current = card(
                 div(
                     styles={
                         "backgroundColor": BG,
-                        "borderRadius": "8px",
-                        "padding": "8px",
+                        "borderRadius": "var(--souq-radius-md)",
+                        "padding": "var(--souq-space-2)",
                     },
                     children=[
                         text("السجل التجاري", "text-2xs", MUTED),
@@ -2854,10 +2854,10 @@ admin_kyc_current = card(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": "var(--souq-primary-soft)",
-                "borderRadius": "8px",
-                "padding": "8px",
+                "borderRadius": "var(--souq-radius-md)",
+                "padding": "var(--souq-space-2)",
             },
             children=[
                 icon("lucide-calendar", BLUE_DARK, {"fontSize": "16px"}),
@@ -2874,17 +2874,17 @@ admin_kyc_current = card(
             styles={
                 "display": "grid",
                 "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
-                "gap": "7px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 div(
                     styles={
                         "backgroundColor": "var(--souq-surface-muted)",
-                        "borderRadius": "9px",
-                        "padding": "10px",
+                        "borderRadius": "var(--souq-radius-lg)",
+                        "padding": "var(--souq-space-3)",
                         "display": "flex",
                         "flexDirection": "column",
-                        "gap": "6px",
+                        "gap": "var(--souq-space-2)",
                         "alignItems": "center",
                     },
                     children=[
@@ -2894,7 +2894,7 @@ admin_kyc_current = card(
                             styles={
                                 "display": "flex",
                                 "alignItems": "center",
-                                "gap": "4px",
+                                "gap": "var(--souq-space-1)",
                             },
                             children=[
                                 icon(
@@ -2908,11 +2908,11 @@ admin_kyc_current = card(
                 div(
                     styles={
                         "backgroundColor": "var(--souq-surface-muted)",
-                        "borderRadius": "9px",
-                        "padding": "10px",
+                        "borderRadius": "var(--souq-radius-lg)",
+                        "padding": "var(--souq-space-3)",
                         "display": "flex",
                         "flexDirection": "column",
-                        "gap": "6px",
+                        "gap": "var(--souq-space-2)",
                         "alignItems": "center",
                     },
                     children=[
@@ -2922,7 +2922,7 @@ admin_kyc_current = card(
                             styles={
                                 "display": "flex",
                                 "alignItems": "center",
-                                "gap": "4px",
+                                "gap": "var(--souq-space-1)",
                             },
                             children=[
                                 icon(
@@ -2939,14 +2939,14 @@ admin_kyc_current = card(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": BG,
-                "borderRadius": "9px",
-                "padding": "10px",
+                "borderRadius": "var(--souq-radius-lg)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 div(
-                    styles={"display": "flex", "alignItems": "center", "gap": "6px"},
+                    styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
                         icon("lucide-banknote", GREEN, {"fontSize": "17px"}),
                         text("البيانات البنكية للتسويات", "text-xs", TEXT, "var(--souq-weight-bold)"),
@@ -2987,7 +2987,7 @@ admin_kyc_current = card(
         check_row("وضوح صورة المتجر وموقعه", "اللافتة مطابقة للعنوان المسجل"),
         check_row("خلو التاجر من القوائم المحظورة", "فحص البنك المركزي متوافق"),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("ملاحظات مسؤول المراجعة", "text-xs", TEXT, "var(--souq-weight-bold)"),
                 block(
@@ -3029,12 +3029,12 @@ admin_kyc_current = card(
         ),
         div(
             visibility="{{ canDecide }}",
-            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
             mobile={"display": "none"},
             children=[
                 wide_button("اعتماد وتوثيق التاجر رسمياً", "approve()", "green"),
                 div(
-                    styles={"display": "flex", "gap": "8px"},
+                    styles={"display": "flex", "gap": "var(--souq-space-2)"},
                     children=[
                         wide_button("رفض الطلب", "reject()", "red"),
                         wide_button("طلب وثائق إضافية", "requestInfo()", outline=True),
@@ -3050,18 +3050,18 @@ kyc_queue_card = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "9px",
+        "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "10px",
-        "padding": "10px",
+        "borderRadius": "var(--souq-radius-xl)",
+        "padding": "var(--souq-space-3)",
     },
     children=[
         div(
             styles={
                 "width": "36px",
                 "height": "36px",
-                "borderRadius": "9999px",
+                "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "var(--souq-primary-soft)",
                 "display": "flex",
                 "alignItems": "center",
@@ -3076,7 +3076,7 @@ kyc_queue_card = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "2px",
+                "gap": "var(--souq-space-1)",
                 "flex": "1",
             },
             children=[
@@ -3087,8 +3087,8 @@ kyc_queue_card = div(
         div(
             styles={
                 "backgroundColor": "{{ dataItem.status === 'pending' ? 'var(--souq-warning-soft)' : dataItem.status === 'approved' ? 'var(--souq-success-soft)' : 'var(--souq-danger-soft)' }}",
-                "borderRadius": "7px",
-                "padding": "6px 9px",
+                "borderRadius": "var(--souq-radius-sm)",
+                "padding": "var(--souq-space-2) var(--souq-space-2)",
                 "visibility": "{{ dataItem.id === active.id ? 'hidden' : 'visible' }}",
             },
             children=[text("فتح للتدقيق", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
@@ -3104,7 +3104,7 @@ kyc_queue = block(
         "dataKey": "id",
         "emptyStateMessage": "لا توجد طلبات في هذا التصنيف",
     },
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
     slots={"default": {"slotName": "default", "slotContent": [kyc_queue_card]}},
 )
 
@@ -3118,10 +3118,10 @@ admin_kyc_mobile_actions = div(
         "right": "0",
         "bottom": "67px",
         "zIndex": "9",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
         "borderTop": "1px solid " + BORDER,
-        "padding": "10px 12px",
+        "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
         block(
@@ -3164,7 +3164,7 @@ admin_kyc_layout = div(
     styles={
         "display": "flex",
         "alignItems": "flex-start",
-        "gap": "16px",
+        "gap": "var(--souq-space-4)",
     },
     mobile={"flexDirection": "column"},
     children=[
@@ -3172,7 +3172,7 @@ admin_kyc_layout = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "14px",
+                "gap": "var(--souq-space-4)",
                 "flex": "2",
                 "minWidth": "0",
             },
@@ -3186,14 +3186,14 @@ admin_kyc_layout = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "10px",
+                "gap": "var(--souq-space-3)",
                 "flex": "1",
                 "minWidth": "270px",
             },
             mobile={"order": "1"},
             children=[
                 section_title("طلبات التوثيق", "{{ queue.length }} طلب"),
-                div(styles={"margin": "0px 16px"}, children=[kyc_queue]),
+                div(styles={"margin": "var(--souq-space-0) var(--souq-space-4)"}, children=[kyc_queue]),
             ],
         ),
     ],
@@ -3204,7 +3204,7 @@ admin_kyc_tree = admin_shell(
         admin_header("التحقق والتوثيق"),
         page(
             [admin_kyc_intro, admin_kyc_stats, admin_kyc_filters, admin_kyc_layout],
-            "1180px",
+            "var(--souq-container)",
         ),
     ],
     active="kyc",
@@ -3270,15 +3270,15 @@ admin_appr_intro = div(
         "alignItems": "center",
         "justifyContent": "space-between",
         "flexWrap": "wrap",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-soft)",
-        "borderRadius": "14px",
-        "padding": "14px 16px",
-        "margin": "0px 16px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4) var(--souq-space-4)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("مراجعة المنتجات الجديدة", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
@@ -3292,10 +3292,10 @@ admin_appr_intro = div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "borderRadius": "9999px",
-                "padding": "6px 10px",
+                "borderRadius": "var(--souq-radius-pill)",
+                "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
                 icon("lucide-package-check", BLUE_DARK, {"fontSize": "15px"}),
@@ -3310,8 +3310,8 @@ admin_appr_stats = div(
     styles={
         "display": "grid",
         "gridTemplateColumns": "repeat(3, minmax(0,1fr))",
-        "gap": "8px",
-        "margin": "0px 16px",
+        "gap": "var(--souq-space-2)",
+        "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
         div(
@@ -3319,11 +3319,11 @@ admin_appr_stats = div(
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 text("{{ pendingCount }}", "text-xl", ORANGE, "var(--souq-weight-bold)"),
@@ -3335,11 +3335,11 @@ admin_appr_stats = div(
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 text("{{ approvedCount }}", "text-xl", GREEN, "var(--souq-weight-bold)"),
@@ -3351,11 +3351,11 @@ admin_appr_stats = div(
                 "display": "flex",
                 "flexDirection": "column",
                 "alignItems": "center",
-                "gap": "3px",
+                "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "12px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-3)",
             },
             children=[
                 text("{{ revisedCount }}", "text-xl", RED, "var(--souq-weight-bold)"),
@@ -3395,13 +3395,13 @@ admin_appr_filters = chip_row(
 admin_appr_current = card(
     [
         div(
-            styles={"display": "flex", "alignItems": "flex-start", "gap": "10px"},
+            styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-3)"},
             children=[
                 div(
                     styles={
                         "width": "64px",
                         "height": "64px",
-                        "borderRadius": "10px",
+                        "borderRadius": "var(--souq-radius-xl)",
                         "backgroundColor": "{{ active.tone }}",
                         "display": "flex",
                         "alignItems": "center",
@@ -3416,7 +3416,7 @@ admin_appr_current = card(
                     styles={
                         "display": "flex",
                         "flexDirection": "column",
-                        "gap": "4px",
+                        "gap": "var(--souq-space-1)",
                         "flex": "1",
                     },
                     children=[
@@ -3431,7 +3431,7 @@ admin_appr_current = card(
                             styles={
                                 "display": "flex",
                                 "alignItems": "center",
-                                "gap": "5px",
+                                "gap": "var(--souq-space-1)",
                             },
                             children=[
                                 icon("lucide-store", MUTED, {"fontSize": "13px"}),
@@ -3445,8 +3445,8 @@ admin_appr_current = card(
                         div(
                             styles={
                                 "backgroundColor": "var(--souq-success-soft)",
-                                "borderRadius": "9999px",
-                                "padding": "2px 8px",
+                                "borderRadius": "var(--souq-radius-pill)",
+                                "padding": "var(--souq-space-1) var(--souq-space-2)",
                                 "alignSelf": "flex-start",
                             },
                             children=[
@@ -3462,28 +3462,28 @@ admin_appr_current = card(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "gap": "8px",
+                "gap": "var(--souq-space-2)",
                 "backgroundColor": BG,
-                "borderRadius": "9px",
-                "padding": "9px",
+                "borderRadius": "var(--souq-radius-lg)",
+                "padding": "var(--souq-space-2)",
             },
             children=[
                 div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
                         text("السعر المطلوب", "text-2xs", MUTED),
                         text("{{ priceLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
                     ],
                 ),
                 div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
                         text("السعر قبل الخصم", "text-2xs", MUTED),
                         text("{{ oldLabel }}", "text-xs", MUTED),
                     ],
                 ),
                 div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+                    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
                         text("المخزون", "text-2xs", MUTED),
                         text("{{ active.stock }} قطعة", "text-xs", TEXT, "var(--souq-weight-bold)"),
@@ -3496,13 +3496,13 @@ admin_appr_current = card(
             styles={
                 "display": "grid",
                 "gridTemplateColumns": "repeat(4, minmax(0,1fr))",
-                "gap": "7px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 div(
                     styles={
                         "height": "58px",
-                        "borderRadius": "8px",
+                        "borderRadius": "var(--souq-radius-md)",
                         "backgroundColor": "var(--souq-surface-muted)",
                         "display": "flex",
                         "alignItems": "center",
@@ -3517,7 +3517,7 @@ admin_appr_current = card(
             styles={
                 "display": "grid",
                 "gridTemplateColumns": "repeat(2, minmax(0,1fr))",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
             },
             children=[
                 check_row("صورة العلبة الأصلية", "سليمة ومختومة"),
@@ -3532,11 +3532,11 @@ admin_appr_current = card(
         check_row("أصالة المواد البصرية", "صور واقعية غير منسوخة"),
         div(
             visibility="{{ canDecide }}",
-            styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
             mobile={"display": "none"},
             children=[
                 div(
-                    styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
+                    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
                         text("إرسال تعليق للمتجر", "text-xs", TEXT, "var(--souq-weight-bold)"),
                         block(
@@ -3552,7 +3552,7 @@ admin_appr_current = card(
                 ),
                 wide_button("اعتماد ونشر المنتج فوراً", "approve()", "green"),
                 div(
-                    styles={"display": "flex", "gap": "8px"},
+                    styles={"display": "flex", "gap": "var(--souq-space-2)"},
                     children=[
                         wide_button("طلب تعديل", "requestEdit()", "orange"),
                         wide_button("رفض مع إشعار التاجر", "reject()", "red"),
@@ -3568,18 +3568,18 @@ admin_appr_card = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "9px",
+        "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "10px",
-        "padding": "10px",
+        "borderRadius": "var(--souq-radius-xl)",
+        "padding": "var(--souq-space-3)",
     },
     children=[
         div(
             styles={
                 "width": "38px",
                 "height": "38px",
-                "borderRadius": "8px",
+                "borderRadius": "var(--souq-radius-md)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -3592,7 +3592,7 @@ admin_appr_card = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "2px",
+                "gap": "var(--souq-space-1)",
                 "flex": "1",
             },
             children=[
@@ -3607,8 +3607,8 @@ admin_appr_card = div(
         div(
             styles={
                 "backgroundColor": "var(--souq-primary-soft)",
-                "borderRadius": "7px",
-                "padding": "6px 9px",
+                "borderRadius": "var(--souq-radius-sm)",
+                "padding": "var(--souq-space-2) var(--souq-space-2)",
                 "visibility": "{{ dataItem.id === active.id ? 'hidden' : 'visible' }}",
             },
             children=[text("فحص التفاصيل", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
@@ -3624,7 +3624,7 @@ admin_appr_queue = block(
         "dataKey": "id",
         "emptyStateMessage": "لا توجد منتجات في هذا التصنيف",
     },
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
     slots={"default": {"slotName": "default", "slotContent": [admin_appr_card]}},
 )
 
@@ -3638,10 +3638,10 @@ admin_appr_mobile_actions = div(
         "right": "0",
         "bottom": "67px",
         "zIndex": "9",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
         "borderTop": "1px solid " + BORDER,
-        "padding": "10px 12px",
+        "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
         block(
@@ -3684,7 +3684,7 @@ admin_appr_layout = div(
     styles={
         "display": "flex",
         "alignItems": "flex-start",
-        "gap": "16px",
+        "gap": "var(--souq-space-4)",
     },
     mobile={"flexDirection": "column"},
     children=[
@@ -3692,7 +3692,7 @@ admin_appr_layout = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "14px",
+                "gap": "var(--souq-space-4)",
                 "flex": "2",
                 "minWidth": "0",
             },
@@ -3706,14 +3706,14 @@ admin_appr_layout = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "10px",
+                "gap": "var(--souq-space-3)",
                 "flex": "1",
                 "minWidth": "270px",
             },
             mobile={"order": "1"},
             children=[
                 section_title("قائمة التدقيق", "{{ queue.length }} منتج"),
-                div(styles={"margin": "0px 16px"}, children=[admin_appr_queue]),
+                div(styles={"margin": "var(--souq-space-0) var(--souq-space-4)"}, children=[admin_appr_queue]),
             ],
         ),
     ],
@@ -3724,7 +3724,7 @@ admin_approval_tree = admin_shell(
         admin_header("مراجعة المنتجات"),
         page(
             [admin_appr_intro, admin_appr_stats, admin_appr_filters, admin_appr_layout],
-            "1180px",
+            "var(--souq-container)",
         ),
     ],
     active="approval",
@@ -3802,7 +3802,7 @@ write_page(
 
 # ========================================================= Admin payouts
 payout_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
@@ -3814,9 +3814,9 @@ payout_row = div(
             text("المبلغ", "text-xs", MUTED),
             text("{{ dataItem.amountLabel }}", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
         ]),
-        div(styles={"display": "flex", "gap": "8px"}, visibility="{{ dataItem.status === 'pending' }}", children=[
-            div(styles={"flex": "1", "backgroundColor": GREEN, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, children=[text("اعتماد التحويل", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "approve(dataItem.id)")),
-            div(styles={"flex": "1", "border": "1px solid " + BORDER, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, children=[text("رفض", "text-xs", RED, "var(--souq-weight-bold)")], events=run("click", "reject(dataItem.id)")),
+        div(styles={"display": "flex", "gap": "var(--souq-space-2)"}, visibility="{{ dataItem.status === 'pending' }}", children=[
+            div(styles={"flex": "1", "backgroundColor": GREEN, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, children=[text("اعتماد التحويل", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "approve(dataItem.id)")),
+            div(styles={"flex": "1", "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, children=[text("رفض", "text-xs", RED, "var(--souq-weight-bold)")], events=run("click", "reject(dataItem.id)")),
         ]),
     ],
 )
@@ -3824,7 +3824,7 @@ payout_row = div(
 payout_list = block(
     "Repeater",
     props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد طلبات تسوية"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)"},
     slots={"default": {"slotName": "default", "slotContent": [payout_row]}},
 )
 
@@ -3863,7 +3863,7 @@ write_page(
 
 # ========================================================= Admin returns
 admin_return_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
@@ -3871,10 +3871,10 @@ admin_return_row = div(
         ]),
         text("{{ dataItem.product }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("الطلب {{ dataItem.order }} • {{ dataItem.updated }}", "text-xs", MUTED),
-        div(styles={"display": "flex", "gap": "8px"}, children=[
-            div(styles={"flex": "1", "backgroundColor": BLUE_DARK, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, visibility="{{ dataItem.stage < 2 }}", children=[text("تم الاستلام", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "advance(dataItem.id, 2)")),
-            div(styles={"flex": "1", "backgroundColor": BLUE_DARK, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, visibility="{{ dataItem.stage === 2 }}", children=[text("تم الفحص", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "advance(dataItem.id, 3)")),
-            div(styles={"flex": "1", "backgroundColor": GREEN, "borderRadius": "8px", "padding": "8px", "textAlign": "center"}, visibility="{{ dataItem.stage === 3 }}", children=[text("تم الاسترداد", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "advance(dataItem.id, 4)")),
+        div(styles={"display": "flex", "gap": "var(--souq-space-2)"}, children=[
+            div(styles={"flex": "1", "backgroundColor": BLUE_DARK, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, visibility="{{ dataItem.stage < 2 }}", children=[text("تم الاستلام", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "advance(dataItem.id, 2)")),
+            div(styles={"flex": "1", "backgroundColor": BLUE_DARK, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, visibility="{{ dataItem.stage === 2 }}", children=[text("تم الفحص", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "advance(dataItem.id, 3)")),
+            div(styles={"flex": "1", "backgroundColor": GREEN, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, visibility="{{ dataItem.stage === 3 }}", children=[text("تم الاسترداد", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "advance(dataItem.id, 4)")),
         ]),
     ],
 )
@@ -3882,7 +3882,7 @@ admin_return_row = div(
 admin_return_list = block(
     "Repeater",
     props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد طلبات إرجاع"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)"},
     slots={"default": {"slotName": "default", "slotContent": [admin_return_row]}},
 )
 

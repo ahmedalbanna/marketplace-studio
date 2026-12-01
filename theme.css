@@ -66,6 +66,56 @@
 	--souq-weight-bold: 700;
 	--souq-leading-tight: 1.35;
 	--souq-leading-normal: 1.6;
+
+	/* 4px base unit */
+	--souq-unit: 4px;
+	--souq-space-0: 0px;
+	--souq-space-1: 4px;
+	--souq-space-2: 8px;
+	--souq-space-3: 12px;
+	--souq-space-4: 16px;
+	--souq-space-5: 20px;
+	--souq-space-6: 24px;
+	--souq-space-7: 28px;
+	--souq-space-8: 32px;
+	--souq-space-9: 36px;
+	--souq-space-10: 40px;
+	--souq-space-11: 44px;
+	--souq-space-12: 48px;
+	--souq-space-13: 52px;
+	--souq-space-14: 56px;
+	--souq-space-15: 60px;
+	--souq-space-16: 64px;
+	--souq-space-21: 84px;
+	--souq-space-35: 140px;
+
+	--souq-radius-none: 0px;
+	--souq-radius-xs: 4px;
+	--souq-radius-sm: 7px;
+	--souq-radius-md: 8px;
+	--souq-radius-lg: 9px;
+	--souq-radius-xl: 10px;
+	--souq-radius-2xl: 12px;
+	--souq-radius-3xl: 14px;
+	--souq-radius-4xl: 16px;
+	--souq-radius-5xl: 18px;
+	--souq-radius-pill: 9999px;
+
+	--souq-container: 1180px;
+	--souq-container-wide: 1280px;
+	--souq-container-mid: 1120px;
+	--souq-panel-width: 1000px;
+	--souq-reading-width: 760px;
+	--souq-list-width: 720px;
+	--souq-form-width: 560px;
+	--souq-phone-width: 480px;
+	--souq-grid-columns: 12;
+	--souq-grid-columns-tablet: 8;
+	--souq-grid-columns-mobile: 4;
+	--souq-grid-gap: var(--souq-space-4);
+	--souq-grid-gap-mobile: var(--souq-space-3);
+	--souq-gutter-x: var(--souq-space-10);
+	--souq-gutter-mobile: var(--souq-space-4);
 }
 
 html,
@@ -80,6 +130,25 @@ input,
 textarea,
 select {
 	font-family: var(--souq-font-sans);
+}
+
+.souq-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--souq-grid-columns), minmax(0, 1fr));
+	gap: var(--souq-grid-gap);
+}
+
+@media (max-width: 900px) {
+	.souq-grid {
+		grid-template-columns: repeat(var(--souq-grid-columns-tablet), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.souq-grid {
+		grid-template-columns: repeat(var(--souq-grid-columns-mobile), minmax(0, 1fr));
+		gap: var(--souq-grid-gap-mobile);
+	}
 }
 
 .text-2xs { font-size: var(--souq-text-2xs) !important; line-height: var(--souq-leading-normal); }

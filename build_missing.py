@@ -4,7 +4,7 @@ from common import *
 # ========================================================= Returns & refunds
 def simple_field(label, variable, placeholder):
     return div(
-        styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
+        styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
         children=[
             text(label, "text-sm", TEXT, "var(--souq-weight-bold)"),
             block(
@@ -20,13 +20,13 @@ def simple_field(label, variable, placeholder):
 
 
 return_stage_row = div(
-    styles={"display": "flex", "alignItems": "flex-start", "gap": "10px"},
+    styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-3)"},
     children=[
         div(
             styles={
                 "width": "22px",
                 "height": "22px",
-                "borderRadius": "9999px",
+                "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ dataItem.done ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -42,7 +42,7 @@ return_stage_row = div(
             ],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("{{ dataItem.title }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("{{ dataItem.detail }}", "text-xs", MUTED),
@@ -54,7 +54,7 @@ return_stage_row = div(
 return_stages = block(
     "Repeater",
     props={"data": "{{ stages }}", "dataKey": "title"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "12px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)"},
     slots={"default": {"slotName": "default", "slotContent": [return_stage_row]}},
 )
 
@@ -62,11 +62,11 @@ return_detail = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "14px",
-        "padding": "16px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4)",
         "width": "100%",
     },
     visibility="{{ !!selected }}",
@@ -100,11 +100,11 @@ return_form = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "12px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "14px",
-        "padding": "16px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4)",
         "width": "100%",
     },
     children=[
@@ -113,7 +113,7 @@ return_form = div(
         simple_field("المنتج", "product", "اسم المنتج"),
         simple_field("سبب الإرجاع", "reason", "منتج تالف"),
         div(
-            styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "8px", "padding": "8px 10px"},
+            styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"},
             visibility="{{ !!message }}",
             children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")],
         ),
@@ -130,15 +130,15 @@ returns_content = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "14px",
-        "maxWidth": "760px",
+        "gap": "var(--souq-space-4)",
+        "maxWidth": "var(--souq-reading-width)",
         "width": "100%",
-        "margin": "0px auto",
-        "padding": "20px 16px 28px",
+        "margin": "var(--souq-space-0) auto",
+        "padding": "var(--souq-space-5) var(--souq-space-4) var(--souq-space-7)",
     },
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("المرتجعات واسترداد المبلغ", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
                 text("تابع حالة الإرجاع من الاستلام حتى التسوية", "text-xs", MUTED),
@@ -149,11 +149,11 @@ returns_content = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "12px",
+                "gap": "var(--souq-space-3)",
                 "backgroundColor": WHITE,
                 "border": "1px solid " + BORDER,
-                "borderRadius": "14px",
-                "padding": "16px",
+                "borderRadius": "var(--souq-radius-3xl)",
+                "padding": "var(--souq-space-4)",
             },
             visibility="{{ !!selected }}",
             children=[text("مراحل الإرجاع", "text-base", TEXT, "var(--souq-weight-bold)"), return_stages],
@@ -226,23 +226,23 @@ thread_row = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "10px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": "{{ dataItem.id === selectedId ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
         "border": "1px solid " + BORDER,
-        "borderRadius": "10px",
-        "padding": "10px 12px",
+        "borderRadius": "var(--souq-radius-xl)",
+        "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
         icon("lucide-store", BLUE_DARK, {"fontSize": "18px"}),
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1", "minWidth": "0"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1", "minWidth": "0"},
             children=[
                 text("{{ dataItem.store }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("{{ dataItem.subject }}", "text-xs", MUTED),
             ],
         ),
         div(
-            styles={"backgroundColor": BLUE_DARK, "borderRadius": "9999px", "padding": "1px 7px"},
+            styles={"backgroundColor": BLUE_DARK, "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-1) var(--souq-space-2)"},
             visibility="{{ dataItem.unread > 0 }}",
             children=[text("{{ dataItem.unread }}", "text-2xs", WHITE, "var(--souq-weight-bold)")],
         ),
@@ -253,7 +253,7 @@ thread_row = div(
 thread_list = block(
     "Repeater",
     props={"data": "{{ threads }}", "dataKey": "id", "emptyStateMessage": "لا توجد محادثات"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
     slots={"default": {"slotName": "default", "slotContent": [thread_row]}},
 )
 
@@ -262,14 +262,14 @@ message_row = div(
         "display": "flex",
         "flexDirection": "column",
         "alignItems": "{{ dataItem.from === 'buyer' ? 'flex-end' : 'flex-start' }}",
-        "gap": "3px",
+        "gap": "var(--souq-space-1)",
     },
     children=[
         div(
             styles={
                 "backgroundColor": "{{ dataItem.from === 'buyer' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}",
-                "borderRadius": "12px",
-                "padding": "9px 12px",
+                "borderRadius": "var(--souq-radius-2xl)",
+                "padding": "var(--souq-space-2) var(--souq-space-3)",
                 "maxWidth": "82%",
             },
             children=[
@@ -283,7 +283,7 @@ message_row = div(
 message_list = block(
     "Repeater",
     props={"data": "{{ messages }}", "dataKey": "id", "emptyStateMessage": "أرسل رسالة لبدء المحادثة"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "padding": "12px 0px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-3) var(--souq-space-0)"},
     slots={"default": {"slotName": "default", "slotContent": [message_row]}},
 )
 
@@ -291,11 +291,11 @@ conversation = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
         "border": "1px solid " + BORDER,
-        "borderRadius": "14px",
-        "padding": "14px",
+        "borderRadius": "var(--souq-radius-3xl)",
+        "padding": "var(--souq-space-4)",
         "minHeight": "360px",
     },
     visibility="{{ !!activeThread }}",
@@ -303,7 +303,7 @@ conversation = div(
         text("{{ activeThread.store }}", "text-base", TEXT, "var(--souq-weight-bold)"),
         message_list,
         div(
-            styles={"display": "flex", "gap": "8px"},
+            styles={"display": "flex", "gap": "var(--souq-space-2)"},
             children=[
                 block("TextInput", props={"placeholder": "اكتب رسالتك...", "modelValue": {"$type": "variable", "name": "draft"}}, styles={"flex": "1"}),
                 block("Button", props={"label": "إرسال", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "sendMessageNow()")),
@@ -316,11 +316,11 @@ messages_content = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "14px",
-        "maxWidth": "760px",
+        "gap": "var(--souq-space-4)",
+        "maxWidth": "var(--souq-reading-width)",
         "width": "100%",
-        "margin": "0px auto",
-        "padding": "20px 16px 28px",
+        "margin": "var(--souq-space-0) auto",
+        "padding": "var(--souq-space-5) var(--souq-space-4) var(--souq-space-7)",
     },
     children=[
         text("الرسائل", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
@@ -369,7 +369,7 @@ write_page(
 
 # ========================================================= Buyer disputes
 my_dispute_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "6px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
@@ -388,16 +388,16 @@ my_dispute_row = div(
 my_dispute_list = block(
     "Repeater",
     props={"data": "{{ items }}", "dataKey": "id", "emptyStateMessage": "لا توجد نزاعات مسجلة"},
-    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "padding": "0px 16px 24px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-0) var(--souq-space-4) var(--souq-space-6)"},
     slots={"default": {"slotName": "default", "slotContent": [my_dispute_row]}},
 )
 
 my_disputes_content = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "maxWidth": "720px", "width": "100%", "margin": "0px auto", "padding": "16px 16px 28px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-4)", "maxWidth": "var(--souq-list-width)", "width": "100%", "margin": "var(--souq-space-0) auto", "padding": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-7)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
-            div(styles={"display": "flex", "flexDirection": "column", "gap": "2px"}, children=[text("نزاعاتي", "text-xl", TEXT, "var(--souq-weight-bold)"), text("تابع حالات التحكيم لطلباتك", "text-xs", MUTED)]),
-            div(styles={"backgroundColor": BLUE_DARK, "borderRadius": "8px", "padding": "8px 12px"}, children=[text("نزاع جديد", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "router.push('/dispute/new')")),
+            div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"}, children=[text("نزاعاتي", "text-xl", TEXT, "var(--souq-weight-bold)"), text("تابع حالات التحكيم لطلباتك", "text-xs", MUTED)]),
+            div(styles={"backgroundColor": BLUE_DARK, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, children=[text("نزاع جديد", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "router.push('/dispute/new')")),
         ]),
         my_dispute_list,
     ],
@@ -434,7 +434,7 @@ write_page(
 )
 
 dispute_detail_card = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "14px", "padding": "16px", "width": "100%"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-3xl)", "padding": "var(--souq-space-4)", "width": "100%"},
     visibility="{{ !!active }}",
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
@@ -445,12 +445,12 @@ dispute_detail_card = div(
         text("الطلب {{ active.order }} • {{ active.time }}", "text-xs", MUTED),
         div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("المبلغ", "text-sm", MUTED), text("{{ amountLabel }}", "text-base", BLUE_DARK, "var(--souq-weight-bold)")]),
         text("{{ active.detail }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
-        div(styles={"backgroundColor": "var(--souq-surface-muted)", "borderRadius": "8px", "padding": "10px"}, children=[text("{{ resolutionLabel }}", "text-xs", TEXT, "var(--souq-weight-medium)")]),
+        div(styles={"backgroundColor": "var(--souq-surface-muted)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-3)"}, children=[text("{{ resolutionLabel }}", "text-xs", TEXT, "var(--souq-weight-medium)")]),
     ],
 )
 
 dispute_detail_content = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "14px", "maxWidth": "720px", "width": "100%", "margin": "0px auto", "padding": "16px 16px 28px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-4)", "maxWidth": "var(--souq-list-width)", "width": "100%", "margin": "var(--souq-space-0) auto", "padding": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-7)"},
     children=[
         text("تفاصيل النزاع", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
         dispute_detail_card,

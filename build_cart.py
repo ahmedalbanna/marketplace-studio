@@ -10,15 +10,15 @@ HEADER = div(
         "display": "none",
         "alignItems": "center",
         "justifyContent": "space-between",
-        "padding": "14px 16px",
+        "padding": "var(--souq-space-4) var(--souq-space-4)",
         "minHeight": "56px",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "borderBottom": "1px solid " + BORDER,
     },
     mobile={"display": "flex"},
     children=[
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "10px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
             children=[
                 icon("lucide-arrow-right", TEXT, {"fontSize": "22px"}),
                 text("سلة التسوق", "text-xl", TEXT, "var(--souq-weight-bold)"),
@@ -35,10 +35,10 @@ HEADER = div(
 cart_card = div(
     styles={
         "display": "flex",
-        "gap": "12px",
+        "gap": "var(--souq-space-3)",
         "border": "1px solid " + BORDER,
-        "borderRadius": "12px",
-        "padding": "10px",
+        "borderRadius": "var(--souq-radius-2xl)",
+        "padding": "var(--souq-space-3)",
         "backgroundColor": WHITE,
     },
     children=[
@@ -46,7 +46,7 @@ cart_card = div(
             styles={
                 "width": "76px",
                 "height": "76px",
-                "borderRadius": "8px",
+                "borderRadius": "var(--souq-radius-md)",
                 "backgroundColor": "{{ dataItem.tone }}",
                 "display": "flex",
                 "alignItems": "center",
@@ -65,7 +65,7 @@ cart_card = div(
             styles={
                 "display": "flex",
                 "flexDirection": "column",
-                "gap": "6px",
+                "gap": "var(--souq-space-2)",
                 "flex": "1",
             },
             children=[
@@ -102,14 +102,14 @@ cart_card = div(
                     styles={
                         "display": "flex",
                         "alignItems": "center",
-                        "gap": "10px",
+                        "gap": "var(--souq-space-3)",
                         "border": "1px solid " + BORDER,
-                        "borderRadius": "8px",
-                        "padding": "2px 8px",
+                        "borderRadius": "var(--souq-radius-md)",
+                        "padding": "var(--souq-space-1) var(--souq-space-2)",
                     },
                     children=[
                         div(
-                            styles={"padding": "0px 4px"},
+                            styles={"padding": "var(--souq-space-0) var(--souq-space-1)"},
                             children=[text("+", "text-base", BLUE_DARK, "var(--souq-weight-bold)")],
                             events=runstop(
                                 "click.stop",
@@ -118,7 +118,7 @@ cart_card = div(
                         ),
                         text("{{ dataItem.qty }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         div(
-                            styles={"padding": "0px 4px"},
+                            styles={"padding": "var(--souq-space-0) var(--souq-space-1)"},
                             children=[text("−", "text-base", BLUE_DARK, "var(--souq-weight-bold)")],
                             events=runstop(
                                 "click.stop",
@@ -150,7 +150,7 @@ items = block(
         "dataKey": "id",
         "emptyStateMessage": "",
     },
-    styles={"display": "flex", "flexDirection": "column", "gap": "10px"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)"},
     slots={"default": {"slotName": "default", "slotContent": [cart_card]}},
 )
 
@@ -159,11 +159,11 @@ shipping_note = div(
     styles={
         "display": "flex",
         "alignItems": "center",
-        "gap": "8px",
+        "gap": "var(--souq-space-2)",
         "backgroundColor": "var(--souq-success-soft)",
-        "borderRadius": "10px",
-        "padding": "10px 12px",
-        "marginTop": "14px",
+        "borderRadius": "var(--souq-radius-xl)",
+        "padding": "var(--souq-space-3) var(--souq-space-3)",
+        "marginTop": "var(--souq-space-4)",
     },
     children=[
         icon("lucide-truck", GREEN, {"fontSize": "18px"}),
@@ -177,7 +177,7 @@ def summary_row(label, value, color=TEXT, weight="var(--souq-weight-medium)"):
         styles={
             "display": "flex",
             "justifyContent": "space-between",
-            "padding": "6px 0px",
+            "padding": "var(--souq-space-2) var(--souq-space-0)",
         },
         children=[text(label, "text-base", MUTED), text(value, "text-base", color, weight)],
     )
@@ -188,11 +188,11 @@ summary = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "4px",
+        "gap": "var(--souq-space-1)",
         "border": "1px solid " + BORDER,
-        "borderRadius": "12px",
-        "padding": "14px",
-        "marginTop": "14px",
+        "borderRadius": "var(--souq-radius-2xl)",
+        "padding": "var(--souq-space-4)",
+        "marginTop": "var(--souq-space-4)",
     },
     children=[
         text("ملخص الطلب", "text-lg", TEXT, "var(--souq-weight-bold)"),
@@ -201,8 +201,8 @@ summary = div(
         div(
             styles={
                 "borderTop": "1px solid " + BORDER,
-                "marginTop": "6px",
-                "paddingTop": "10px",
+                "marginTop": "var(--souq-space-2)",
+                "paddingTop": "var(--souq-space-3)",
             },
             children=[summary_row("الإجمالي", "{{ totalLabel }}", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
@@ -214,8 +214,8 @@ pay = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "gap": "10px",
-        "marginTop": "16px",
+        "gap": "var(--souq-space-3)",
+        "marginTop": "var(--souq-space-4)",
     },
     children=[
         text("طريقة الدفع", "text-lg", TEXT, "var(--souq-weight-bold)"),
@@ -223,10 +223,10 @@ pay = div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "10px",
+                "gap": "var(--souq-space-3)",
                 "border": "1px solid {{ payment === 'wallet' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
-                "borderRadius": "10px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-xl)",
+                "padding": "var(--souq-space-3)",
                 "backgroundColor": "{{ payment === 'wallet' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             },
             children=[
@@ -243,10 +243,10 @@ pay = div(
             styles={
                 "display": "flex",
                 "alignItems": "center",
-                "gap": "10px",
+                "gap": "var(--souq-space-3)",
                 "border": "1px solid {{ payment === 'cod' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
-                "borderRadius": "10px",
-                "padding": "12px",
+                "borderRadius": "var(--souq-radius-xl)",
+                "padding": "var(--souq-space-3)",
                 "backgroundColor": "{{ payment === 'cod' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             },
             children=[
@@ -260,7 +260,7 @@ pay = div(
             events=run("click", "payment.value = 'cod'"),
         ),
         div(
-            styles={"display": "flex", "marginTop": "14px"},
+            styles={"display": "flex", "marginTop": "var(--souq-space-4)"},
             mobile={"display": "none"},
             children=[
                 block(
@@ -280,8 +280,8 @@ empty_state = div(
         "display": "flex",
         "flexDirection": "column",
         "alignItems": "center",
-        "gap": "12px",
-        "padding": "64px 0px",
+        "gap": "var(--souq-space-3)",
+        "padding": "var(--souq-space-16) var(--souq-space-0)",
     },
     children=[
         div(
@@ -291,7 +291,7 @@ empty_state = div(
                 "justifyContent": "center",
                 "width": "64px",
                 "height": "64px",
-                "borderRadius": "9999px",
+                "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": BG,
             },
             children=[icon("lucide-shopping-cart", LIGHT, {"fontSize": "28px"})],
@@ -312,13 +312,13 @@ items_header = div(
         "display": "flex",
         "alignItems": "center",
         "justifyContent": "space-between",
-        "gap": "8px",
-        "marginBottom": "12px",
+        "gap": "var(--souq-space-2)",
+        "marginBottom": "var(--souq-space-3)",
     },
     children=[
         text("عناصر السلة ({{ cartCount }})", "text-lg", TEXT, "var(--souq-weight-bold)"),
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "12px"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
             children=[
                 div(
                     children=[text("متابعة التسوق ←", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")],
@@ -357,13 +357,13 @@ content = div(
         "display": "flex",
         "flexDirection": "row",
         "alignItems": "flex-start",
-        "gap": "24px",
+        "gap": "var(--souq-space-6)",
         "width": "100%",
-        "maxWidth": "1180px",
-        "margin": "0px auto",
-        "padding": "24px 0px",
+        "maxWidth": "var(--souq-container)",
+        "margin": "var(--souq-space-0) auto",
+        "padding": "var(--souq-space-6) var(--souq-space-0)",
     },
-    mobile={"flexDirection": "column-reverse", "gap": "0px", "padding": "16px", "maxWidth": "none"},
+    mobile={"flexDirection": "column-reverse", "gap": "var(--souq-space-0)", "padding": "var(--souq-space-4)", "maxWidth": "none"},
     children=[sidebar, items_column],
 )
 
@@ -372,10 +372,10 @@ bottom = div(
     styles={
         "display": "none",
         "alignItems": "center",
-        "gap": "12px",
+        "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
         "borderTop": "1px solid " + BORDER,
-        "padding": "12px",
+        "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",
         "right": "0",
@@ -385,7 +385,7 @@ bottom = div(
     mobile={"display": "flex"},
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
+            styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
                 text("{{ totalLabel }}", "text-xl", TEXT, "var(--souq-weight-bold)"),
                 text("الإجمالي شامل الضريبة", "text-xs", MUTED),
