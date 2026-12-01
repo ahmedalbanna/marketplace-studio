@@ -264,6 +264,30 @@
 	--souq-feedback-warning-ink: var(--souq-warning);
 	--souq-feedback-error-bg: var(--souq-danger-soft);
 	--souq-feedback-error-ink: var(--souq-danger);
+
+	--souq-form-gap: var(--souq-space-4);
+	--souq-form-section-gap: var(--souq-space-6);
+	--souq-input-height-sm: 36px;
+	--souq-input-height-md: 44px;
+	--souq-input-height-lg: 52px;
+	--souq-input-padding-x: var(--souq-space-3);
+	--souq-input-padding-y: var(--souq-space-2);
+	--souq-input-gap: var(--souq-space-2);
+	--souq-input-border: var(--souq-border-hairline);
+	--souq-input-border-focus: var(--souq-border-accent);
+	--souq-input-border-error: var(--souq-border-width-2) solid var(--souq-danger);
+	--souq-input-bg: var(--souq-surface);
+	--souq-input-ink: var(--souq-ink);
+	--souq-input-placeholder: var(--souq-ink-faint);
+	--souq-input-label-ink: var(--souq-ink-muted);
+	--souq-input-label-size: var(--souq-text-sm);
+	--souq-input-label-weight: var(--souq-weight-medium);
+	--souq-input-hint-size: var(--souq-text-xs);
+	--souq-input-hint-ink: var(--souq-ink-subtle);
+	--souq-input-error-ink: var(--souq-danger);
+	--souq-input-success-ink: var(--souq-success);
+	--souq-input-radius: var(--souq-radius-md);
+	--souq-input-focus-ring: 0 0 0 var(--souq-space-1) var(--souq-primary-soft);
 }
 
 html,
@@ -452,6 +476,87 @@ button:active,
 .souq-badge--error {
 	background-color: var(--souq-feedback-error-bg);
 	color: var(--souq-feedback-error-ink);
+}
+
+.souq-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--souq-form-gap);
+}
+
+.souq-form-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--souq-input-gap);
+}
+
+.souq-label {
+	color: var(--souq-input-label-ink);
+	font-size: var(--souq-input-label-size);
+	font-weight: var(--souq-input-label-weight);
+}
+
+.souq-hint {
+	color: var(--souq-input-hint-ink);
+	font-size: var(--souq-input-hint-size);
+}
+
+.souq-error {
+	color: var(--souq-input-error-ink);
+	font-size: var(--souq-input-hint-size);
+}
+
+input[data-component-id],
+textarea[data-component-id],
+select[data-component-id],
+.souq-input {
+	background-color: var(--souq-input-bg);
+	color: var(--souq-input-ink);
+	border: var(--souq-input-border);
+	border-radius: var(--souq-input-radius);
+	min-height: var(--souq-input-height-md);
+	padding: var(--souq-input-padding-y) var(--souq-input-padding-x);
+	font-family: inherit;
+	font-size: var(--souq-text-base);
+	transition: var(--souq-transition-controls);
+}
+
+input[data-component-id]::placeholder,
+textarea[data-component-id]::placeholder,
+.souq-input::placeholder {
+	color: var(--souq-input-placeholder);
+}
+
+input[data-component-id]:focus,
+textarea[data-component-id]:focus,
+select[data-component-id]:focus,
+.souq-input:focus {
+	border-color: var(--souq-primary);
+	outline: none;
+	box-shadow: var(--souq-input-focus-ring);
+}
+
+input[data-component-id][aria-invalid="true"],
+textarea[data-component-id][aria-invalid="true"],
+.souq-input--error {
+	border: var(--souq-input-border-error);
+	color: var(--souq-input-error-ink);
+}
+
+input[data-component-id]:disabled,
+textarea[data-component-id]:disabled,
+select[data-component-id]:disabled {
+	background-color: var(--souq-state-disabled);
+	color: var(--souq-state-disabled-ink);
+	cursor: not-allowed;
+}
+
+input[type="checkbox"][data-component-id],
+input[type="radio"][data-component-id] {
+	min-height: 0;
+	width: var(--souq-icon-16);
+	height: var(--souq-icon-16);
+	accent-color: var(--souq-primary);
 }
 
 @media (prefers-color-scheme: dark) {
