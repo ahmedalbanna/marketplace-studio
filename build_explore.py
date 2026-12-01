@@ -18,8 +18,8 @@ HEADER = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("سوق اليمن", "text-xl", TEXT, "700"),
-                text("SOUQ YEMEN", "text-xs", MUTED, "600"),
+                text("سوق اليمن", "text-xl", TEXT, "var(--souq-weight-bold)"),
+                text("SOUQ YEMEN", "text-xs", MUTED, "var(--souq-weight-medium)"),
             ],
         ),
         div(
@@ -92,7 +92,7 @@ for label, ic, color, expr in [
                     label,
                     "text-sm",
                     "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-ink)' }}",
-                    "600",
+                    "var(--souq-weight-medium)",
                 ),
             ],
             events=run("click", expr + ".value = !" + expr + ".value"),
@@ -142,7 +142,7 @@ for cat_id, label, ic in side_cats:
                     label,
                     "text-sm",
                     "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-ink-subtle)' }}",
-                    "{{ " + selected + " ? '700' : '500' }}",
+                    "{{ " + selected + " ? 'var(--souq-weight-bold)' : 'var(--souq-weight-semibold)' }}",
                     styles={"flex": "1", "whiteSpace": "nowrap"},
                 ),
             ],
@@ -191,26 +191,26 @@ banner = div(
                 "borderRadius": "9999px",
                 "padding": "2px 8px",
             },
-            children=[text("تخفيضات الأسرع", "text-xs", WHITE, "700")],
+            children=[text("تخفيضات الأسرع", "text-xs", WHITE, "var(--souq-weight-bold)")],
         ),
         text(
             "عروض التكنولوجيا والأجهزة",
             "text-2xl",
             WHITE,
-            "700",
+            "var(--souq-weight-bold)",
             "h2",
             {"lineHeight": "1.3"},
         ),
         text("خصم حتى 35% مع ضمان محلي معتمد", "text-sm", "var(--souq-primary-soft)"),
-        text("تصفح الخصومات ←", "text-base", "var(--souq-success-mid)", "700"),
+        text("تصفح الخصومات ←", "text-base", "var(--souq-success-mid)", "var(--souq-weight-bold)"),
     ],
 )
 
 
 def section_head(label, action=None):
-    kids = [text(label, "text-lg", TEXT, "600")]
+    kids = [text(label, "text-lg", TEXT, "var(--souq-weight-medium)")]
     if action:
-        kids.append(text(action, "text-sm", BLUE_DARK, "600"))
+        kids.append(text(action, "text-sm", BLUE_DARK, "var(--souq-weight-medium)"))
     return div(
         styles={
             "display": "flex",
@@ -247,7 +247,7 @@ subcat_card = div(
             "{{ dataItem.label }}",
             "text-sm",
             "{{ subCategory === dataItem.label ? 'var(--souq-primary)' : 'var(--souq-ink)' }}",
-            "{{ subCategory === dataItem.label ? '700' : '600' }}",
+            "{{ subCategory === dataItem.label ? 'var(--souq-weight-bold)' : 'var(--souq-weight-medium)' }}",
         ),
     ],
     events=run("click", "selectSubcategory(dataItem.label)"),
@@ -292,7 +292,7 @@ store_card = div(
                 "alignItems": "center",
                 "justifyContent": "center",
             },
-            children=[text("{{ dataItem.letter }}", "text-sm", WHITE, "700")],
+            children=[text("{{ dataItem.letter }}", "text-sm", WHITE, "var(--souq-weight-bold)")],
         ),
         div(
             styles={
@@ -302,7 +302,7 @@ store_card = div(
                 "flex": "1",
             },
             children=[
-                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                text("{{ dataItem.name }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("تقييم {{ dataItem.rating }} ★", "text-xs", MUTED),
             ],
         ),
@@ -381,7 +381,7 @@ product_card = div(
                     "{{ dataItem.name }}",
                     "text-sm",
                     TEXT,
-                    "600",
+                    "var(--souq-weight-medium)",
                     styles={"minHeight": "36px", "lineHeight": "1.4"},
                 ),
                 div(
@@ -391,7 +391,7 @@ product_card = div(
                         text("{{ dataItem.rating }}", "text-xs", MUTED),
                     ],
                 ),
-                text("{{ dataItem.priceLabel }} ر.ي", "text-base", BLUE_DARK, "700"),
+                text("{{ dataItem.priceLabel }} ر.ي", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 block(
                     "Button",
                     props={

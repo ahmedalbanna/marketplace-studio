@@ -30,7 +30,7 @@ def mobile_header(title):
                         ],
                         events=run("click", "router.back()"),
                     ),
-                    text(title, "text-lg", TEXT, "700"),
+                    text(title, "text-lg", TEXT, "var(--souq-weight-bold)"),
                 ],
             ),
             div(
@@ -115,7 +115,7 @@ def page_intro(title, subtitle, icon_name="lucide-user-round", tone="var(--souq-
             div(
                 styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
                 children=[
-                    text(title, "text-lg", TEXT, "700", "h1"),
+                    text(title, "text-lg", TEXT, "var(--souq-weight-bold)", "h1"),
                     text(subtitle, "text-xs", MUTED),
                 ],
             ),
@@ -156,7 +156,7 @@ def labelled_input(
     if icon_name:
         inner.insert(0, icon(icon_name, MUTED, {"fontSize": "20px"}))
     kids = [
-        text(label, "text-sm", TEXT, "700"),
+        text(label, "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(styles=row_styles, children=inner),
     ]
     if hint:
@@ -184,7 +184,7 @@ def wide_button(label, script, theme="blue", outline=False):
 def inline_button(label, script, color=BLUE_DARK):
     return div(
         styles={"padding": "6px 2px"},
-        children=[text(label, "text-sm", color, "700")],
+        children=[text(label, "text-sm", color, "var(--souq-weight-bold)")],
         events=run("click", script),
     )
 
@@ -197,7 +197,7 @@ def error_line(expr):
             "padding": "8px 10px",
         },
         mobile={"margin": "0px 16px"},
-        children=[text(expr, "text-xs", RED, "600")],
+        children=[text(expr, "text-xs", RED, "var(--souq-weight-medium)")],
         visibility=expr,
     )
 
@@ -263,12 +263,12 @@ login_trust = div(
                                         "borderRadius": "9999px",
                                         "padding": "2px 8px",
                                     },
-                                    children=[text("موثوق", "text-2xs", WHITE, "700")],
+                                    children=[text("موثوق", "text-2xs", WHITE, "var(--souq-weight-bold)")],
                                 ),
-                                text("بوابة التسوّق الآمنة", "text-2xs", MUTED, "600"),
+                                text("بوابة التسوّق الآمنة", "text-2xs", MUTED, "var(--souq-weight-medium)"),
                             ],
                         ),
-                        text("تسجيل الدخول", "text-xl", TEXT, "700", "h2"),
+                        text("تسجيل الدخول", "text-xl", TEXT, "var(--souq-weight-bold)", "h2"),
                         text(
                             "مرحباً بك مجدداً في سوق اليمن، يرجى إدخال بياناتك للمتابعة والوصول لطلباتك",
                             "text-xs",
@@ -299,11 +299,11 @@ login_trust = div(
                             "ضمان محلي معتمد في كافة المحافظات",
                             "text-xs",
                             "var(--souq-success-dark)",
-                            "600",
+                            "var(--souq-weight-medium)",
                         ),
                     ],
                 ),
-                text("صنعاء • عدن • تعز", "text-xs", BLUE_DARK, "700"),
+                text("صنعاء • عدن • تعز", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -319,7 +319,7 @@ phone_field = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("رقم الهاتف المحمول", "text-sm", TEXT, "700"),
+                text("رقم الهاتف المحمول", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("(يمن موبايل، يو، سبأفون، واي)", "text-2xs", MUTED),
             ],
         ),
@@ -345,7 +345,7 @@ phone_field = div(
                         "direction": "ltr",
                     },
                     children=[
-                        text("+967", "text-sm", TEXT, "700"),
+                        text("+967", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         icon("lucide-chevron-down", MUTED, {"fontSize": "14px"}),
                     ],
                 ),
@@ -379,7 +379,7 @@ password_field = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("كلمة المرور", "text-sm", TEXT, "700"),
+                text("كلمة المرور", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("مشفرة بالكامل", "text-2xs", MUTED),
             ],
         ),
@@ -514,7 +514,7 @@ quick_login = div(
                                     "الدخول بضغطة زر عبر WhatsApp",
                                     "text-sm",
                                     WHITE,
-                                    "700",
+                                    "var(--souq-weight-bold)",
                                 ),
                                 text(
                                     "استلام رمز التحقق الفوري OTP",
@@ -542,7 +542,7 @@ quick_login = div(
             },
             children=[
                 icon("lucide-message-square", MUTED, {"fontSize": "19px"}),
-                text("الدخول برمز تحقق لمرة واحدة (SMS)", "text-sm", TEXT, "600"),
+                text("الدخول برمز تحقق لمرة واحدة (SMS)", "text-sm", TEXT, "var(--souq-weight-medium)"),
             ],
             events=run("click", "router.push('/otp')"),
         ),
@@ -566,7 +566,7 @@ register_promo = div(
             styles={"display": "flex", "alignItems": "center", "gap": "6px"},
             children=[
                 icon("lucide-user-plus", BLUE_DARK, {"fontSize": "20px"}),
-                text("جديد في سوق اليمن؟", "text-base", TEXT, "700"),
+                text("جديد في سوق اليمن؟", "text-base", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         text(
@@ -608,7 +608,7 @@ login_footer = div(
                     "منصة تجارية يمنية آمنة ومحمية بضمان سوق اليمن",
                     "text-xs",
                     "var(--souq-success)",
-                    "700",
+                    "var(--souq-weight-bold)",
                 ),
             ],
         ),
@@ -628,7 +628,7 @@ login_advantages = card(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-sparkles", BLUE_DARK, {"fontSize": "18px"}),
-                text("لماذا سوق اليمن؟", "text-sm", TEXT, "700"),
+                text("لماذا سوق اليمن؟", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -645,7 +645,7 @@ login_advantages = card(
                                 "gap": "2px",
                             },
                             children=[
-                                text(title, "text-xs", TEXT, "700"),
+                                text(title, "text-xs", TEXT, "var(--souq-weight-bold)"),
                                 text(detail, "text-2xs", MUTED),
                             ],
                         ),
@@ -680,7 +680,7 @@ login_advantages = card(
 
 login_stats = card(
     [
-        text("سوق اليمن بالأرقام", "text-sm", TEXT, "700"),
+        text("سوق اليمن بالأرقام", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "grid",
@@ -699,7 +699,7 @@ login_stats = card(
                         "padding": "10px",
                     },
                     children=[
-                        text(value, "text-sm", BLUE_DARK, "700"),
+                        text(value, "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
                         text(label, "text-2xs", MUTED),
                     ],
                 )
@@ -842,7 +842,7 @@ otp_hero = div(
                 ),
             ],
         ),
-        text("رمز التحقق (OTP)", "text-xl", TEXT, "700", "h2", {"marginTop": "6px"}),
+        text("رمز التحقق (OTP)", "text-xl", TEXT, "var(--souq-weight-bold)", "h2", {"marginTop": "6px"}),
         text(
             "تم إرسال رمز التحقق المكون من 6 أرقام عبر رسالة SMS إلى رقم هاتفك:",
             "text-sm",
@@ -866,7 +866,7 @@ otp_hero = div(
                     "+967 771 234 567",
                     "text-sm",
                     TEXT,
-                    "700",
+                    "var(--souq-weight-bold)",
                     styles={"direction": "ltr"},
                 ),
                 inline_button("تعديل", "router.push('/login')"),
@@ -919,12 +919,12 @@ otp_box = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("أدخل الأرقام بالترتيب:", "text-sm", MUTED, "600"),
+                text("أدخل الأرقام بالترتيب:", "text-sm", MUTED, "var(--souq-weight-medium)"),
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "4px"},
                     children=[
                         icon("lucide-lock", GREEN, {"fontSize": "14px"}),
-                        text("اتصال مشفر وآمن", "text-2xs", GREEN, "700"),
+                        text("اتصال مشفر وآمن", "text-2xs", GREEN, "var(--souq-weight-bold)"),
                     ],
                 ),
             ],
@@ -988,7 +988,7 @@ otp_resend = div(
             styles={"display": "flex", "alignItems": "center", "gap": "6px"},
             children=[
                 icon("lucide-refresh-cw", MUTED, {"fontSize": "18px"}),
-                text("لم تستلم الرمز بعد؟", "text-sm", TEXT, "700"),
+                text("لم تستلم الرمز بعد؟", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -1025,7 +1025,7 @@ otp_resend = div(
                     },
                     children=[
                         icon("lucide-message-circle", GREEN, {"fontSize": "16px"}),
-                        text("رسالة واتساب", "text-xs", TEXT, "600"),
+                        text("رسالة واتساب", "text-xs", TEXT, "var(--souq-weight-medium)"),
                     ],
                 ),
                 div(
@@ -1042,7 +1042,7 @@ otp_resend = div(
                     },
                     children=[
                         icon("lucide-phone", BLUE_DARK, {"fontSize": "16px"}),
-                        text("مكالمة صوتية", "text-xs", TEXT, "600"),
+                        text("مكالمة صوتية", "text-xs", TEXT, "var(--souq-weight-medium)"),
                     ],
                 ),
             ],
@@ -1070,7 +1070,7 @@ otp_tips = card(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-shield-check", GREEN, {"fontSize": "18px"}),
-                text("نصائح إتمام التحقق", "text-sm", TEXT, "700"),
+                text("نصائح إتمام التحقق", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -1087,7 +1087,7 @@ otp_tips = card(
                                 "gap": "2px",
                             },
                             children=[
-                                text(title, "text-xs", TEXT, "700"),
+                                text(title, "text-xs", TEXT, "var(--souq-weight-bold)"),
                                 text(detail, "text-2xs", MUTED),
                             ],
                         ),
@@ -1248,7 +1248,7 @@ register_banner = div(
             },
             children=[
                 icon("lucide-shield-check", BLUE_DARK, {"fontSize": "15px"}),
-                text("تسوق آمن وموثوق ١٠٠٪", "text-2xs", TEXT, "600"),
+                text("تسوق آمن وموثوق ١٠٠٪", "text-2xs", TEXT, "var(--souq-weight-medium)"),
             ],
         ),
         div(
@@ -1262,7 +1262,7 @@ register_banner = div(
                         "backgroundColor": GREEN,
                     }
                 ),
-                text("سيرفرات صنعاء وعدن متصلة", "text-2xs", GREEN, "600"),
+                text("سيرفرات صنعاء وعدن متصلة", "text-2xs", GREEN, "var(--souq-weight-medium)"),
             ],
         ),
     ],
@@ -1293,7 +1293,7 @@ register_intro = div(
                         icon("lucide-user-plus", BLUE_DARK, {"fontSize": "22px"})
                     ],
                 ),
-                text("إنشاء حساب جديد", "text-xl", TEXT, "700", "h2"),
+                text("إنشاء حساب جديد", "text-xl", TEXT, "var(--souq-weight-bold)", "h2"),
             ],
         ),
         text(
@@ -1370,7 +1370,7 @@ strength = div(
                     styles={"display": "flex", "alignItems": "center", "gap": "4px"},
                     children=[
                         icon("lucide-shield-check", GREEN, {"fontSize": "14px"}),
-                        text("{{ strengthLabel }}", "text-2xs", GREEN, "700"),
+                        text("{{ strengthLabel }}", "text-2xs", GREEN, "var(--souq-weight-bold)"),
                     ],
                 ),
             ],
@@ -1412,7 +1412,7 @@ register_form = card(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
             children=[
-                text("رقم الهاتف", "text-sm", TEXT, "700"),
+                text("رقم الهاتف", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 div(
                     styles={
                         "display": "flex",
@@ -1432,7 +1432,7 @@ register_form = card(
                                 "gap": "5px",
                             },
                             children=[
-                                text("+967", "text-sm", TEXT, "700"),
+                                text("+967", "text-sm", TEXT, "var(--souq-weight-bold)"),
                                 icon(
                                     "lucide-chevron-down", MUTED, {"fontSize": "14px"}
                                 ),
@@ -1514,7 +1514,7 @@ register_login_card = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
                     children=[
-                        text("لديك حساب بالفعل؟", "text-sm", TEXT, "700"),
+                        text("لديك حساب بالفعل؟", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         text("سجّل دخولك لمتابعة إعلاناتك وطلباتك", "text-2xs", MUTED),
                     ],
                 ),
@@ -1530,7 +1530,7 @@ register_benefits = card(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-sparkles", BLUE_DARK, {"fontSize": "18px"}),
-                text("مزايا حساب سوق اليمن", "text-sm", TEXT, "700"),
+                text("مزايا حساب سوق اليمن", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -1547,7 +1547,7 @@ register_benefits = card(
                                 "gap": "2px",
                             },
                             children=[
-                                text(title, "text-xs", TEXT, "700"),
+                                text(title, "text-xs", TEXT, "var(--souq-weight-bold)"),
                                 text(detail, "text-2xs", MUTED),
                             ],
                         ),
@@ -1582,7 +1582,7 @@ register_benefits = card(
 
 register_steps = card(
     [
-        text("بعد إنشاء الحساب", "text-sm", TEXT, "700"),
+        text("بعد إنشاء الحساب", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
             children=[
@@ -1600,9 +1600,9 @@ register_steps = card(
                                 "justifyContent": "center",
                                 "flexShrink": "0",
                             },
-                            children=[text(str(i), "text-2xs", BLUE_DARK, "700")],
+                            children=[text(str(i), "text-2xs", BLUE_DARK, "var(--souq-weight-bold)")],
                         ),
-                        text(label, "text-xs", TEXT, "700"),
+                        text(label, "text-xs", TEXT, "var(--souq-weight-bold)"),
                     ],
                 )
                 for i, label in [
@@ -1765,7 +1765,7 @@ address_type_row = div(
                     label,
                     "text-xs",
                     "{{ addressType === '" + key + "' ? 'var(--souq-surface)' : 'var(--souq-ink)' }}",
-                    "700",
+                    "var(--souq-weight-bold)",
                 ),
             ],
             events=run("click", f"addressType.value = '{key}'"),
@@ -1780,14 +1780,14 @@ address_type_row = div(
 
 address_type_card = card(
     [
-        text("نوع العنوان والتصنيف", "text-sm", TEXT, "700"),
+        text("نوع العنوان والتصنيف", "text-sm", TEXT, "var(--souq-weight-bold)"),
         address_type_row,
     ]
 )
 
 recipient_card = card(
     [
-        text("بيانات المستلم", "text-sm", TEXT, "700"),
+        text("بيانات المستلم", "text-sm", TEXT, "var(--souq-weight-bold)"),
         labelled_input(
             "اسم المستلم الثلاثي",
             "recipientName",
@@ -1797,7 +1797,7 @@ recipient_card = card(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
             children=[
-                text("رقم هاتف المستلم (واتساب للتوصيل)", "text-sm", TEXT, "700"),
+                text("رقم هاتف المستلم (واتساب للتوصيل)", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 div(
                     styles={
                         "display": "flex",
@@ -1810,7 +1810,7 @@ recipient_card = card(
                         "direction": "ltr",
                     },
                     children=[
-                        text("+967", "text-sm", TEXT, "700"),
+                        text("+967", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         block(
                             "TextInput",
                             props={
@@ -1837,7 +1837,7 @@ recipient_card = card(
 
 location_card = card(
     [
-        text("الموقع والمديرية", "text-sm", TEXT, "700"),
+        text("الموقع والمديرية", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "grid",
@@ -1889,7 +1889,7 @@ location_card = card(
                     "{{ coverageLabel }}",
                     "text-2xs",
                     BLUE_DARK,
-                    "600",
+                    "var(--souq-weight-medium)",
                 ),
             ],
         ),
@@ -1898,7 +1898,7 @@ location_card = card(
 
 details_card = card(
     [
-        text("اسم الشارع / الحي", "text-sm", TEXT, "700"),
+        text("اسم الشارع / الحي", "text-sm", TEXT, "var(--souq-weight-bold)"),
         labelled_input("الشارع أو الحي", "street", "شارع الزبيري", "lucide-signpost"),
         labelled_input(
             "تفاصيل المبنى والشقة",
@@ -1969,7 +1969,7 @@ address_save_bar = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("{{ totalLabel }}", "text-base", TEXT, "700"),
+                text("{{ totalLabel }}", "text-base", TEXT, "var(--souq-weight-bold)"),
                 text("{{ cartCount }} منتجات", "text-2xs", MUTED),
             ],
         ),
@@ -1988,7 +1988,7 @@ address_preview = card(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-map-pin", BLUE_DARK, {"fontSize": "18px"}),
-                text("معاينة العنوان", "text-sm", TEXT, "700"),
+                text("معاينة العنوان", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -2005,7 +2005,7 @@ address_preview = card(
                     "{{ recipientName || 'اسم المستلم' }}",
                     "text-xs",
                     TEXT,
-                    "700",
+                    "var(--souq-weight-bold)",
                 ),
                 text(
                     "{{ recipientPhone ? '+967 ' + recipientPhone : 'رقم الهاتف' }}",
@@ -2050,7 +2050,7 @@ address_sidebar = div(
         address_preview,
         card(
             [
-                text("ملخص الطلب", "text-base", TEXT, "700"),
+                text("ملخص الطلب", "text-base", TEXT, "var(--souq-weight-bold)"),
                 div(
                     visibility="{{ cartCount > 0 }}",
                     styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
@@ -2059,14 +2059,14 @@ address_sidebar = div(
                             styles={"display": "flex", "justifyContent": "space-between"},
                             children=[
                                 text("المنتجات", "text-sm", MUTED),
-                                text("{{ cartCount }}", "text-sm", TEXT, "700"),
+                                text("{{ cartCount }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                             ],
                         ),
                         div(
                             styles={"display": "flex", "justifyContent": "space-between"},
                             children=[
                                 text("الإجمالي", "text-sm", MUTED),
-                                text("{{ totalLabel }}", "text-base", BLUE_DARK, "700"),
+                                text("{{ totalLabel }}", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                             ],
                         ),
                     ],
@@ -2089,7 +2089,7 @@ address_sidebar = div(
         ),
         card(
             [
-                text("نصائح التوصيل", "text-base", TEXT, "700"),
+                text("نصائح التوصيل", "text-base", TEXT, "var(--souq-weight-bold)"),
                 text("• تأكد من اسم المستلم ورقم الواتساب", "text-xs", MUTED),
                 text("• أضف أقرب معلم لتسريع وصول المندوب", "text-xs", MUTED),
                 text("• يمكنك تعديل العنوان قبل تأكيد الطلب", "text-xs", MUTED),
@@ -2227,12 +2227,12 @@ account_hero = div(
     children=[
         div(
             styles={"width": "56px", "height": "56px", "borderRadius": "9999px", "backgroundColor": "var(--souq-primary-light)", "display": "flex", "alignItems": "center", "justifyContent": "center", "flexShrink": 0},
-            children=[text("أ", "text-xl", WHITE, "700")],
+            children=[text("أ", "text-xl", WHITE, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"},
             children=[
-                text("أحمد محمد الكبسي", "text-lg", WHITE, "700"),
+                text("أحمد محمد الكبسي", "text-lg", WHITE, "var(--souq-weight-bold)"),
                 text("+967 771 234 567", "text-xs", "var(--souq-primary-soft)"),
                 text("عضو في سوق اليمن", "text-2xs", "var(--souq-primary-soft)"),
             ],
@@ -2245,10 +2245,10 @@ account_stats = div(
     styles={"display": "grid", "gridTemplateColumns": "repeat(4, minmax(0,1fr))", "gap": "8px", "margin": "14px 16px 0px"},
     mobile={"gridTemplateColumns": "repeat(2, minmax(0,1fr))"},
     children=[
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ ordersCount }}", "text-lg", BLUE_DARK, "700"), text("طلباتي", "text-2xs", MUTED)]),
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ wishlistCount }}", "text-lg", RED, "700"), text("المفضلة", "text-2xs", MUTED)]),
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ cartCount }}", "text-lg", GREEN, "700"), text("السلة", "text-2xs", MUTED)]),
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ points }}", "text-lg", ORANGE, "700"), text("النقاط", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ ordersCount }}", "text-lg", BLUE_DARK, "var(--souq-weight-bold)"), text("طلباتي", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ wishlistCount }}", "text-lg", RED, "var(--souq-weight-bold)"), text("المفضلة", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ cartCount }}", "text-lg", GREEN, "var(--souq-weight-bold)"), text("السلة", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "3px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"}, children=[text("{{ points }}", "text-lg", ORANGE, "var(--souq-weight-bold)"), text("النقاط", "text-2xs", MUTED)]),
     ],
 )
 
@@ -2268,7 +2268,7 @@ for ic, label, detail, color, script in [
             styles={"display": "flex", "alignItems": "center", "gap": "10px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "12px"},
             children=[
                 icon(ic, color, {"fontSize": "20px"}),
-                div(styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1"}, children=[text(label, "text-sm", TEXT, "700"), text(detail, "text-xs", MUTED)]),
+                div(styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1"}, children=[text(label, "text-sm", TEXT, "var(--souq-weight-bold)"), text(detail, "text-xs", MUTED)]),
                 icon("lucide-chevron-left", MUTED, {"fontSize": "17px"}),
             ],
             events=run("click", script),
@@ -2277,7 +2277,7 @@ for ic, label, detail, color, script in [
 
 account_list = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "10px", "margin": "16px", "maxWidth": "720px", "width": "calc(100% - 32px)"},
-    children=[text("خدمات الحساب", "text-lg", TEXT, "700")] + account_rows,
+    children=[text("خدمات الحساب", "text-lg", TEXT, "var(--souq-weight-bold)")] + account_rows,
 )
 
 account_tree = phone_shell(
@@ -2311,11 +2311,11 @@ address_book_card = div(
         div(
             styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
             children=[
-                div(styles={"display": "flex", "alignItems": "center", "gap": "8px"}, children=[icon("lucide-house", BLUE_DARK, {"fontSize": "20px"}), text("{{ dataItem.label }}", "text-sm", TEXT, "700")]),
-                div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "9999px", "padding": "2px 8px"}, visibility="{{ dataItem.isDefault }}", children=[text("افتراضي", "text-2xs", GREEN, "700")]),
+                div(styles={"display": "flex", "alignItems": "center", "gap": "8px"}, children=[icon("lucide-house", BLUE_DARK, {"fontSize": "20px"}), text("{{ dataItem.label }}", "text-sm", TEXT, "var(--souq-weight-bold)")]),
+                div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "9999px", "padding": "2px 8px"}, visibility="{{ dataItem.isDefault }}", children=[text("افتراضي", "text-2xs", GREEN, "var(--souq-weight-bold)")]),
             ],
         ),
-        text("{{ dataItem.recipientName }}", "text-base", TEXT, "700"),
+        text("{{ dataItem.recipientName }}", "text-base", TEXT, "var(--souq-weight-bold)"),
         text("+967 {{ dataItem.recipientPhone }}", "text-sm", MUTED, styles={"direction": "ltr"}),
         text("{{ dataItem.addressText }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
         div(
@@ -2341,7 +2341,7 @@ address_book_empty = div(
     visibility="{{ !items.length }}",
     children=[
         div(styles={"width": "64px", "height": "64px", "borderRadius": "9999px", "backgroundColor": BG, "display": "flex", "alignItems": "center", "justifyContent": "center"}, children=[icon("lucide-map-pin", LIGHT, {"fontSize": "28px"})]),
-        text("لا توجد عناوين محفوظة", "text-base", TEXT, "700"),
+        text("لا توجد عناوين محفوظة", "text-base", TEXT, "var(--souq-weight-bold)"),
         text("أضف عنوان توصيل لتسريع إتمام الطلبات", "text-sm", MUTED),
         block("Button", props={"label": "إضافة عنوان", "variant": "solid", "theme": "blue", "size": "md"}, events=run("click", "router.push('/address')")),
     ],
@@ -2350,7 +2350,7 @@ address_book_empty = div(
 address_book_content = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "14px", "maxWidth": "760px", "width": "100%", "margin": "0px auto", "padding": "20px 16px 28px"},
     children=[
-        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[text("عناويني", "text-xl", TEXT, "700"), text("{{ items.length }} عناوين", "text-xs", MUTED)]),
+        div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[text("عناويني", "text-xl", TEXT, "var(--souq-weight-bold)"), text("{{ items.length }} عناوين", "text-xs", MUTED)]),
         address_book_list,
         div(
         visibility="{{ true }}",
@@ -2413,7 +2413,7 @@ review_banner = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
                     children=[
-                        text("كتابة تقييم ومراجعة المنتج", "text-sm", TEXT, "700"),
+                        text("كتابة تقييم ومراجعة المنتج", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         text(
                             "كونك جزءاً من مجتمع تسوق موثوق في اليمن", "text-2xs", MUTED
                         ),
@@ -2428,7 +2428,7 @@ review_banner = div(
                 "padding": "4px 8px",
                 "flexShrink": "0",
             },
-            children=[text("مكافأة 50 نقطة", "text-2xs", "var(--souq-success)", "700")],
+            children=[text("مكافأة 50 نقطة", "text-2xs", "var(--souq-success)", "var(--souq-weight-bold)")],
         ),
     ],
 )
@@ -2471,10 +2471,10 @@ review_product = div(
                     children=[
                         text("طلب YM-98421#", "text-2xs", MUTED),
                         icon("lucide-badge-check", GREEN, {"fontSize": "13px"}),
-                        text("شراء موثق", "text-2xs", GREEN, "700"),
+                        text("شراء موثق", "text-2xs", GREEN, "var(--souq-weight-bold)"),
                     ],
                 ),
-                text("{{ product.name }}", "text-sm", TEXT, "700"),
+                text("{{ product.name }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("{{ product.vendor }}", "text-2xs", MUTED),
             ],
         ),
@@ -2491,7 +2491,7 @@ review_rating_card = card(
                 "gap": "4px",
             },
             children=[
-                text("التقييم العام", "text-base", TEXT, "700"),
+                text("التقييم العام", "text-base", TEXT, "var(--souq-weight-bold)"),
                 text("اضغط على النجوم للتقييم", "text-2xs", MUTED),
             ],
         ),
@@ -2511,7 +2511,7 @@ review_rating_card = card(
                 "borderRadius": "9999px",
                 "padding": "4px 12px",
             },
-            children=[text("{{ ratingLabel }}", "text-sm", "var(--souq-warning)", "700")],
+            children=[text("{{ ratingLabel }}", "text-sm", "var(--souq-warning)", "var(--souq-weight-bold)")],
         ),
     ]
 )
@@ -2525,7 +2525,7 @@ review_tags_card = card(
                 "justifyContent": "space-between",
             },
             children=[
-                text("نقاط أعجابك", "text-sm", TEXT, "700"),
+                text("نقاط أعجابك", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("اختر ما ينطبق", "text-2xs", MUTED),
             ],
         ),
@@ -2542,14 +2542,14 @@ review_tags_card = card(
                         "color": "{{ tagActive('"
                         + tag
                         + "') ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}",
-                        "fontWeight": "600",
+                        "fontWeight": "var(--souq-weight-medium)",
                     },
                     children=[
                         text(
                             tag,
                             "text-xs",
                             "{{ tagActive('" + tag + "') ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}",
-                            "600",
+                            "var(--souq-weight-medium)",
                         )
                     ],
                     events=run("click", f"toggleTag('{tag}')"),
@@ -2575,7 +2575,7 @@ review_text_card = card(
                 "justifyContent": "space-between",
             },
             children=[
-                text("رأيك في المنتج وتجربة الاستخدام", "text-sm", TEXT, "700"),
+                text("رأيك في المنتج وتجربة الاستخدام", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("{{ reviewText.length }} / 500", "text-2xs", MUTED),
             ],
         ),
@@ -2643,7 +2643,7 @@ review_photos_card = card(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("إضافة صور أو فيديو المنتج (اختياري)", "text-sm", TEXT, "700"),
+                text("إضافة صور أو فيديو المنتج (اختياري)", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("ساعد الآخرين برؤية تفاصيل الاستخدام الواقعية", "text-2xs", MUTED),
             ],
         ),
@@ -2667,7 +2667,7 @@ review_photos_card = card(
                     },
                     children=[
                         icon("lucide-camera", BLUE_DARK, {"fontSize": "22px"}),
-                        text("الصور والفيديو", "text-2xs", BLUE_DARK, "600"),
+                        text("الصور والفيديو", "text-2xs", BLUE_DARK, "var(--souq-weight-medium)"),
                         text("حتى 5 صور", "text-2xs", MUTED),
                     ],
                     events=run("click", "addPhoto()"),
@@ -2699,7 +2699,7 @@ recommend_row = div(
                 "flex": "1",
             },
             children=[
-                text("هل تنصح بهذا المنتج للآخرين؟", "text-sm", TEXT, "700"),
+                text("هل تنصح بهذا المنتج للآخرين؟", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("توصيتك تظهر ككلمة ثقة في الصفحة الرئيسية", "text-2xs", MUTED),
             ],
         ),
@@ -2762,7 +2762,7 @@ review_submit_bar = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("+50 نقطة", "text-base", GREEN, "700"),
+                text("+50 نقطة", "text-base", GREEN, "var(--souq-weight-bold)"),
                 text("مكافأة التقييم", "text-2xs", MUTED),
             ],
         ),
@@ -2790,15 +2790,15 @@ review_sidebar = div(
     children=[
         card(
             [
-                text("مكافأتك", "text-base", TEXT, "700"),
-                text("{{ points }}", "text-2xl", BLUE_DARK, "700"),
+                text("مكافأتك", "text-base", TEXT, "var(--souq-weight-bold)"),
+                text("{{ points }}", "text-2xl", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("نقطة متاحة الآن • ستحصل على 50 نقطة بعد النشر", "text-2xs", MUTED),
             ],
             margin="0px",
         ),
         card(
             [
-                text("كيف تكتب تقييماً مفيداً؟", "text-base", TEXT, "700"),
+                text("كيف تكتب تقييماً مفيداً؟", "text-base", TEXT, "var(--souq-weight-bold)"),
                 text("• اذكر مطابقة المنتج للوصف", "text-xs", MUTED),
                 text("• اشرح جودة التغليف وسرعة التوصيل", "text-xs", MUTED),
                 text("• أضف صوراً واقعية إن أمكن", "text-xs", MUTED),
@@ -2932,8 +2932,8 @@ forgot_tree = phone_shell(
         form_body([
             labelled_input("رقم الهاتف", "phone", "771234567", "lucide-smartphone", "tel", "استخدم الرقم الذي سجلت به حسابك"),
             error_line("errorMessage"),
-            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "600")]),
-            div(styles={"backgroundColor": BG, "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!demoCode }}", children=[text("{{ demoCode }}", "text-sm", BLUE_DARK, "700", styles={"direction": "ltr"})]),
+            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")]),
+            div(styles={"backgroundColor": BG, "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!demoCode }}", children=[text("{{ demoCode }}", "text-sm", BLUE_DARK, "var(--souq-weight-bold)", styles={"direction": "ltr"})]),
             wide_button("إرسال رمز الاستعادة", "requestCode()"),
             div(visibility="{{ codeSent }}", styles={"padding": "4px 0px"}, children=[wide_button("متابعة إعادة التعيين", "goReset()", outline=True)]),
         ]),
@@ -2989,7 +2989,7 @@ reset_tree = phone_shell(
             labelled_input("رمز الاستعادة", "code", "482915", "lucide-shield-check", "text", "الرمز المكون من 6 أرقام", "left"),
             labelled_input("كلمة المرور الجديدة", "password", "6 أحرف على الأقل", "lucide-lock", "password"),
             error_line("errorMessage"),
-            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "600")]),
+            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "8px", "padding": "8px 10px"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")]),
             wide_button("تحديث كلمة المرور", "submitReset()"),
             inline_button("العودة لتسجيل الدخول", "router.push('/login')"),
         ]),

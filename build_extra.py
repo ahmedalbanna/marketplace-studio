@@ -30,7 +30,7 @@ HEADER = div(
                     children=[icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})],
                     events=run("click", "router.back()"),
                 ),
-                text("صفحة المتجر", "text-lg", TEXT, "700"),
+                text("صفحة المتجر", "text-lg", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -70,7 +70,7 @@ store_chip = div(
             "{{ dataItem.name }}",
             "text-xs",
             "{{ activeStoreId === dataItem.id ? 'var(--souq-surface)' : 'var(--souq-ink)' }}",
-            "700",
+            "var(--souq-weight-bold)",
         ),
         text(
             "★ {{ dataItem.rating }} • {{ dataItem.category }}",
@@ -104,7 +104,7 @@ hero_avatar = div(
         "justifyContent": "center",
         "flexShrink": "0",
     },
-    children=[text("{{ activeStore.letter }}", "text-2xl", WHITE, "700")],
+    children=[text("{{ activeStore.letter }}", "text-2xl", WHITE, "var(--souq-weight-bold)")],
 )
 
 hero_actions = div(
@@ -121,7 +121,7 @@ hero_actions = div(
                     "{{ following ? 'متابَع ✓' : 'متابعة المتجر' }}",
                     "text-sm",
                     "{{ following ? 'var(--souq-primary-dark)' : 'var(--souq-surface)' }}",
-                    "700",
+                    "var(--souq-weight-bold)",
                 )
             ],
             events=run("click", "toggleFollow()"),
@@ -132,7 +132,7 @@ hero_actions = div(
                 "borderRadius": "8px",
                 "padding": "9px 14px",
             },
-            children=[text("مشاركة", "text-sm", WHITE, "700")],
+            children=[text("مشاركة", "text-sm", WHITE, "var(--souq-weight-bold)")],
             events=run("click", "shareStore()"),
         ),
     ],
@@ -166,7 +166,7 @@ store_hero = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "7px"},
                     children=[
-                        text("{{ activeStore.name }}", "text-2xl", WHITE, "700", "h1"),
+                        text("{{ activeStore.name }}", "text-2xl", WHITE, "var(--souq-weight-bold)", "h1"),
                         div(
                             visibility="{{ activeStore.verified }}",
                             styles={
@@ -174,7 +174,7 @@ store_hero = div(
                                 "borderRadius": "9999px",
                                 "padding": "2px 8px",
                             },
-                            children=[text("موثق", "text-2xs", WHITE, "700")],
+                            children=[text("موثق", "text-2xs", WHITE, "var(--souq-weight-bold)")],
                         ),
                     ],
                 ),
@@ -186,7 +186,7 @@ store_hero = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "8px"},
                     children=[
-                        text("★ {{ activeStore.rating }}", "text-base", WHITE, "700"),
+                        text("★ {{ activeStore.rating }}", "text-base", WHITE, "var(--souq-weight-bold)"),
                         text(
                             "• {{ reviewsCount }} تقييم من المشترين",
                             "text-sm",
@@ -216,7 +216,7 @@ for value, label, color in [
                 "flex": "1",
             },
             children=[
-                text(value, "text-base", color, "700"),
+                text(value, "text-base", color, "var(--souq-weight-bold)"),
                 text(label, "text-2xs", "var(--souq-primary-soft)"),
             ],
         )
@@ -236,9 +236,9 @@ store_stats = div(
 
 
 def section_title(label, action=None, script=None):
-    kids = [text(label, "text-lg", TEXT, "700")]
+    kids = [text(label, "text-lg", TEXT, "var(--souq-weight-bold)")]
     if action:
-        kids.append(text(action, "text-sm", BLUE_DARK, "600"))
+        kids.append(text(action, "text-sm", BLUE_DARK, "var(--souq-weight-medium)"))
     return div(
         styles={
             "display": "flex",
@@ -286,7 +286,7 @@ store_product_card = div(
                         "borderRadius": "4px",
                         "padding": "2px 6px",
                     },
-                    children=[text("{{ dataItem.discount }}", "text-2xs", WHITE, "700")],
+                    children=[text("{{ dataItem.discount }}", "text-2xs", WHITE, "var(--souq-weight-bold)")],
                 ),
                 div(
                     styles={
@@ -325,7 +325,7 @@ store_product_card = div(
                     "{{ dataItem.name }}",
                     "text-sm",
                     TEXT,
-                    "700",
+                    "var(--souq-weight-bold)",
                     styles={"minHeight": "38px", "lineHeight": "1.4"},
                 ),
                 div(
@@ -339,7 +339,7 @@ store_product_card = div(
                         ),
                     ],
                 ),
-                text("{{ dataItem.priceLabel }} ر.ي", "text-base", BLUE_DARK, "700"),
+                text("{{ dataItem.priceLabel }} ر.ي", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 block(
                     "Button",
                     props={
@@ -382,9 +382,9 @@ about_card = div(
         "padding": "14px",
     },
     children=[
-        text("عن المتجر", "text-base", TEXT, "700"),
+        text("عن المتجر", "text-base", TEXT, "var(--souq-weight-bold)"),
         text("{{ storeDescription }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
-        text("التخصصات", "text-sm", TEXT, "700"),
+        text("التخصصات", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("{{ subcategoryLabel }}", "text-xs", MUTED),
     ],
 )
@@ -399,26 +399,26 @@ trust_card = div(
         "padding": "14px",
     },
     children=[
-        text("لماذا تتسوق من هذا المتجر؟", "text-base", "var(--souq-success-dark)", "700"),
+        text("لماذا تتسوق من هذا المتجر؟", "text-base", "var(--souq-success-dark)", "var(--souq-weight-bold)"),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-badge-check", GREEN, {"fontSize": "17px"}),
-                text("متجر موثق من سوق اليمن", "text-xs", "var(--souq-success)", "700"),
+                text("متجر موثق من سوق اليمن", "text-xs", "var(--souq-success)", "var(--souq-weight-bold)"),
             ],
         ),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-truck", GREEN, {"fontSize": "17px"}),
-                text("توصيل إلى جميع المحافظات", "text-xs", "var(--souq-success)", "700"),
+                text("توصيل إلى جميع المحافظات", "text-xs", "var(--souq-success)", "var(--souq-weight-bold)"),
             ],
         ),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-rotate-ccw", GREEN, {"fontSize": "17px"}),
-                text("إرجاع مجاني خلال 12 يوماً", "text-xs", "var(--souq-success)", "700"),
+                text("إرجاع مجاني خلال 12 يوماً", "text-xs", "var(--souq-success)", "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -435,7 +435,7 @@ contact_card = div(
         "padding": "14px",
     },
     children=[
-        text("تواصل مع المتجر", "text-base", TEXT, "700"),
+        text("تواصل مع المتجر", "text-base", TEXT, "var(--souq-weight-bold)"),
         text(
             "للاستفسار عن المنتجات أو التوصيل، تواصل مع فريق المتجر مباشرة.",
             "text-xs",
@@ -594,14 +594,14 @@ address = div(
                 "flex": "1",
             },
             children=[
-                text("عنوان التوصيل", "text-sm", TEXT, "700"),
+                text("عنوان التوصيل", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("{{ addressLabel }}", "text-xs", MUTED),
                 text("{{ addressPhone }}", "text-xs", MUTED),
             ],
         ),
         div(
             styles={"padding": "4px 2px"},
-            children=[text("{{ addressAction }}", "text-xs", BLUE_DARK, "700")],
+            children=[text("{{ addressAction }}", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
             events=run("click", "router.push('/address')"),
         ),
     ],
@@ -616,7 +616,7 @@ payment = div(
         "padding": "16px 16px 0px",
     },
     children=[
-        text("طريقة الدفع", "text-base", TEXT, "700"),
+        text("طريقة الدفع", "text-base", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "flex",
@@ -629,7 +629,7 @@ payment = div(
             },
             children=[
                 icon("lucide-wallet", BLUE_DARK, {"fontSize": "20px"}),
-                text("المحفظة الإلكترونية", "text-sm", TEXT, "700", styles={"flex": "1"}),
+                text("المحفظة الإلكترونية", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
                     "{{ payment === 'wallet' ? 'var(--souq-primary)' : 'transparent' }}",
@@ -650,7 +650,7 @@ payment = div(
             },
             children=[
                 icon("lucide-banknote", MUTED, {"fontSize": "20px"}),
-                text("الدفع عند الاستلام", "text-sm", TEXT, "600", styles={"flex": "1"}),
+                text("الدفع عند الاستلام", "text-sm", TEXT, "var(--souq-weight-medium)", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
                     "{{ payment === 'cod' ? 'var(--souq-primary)' : 'transparent' }}",
@@ -693,11 +693,11 @@ checkout_item_row = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px", "flex": "1"},
             children=[
-                text("{{ dataItem.name }}", "text-xs", TEXT, "700"),
+                text("{{ dataItem.name }}", "text-xs", TEXT, "var(--souq-weight-bold)"),
                 text("الكمية {{ dataItem.qty }}", "text-2xs", MUTED),
             ],
         ),
-        text("{{ dataItem.lineTotal }} ر.ي", "text-xs", BLUE_DARK, "700"),
+        text("{{ dataItem.lineTotal }} ر.ي", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
     ],
 )
 
@@ -718,27 +718,27 @@ summary = div(
         "padding": "14px",
     },
     children=[
-        text("ملخص الطلب", "text-base", TEXT, "700"),
+        text("ملخص الطلب", "text-base", TEXT, "var(--souq-weight-bold)"),
         checkout_items,
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
             children=[
                 text("المنتجات ({{ cartCount }})", "text-sm", MUTED),
-                text("{{ totalLabel }}", "text-sm", TEXT, "600"),
+                text("{{ totalLabel }}", "text-sm", TEXT, "var(--souq-weight-medium)"),
             ],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
             children=[
                 text("الشحن", "text-sm", MUTED),
-                text("مجاني", "text-sm", GREEN, "700"),
+                text("مجاني", "text-sm", GREEN, "var(--souq-weight-bold)"),
             ],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between", "visibility": "{{ !!couponLabel }}"},
             children=[
                 text("الخصم", "text-sm", MUTED),
-                text("- {{ discountLabel }}", "text-sm", GREEN, "700"),
+                text("- {{ discountLabel }}", "text-sm", GREEN, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -750,8 +750,8 @@ summary = div(
                 "marginTop": "6px",
             },
             children=[
-                text("الإجمالي بعد الخصم", "text-sm", TEXT, "700"),
-                text("{{ grandTotalLabel }}", "text-lg", BLUE_DARK, "700"),
+                text("الإجمالي بعد الخصم", "text-sm", TEXT, "var(--souq-weight-bold)"),
+                text("{{ grandTotalLabel }}", "text-lg", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -768,7 +768,7 @@ promo = div(
         "padding": "14px",
     },
     children=[
-        text("كود الخصم", "text-sm", TEXT, "700"),
+        text("كود الخصم", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={"display": "flex", "gap": "8px"},
             children=[
@@ -781,8 +781,8 @@ promo = div(
             styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
             visibility="{{ !!promoLabel }}",
             children=[
-                text("{{ promoLabel }}", "text-xs", GREEN, "700"),
-                div(children=[text("إزالة", "text-xs", RED, "700")], events=run("click", "clearPromo()")),
+                text("{{ promoLabel }}", "text-xs", GREEN, "var(--souq-weight-bold)"),
+                div(children=[text("إزالة", "text-xs", RED, "var(--souq-weight-bold)")], events=run("click", "clearPromo()")),
             ],
         ),
     ],
@@ -800,7 +800,7 @@ success = div(
     children=[
         icon("lucide-shield-check", GREEN, {"fontSize": "18px"}),
         text(
-            "دفع آمن ومحمي • استرداد كامل إن لم يصل طلبك", "text-xs", "var(--souq-success-dark)", "600"
+            "دفع آمن ومحمي • استرداد كامل إن لم يصل طلبك", "text-xs", "var(--souq-success-dark)", "var(--souq-weight-medium)"
         ),
     ],
 )
@@ -824,7 +824,7 @@ place = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("{{ totalLabel }}", "text-lg", TEXT, "700"),
+                text("{{ totalLabel }}", "text-lg", TEXT, "var(--souq-weight-bold)"),
                 text(
                     "{{ cartCount }} {{ cartCount === 1 ? 'منتج' : 'منتجات' }}",
                     "text-2xs",
@@ -994,39 +994,39 @@ success_summary = div(
     children=[
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("رقم الطلب", "text-sm", MUTED), text("#{{ orderId }}", "text-sm", TEXT, "700")],
+            children=[text("رقم الطلب", "text-sm", MUTED), text("#{{ orderId }}", "text-sm", TEXT, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("حالة الطلب", "text-sm", MUTED), text("{{ statusLabel }}", "text-sm", GREEN, "700")],
+            children=[text("حالة الطلب", "text-sm", MUTED), text("{{ statusLabel }}", "text-sm", GREEN, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("المجموع الفرعي", "text-sm", MUTED), text("{{ subtotalLabel }}", "text-sm", TEXT, "600")],
+            children=[text("المجموع الفرعي", "text-sm", MUTED), text("{{ subtotalLabel }}", "text-sm", TEXT, "var(--souq-weight-medium)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("الخصم", "text-sm", MUTED), text("{{ discountLabel }}", "text-sm", GREEN, "700")],
+            children=[text("الخصم", "text-sm", MUTED), text("{{ discountLabel }}", "text-sm", GREEN, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("كود الخصم", "text-sm", MUTED), text("{{ couponLabel }}", "text-sm", TEXT, "600")],
+            children=[text("كود الخصم", "text-sm", MUTED), text("{{ couponLabel }}", "text-sm", TEXT, "var(--souq-weight-medium)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("رقم التتبع", "text-sm", MUTED), text("{{ trackingLabel }}", "text-sm", BLUE_DARK, "700", styles={"direction": "ltr"})],
+            children=[text("رقم التتبع", "text-sm", MUTED), text("{{ trackingLabel }}", "text-sm", BLUE_DARK, "var(--souq-weight-bold)", styles={"direction": "ltr"})],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("الإجمالي", "text-sm", MUTED), text("{{ totalLabel }}", "text-base", BLUE_DARK, "700")],
+            children=[text("الإجمالي", "text-sm", MUTED), text("{{ totalLabel }}", "text-base", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("طريقة الدفع", "text-sm", MUTED), text("{{ paymentLabel }}", "text-sm", TEXT, "700")],
+            children=[text("طريقة الدفع", "text-sm", MUTED), text("{{ paymentLabel }}", "text-sm", TEXT, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("التوصيل", "text-sm", MUTED), text("{{ addressLabel }}", "text-sm", TEXT, "700")],
+            children=[text("التوصيل", "text-sm", MUTED), text("{{ addressLabel }}", "text-sm", TEXT, "var(--souq-weight-bold)")],
         ),
     ],
 )
@@ -1053,7 +1053,7 @@ success_content = div(
     },
     children=[
         success_icon,
-        text("تم تأكيد طلبك!", "text-2xl", TEXT, "700", "h1"),
+        text("تم تأكيد طلبك!", "text-2xl", TEXT, "var(--souq-weight-bold)", "h1"),
         text("سنتواصل معك عند تجهيز الطلب، ويمكنك متابعة الحالة في أي وقت.", "text-sm", MUTED, tag="p", styles={"textAlign": "center"}),
         success_summary,
         success_actions,
@@ -1119,7 +1119,7 @@ write_page(
 reviews_header = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "4px", "padding": "16px 16px 0px"},
     children=[
-        text("{{ productName }}", "text-xl", TEXT, "700", "h1"),
+        text("{{ productName }}", "text-xl", TEXT, "var(--souq-weight-bold)", "h1"),
         text("تقييمات العملاء • {{ productRating }} من 5 • {{ items.length }} مراجعة", "text-xs", MUTED),
     ],
 )
@@ -1127,10 +1127,10 @@ reviews_header = div(
 reviews_filters = div(
     styles={"display": "flex", "gap": "8px", "overflowX": "auto", "padding": "12px 16px"},
     children=[
-        div(styles={"backgroundColor": "{{ filter === 'all' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("الكل", "text-xs", "var(--souq-surface)", "700")], events=run("click", "filter.value = 'all'")),
-        div(styles={"backgroundColor": "{{ filter === '5' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("5 نجوم", "text-xs", "{{ filter === '5' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "700")], events=run("click", "filter.value = '5'")),
-        div(styles={"backgroundColor": "{{ filter === '4' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("4 نجوم", "text-xs", "{{ filter === '4' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "700")], events=run("click", "filter.value = '4'")),
-        div(styles={"backgroundColor": "{{ filter === '3' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("3 نجوم", "text-xs", "{{ filter === '3' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "700")], events=run("click", "filter.value = '3'")),
+        div(styles={"backgroundColor": "{{ filter === 'all' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("الكل", "text-xs", "var(--souq-surface)", "var(--souq-weight-bold)")], events=run("click", "filter.value = 'all'")),
+        div(styles={"backgroundColor": "{{ filter === '5' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("5 نجوم", "text-xs", "{{ filter === '5' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '5'")),
+        div(styles={"backgroundColor": "{{ filter === '4' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("4 نجوم", "text-xs", "{{ filter === '4' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '4'")),
+        div(styles={"backgroundColor": "{{ filter === '3' ? 'var(--souq-primary)' : 'var(--souq-surface-muted)' }}", "borderRadius": "9999px", "padding": "6px 12px"}, children=[text("3 نجوم", "text-xs", "{{ filter === '3' ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-bold)")], events=run("click", "filter.value = '3'")),
     ],
 )
 
@@ -1138,8 +1138,8 @@ reviews_card = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "8px", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "12px", "padding": "14px"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
-            text("{{ dataItem.author }}", "text-sm", TEXT, "700"),
-            text("{{ dataItem.stars }}", "text-sm", ORANGE, "700", styles={"direction": "ltr"}),
+            text("{{ dataItem.author }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
+            text("{{ dataItem.stars }}", "text-sm", ORANGE, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
         ]),
         text("{{ dataItem.date }}", "text-2xs", MUTED),
         text("{{ dataItem.text }}", "text-sm", MUTED, tag="p", styles={"lineHeight": "1.7"}),
@@ -1195,8 +1195,8 @@ write_page(
 notifications_header = div(
     styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "10px", "padding": "16px 16px 0px"},
     children=[
-        div(styles={"display": "flex", "flexDirection": "column", "gap": "2px"}, children=[text("الإشعارات", "text-xl", TEXT, "700"), text("{{ unread }} غير مقروء", "text-xs", MUTED)]),
-        div(children=[text("تعليم الكل كمقروء", "text-xs", BLUE_DARK, "700")], events=run("click", "readAll()")),
+        div(styles={"display": "flex", "flexDirection": "column", "gap": "2px"}, children=[text("الإشعارات", "text-xl", TEXT, "var(--souq-weight-bold)"), text("{{ unread }} غير مقروء", "text-xs", MUTED)]),
+        div(children=[text("تعليم الكل كمقروء", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")], events=run("click", "readAll()")),
     ],
 )
 
@@ -1205,7 +1205,7 @@ notification_row = div(
     children=[
         icon("{{ dataItem.icon }}", "{{ dataItem.read ? 'var(--souq-ink-subtle)' : 'var(--souq-primary)' }}", {"fontSize": "20px"}),
         div(styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"}, children=[
-            text("{{ dataItem.title }}", "text-sm", TEXT, "700"),
+            text("{{ dataItem.title }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
             text("{{ dataItem.detail }}", "text-xs", MUTED),
             text("{{ dataItem.time }}", "text-2xs", LIGHT),
         ]),

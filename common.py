@@ -115,7 +115,7 @@ def reset_demo_button():
         mobile={"left": "12px", "bottom": "140px", "padding": "6px 8px"},
         children=[
             icon("lucide-rotate-ccw", MUTED, {"fontSize": "15px"}),
-            text("إعادة تعيين", "text-2xs", MUTED, "700"),
+            text("إعادة تعيين", "text-2xs", MUTED, "var(--souq-weight-bold)"),
         ],
         events=run(
             "click",
@@ -171,7 +171,7 @@ def phone_shell(children, active=None, action_bar=False):
             },
             children=[
                 icon(ic, color, {"fontSize": "22px"}),
-                text(label, "text-xs", color, "600"),
+                text(label, "text-xs", color, "var(--souq-weight-medium)"),
             ],
             events=run("click", script) if script else None,
         )
@@ -232,7 +232,7 @@ def phone_shell(children, active=None, action_bar=False):
     def top_link(label, script):
         return div(
             styles={"padding": "6px 4px"},
-            children=[text(label, "text-sm", MUTED, "600")],
+            children=[text(label, "text-sm", MUTED, "var(--souq-weight-medium)")],
             events=run("click", script) if script else None,
         )
 
@@ -258,8 +258,8 @@ def phone_shell(children, active=None, action_bar=False):
                             "gap": "2px",
                         },
                         children=[
-                            text("سوق اليمن", "text-base", TEXT, "700"),
-                            text("SOUQ YEMEN", "text-2xs", MUTED, "600"),
+                            text("سوق اليمن", "text-base", TEXT, "var(--souq-weight-bold)"),
+                            text("SOUQ YEMEN", "text-2xs", MUTED, "var(--souq-weight-medium)"),
                         ],
                     ),
                 ],
@@ -306,7 +306,7 @@ def phone_shell(children, active=None, action_bar=False):
                             "borderRadius": "8px",
                             "padding": "8px 14px",
                         },
-                        children=[text("حسابي", "text-xs", WHITE, "700")],
+                        children=[text("حسابي", "text-xs", WHITE, "var(--souq-weight-bold)")],
                         events=run("click", "router.push('/account')"),
                     ),
                 ],
@@ -354,7 +354,7 @@ def simple_header(title, icon_left="lucide-arrow-right"):
                 styles={"display": "flex", "alignItems": "center", "gap": "8px"},
                 children=[
                     icon(icon_left, TEXT, {"fontSize": "22px"}),
-                    text(title, "text-lg", TEXT, "700"),
+                    text(title, "text-lg", TEXT, "var(--souq-weight-bold)"),
                 ],
             ),
             div(

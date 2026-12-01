@@ -129,8 +129,8 @@ phone = div(
 brand = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
     children=[
-        text("سوق اليمن", "text-xl", TEXT, "700"),
-        text("SOUQ YEMEN", "text-xs", MUTED, "600"),
+        text("سوق اليمن", "text-xl", TEXT, "var(--souq-weight-bold)"),
+        text("SOUQ YEMEN", "text-xs", MUTED, "var(--souq-weight-medium)"),
     ],
 )
 
@@ -148,7 +148,7 @@ cart_badge = div(
         "justifyContent": "center",
         "padding": "0px 4px",
     },
-    children=[text("{{ cartCount }}", "text-2xs", WHITE, "700")],
+    children=[text("{{ cartCount }}", "text-2xs", WHITE, "var(--souq-weight-bold)")],
 )
 
 cart_btn = div(
@@ -243,12 +243,12 @@ hero_badge = div(
         "borderRadius": "9999px",
         "padding": "4px 10px",
     },
-    children=[text("ضمان لك ولا للبيع", "text-sm", "var(--souq-primary-dark)", "600")],
+    children=[text("ضمان لك ولا للبيع", "text-sm", "var(--souq-primary-dark)", "var(--souq-weight-medium)")],
 )
 
 hero_cta = div(
     styles={"backgroundColor": WHITE, "borderRadius": "8px", "padding": "10px 18px"},
-    children=[text("تصفح العروض", "text-base", BLUE_DARK, "700")],
+    children=[text("تصفح العروض", "text-base", BLUE_DARK, "var(--souq-weight-bold)")],
     events=run("click", "router.push('/explore')"),
 )
 
@@ -258,7 +258,7 @@ hero_cta2 = div(
         "borderRadius": "8px",
         "padding": "10px 18px",
     },
-    children=[text("كن شريكاً", "text-base", WHITE, "700")],
+    children=[text("كن شريكاً", "text-base", WHITE, "var(--souq-weight-bold)")],
     events=run("click", "router.push('/vendor/apply')"),
 )
 
@@ -286,7 +286,7 @@ hero_image = div(
                 "borderRadius": "8px",
                 "padding": "6px 10px",
             },
-            children=[text("تشكيلة واسعة من المنتجات", "text-sm", BLUE_DARK, "700")],
+            children=[text("تشكيلة واسعة من المنتجات", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
     ],
 )
@@ -299,13 +299,13 @@ hero_text = div(
             "سوق اليمن • من قلب اليمن للجميع",
             "text-lg",
             "var(--souq-primary-soft)",
-            "600",
+            "var(--souq-weight-medium)",
         ),
         text(
             "سوّق من أفضل المتاجر في اليمن",
             "text-3xl",
             WHITE,
-            "700",
+            "var(--souq-weight-bold)",
             "h1",
             {"lineHeight": "1.3"},
         ),
@@ -351,14 +351,14 @@ hero = div(
 def section_title(label, action=None, sub=None, action_route=None):
     right = div(
         styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
-        children=[text(label, "text-xl", TEXT, "600")]
+        children=[text(label, "text-xl", TEXT, "var(--souq-weight-medium)")]
         + ([text(sub, "text-xs", MUTED)] if sub else []),
     )
     kids = [right]
     if action:
         kids.append(
             div(
-                children=[text(action, "text-base", BLUE_DARK, "600")],
+                children=[text(action, "text-base", BLUE_DARK, "var(--souq-weight-medium)")],
                 events=run("click", "router.push('%s')" % action_route) if action_route else None,
             )
         )
@@ -405,7 +405,7 @@ for cat in [
                 "gap": "8px",
                 "minWidth": "76px",
             },
-            children=[circle, text(cat["label"], "text-sm", TEXT, "600"), text(str(cat["count"]) + (" منتج" if cat["count"] == 1 else " منتجات"), "text-xs", MUTED)],
+            children=[circle, text(cat["label"], "text-sm", TEXT, "var(--souq-weight-medium)"), text(str(cat["count"]) + (" منتج" if cat["count"] == 1 else " منتجات"), "text-xs", MUTED)],
             events=run("click", "router.push('/category/%s')" % cat["id"]),
         )
     )
@@ -430,14 +430,14 @@ deal_badge = div(
         "borderRadius": "4px",
         "padding": "2px 8px",
     },
-    children=[text("خصم 50% - لفترة محدودة", "text-sm", RED, "700")],
+    children=[text("خصم 50% - لفترة محدودة", "text-sm", RED, "var(--souq-weight-bold)")],
 )
 
 deal_price = div(
     styles={"display": "flex", "alignItems": "baseline", "gap": "8px"},
     children=[
         text("24,000 ر.ي", "text-base", LIGHT, styles={"textDecoration": "line-through"}),
-        text("12,000 ر.ي", "text-2xl", RED, "700"),
+        text("12,000 ر.ي", "text-2xl", RED, "var(--souq-weight-bold)"),
     ],
 )
 
@@ -464,11 +464,11 @@ deal_info = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "8px", "flex": "1"},
     children=[
         deal_badge,
-        text("سماعات لاسلكية بعزل للصوت", "text-xl", TEXT, "600", styles={"lineHeight": "1.3"}),
+        text("سماعات لاسلكية بعزل للصوت", "text-xl", TEXT, "var(--souq-weight-medium)", styles={"lineHeight": "1.3"}),
         text("محافظة صنعاء", "text-sm", MUTED),
         deal_price,
         progress,
-        text("بقي 3 فقط!", "text-sm", ORANGE, "600"),
+        text("بقي 3 فقط!", "text-sm", ORANGE, "var(--souq-weight-medium)"),
     ],
 )
 
@@ -527,7 +527,7 @@ product_image = div(
                 "borderRadius": "4px",
                 "padding": "2px 6px",
             },
-            children=[text("{{ dataItem.discount }}", "text-2xs", WHITE, "700")],
+            children=[text("{{ dataItem.discount }}", "text-2xs", WHITE, "var(--souq-weight-bold)")],
         ),
         div(
             styles={
@@ -573,7 +573,7 @@ product_body = div(
             "{{ dataItem.name }}",
             "text-base",
             TEXT,
-            "600",
+            "var(--souq-weight-medium)",
             styles={
                 "minHeight": "44px",
                 "lineHeight": "1.4",
@@ -588,7 +588,7 @@ product_body = div(
                 ),
             ],
         ),
-        text("{{ dataItem.priceLabel }} ر.ي", "text-xl", BLUE_DARK, "700"),
+        text("{{ dataItem.priceLabel }} ر.ي", "text-xl", BLUE_DARK, "var(--souq-weight-bold)"),
         block(
             "Button",
             props={
@@ -650,7 +650,7 @@ for ic, label in [
             },
             children=[
                 icon(ic, BLUE_DARK, {"fontSize": "22px"}),
-                text(label, "text-sm", MUTED, "600"),
+                text(label, "text-sm", MUTED, "var(--souq-weight-medium)"),
             ],
         )
     )
@@ -682,7 +682,7 @@ def nav_item(ic, label, color, script=None):
         },
         children=[
             icon(ic, color, {"fontSize": "22px"}),
-            text(label, "text-sm", color, "600"),
+            text(label, "text-sm", color, "var(--souq-weight-medium)"),
         ],
         events=run("click", script) if script else None,
     )

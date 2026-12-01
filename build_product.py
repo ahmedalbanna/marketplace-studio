@@ -20,7 +20,7 @@ HEADER = div(
                     children=[icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})],
                     events=run("click", "router.back()"),
                 ),
-                text("تفاصيل المنتج", "text-base", TEXT, "700"),
+                text("تفاصيل المنتج", "text-base", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -123,12 +123,12 @@ breadcrumb = div(
         text("/", "text-xs", LIGHT),
         text("هواتف", "text-xs", MUTED),
         text("/", "text-xs", LIGHT),
-        text("سامسونج", "text-xs", BLUE_DARK, "600"),
+        text("سامسونج", "text-xs", BLUE_DARK, "var(--souq-weight-medium)"),
     ],
     events=run("click", "router.push('/explore')"),
 )
 
-title = text("{{ product.name }}", "text-3xl", TEXT, "700", "h1", {"marginTop": "4px", "lineHeight": "1.3"})
+title = text("{{ product.name }}", "text-3xl", TEXT, "var(--souq-weight-bold)", "h1", {"marginTop": "4px", "lineHeight": "1.3"})
 
 vendor_line = div(
     styles={
@@ -138,7 +138,7 @@ vendor_line = div(
         "marginTop": "6px",
     },
     children=[
-        text("{{ product.vendor }}", "text-sm", GREEN, "700"),
+        text("{{ product.vendor }}", "text-sm", GREEN, "var(--souq-weight-bold)"),
         icon("lucide-badge-check", GREEN, {"fontSize": "14px"}),
         text("• {{ product.reviews }} تقييم ({{ product.rating }} ★)", "text-sm", MUTED),
     ],
@@ -153,7 +153,7 @@ review_link = div(
     },
     children=[
         icon("lucide-pen-line", BLUE_DARK, {"fontSize": "15px"}),
-        text("اكتب تقييماً وشارك تجربتك", "text-sm", BLUE_DARK, "700"),
+        text("اكتب تقييماً وشارك تجربتك", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
     ],
     events=run("click", "router.push('/review/' + product.id)"),
 )
@@ -166,7 +166,7 @@ price_row = div(
         "marginTop": "10px",
     },
     children=[
-        text("{{ unitPriceLabel }} ر.ي", "text-3xl", TEXT, "700"),
+        text("{{ unitPriceLabel }} ر.ي", "text-3xl", TEXT, "var(--souq-weight-bold)"),
         text(
             "{{ oldPriceLabel }}",
             "text-sm",
@@ -179,7 +179,7 @@ price_row = div(
                 "borderRadius": "4px",
                 "padding": "2px 6px",
             },
-            children=[text("خصم {{ product.discount }}", "text-xs", RED, "700")],
+            children=[text("خصم {{ product.discount }}", "text-xs", RED, "var(--souq-weight-bold)")],
         ),
     ],
 )
@@ -212,7 +212,7 @@ guarantee = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("ضمان لك ولا للبيع", "text-sm", "var(--souq-success-dark)", "700"),
+                text("ضمان لك ولا للبيع", "text-sm", "var(--souq-success-dark)", "var(--souq-weight-bold)"),
                 text("استرداد كامل إن لم يطابق المنتج الوصف", "text-sm", "var(--souq-success)"),
             ],
         ),
@@ -240,7 +240,7 @@ store_row = div(
                 "alignItems": "center",
                 "justifyContent": "center",
             },
-            children=[text("س", "text-base", WHITE, "700")],
+            children=[text("س", "text-base", WHITE, "var(--souq-weight-bold)")],
         ),
         div(
             styles={
@@ -250,7 +250,7 @@ store_row = div(
                 "flex": "1",
             },
             children=[
-                text("{{ product.vendor }}", "text-base", TEXT, "700"),
+                text("{{ product.vendor }}", "text-base", TEXT, "var(--souq-weight-bold)"),
                 text("تقييم المتجر 4.8 ★ • 1,420 تقييم", "text-xs", MUTED),
             ],
         ),
@@ -260,7 +260,7 @@ store_row = div(
                 "borderRadius": "8px",
                 "padding": "6px 10px",
             },
-            children=[text("زيارة المتجر", "text-sm", BLUE_DARK, "700")],
+            children=[text("زيارة المتجر", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")],
             events=run("click", "router.push('/store')"),
         ),
     ],
@@ -314,7 +314,7 @@ def chooser(label, selected_label, options, kind, state):
                             opt_label,
                             "text-xs",
                             "{{ " + selected + " ? 'var(--souq-surface)' : 'var(--souq-ink)' }}",
-                            "700",
+                            "var(--souq-weight-bold)",
                         )
                     ],
                     events=run("click", click),
@@ -332,7 +332,7 @@ def chooser(label, selected_label, options, kind, state):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "6px"},
                 children=[
-                    text(label, "text-sm", TEXT, "700"),
+                    text(label, "text-sm", TEXT, "var(--souq-weight-bold)"),
                     text("{{ " + selected_label + " }}", "text-sm", MUTED),
                 ],
             ),
@@ -352,7 +352,7 @@ quantity = div(
         "marginTop": "14px",
     },
     children=[
-        text("الكمية", "text-base", TEXT, "700"),
+        text("الكمية", "text-base", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "flex",
@@ -365,13 +365,13 @@ quantity = div(
             children=[
                 div(
                     styles={"padding": "2px 4px"},
-                    children=[text("+", "text-base", BLUE_DARK, "700")],
+                    children=[text("+", "text-base", BLUE_DARK, "var(--souq-weight-bold)")],
                     events=run("click", "qty.value = Math.min(3, qty.value + 1)"),
                 ),
-                text("{{ qty }}", "text-sm", TEXT, "700"),
+                text("{{ qty }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 div(
                     styles={"padding": "2px 4px"},
-                    children=[text("−", "text-base", BLUE_DARK, "700")],
+                    children=[text("−", "text-base", BLUE_DARK, "var(--souq-weight-bold)")],
                     events=run("click", "qty.value = Math.max(1, qty.value - 1)"),
                 ),
             ],
@@ -398,7 +398,7 @@ info_tiles = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
                     children=[
-                        text("ضمان محلي", "text-sm", TEXT, "700"),
+                        text("ضمان محلي", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         text("لمدة سنة", "text-2xs", MUTED),
                     ],
                 ),
@@ -419,7 +419,7 @@ info_tiles = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
                     children=[
-                        text("إرجاع مجاني", "text-sm", TEXT, "700"),
+                        text("إرجاع مجاني", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         text("خلال 12 يوماً", "text-2xs", MUTED),
                     ],
                 ),
@@ -446,7 +446,7 @@ for label, value in [
                 "borderBottom": "1px solid " + BORDER,
             },
             children=[
-                text(value, "text-sm", TEXT, "600"),
+                text(value, "text-sm", TEXT, "var(--souq-weight-medium)"),
                 text(label, "text-sm", MUTED),
             ],
         )
@@ -467,10 +467,10 @@ description = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("تفاصيل المنتج", "text-lg", TEXT, "700"),
+                text("تفاصيل المنتج", "text-lg", TEXT, "var(--souq-weight-bold)"),
                 div(
                     styles={"padding": "4px 2px"},
-                    children=[text("عرض الكل ←", "text-sm", BLUE_DARK, "600")],
+                    children=[text("عرض الكل ←", "text-sm", BLUE_DARK, "var(--souq-weight-medium)")],
                     events=run("click", "router.push('/explore')"),
                 ),
             ],
@@ -516,8 +516,8 @@ def related_card(name, price, ic, tone):
                     "gap": "4px",
                 },
                 children=[
-                    text(name, "text-sm", TEXT, "700"),
-                    text(price, "text-base", BLUE_DARK, "700"),
+                    text(name, "text-sm", TEXT, "var(--souq-weight-bold)"),
+                    text(price, "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 ],
             ),
         ],
@@ -551,7 +551,7 @@ saved_review_card = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("★ {{ dataItem.rating }}/5", "text-sm", ORANGE, "700"),
+                text("★ {{ dataItem.rating }}/5", "text-sm", ORANGE, "var(--souq-weight-bold)"),
                 text("{{ dataItem.date }}", "text-2xs", MUTED),
             ],
         ),
@@ -565,7 +565,7 @@ saved_review_card = div(
         div(
             visibility="{{ !!dataItem.tagLabels }}",
             children=[
-                text("{{ dataItem.tagLabels }}", "text-2xs", BLUE_DARK, "700")
+                text("{{ dataItem.tagLabels }}", "text-2xs", BLUE_DARK, "var(--souq-weight-bold)")
             ],
         ),
     ],
@@ -579,7 +579,7 @@ saved_reviews = div(
         "marginTop": "18px",
     },
     children=[
-        text("تقييمات المتسوقين", "text-lg", TEXT, "700"),
+        text("تقييمات المتسوقين", "text-lg", TEXT, "var(--souq-weight-bold)"),
         block(
             "Repeater",
             props={
@@ -606,7 +606,7 @@ related = div(
         "marginTop": "18px",
     },
     children=[
-        text("المنتجات التي قد تعجبك", "text-lg", TEXT, "700"),
+        text("المنتجات التي قد تعجبك", "text-lg", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "grid",
@@ -731,8 +731,8 @@ bottom = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("{{ totalLabel }} ر.ي", "text-lg", TEXT, "700"),
-                text("{{ cartFeedback || 'شامل الضريبة' }}", "text-2xs", GREEN, "700"),
+                text("{{ totalLabel }} ر.ي", "text-lg", TEXT, "var(--souq-weight-bold)"),
+                text("{{ cartFeedback || 'شامل الضريبة' }}", "text-2xs", GREEN, "var(--souq-weight-bold)"),
             ],
         ),
         block(

@@ -52,7 +52,7 @@ def vendor_shell(children, active=None):
             },
             children=[
                 icon(ic, color, {"fontSize": "21px"}),
-                text(label, "text-xs", color, "600"),
+                text(label, "text-xs", color, "var(--souq-weight-medium)"),
             ],
             events=run("click", script) if script else None,
         )
@@ -86,7 +86,7 @@ def vendor_shell(children, active=None):
     def top_link(label, route):
         return div(
             styles={"padding": "6px 4px"},
-            children=[text(label, "text-sm", MUTED, "600")],
+            children=[text(label, "text-sm", MUTED, "var(--souq-weight-medium)")],
             events=run("click", f"router.push('{route}')"),
         )
 
@@ -112,8 +112,8 @@ def vendor_shell(children, active=None):
                             "gap": "2px",
                         },
                         children=[
-                            text("لوحة البائع", "text-base", TEXT, "700"),
-                            text("SOUQ YEMEN SELLER", "text-2xs", MUTED, "600"),
+                            text("لوحة البائع", "text-base", TEXT, "var(--souq-weight-bold)"),
+                            text("SOUQ YEMEN SELLER", "text-2xs", MUTED, "var(--souq-weight-medium)"),
                         ],
                     ),
                 ],
@@ -129,7 +129,7 @@ def vendor_shell(children, active=None):
                     "borderRadius": "8px",
                     "padding": "8px 14px",
                 },
-                children=[text("متجر محمد للإلكترونيات", "text-xs", WHITE, "700")],
+                children=[text("متجر محمد للإلكترونيات", "text-xs", WHITE, "var(--souq-weight-bold)")],
                 events=run("click", "router.push('/vendor/dashboard')"),
             ),
         ],
@@ -183,7 +183,7 @@ def vendor_header(title):
                         ],
                         events=run("click", "router.back()"),
                     ),
-                    text(title, "text-lg", TEXT, "700"),
+                    text(title, "text-lg", TEXT, "var(--souq-weight-bold)"),
                 ],
             ),
             div(
@@ -200,7 +200,7 @@ def vendor_header(title):
                             "alignItems": "center",
                             "justifyContent": "center",
                         },
-                        children=[text("م", "text-xs", WHITE, "700")],
+                        children=[text("م", "text-xs", WHITE, "var(--souq-weight-bold)")],
                         events=run("click", "router.push('/vendor/dashboard')"),
                     ),
                 ],
@@ -269,7 +269,7 @@ def chip(label, expr, script):
             "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
         },
         children=[
-            text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "600")
+            text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-medium)")
         ],
         events=run("click", script),
     )
@@ -300,7 +300,7 @@ def field(label, variable, placeholder, input_type=None, icon_name=None):
     return div(
         styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
         children=[
-            text(label, "text-sm", TEXT, "700"),
+            text(label, "text-sm", TEXT, "var(--souq-weight-bold)"),
             div(
                 styles={
                     "display": "flex",
@@ -341,7 +341,7 @@ vendor_profile = div(
                 "justifyContent": "center",
                 "flexShrink": "0",
             },
-            children=[text("م", "text-lg", "var(--souq-success)", "700")],
+            children=[text("م", "text-lg", "var(--souq-success)", "var(--souq-weight-bold)")],
         ),
         div(
             styles={
@@ -354,7 +354,7 @@ vendor_profile = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "6px"},
                     children=[
-                        text("متجر محمد للإلكترونيات", "text-sm", TEXT, "700"),
+                        text("متجر محمد للإلكترونيات", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         icon("lucide-badge-check", BLUE_DARK, {"fontSize": "15px"}),
                     ],
                 ),
@@ -369,7 +369,7 @@ vendor_profile = div(
                 "alignItems": "center",
             },
             children=[
-                text("98.4%", "text-sm", GREEN, "700"),
+                text("98.4%", "text-sm", GREEN, "var(--souq-weight-bold)"),
                 text("الالتزام", "text-2xs", MUTED),
             ],
         ),
@@ -397,7 +397,7 @@ dash_actions = div(
             },
             children=[
                 icon(ic, color, {"fontSize": "22px"}),
-                text(label, "text-2xs", TEXT, "700"),
+                text(label, "text-2xs", TEXT, "var(--souq-weight-bold)"),
             ],
             events=run("click", f"router.push('{route}')"),
         )
@@ -441,11 +441,11 @@ wallet_card = div(
                         "borderRadius": "9999px",
                         "padding": "3px 8px",
                     },
-                    children=[text("+14%", "text-2xs", WHITE, "700")],
+                    children=[text("+14%", "text-2xs", WHITE, "var(--souq-weight-bold)")],
                 ),
             ],
         ),
-        text("{{ salesLabel }} ر.ي", "text-2xl", WHITE, "700"),
+        text("{{ salesLabel }} ر.ي", "text-2xl", WHITE, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "flex",
@@ -515,7 +515,7 @@ wallet_card = div(
                 text("الأحد", "text-2xs", "var(--souq-primary-soft)"),
                 text("الاثنين", "text-2xs", "var(--souq-primary-soft)"),
                 text("الثلاثاء", "text-2xs", "var(--souq-primary-soft)"),
-                text("الأربعاء", "text-2xs", WHITE, "700"),
+                text("الأربعاء", "text-2xs", WHITE, "var(--souq-weight-bold)"),
                 text("الخميس", "text-2xs", "var(--souq-primary-soft)"),
                 text("الجمعة", "text-2xs", "var(--souq-primary-soft)"),
             ],
@@ -546,13 +546,13 @@ fulfillment = div(
                     styles={"display": "flex", "alignItems": "center", "gap": "6px"},
                     children=[
                         icon("lucide-hourglass", ORANGE, {"fontSize": "16px"}),
-                        text("الطلبات الواردة", "text-xs", TEXT, "700"),
+                        text("الطلبات الواردة", "text-xs", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "baseline", "gap": "6px"},
                     children=[
-                        text("{{ newOrderCount }}", "text-xl", ORANGE, "700"),
+                        text("{{ newOrderCount }}", "text-xl", ORANGE, "var(--souq-weight-bold)"),
                         text("بانتظار التنفيذ", "text-2xs", MUTED),
                     ],
                 ),
@@ -586,13 +586,13 @@ fulfillment = div(
                     styles={"display": "flex", "alignItems": "center", "gap": "6px"},
                     children=[
                         icon("lucide-circle-check", GREEN, {"fontSize": "16px"}),
-                        text("تم التسليم", "text-xs", TEXT, "700"),
+                        text("تم التسليم", "text-xs", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "baseline", "gap": "6px"},
                     children=[
-                        text("{{ deliveredCount }}", "text-xl", GREEN, "700"),
+                        text("{{ deliveredCount }}", "text-xl", GREEN, "var(--souq-weight-bold)"),
                         text("طلب مكتمل", "text-2xs", MUTED),
                     ],
                 ),
@@ -644,13 +644,13 @@ review_banners = div(
                                 "gap": "2px",
                             },
                             children=[
-                                text("منتجات بانتظار المراجعة", "text-xs", TEXT, "700"),
+                                text("منتجات بانتظار المراجعة", "text-xs", TEXT, "var(--souq-weight-bold)"),
                                 text("{{ approvalBannerText }}", "text-2xs", MUTED),
                             ],
                         ),
                     ],
                 ),
-                text("مراجعة ←", "text-xs", BLUE_DARK, "700"),
+                text("مراجعة ←", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
             events=run("click", "router.push('/vendor/approval')"),
         ),
@@ -676,13 +676,13 @@ review_banners = div(
                                 "gap": "2px",
                             },
                             children=[
-                                text("توثيق الهوية", "text-xs", TEXT, "700"),
+                                text("توثيق الهوية", "text-xs", TEXT, "var(--souq-weight-bold)"),
                                 text("{{ kycLabel }}", "text-2xs", MUTED),
                             ],
                         ),
                     ],
                 ),
-                text("عرض ←", "text-xs", BLUE_DARK, "700"),
+                text("عرض ←", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
             events=run("click", "router.push('/vendor/kyc')"),
         ),
@@ -707,12 +707,12 @@ dash_order_card = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("#{{ dataItem.id }}", "text-sm", TEXT, "700"),
+                text("#{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("{{ dataItem.time }}", "text-2xs", MUTED),
             ],
         ),
         text("{{ dataItem.customer }} • {{ dataItem.city }}", "text-xs", MUTED),
-        text("{{ dataItem.product }}", "text-xs", TEXT, "600"),
+        text("{{ dataItem.product }}", "text-xs", TEXT, "var(--souq-weight-medium)"),
         div(
             styles={
                 "display": "flex",
@@ -721,7 +721,7 @@ dash_order_card = div(
                 "gap": "8px",
             },
             children=[
-                text("{{ dataItem.totalLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
+                text("{{ dataItem.totalLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
                 div(
                     styles={"display": "flex", "gap": "6px"},
                     visibility="{{ dataItem.status === 'new' }}",
@@ -732,7 +732,7 @@ dash_order_card = div(
                                 "borderRadius": "8px",
                                 "padding": "6px 12px",
                             },
-                            children=[text("رفض", "text-xs", RED, "700")],
+                            children=[text("رفض", "text-xs", RED, "var(--souq-weight-bold)")],
                             events=run("click", "rejectOrder(dataItem.id)"),
                         ),
                         div(
@@ -741,7 +741,7 @@ dash_order_card = div(
                                 "borderRadius": "8px",
                                 "padding": "6px 12px",
                             },
-                            children=[text("قبول", "text-xs", WHITE, "700")],
+                            children=[text("قبول", "text-xs", WHITE, "var(--souq-weight-bold)")],
                             events=run("click", "acceptOrder(dataItem.id)"),
                         ),
                     ],
@@ -770,8 +770,8 @@ dash_section_title = div(
         "margin": "0px 16px",
     },
     children=[
-        text("أحدث الطلبات", "text-base", TEXT, "700"),
-        text("عرض الكل ←", "text-xs", BLUE_DARK, "600"),
+        text("أحدث الطلبات", "text-base", TEXT, "var(--souq-weight-bold)"),
+        text("عرض الكل ←", "text-xs", BLUE_DARK, "var(--souq-weight-medium)"),
     ],
     events=run("click", "router.push('/vendor/orders')"),
 )
@@ -791,7 +791,7 @@ dash_status_card = div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-badge-check", BLUE_DARK, {"fontSize": "20px"}),
-                text("حالة التوثيق", "text-sm", TEXT, "700"),
+                text("حالة التوثيق", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         text("{{ kycLabel }}", "text-xs", MUTED),
@@ -805,7 +805,7 @@ dash_status_card = div(
             },
             children=[
                 text("نقاط المكافآت", "text-xs", MUTED),
-                text("{{ points }}", "text-sm", BLUE_DARK, "700"),
+                text("{{ points }}", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -828,7 +828,7 @@ dash_intro = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
             children=[
-                text("نظرة عامة على متجرك", "text-base", BLUE_DARK, "700"),
+                text("نظرة عامة على متجرك", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
                     "تابع الطلبات، الأرباح، وحالة المنتجات والتوثيق من مكان واحد",
                     "text-2xs",
@@ -847,7 +847,7 @@ dash_intro = div(
             },
             children=[
                 icon("lucide-bell", BLUE_DARK, {"fontSize": "15px"}),
-                text("{{ newOrderCount }} طلبات جديدة", "text-xs", BLUE_DARK, "700"),
+                text("{{ newOrderCount }} طلبات جديدة", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -871,7 +871,7 @@ dash_product_card = card(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-boxes", BLUE_DARK, {"fontSize": "19px"}),
-                text("أداء المنتجات", "text-sm", TEXT, "700"),
+                text("أداء المنتجات", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -892,7 +892,7 @@ dash_product_card = card(
                         "padding": "10px",
                     },
                     children=[
-                        text(value, "text-sm", color, "700"),
+                        text(value, "text-sm", color, "var(--souq-weight-bold)"),
                         text(label, "text-2xs", MUTED),
                     ],
                 )
@@ -912,8 +912,8 @@ dash_product_card = card(
                 "paddingTop": "10px",
             },
             children=[
-                text("إدارة المنتجات", "text-xs", BLUE_DARK, "700"),
-                text("←", "text-xs", BLUE_DARK, "700"),
+                text("إدارة المنتجات", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
+                text("←", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
             events=run("click", "router.push('/vendor/products')"),
         ),
@@ -1019,7 +1019,7 @@ prod_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ totalCount }}", "text-xl", BLUE_DARK, "700"),
+                text("{{ totalCount }}", "text-xl", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("إجمالي المنتجات", "text-2xs", MUTED),
             ],
         ),
@@ -1034,7 +1034,7 @@ prod_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ activeCount }}", "text-xl", GREEN, "700"),
+                text("{{ activeCount }}", "text-xl", GREEN, "var(--souq-weight-bold)"),
                 text("منتجات نشطة", "text-2xs", MUTED),
             ],
         ),
@@ -1049,7 +1049,7 @@ prod_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ outCount }}", "text-xl", ORANGE, "700"),
+                text("{{ outCount }}", "text-xl", ORANGE, "var(--souq-weight-bold)"),
                 text("نفد المخزون", "text-2xs", MUTED),
             ],
         ),
@@ -1064,7 +1064,7 @@ prod_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ rejectedCount }}", "text-xl", RED, "700"),
+                text("{{ rejectedCount }}", "text-xl", RED, "var(--souq-weight-bold)"),
                 text("منتجات مرفوضة", "text-2xs", MUTED),
             ],
         ),
@@ -1119,7 +1119,7 @@ prod_add = div(
             },
             children=[
                 icon("lucide-plus", WHITE, {"fontSize": "17px"}),
-                text("إضافة منتج جديد", "text-xs", WHITE, "700"),
+                text("إضافة منتج جديد", "text-xs", WHITE, "var(--souq-weight-bold)"),
             ],
             events=run("click", "router.push('/vendor/add-product')"),
         ),
@@ -1176,7 +1176,7 @@ prod_card = div(
                                 "gap": "6px",
                             },
                             children=[
-                                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                                text("{{ dataItem.name }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                                 div(
                                     styles={
                                         "backgroundColor": prod_status_color,
@@ -1188,7 +1188,7 @@ prod_card = div(
                                             prod_status_label,
                                             "text-2xs",
                                             prod_status_text,
-                                            "700",
+                                            "var(--souq-weight-bold)",
                                         )
                                     ],
                                 ),
@@ -1206,7 +1206,7 @@ prod_card = div(
                                     "{{ dataItem.priceLabel }} ر.ي",
                                     "text-sm",
                                     BLUE_DARK,
-                                    "700",
+                                    "var(--souq-weight-bold)",
                                 ),
                                 text(
                                     "المخزون: {{ dataItem.stock }}", "text-2xs", MUTED
@@ -1242,7 +1242,7 @@ prod_card = div(
                                 "borderRadius": "7px",
                                 "padding": "6px 10px",
                             },
-                            children=[text("تحرير", "text-xs", BLUE_DARK, "700")],
+                            children=[text("تحرير", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
                             events=run("click", "router.push('/vendor/add-product?id=' + dataItem.id)"),
                         ),
                         div(
@@ -1257,7 +1257,7 @@ prod_card = div(
                                     "{{ dataItem.status === 'active' ? 'إدارة' : 'تفعيل' }}",
                                     "text-xs",
                                     BLUE_DARK,
-                                    "700",
+                                    "var(--souq-weight-bold)",
                                 )
                             ],
                             events=run("click", "activate(dataItem.id)"),
@@ -1307,7 +1307,7 @@ prod_row = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px", "flex": "1"},
             children=[
-                text("{{ dataItem.name }}", "text-sm", TEXT, "700"),
+                text("{{ dataItem.name }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text("SKU: {{ dataItem.sku }}", "text-2xs", MUTED),
             ],
         ),
@@ -1320,11 +1320,11 @@ prod_row = div(
                 "borderRadius": "4px",
                 "padding": "3px 8px",
             },
-            children=[text(prod_status_label, "text-2xs", prod_status_text, "700")],
+            children=[text(prod_status_label, "text-2xs", prod_status_text, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"width": "110px", "textAlign": "center"},
-            children=[text("{{ dataItem.priceLabel }} ر.ي", "text-xs", BLUE_DARK, "700")],
+            children=[text("{{ dataItem.priceLabel }} ر.ي", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"width": "90px", "textAlign": "center"},
@@ -1339,13 +1339,13 @@ prod_row = div(
             children=[
                 div(
                     styles={"border": "1px solid " + BORDER, "borderRadius": "7px", "padding": "6px 10px"},
-                    children=[text("تحرير", "text-xs", BLUE_DARK, "700")],
+                    children=[text("تحرير", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
                     events=run("click", "router.push('/vendor/add-product?id=' + dataItem.id)"),
                 ),
                 div(
                     visibility="{{ dataItem.status === 'approved' || dataItem.status === 'active' }}",
                     styles={"backgroundColor": "var(--souq-primary-soft)", "borderRadius": "7px", "padding": "6px 10px"},
-                    children=[text("تفعيل", "text-xs", BLUE_DARK, "700")],
+                    children=[text("تفعيل", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
                     events=run("click", "activate(dataItem.id)"),
                 ),
             ],
@@ -1376,7 +1376,7 @@ prod_approval_card = div(
     },
     children=[
         icon("lucide-shield-alert", ORANGE, {"fontSize": "22px"}),
-        text("{{ approvalBannerText }}", "text-sm", TEXT, "700"),
+        text("{{ approvalBannerText }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("المنتجات المرسلة تظهر في قائمة اعتماد المنصة", "text-2xs", MUTED),
     ],
 )
@@ -1392,7 +1392,7 @@ prod_tips = div(
         "padding": "14px",
     },
     children=[
-        text("نصائح المنتجات", "text-sm", TEXT, "700"),
+        text("نصائح المنتجات", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("• استخدم SKU فريد لكل منتج", "text-xs", MUTED),
         text("• حدّث المخزون بشكل دوري", "text-xs", MUTED),
         text("• المنتجات المعتمدة فقط يمكن تفعيلها", "text-xs", MUTED),
@@ -1416,7 +1416,7 @@ prod_intro = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
             children=[
-                text("إدارة منتجات المتجر", "text-base", BLUE_DARK, "700"),
+                text("إدارة منتجات المتجر", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
                     "تابع المخزون والأسعار والاعتماد من لوحة واحدة",
                     "text-2xs",
@@ -1435,7 +1435,7 @@ prod_intro = div(
             },
             children=[
                 icon("lucide-shield-alert", BLUE_DARK, {"fontSize": "15px"}),
-                text("{{ pendingApprovalCount }} بانتظار الاعتماد", "text-xs", BLUE_DARK, "700"),
+                text("{{ pendingApprovalCount }} بانتظار الاعتماد", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -1461,7 +1461,7 @@ prod_performance = div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-chart-column", BLUE_DARK, {"fontSize": "18px"}),
-                text("أداء الكتالوج", "text-sm", TEXT, "700"),
+                text("أداء الكتالوج", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -1482,7 +1482,7 @@ prod_performance = div(
                         "padding": "10px",
                     },
                     children=[
-                        text(value, "text-sm", color, "700"),
+                        text(value, "text-sm", color, "var(--souq-weight-bold)"),
                         text(label, "text-2xs", MUTED),
                     ],
                 )
@@ -1606,7 +1606,7 @@ orders_alert = div(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
                     children=[
-                        text("{{ alertText }}", "text-sm", "var(--souq-danger-dark)", "700"),
+                        text("{{ alertText }}", "text-sm", "var(--souq-danger-dark)", "var(--souq-weight-bold)"),
                         text(
                             "يرجى الرد خلال 30 دقيقة لتجنب إلغاء الطلب", "text-2xs", RED
                         ),
@@ -1620,7 +1620,7 @@ orders_alert = div(
                 "borderRadius": "8px",
                 "padding": "7px 10px",
             },
-            children=[text("عرض الطلبات", "text-xs", RED, "700")],
+            children=[text("عرض الطلبات", "text-xs", RED, "var(--souq-weight-bold)")],
             events=run("click", "filter.value = 'new'"),
         ),
     ],
@@ -1661,7 +1661,7 @@ ord_card = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "6px"},
                     children=[
-                        text("#{{ dataItem.id }}", "text-sm", TEXT, "700"),
+                        text("#{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         div(
                             styles={
                                 "backgroundColor": ord_status_bg,
@@ -1669,7 +1669,7 @@ ord_card = div(
                                 "padding": "2px 7px",
                             },
                             children=[
-                                text(ord_status_label, "text-2xs", ord_status_fg, "700")
+                                text(ord_status_label, "text-2xs", ord_status_fg, "var(--souq-weight-bold)")
                             ],
                         ),
                     ],
@@ -1684,7 +1684,7 @@ ord_card = div(
                 "justifyContent": "space-between",
             },
             children=[
-                text("{{ dataItem.customer }}", "text-xs", TEXT, "700"),
+                text("{{ dataItem.customer }}", "text-xs", TEXT, "var(--souq-weight-bold)"),
                 text("{{ dataItem.city }}", "text-2xs", MUTED),
             ],
         ),
@@ -1707,7 +1707,7 @@ ord_card = div(
                         "flex": "1",
                     },
                     children=[
-                        text("{{ dataItem.product }}", "text-xs", TEXT, "600"),
+                        text("{{ dataItem.product }}", "text-xs", TEXT, "var(--souq-weight-medium)"),
                         text("{{ dataItem.phone }}", "text-2xs", MUTED),
                         div(
                             visibility="{{ dataItem.status === 'shipped' }}",
@@ -1716,14 +1716,14 @@ ord_card = div(
                                     "رقم التتبع: {{ dataItem.tracking }}",
                                     "text-2xs",
                                     GREEN,
-                                    "700",
+                                    "var(--souq-weight-bold)",
                                     styles={"direction": "ltr"},
                                 )
                             ],
                         ),
                     ],
                 ),
-                text("{{ dataItem.totalLabel }} ر.ي", "text-sm", BLUE_DARK, "700"),
+                text("{{ dataItem.totalLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -1737,7 +1737,7 @@ ord_card = div(
                         "padding": "9px",
                         "textAlign": "center",
                     },
-                    children=[text("رفض الطلب", "text-xs", RED, "700")],
+                    children=[text("رفض الطلب", "text-xs", RED, "var(--souq-weight-bold)")],
                     events=run("click", "reject(dataItem.id)"),
                     visibility="{{ dataItem.status === 'new' }}",
                 ),
@@ -1749,7 +1749,7 @@ ord_card = div(
                         "padding": "9px",
                         "textAlign": "center",
                     },
-                    children=[text("قبول الطلب", "text-xs", WHITE, "700")],
+                    children=[text("قبول الطلب", "text-xs", WHITE, "var(--souq-weight-bold)")],
                     events=run("click", "accept(dataItem.id)"),
                     visibility="{{ dataItem.status === 'new' }}",
                 ),
@@ -1761,7 +1761,7 @@ ord_card = div(
                         "padding": "9px",
                         "textAlign": "center",
                     },
-                    children=[text("تجهيز وطباعة الفاتورة", "text-xs", WHITE, "700")],
+                    children=[text("تجهيز وطباعة الفاتورة", "text-xs", WHITE, "var(--souq-weight-bold)")],
                     events=run("click", "ship(dataItem.id)"),
                     visibility="{{ dataItem.status === 'preparing' }}",
                 ),
@@ -1773,7 +1773,7 @@ ord_card = div(
                         "padding": "9px",
                         "textAlign": "center",
                     },
-                    children=[text("تأكيد التسليم", "text-xs", GREEN, "700")],
+                    children=[text("تأكيد التسليم", "text-xs", GREEN, "var(--souq-weight-bold)")],
                     events=run("click", "deliver(dataItem.id)"),
                 ),
                 div(
@@ -1784,7 +1784,7 @@ ord_card = div(
                         "padding": "9px",
                         "textAlign": "center",
                     },
-                    children=[text("عرض التفاصيل", "text-xs", MUTED, "700")],
+                    children=[text("عرض التفاصيل", "text-xs", MUTED, "var(--souq-weight-bold)")],
                     visibility="{{ dataItem.status === 'delivered' || dataItem.status === 'rejected' }}",
                 ),
             ],
@@ -1814,30 +1814,30 @@ ord_summary_card = div(
         "padding": "14px",
     },
     children=[
-        text("ملخص الطلبات", "text-sm", TEXT, "700"),
+        text("ملخص الطلبات", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("طلبات جديدة", "text-xs", MUTED), text("{{ newCount }}", "text-sm", BLUE_DARK, "700")],
+            children=[text("طلبات جديدة", "text-xs", MUTED), text("{{ newCount }}", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("قيد التجهيز", "text-xs", MUTED), text("{{ preparingCount }}", "text-sm", ORANGE, "700")],
+            children=[text("قيد التجهيز", "text-xs", MUTED), text("{{ preparingCount }}", "text-sm", ORANGE, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("تم الشحن", "text-xs", MUTED), text("{{ shippedCount }}", "text-sm", GREEN, "700")],
+            children=[text("تم الشحن", "text-xs", MUTED), text("{{ shippedCount }}", "text-sm", GREEN, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("تم التسليم", "text-xs", MUTED), text("{{ deliveredCount }}", "text-sm", MUTED, "700")],
+            children=[text("تم التسليم", "text-xs", MUTED), text("{{ deliveredCount }}", "text-sm", MUTED, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("مرفوضة", "text-xs", MUTED), text("{{ rejectedCount }}", "text-sm", RED, "700")],
+            children=[text("مرفوضة", "text-xs", MUTED), text("{{ rejectedCount }}", "text-sm", RED, "var(--souq-weight-bold)")],
         ),
         div(
             styles={"display": "flex", "justifyContent": "space-between"},
-            children=[text("متوسط الطلب", "text-xs", MUTED), text("{{ avgOrderLabel }} ر.ي", "text-sm", BLUE_DARK, "700")],
+            children=[text("متوسط الطلب", "text-xs", MUTED), text("{{ avgOrderLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
         div(
             styles={
@@ -1846,7 +1846,7 @@ ord_summary_card = div(
                 "borderTop": "1px solid " + BORDER,
                 "paddingTop": "10px",
             },
-            children=[text("إجمالي المبيعات", "text-xs", MUTED), text("{{ salesLabel }} ر.ي", "text-sm", BLUE_DARK, "700")],
+            children=[text("إجمالي المبيعات", "text-xs", MUTED), text("{{ salesLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
     ],
 )
@@ -1861,7 +1861,7 @@ ord_tips = div(
         "padding": "14px",
     },
     children=[
-        text("نصائح الاستجابة", "text-sm", BLUE_DARK, "700"),
+        text("نصائح الاستجابة", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
         text("• ردّ على الطلبات الجديدة خلال 30 دقيقة", "text-xs", MUTED),
         text("• حدّث حالة الطلب بعد تجهيزه", "text-xs", MUTED),
         text("• احتفظ برقم التتبع للشحنات", "text-xs", MUTED),
@@ -1885,7 +1885,7 @@ ord_intro = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
             children=[
-                text("إدارة طلبات المتجر", "text-base", BLUE_DARK, "700"),
+                text("إدارة طلبات المتجر", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
                     "استقبل الطلبات، حدّث الحالات، وتابع الشحنات من مكان واحد",
                     "text-2xs",
@@ -1904,7 +1904,7 @@ ord_intro = div(
             },
             children=[
                 icon("lucide-bell", BLUE_DARK, {"fontSize": "15px"}),
-                text("{{ newCount }} طلبات تنتظر الرد", "text-xs", BLUE_DARK, "700"),
+                text("{{ newCount }} طلبات تنتظر الرد", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -2018,9 +2018,9 @@ steps = div(
                         "alignItems": "center",
                         "justifyContent": "center",
                     },
-                    children=[text("1", "text-2xs", WHITE, "700")],
+                    children=[text("1", "text-2xs", WHITE, "var(--souq-weight-bold)")],
                 ),
-                text("الأساسية", "text-2xs", BLUE_DARK, "700"),
+                text("الأساسية", "text-2xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -2041,7 +2041,7 @@ steps = div(
                         "alignItems": "center",
                         "justifyContent": "center",
                     },
-                    children=[text("2", "text-2xs", MUTED, "700")],
+                    children=[text("2", "text-2xs", MUTED, "var(--souq-weight-bold)")],
                 ),
                 text("السعر والمخزون", "text-2xs", MUTED),
             ],
@@ -2064,7 +2064,7 @@ steps = div(
                         "alignItems": "center",
                         "justifyContent": "center",
                     },
-                    children=[text("3", "text-2xs", MUTED, "700")],
+                    children=[text("3", "text-2xs", MUTED, "var(--souq-weight-bold)")],
                 ),
                 text("الوسائط", "text-2xs", MUTED),
             ],
@@ -2087,7 +2087,7 @@ steps = div(
                         "alignItems": "center",
                         "justifyContent": "center",
                     },
-                    children=[text("4", "text-2xs", MUTED, "700")],
+                    children=[text("4", "text-2xs", MUTED, "var(--souq-weight-bold)")],
                 ),
                 text("الشحن", "text-2xs", MUTED),
             ],
@@ -2097,7 +2097,7 @@ steps = div(
 
 add_basic = card(
     [
-        text("١. المعلومات الأساسية", "text-sm", TEXT, "700"),
+        text("١. المعلومات الأساسية", "text-sm", TEXT, "var(--souq-weight-bold)"),
         field(
             "اسم المنتج",
             "name",
@@ -2144,7 +2144,7 @@ add_basic = card(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
             children=[
-                text("وصف المنتج", "text-sm", TEXT, "700"),
+                text("وصف المنتج", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 block(
                     "Textarea",
                     props={
@@ -2192,7 +2192,7 @@ add_basic = card(
 
 add_pricing = card(
     [
-        text("٢. السعر والمخزون", "text-sm", TEXT, "700"),
+        text("٢. السعر والمخزون", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "grid",
@@ -2214,8 +2214,8 @@ add_pricing = card(
                 "padding": "8px 10px",
             },
             children=[
-                text("خصم تلقائي", "text-xs", "var(--souq-warning)", "600"),
-                text("{{ discountLabel }}", "text-sm", "var(--souq-warning)", "700"),
+                text("خصم تلقائي", "text-xs", "var(--souq-warning)", "var(--souq-weight-medium)"),
+                text("{{ discountLabel }}", "text-sm", "var(--souq-warning)", "var(--souq-weight-bold)"),
             ],
         ),
         div(
@@ -2268,7 +2268,7 @@ photo_tile = div(
 
 add_media = card(
     [
-        text("٣. صور المنتج", "text-sm", TEXT, "700"),
+        text("٣. صور المنتج", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "flex",
@@ -2283,7 +2283,7 @@ add_media = card(
             events=run("click", "addPhoto()"),
             children=[
                 icon("lucide-image-plus", BLUE_DARK, {"fontSize": "30px"}),
-                text("اضغط لإضافة صورة", "text-sm", TEXT, "700"),
+                text("اضغط لإضافة صورة", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text(
                     "JPG, PNG أو WEBP • حتى 1080×1080 • 5 صور كحد أقصى",
                     "text-2xs",
@@ -2295,7 +2295,7 @@ add_media = card(
                         "borderRadius": "8px",
                         "padding": "7px 12px",
                     },
-                    children=[text("اختيار صور", "text-xs", WHITE, "700")],
+                    children=[text("اختيار صور", "text-xs", WHITE, "var(--souq-weight-bold)")],
                 ),
             ],
         ),
@@ -2310,7 +2310,7 @@ add_media = card(
 
 add_shipping = card(
     [
-        text("٤. الشحن والتغليف", "text-sm", TEXT, "700"),
+        text("٤. الشحن والتغليف", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "grid",
@@ -2360,7 +2360,7 @@ add_error = div(
         "padding": "8px 10px",
         "margin": "0px 16px",
     },
-    children=[text("{{ errorMessage }}", "text-xs", RED, "600")],
+    children=[text("{{ errorMessage }}", "text-xs", RED, "var(--souq-weight-medium)")],
     visibility="{{ errorMessage }}",
 )
 
@@ -2415,7 +2415,7 @@ add_checklist = div(
         "padding": "14px",
     },
     children=[
-        text("جاهزية المنتج", "text-sm", TEXT, "700"),
+        text("جاهزية المنتج", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={"display": "flex", "gap": "5px"},
             children=[
@@ -2447,7 +2447,7 @@ add_checklist = div(
             },
             children=[
                 text("النتيجة", "text-xs", MUTED),
-                text("{{ readyCount }} / 5", "text-sm", BLUE_DARK, "700"),
+                text("{{ readyCount }} / 5", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -2464,7 +2464,7 @@ add_review_note = div(
     },
     children=[
         icon("lucide-shield-check", GREEN, {"fontSize": "22px"}),
-        text("ماذا يحدث بعد الإرسال؟", "text-sm", "var(--souq-success-dark)", "700"),
+        text("ماذا يحدث بعد الإرسال؟", "text-sm", "var(--souq-success-dark)", "var(--souq-weight-bold)"),
         text("• يراجع المنصة المنتج قبل النشر", "text-xs", "var(--souq-success)"),
         text("• تصلك حالة الاعتماد في لوحة المنتجات", "text-xs", "var(--souq-success)"),
         text("• المنتجات المعتمدة فقط يمكن تفعيلها", "text-xs", "var(--souq-success)"),
@@ -2516,7 +2516,7 @@ add_intro = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
             children=[
-                text("إضافة منتج جديد", "text-base", BLUE_DARK, "700"),
+                text("إضافة منتج جديد", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
                     "أكمل البيانات أدناه ثم أرسل المنتج لمراجعة المنصة",
                     "text-2xs",
@@ -2535,7 +2535,7 @@ add_intro = div(
             },
             children=[
                 icon("lucide-circle-check", BLUE_DARK, {"fontSize": "15px"}),
-                text("{{ readyCount }} / 5 مكتمل", "text-xs", BLUE_DARK, "700"),
+                text("{{ readyCount }} / 5 مكتمل", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -2726,7 +2726,7 @@ approval_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ pendingCount }}", "text-xl", ORANGE, "700"),
+                text("{{ pendingCount }}", "text-xl", ORANGE, "var(--souq-weight-bold)"),
                 text("بانتظار المراجعة", "text-2xs", MUTED),
             ],
         ),
@@ -2742,7 +2742,7 @@ approval_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ approvedCount }}", "text-xl", GREEN, "700"),
+                text("{{ approvedCount }}", "text-xl", GREEN, "var(--souq-weight-bold)"),
                 text("تمت الموافقة", "text-2xs", MUTED),
             ],
         ),
@@ -2758,7 +2758,7 @@ approval_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ rejectedCount }}", "text-xl", RED, "700"),
+                text("{{ rejectedCount }}", "text-xl", RED, "var(--souq-weight-bold)"),
                 text("مرفوضة", "text-2xs", MUTED),
             ],
         ),
@@ -2788,14 +2788,14 @@ approval_current = card(
                     styles={"display": "flex", "alignItems": "center", "gap": "8px"},
                     children=[
                         icon("lucide-shield-check", BLUE_DARK, {"fontSize": "20px"}),
-                        text("مراجعة المنتج", "text-sm", TEXT, "700"),
+                        text("مراجعة المنتج", "text-sm", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "5px"},
                     children=[
                         icon("lucide-clock", ORANGE, {"fontSize": "15px"}),
-                        text("مدة المراجعة 6 دقائق", "text-2xs", ORANGE, "700"),
+                        text("مدة المراجعة 6 دقائق", "text-2xs", ORANGE, "var(--souq-weight-bold)"),
                     ],
                 ),
             ],
@@ -2826,7 +2826,7 @@ approval_current = card(
                         "flex": "1",
                     },
                     children=[
-                        text("{{ activeItem.name }}", "text-sm", TEXT, "700"),
+                        text("{{ activeItem.name }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         div(
                             styles={
                                 "display": "flex",
@@ -2850,7 +2850,7 @@ approval_current = card(
                                     "{{ activeItem.priceLabel }} ر.ي",
                                     "text-xs",
                                     BLUE_DARK,
-                                    "700",
+                                    "var(--souq-weight-bold)",
                                 ),
                             ],
                         ),
@@ -2922,7 +2922,7 @@ approval_current = card(
                 "borderRadius": "8px",
                 "padding": "10px",
             },
-            children=[text("{{ statusLabel }}", "text-xs", BLUE_DARK, "700")],
+            children=[text("{{ statusLabel }}", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
         ),
         div(
             visibility="{{ canWithdraw }}",
@@ -2943,7 +2943,7 @@ approval_empty = div(
     },
     children=[
         icon("lucide-circle-check", GREEN, {"fontSize": "40px"}),
-        text("تمت مراجعة كل المنتجات", "text-sm", "var(--souq-success)", "700"),
+        text("تمت مراجعة كل المنتجات", "text-sm", "var(--souq-success)", "var(--souq-weight-bold)"),
     ],
     visibility="{{ !activeItem }}",
 )
@@ -2980,7 +2980,7 @@ queue_card = div(
                 "flex": "1",
             },
             children=[
-                text("{{ dataItem.name }}", "text-xs", TEXT, "700"),
+                text("{{ dataItem.name }}", "text-xs", TEXT, "var(--souq-weight-bold)"),
                 text(
                     "{{ dataItem.vendor }} • {{ dataItem.priceLabel }} ر.ي",
                     "text-2xs",
@@ -2995,7 +2995,7 @@ queue_card = div(
                 "padding": "6px 9px",
             },
             children=[
-                text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.statusColor }}", "700")
+                text("{{ dataItem.statusLabel }}", "text-xs", "{{ dataItem.statusColor }}", "var(--souq-weight-bold)")
             ],
             events=run("click", "selectItem(dataItem.id)"),
         ),
@@ -3009,7 +3009,7 @@ queue_head = div(
         "justifyContent": "space-between",
     },
     children=[
-        text("قائمة التقديمات", "text-sm", TEXT, "700"),
+        text("قائمة التقديمات", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("{{ queue.length }} منتج", "text-2xs", MUTED),
     ],
 )
@@ -3031,7 +3031,7 @@ approval_intro = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
             children=[
-                text("متابعة اعتماد المنتجات", "text-base", BLUE_DARK, "700"),
+                text("متابعة اعتماد المنتجات", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text(
                     "تابع طلبات المراجعة وقرارات المنصة لمنتجات متجرك",
                     "text-2xs",
@@ -3050,7 +3050,7 @@ approval_intro = div(
             },
             children=[
                 icon("lucide-hourglass", BLUE_DARK, {"fontSize": "15px"}),
-                text("{{ reviewPosition }} • {{ pendingCount }} قيد المراجعة", "text-xs", BLUE_DARK, "700"),
+                text("{{ reviewPosition }} • {{ pendingCount }} قيد المراجعة", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
     ],
@@ -3078,7 +3078,7 @@ approval_help = div(
             styles={"display": "flex", "alignItems": "center", "gap": "8px"},
             children=[
                 icon("lucide-info", ORANGE, {"fontSize": "18px"}),
-                text("نصائح المراجعة", "text-sm", TEXT, "700"),
+                text("نصائح المراجعة", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
         text("• تأكد من مطابقة الصور للمواصفات", "text-xs", MUTED),
@@ -3243,7 +3243,7 @@ kyc_status_badge = div(
                     "{{ kycLabel }}",
                     "text-sm",
                     "{{ kycStatus === 'approved' ? 'var(--souq-success)' : kycStatus === 'rejected' ? 'var(--souq-danger)' : 'var(--souq-warning)' }}",
-                    "700",
+                    "var(--souq-weight-bold)",
                 ),
             ],
         ),
@@ -3275,7 +3275,7 @@ kyc_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("{{ notesCount }}", "text-lg", ORANGE, "700"),
+                text("{{ notesCount }}", "text-lg", ORANGE, "var(--souq-weight-bold)"),
                 text("مطابقة البيانات", "text-2xs", MUTED),
             ],
         ),
@@ -3291,7 +3291,7 @@ kyc_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("14", "text-lg", BLUE_DARK, "700"),
+                text("14", "text-lg", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("مستند مرفق", "text-2xs", MUTED),
             ],
         ),
@@ -3307,7 +3307,7 @@ kyc_stats = div(
                 "padding": "12px",
             },
             children=[
-                text("3", "text-lg", ORANGE, "700"),
+                text("3", "text-lg", ORANGE, "var(--souq-weight-bold)"),
                 text("ملاحظات", "text-2xs", MUTED),
             ],
         ),
@@ -3323,7 +3323,7 @@ kyc_store_card = card(
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "3px"},
                     children=[
-                        text("متجر محمد للإلكترونيات", "text-sm", TEXT, "700"),
+                        text("متجر محمد للإلكترونيات", "text-sm", TEXT, "var(--souq-weight-bold)"),
                         div(
                             styles={
                                 "display": "flex",
@@ -3338,7 +3338,7 @@ kyc_store_card = card(
                                         "padding": "2px 7px",
                                     },
                                     children=[
-                                        text("جديد", "text-2xs", "var(--souq-warning)", "700")
+                                        text("جديد", "text-2xs", "var(--souq-warning)", "var(--souq-weight-bold)")
                                     ],
                                 ),
                                 text("تأسس 4 أكتوبر 2025", "text-2xs", MUTED),
@@ -3362,7 +3362,7 @@ kyc_store_card = card(
                     styles={"display": "flex", "justifyContent": "space-between"},
                     children=[
                         text("اسم المالك", "text-xs", MUTED),
-                        text("علي حسن بدر", "text-xs", TEXT, "700"),
+                        text("علي حسن بدر", "text-xs", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
                 div(
@@ -3373,7 +3373,7 @@ kyc_store_card = card(
                             "+967 772 345 678",
                             "text-xs",
                             TEXT,
-                            "700",
+                            "var(--souq-weight-bold)",
                             styles={"direction": "ltr"},
                         ),
                     ],
@@ -3382,7 +3382,7 @@ kyc_store_card = card(
                     styles={"display": "flex", "justifyContent": "space-between"},
                     children=[
                         text("المحافظة / المديرية", "text-xs", MUTED),
-                        text("حضرموت / المكلا", "text-xs", TEXT, "700"),
+                        text("حضرموت / المكلا", "text-xs", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
                 div(
@@ -3393,7 +3393,7 @@ kyc_store_card = card(
                             "4421/2023",
                             "text-xs",
                             TEXT,
-                            "700",
+                            "var(--souq-weight-bold)",
                             styles={"direction": "ltr"},
                         ),
                     ],
@@ -3403,7 +3403,7 @@ kyc_store_card = card(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "6px"},
             children=[
-                text("بيانات المالك في السجل التجاري", "text-sm", TEXT, "700"),
+                text("بيانات المالك في السجل التجاري", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 div(
                     styles={
                         "backgroundColor": WHITE,
@@ -3411,7 +3411,7 @@ kyc_store_card = card(
                         "borderRadius": "8px",
                         "padding": "9px",
                     },
-                    children=[text("علي حسن بدر • 1234567890", "text-xs", TEXT, "600")],
+                    children=[text("علي حسن بدر • 1234567890", "text-xs", TEXT, "var(--souq-weight-medium)")],
                 ),
                 div(
                     styles={
@@ -3421,7 +3421,7 @@ kyc_store_card = card(
                         "padding": "9px",
                     },
                     children=[
-                        text("رخصة الكهرباء (Qeb) • 0772345678", "text-xs", TEXT, "600")
+                        text("رخصة الكهرباء (Qeb) • 0772345678", "text-xs", TEXT, "var(--souq-weight-medium)")
                     ],
                 ),
             ],
@@ -3431,7 +3431,7 @@ kyc_store_card = card(
 
 kyc_docs = card(
     [
-        text("الوثائق والمستندات ({{ docsCount }})", "text-sm", TEXT, "700"),
+        text("الوثائق والمستندات ({{ docsCount }})", "text-sm", TEXT, "var(--souq-weight-bold)"),
         div(
             styles={
                 "display": "grid",
@@ -3455,7 +3455,7 @@ kyc_docs = card(
                                 icon("lucide-id-card", MUTED, {"fontSize": "30px"})
                             ],
                         ),
-                        text("الهوية الوطنية (الوجه الخلفي)", "text-2xs", TEXT, "600"),
+                        text("الهوية الوطنية (الوجه الخلفي)", "text-2xs", TEXT, "var(--souq-weight-medium)"),
                         div(
                             styles={
                                 "display": "flex",
@@ -3487,7 +3487,7 @@ kyc_docs = card(
                                 icon("lucide-id-card", MUTED, {"fontSize": "30px"})
                             ],
                         ),
-                        text("الهوية الوطنية (الوجه الأمامي)", "text-2xs", TEXT, "600"),
+                        text("الهوية الوطنية (الوجه الأمامي)", "text-2xs", TEXT, "var(--souq-weight-medium)"),
                         div(
                             styles={
                                 "display": "flex",
@@ -3512,7 +3512,7 @@ kyc_docs = card(
 
 kyc_checks = card(
     [
-        text("قائمة التحقق الإلزامية", "text-sm", TEXT, "700"),
+        text("قائمة التحقق الإلزامية", "text-sm", TEXT, "var(--souq-weight-bold)"),
         block(
             "Checkbox",
             props={
@@ -3548,7 +3548,7 @@ kyc_checks = card(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "5px"},
             children=[
-                text("ملاحظات المراجع", "text-xs", TEXT, "700"),
+                text("ملاحظات المراجع", "text-xs", TEXT, "var(--souq-weight-bold)"),
                 block(
                     "Textarea",
                     props={
@@ -3591,11 +3591,11 @@ violation_row = div(
                 "flex": "1",
             },
             children=[
-                text("{{ dataItem.title }}", "text-xs", TEXT, "700"),
+                text("{{ dataItem.title }}", "text-xs", TEXT, "var(--souq-weight-bold)"),
                 text("{{ dataItem.detail }}", "text-2xs", MUTED),
             ],
         ),
-        text("مراجعة ←", "text-2xs", BLUE_DARK, "700"),
+        text("مراجعة ←", "text-2xs", BLUE_DARK, "var(--souq-weight-bold)"),
     ],
 )
 
@@ -3629,7 +3629,7 @@ kyc_submit_bar = div(
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "2px"},
             children=[
-                text("{{ docsCount }} / 4", "text-base", BLUE_DARK, "700"),
+                text("{{ docsCount }} / 4", "text-base", BLUE_DARK, "var(--souq-weight-bold)"),
                 text("مستندات مكتملة", "text-2xs", MUTED),
             ],
         ),
@@ -3646,7 +3646,7 @@ kyc_submit_bar = div(
 violations_head = div(
     styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
     children=[
-        text("البلاغات في الانتظار", "text-sm", TEXT, "700"),
+        text("البلاغات في الانتظار", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("{{ violations.length }} بلاغ", "text-2xs", MUTED),
     ],
 )
@@ -3662,7 +3662,7 @@ kyc_guide = div(
     },
     children=[
         icon("lucide-shield-check", BLUE_DARK, {"fontSize": "22px"}),
-        text("كيف تسرّع التوثيق؟", "text-sm", BLUE_DARK, "700"),
+        text("كيف تسرّع التوثيق؟", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
         text("• تأكد من مطابقة الاسم في السجل والهوية", "text-xs", MUTED),
         text("• ارفع صوراً واضحة وغير مقتطعة", "text-xs", MUTED),
         text("• حدّث بيانات البنك قبل الإرسال", "text-xs", MUTED),
@@ -3784,9 +3784,9 @@ earnings_kpis = div(
     styles={"display": "grid", "gridTemplateColumns": "repeat(3, minmax(0,1fr))", "gap": "10px"},
     mobile={"gridTemplateColumns": "repeat(2, minmax(0,1fr))"},
     children=[
-        card([text("{{ balanceLabel }}", "text-lg", BLUE_DARK, "700"), text("الرصيد المتاح", "text-2xs", MUTED)], margin="0px", padding="12px"),
-        card([text("{{ pendingLabel }}", "text-lg", ORANGE, "700"), text("بانتظار التسوية", "text-2xs", MUTED)], margin="0px", padding="12px"),
-        card([text("{{ paidLabel }}", "text-lg", GREEN, "700"), text("مدفوعات مكتملة", "text-2xs", MUTED)], margin="0px", padding="12px"),
+        card([text("{{ balanceLabel }}", "text-lg", BLUE_DARK, "var(--souq-weight-bold)"), text("الرصيد المتاح", "text-2xs", MUTED)], margin="0px", padding="12px"),
+        card([text("{{ pendingLabel }}", "text-lg", ORANGE, "var(--souq-weight-bold)"), text("بانتظار التسوية", "text-2xs", MUTED)], margin="0px", padding="12px"),
+        card([text("{{ paidLabel }}", "text-lg", GREEN, "var(--souq-weight-bold)"), text("مدفوعات مكتملة", "text-2xs", MUTED)], margin="0px", padding="12px"),
     ],
 )
 
@@ -3794,11 +3794,11 @@ payout_row = div(
     styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "10px", "padding": "10px 0px", "borderBottom": "1px solid " + BORDER},
     children=[
         div(styles={"display": "flex", "flexDirection": "column", "gap": "2px"}, children=[
-            text("{{ dataItem.id }}", "text-sm", TEXT, "700", styles={"direction": "ltr"}),
+            text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
             text("{{ dataItem.date }}", "text-2xs", MUTED),
         ]),
         div(styles={"display": "flex", "flexDirection": "column", "alignItems": "flex-end", "gap": "2px"}, children=[
-            text("{{ dataItem.amountLabel }}", "text-sm", GREEN, "700"),
+            text("{{ dataItem.amountLabel }}", "text-sm", GREEN, "var(--souq-weight-bold)"),
             text("{{ dataItem.statusLabel }}", "text-2xs", MUTED),
         ]),
     ],
@@ -3814,10 +3814,10 @@ payout_list = block(
 settlement_rows = div(
     styles={"display": "flex", "flexDirection": "column", "gap": "8px"},
     children=[
-        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("إجمالي المبيعات", "text-sm", MUTED), text("588,000 ر.ي", "text-sm", TEXT, "600")]),
-        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("عمولة المنصة (8%)", "text-sm", MUTED), text("- 47,040 ر.ي", "text-sm", RED, "600")]),
-        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("الشحن والضرائب", "text-sm", MUTED), text("- 12,500 ر.ي", "text-sm", RED, "600")]),
-        div(styles={"display": "flex", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "8px"}, children=[text("صافي التسوية", "text-sm", TEXT, "700"), text("528,460 ر.ي", "text-sm", GREEN, "700")]),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("إجمالي المبيعات", "text-sm", MUTED), text("588,000 ر.ي", "text-sm", TEXT, "var(--souq-weight-medium)")]),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("عمولة المنصة (8%)", "text-sm", MUTED), text("- 47,040 ر.ي", "text-sm", RED, "var(--souq-weight-medium)")]),
+        div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("الشحن والضرائب", "text-sm", MUTED), text("- 12,500 ر.ي", "text-sm", RED, "var(--souq-weight-medium)")]),
+        div(styles={"display": "flex", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "8px"}, children=[text("صافي التسوية", "text-sm", TEXT, "var(--souq-weight-bold)"), text("528,460 ر.ي", "text-sm", GREEN, "var(--souq-weight-bold)")]),
     ],
 )
 
@@ -3826,8 +3826,8 @@ earnings_tree = vendor_shell(
         vendor_header("الأرباح والتسويات"),
         page([
             earnings_kpis,
-            card([text("سجل التسويات", "text-base", TEXT, "700"), payout_list]),
-            card([text("تفصيل التسوية", "text-base", TEXT, "700"), settlement_rows]),
+            card([text("سجل التسويات", "text-base", TEXT, "var(--souq-weight-bold)"), payout_list]),
+            card([text("تفصيل التسوية", "text-base", TEXT, "var(--souq-weight-bold)"), settlement_rows]),
         ]),
     ],
     active="dashboard",

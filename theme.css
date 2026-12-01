@@ -49,6 +49,23 @@
 	--souq-accent-pink-soft: #FCE4EC;
 	--souq-accent-brown: #6D4C41;
 	--souq-accent-amber: #F9A825;
+
+	--souq-font-sans: "Inter", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+	--souq-text-2xs: 11px;
+	--souq-text-xs: 12px;
+	--souq-text-sm: 13px;
+	--souq-text-base: 14px;
+	--souq-text-md: 14px;
+	--souq-text-lg: 16px;
+	--souq-text-xl: 18px;
+	--souq-text-2xl: 22px;
+	--souq-text-3xl: 28px;
+	--souq-weight-regular: 400;
+	--souq-weight-medium: 600;
+	--souq-weight-semibold: 500;
+	--souq-weight-bold: 700;
+	--souq-leading-tight: 1.35;
+	--souq-leading-normal: 1.6;
 }
 
 html,
@@ -56,6 +73,24 @@ body {
 	background: var(--souq-surface-muted);
 	color: var(--souq-ink);
 }
+
+body,
+button,
+input,
+textarea,
+select {
+	font-family: var(--souq-font-sans);
+}
+
+.text-2xs { font-size: var(--souq-text-2xs) !important; line-height: var(--souq-leading-normal); }
+.text-xs { font-size: var(--souq-text-xs) !important; line-height: var(--souq-leading-normal); }
+.text-sm { font-size: var(--souq-text-sm) !important; line-height: var(--souq-leading-normal); }
+.text-base { font-size: var(--souq-text-base) !important; line-height: var(--souq-leading-normal); }
+.text-md { font-size: var(--souq-text-md) !important; line-height: var(--souq-leading-normal); }
+.text-lg { font-size: var(--souq-text-lg) !important; line-height: var(--souq-leading-tight); }
+.text-xl { font-size: var(--souq-text-xl) !important; line-height: var(--souq-leading-tight); }
+.text-2xl { font-size: var(--souq-text-2xl) !important; line-height: var(--souq-leading-tight); }
+.text-3xl { font-size: var(--souq-text-3xl) !important; line-height: var(--souq-leading-tight); }
 
 *:focus-visible {
 	outline: 2px solid var(--souq-primary);
