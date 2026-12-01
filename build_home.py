@@ -276,7 +276,7 @@ hero_image = div(
     },
     mobile={"display": "none"},
     children=[
-        icon("lucide-shopping-basket", "var(--souq-primary-soft)", {"fontSize": "90px"}),
+        icon("lucide-shopping-basket", "var(--souq-primary-soft)", {"fontSize": "var(--souq-icon-90)"}),
         div(
             styles={
                 "position": "absolute",
@@ -394,7 +394,7 @@ for cat in [
             "alignItems": "center",
             "justifyContent": "center",
         },
-        children=[icon(cat["icon"], "var(--souq-ink-strong)", {"fontSize": "28px"})],
+        children=[icon(cat["icon"], "var(--souq-ink-strong)", {"fontSize": "var(--souq-icon-28)"})],
     )
     cat_cards.append(
         div(
@@ -483,7 +483,7 @@ deal_image = div(
         "justifyContent": "center",
         "flexShrink": 0,
     },
-    children=[icon("lucide-headphones", "var(--souq-ink-muted)", {"fontSize": "48px"})],
+    children=[icon("lucide-headphones", "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-48)"})],
 )
 
 deal_card = div(
@@ -516,7 +516,7 @@ product_image = div(
         block(
             "Icon",
             props={"icon": "{{ dataItem.icon }}"},
-            styles={"color": "var(--souq-ink-muted)", "fontSize": "52px"},
+            styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-52)"},
         ),
         div(
             styles={
@@ -546,7 +546,7 @@ product_image = div(
                 icon(
                     "lucide-heart",
                     "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
-                    {"fontSize": "16px"},
+                    {"fontSize": "var(--souq-icon-16)"},
                 )
             ],
             events={
@@ -582,7 +582,7 @@ product_body = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
             children=[
-                icon("lucide-star", ORANGE, {"fontSize": "14px"}),
+                icon("lucide-star", ORANGE, {"fontSize": "var(--souq-icon-14)"}),
                 text(
                     "{{ dataItem.rating }} ({{ dataItem.reviews }})", "text-sm", MUTED
                 ),
@@ -649,7 +649,7 @@ for ic, label in [
                 "flex": "1",
             },
             children=[
-                icon(ic, BLUE_DARK, {"fontSize": "22px"}),
+                icon(ic, BLUE_DARK, {"fontSize": "var(--souq-icon-22)"}),
                 text(label, "text-sm", MUTED, "var(--souq-weight-medium)"),
             ],
         )
@@ -681,7 +681,7 @@ def nav_item(ic, label, color, script=None):
             "padding": "var(--souq-space-1) var(--souq-space-0)",
         },
         children=[
-            icon(ic, color, {"fontSize": "22px"}),
+            icon(ic, color, {"fontSize": "var(--souq-icon-22)"}),
             text(label, "text-sm", color, "var(--souq-weight-medium)"),
         ],
         events=run("click", script) if script else None,

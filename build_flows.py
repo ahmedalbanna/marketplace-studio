@@ -20,7 +20,7 @@ def mobile_header(title_bind, back=True, trail=True):
                             "height": "28px",
                         },
                         children=[
-                            icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})
+                            icon("lucide-arrow-right", TEXT, {"fontSize": "var(--souq-icon-22)"})
                         ],
                         events=run("click", "router.back()"),
                     )
@@ -46,7 +46,7 @@ def mobile_header(title_bind, back=True, trail=True):
                             "height": "30px",
                         },
                         children=[
-                            icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"}),
+                            icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-22)"}),
                             div(
                                 styles={
                                     "position": "absolute",
@@ -122,7 +122,7 @@ def product_card(heart=True):
             block(
                 "Icon",
                 props={"icon": "{{ dataItem.icon }}"},
-                styles={"color": "var(--souq-ink-muted)", "fontSize": "46px"},
+                styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-46)"},
             ),
             div(
                 styles={
@@ -155,7 +155,7 @@ def product_card(heart=True):
                         icon(
                             "lucide-heart",
                             "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
-                            {"fontSize": "16px"},
+                            {"fontSize": "var(--souq-icon-16)"},
                         )
                     ],
                     events=runstop("click.stop", "toggleWishlist(dataItem.id)"),
@@ -184,7 +184,7 @@ def product_card(heart=True):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                 children=[
-                    icon("lucide-star", ORANGE, {"fontSize": "14px"}),
+                    icon("lucide-star", ORANGE, {"fontSize": "var(--souq-icon-14)"}),
                     text(
                         "{{ dataItem.rating }} ({{ dataItem.reviews }})",
                         "text-xs",
@@ -286,7 +286,7 @@ cat_banner = div(
                 block(
                     "Icon",
                     props={"icon": "{{ category.icon }}"},
-                    styles={"color": "var(--souq-ink-strong)", "fontSize": "36px"},
+                    styles={"color": "var(--souq-ink-strong)", "fontSize": "var(--souq-icon-36)"},
                 )
             ],
         ),
@@ -340,7 +340,7 @@ for cid, label, ic in cat_nav_items:
                 "border": "var(--souq-border-width-1) var(--souq-border-pattern-solid) {{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-border-inactive-color)' }}",
             },
             children=[
-                icon(ic, "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}", {"fontSize": "18px"}),
+                icon(ic, "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}", {"fontSize": "var(--souq-icon-18)"}),
                 text(label, "text-sm", "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink)' }}", "var(--souq-weight-bold)"),
             ],
             events=run("click", "router.push('/category/" + cid + "')"),
@@ -558,7 +558,7 @@ wish_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "34px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-34)"},
                 )
             ],
         ),
@@ -598,7 +598,7 @@ wish_row = div(
                         "alignItems": "center",
                         "justifyContent": "center",
                     },
-                    children=[icon("lucide-trash-2", RED, {"fontSize": "18px"})],
+                    children=[icon("lucide-trash-2", RED, {"fontSize": "var(--souq-icon-18)"})],
                     events=runstop("click.stop", "toggleWishlist(dataItem.id)"),
                 ),
             ],
@@ -641,7 +641,7 @@ wish_empty = div(
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": BG,
             },
-            children=[icon("lucide-heart", LIGHT, {"fontSize": "28px"})],
+            children=[icon("lucide-heart", LIGHT, {"fontSize": "var(--souq-icon-28)"})],
         ),
         text("لا توجد منتجات مفضلة", "text-base", TEXT, "var(--souq-weight-bold)"),
         text("اضغط على القلب في أي منتج لحفظه هنا", "text-sm", MUTED),
@@ -737,7 +737,7 @@ order_item_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "18px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-18)"},
                 )
             ],
         ),
@@ -816,7 +816,7 @@ order_card = div(
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
-                icon("lucide-truck", "{{ dataItem.statusColor }}", {"fontSize": "16px"}),
+                icon("lucide-truck", "{{ dataItem.statusColor }}", {"fontSize": "var(--souq-icon-16)"}),
                 text("{{ dataItem.statusNote }}", "text-xs", "{{ dataItem.statusColor }}", "var(--souq-weight-medium)"),
             ],
         ),
@@ -886,7 +886,7 @@ review_card = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-pen-line", BLUE_DARK, {"fontSize": "18px"}),
+                icon("lucide-pen-line", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"}),
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
@@ -915,7 +915,7 @@ dispute_card = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-scale", "var(--souq-warning)", {"fontSize": "18px"}),
+                icon("lucide-scale", "var(--souq-warning)", {"fontSize": "var(--souq-icon-18)"}),
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
@@ -948,7 +948,7 @@ points_card = div(
                 text("نقاط المكافآت", "text-2xs", MUTED),
             ],
         ),
-        icon("lucide-gift", BLUE_DARK, {"fontSize": "24px"}),
+        icon("lucide-gift", BLUE_DARK, {"fontSize": "var(--souq-icon-24)"}),
     ],
 )
 
@@ -1095,7 +1095,7 @@ timeline_row = div(
                 icon(
                     "{{ dataItem.done ? 'lucide-check' : 'lucide-clock' }}",
                     "{{ dataItem.done ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}",
-                    {"fontSize": "13px"},
+                    {"fontSize": "var(--souq-icon-13)"},
                 )
             ],
         ),
@@ -1139,7 +1139,7 @@ detail_item_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "20px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-20)"},
                 )
             ],
         ),
@@ -1186,7 +1186,7 @@ detail_tracking = div(
                 "border": "var(--souq-border-dashed)",
             },
             children=[
-                icon("lucide-map-pin", BLUE_DARK, {"fontSize": "30px"}),
+                icon("lucide-map-pin", BLUE_DARK, {"fontSize": "var(--souq-icon-30)"}),
                 text("{{ trackingLabel }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
                 text("{{ courierLabel }}", "text-xs", MUTED),
             ],
@@ -1266,7 +1266,7 @@ detail_empty = div(
     styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-16) var(--souq-space-4)"},
     visibility="{{ !order }}",
     children=[
-        icon("lucide-package", LIGHT, {"fontSize": "36px"}),
+        icon("lucide-package", LIGHT, {"fontSize": "var(--souq-icon-36)"}),
         text("الطلب غير موجود", "text-base", TEXT, "var(--souq-weight-bold)"),
         div(children=[text("العودة لطلباتي ←", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")], events=run("click", "router.push('/orders')")),
     ],
@@ -1420,7 +1420,7 @@ vendor_benefits = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-sparkles", BLUE_DARK, {"fontSize": "18px"}),
+                icon("lucide-sparkles", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"}),
                 text("لماذا تبيع في سوق اليمن؟", "text-base", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
@@ -1430,7 +1430,7 @@ vendor_benefits = div(
                 div(
                     styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-2)"},
                     children=[
-                        icon(ic, GREEN, {"fontSize": "17px"}),
+                        icon(ic, GREEN, {"fontSize": "var(--souq-icon-17)"}),
                         div(
                             styles={
                                 "display": "flex",
@@ -1565,7 +1565,7 @@ vendor_success = div(
     },
     mobile={"margin": "var(--souq-space-6) var(--souq-space-4)"},
     children=[
-        icon("lucide-circle-check", GREEN, {"fontSize": "56px"}),
+        icon("lucide-circle-check", GREEN, {"fontSize": "var(--souq-icon-56)"}),
         text("تم استلام طلبك من {{ storeName }}!", "text-xl", "var(--souq-success-dark)", "var(--souq-weight-bold)", "h2"),
         div(
             styles={

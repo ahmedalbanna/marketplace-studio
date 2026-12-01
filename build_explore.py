@@ -25,8 +25,8 @@ HEADER = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
             children=[
-                icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"}),
-                icon("lucide-search", TEXT, {"fontSize": "22px"}),
+                icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-22)"}),
+                icon("lucide-search", TEXT, {"fontSize": "var(--souq-icon-22)"}),
             ],
         ),
     ],
@@ -43,7 +43,7 @@ scan_btn = div(
         "backgroundColor": "var(--souq-primary-soft)",
         "flexShrink": 0,
     },
-    children=[icon("lucide-scan-line", BLUE_DARK, {"fontSize": "22px"})],
+    children=[icon("lucide-scan-line", BLUE_DARK, {"fontSize": "var(--souq-icon-22)"})],
 )
 
 search_box = block(
@@ -87,7 +87,7 @@ for label, ic, color, expr in [
                 "flexShrink": 0,
             },
             children=[
-                icon(ic, color, {"fontSize": "14px"}),
+                icon(ic, color, {"fontSize": "var(--souq-icon-14)"}),
                 text(
                     label,
                     "text-sm",
@@ -136,7 +136,7 @@ for cat_id, label, ic in side_cats:
                 icon(
                     ic,
                     "{{ " + selected + " ? 'var(--souq-border-active-color)' : 'var(--souq-ink-subtle)' }}",
-                    {"fontSize": "20px"},
+                    {"fontSize": "var(--souq-icon-20)"},
                 ),
                 text(
                     label,
@@ -239,7 +239,7 @@ subcat_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "32px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-32)"},
                 )
             ],
         ),
@@ -343,7 +343,7 @@ product_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "40px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-40)"},
                 ),
                 div(
                     styles={
@@ -362,7 +362,7 @@ product_card = div(
                         icon(
                             "lucide-heart",
                             "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
-                            {"fontSize": "15px"},
+                            {"fontSize": "var(--souq-icon-15)"},
                         )
                     ],
                     events=runstop("click.stop", "toggleWishlist(dataItem.id)"),
@@ -387,7 +387,7 @@ product_card = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                     children=[
-                        icon("lucide-star", ORANGE, {"fontSize": "12px"}),
+                        icon("lucide-star", ORANGE, {"fontSize": "var(--souq-icon-12)"}),
                         text("{{ dataItem.rating }}", "text-xs", MUTED),
                     ],
                 ),
@@ -435,7 +435,7 @@ tip = div(
         "marginTop": "var(--souq-space-4)",
     },
     children=[
-        icon("lucide-lightbulb", BLUE_DARK, {"fontSize": "22px"}),
+        icon("lucide-lightbulb", BLUE_DARK, {"fontSize": "var(--souq-icon-22)"}),
         text(
             "هل تبحث عن متجر بعملة محددة؟ ابحث عن متجر موثق واطلب توصيلاً سريعاً لمنطقتك.",
             "text-sm",

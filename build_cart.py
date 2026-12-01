@@ -20,7 +20,7 @@ HEADER = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
             children=[
-                icon("lucide-arrow-right", TEXT, {"fontSize": "22px"}),
+                icon("lucide-arrow-right", TEXT, {"fontSize": "var(--souq-icon-22)"}),
                 text("سلة التسوق", "text-xl", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
@@ -57,7 +57,7 @@ cart_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "34px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-34)"},
                 )
             ],
         ),
@@ -137,7 +137,7 @@ cart_card = div(
                 "width": "28px",
                 "height": "28px",
             },
-            children=[icon("lucide-trash-2", RED, {"fontSize": "18px"})],
+            children=[icon("lucide-trash-2", RED, {"fontSize": "var(--souq-icon-18)"})],
             events=runstop("click.stop", "removeFromCart(dataItem.id)"),
         ),
     ],
@@ -166,7 +166,7 @@ shipping_note = div(
         "marginTop": "var(--souq-space-4)",
     },
     children=[
-        icon("lucide-truck", GREEN, {"fontSize": "18px"}),
+        icon("lucide-truck", GREEN, {"fontSize": "var(--souq-icon-18)"}),
         text("تهانينا! طلبك مؤهل للشحن المجاني", "text-sm", "var(--souq-success-dark)", "var(--souq-weight-bold)"),
     ],
 )
@@ -230,11 +230,11 @@ pay = div(
                 "backgroundColor": "{{ payment === 'wallet' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             },
             children=[
-                icon("lucide-wallet", BLUE_DARK, {"fontSize": "20px"}),
+                icon("lucide-wallet", BLUE_DARK, {"fontSize": "var(--souq-icon-20)"}),
                 text("المحفظة الإلكترونية", "text-base", TEXT, "var(--souq-weight-bold)", styles={"flex": "1"}),
                 div(
                     visibility="{{ payment === 'wallet' }}",
-                    children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "18px"})],
+                    children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"})],
                 ),
             ],
             events=run("click", "payment.value = 'wallet'"),
@@ -250,11 +250,11 @@ pay = div(
                 "backgroundColor": "{{ payment === 'cod' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
             },
             children=[
-                icon("lucide-banknote", MUTED, {"fontSize": "20px"}),
+                icon("lucide-banknote", MUTED, {"fontSize": "var(--souq-icon-20)"}),
                 text("الدفع عند الاستلام", "text-base", TEXT, "var(--souq-weight-medium)", styles={"flex": "1"}),
                 div(
                     visibility="{{ payment === 'cod' }}",
-                    children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "18px"})],
+                    children=[icon("lucide-circle-check", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"})],
                 ),
             ],
             events=run("click", "payment.value = 'cod'"),
@@ -294,7 +294,7 @@ empty_state = div(
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": BG,
             },
-            children=[icon("lucide-shopping-cart", LIGHT, {"fontSize": "28px"})],
+            children=[icon("lucide-shopping-cart", LIGHT, {"fontSize": "var(--souq-icon-28)"})],
         ),
         text("سلتك فارغة", "text-lg", TEXT, "var(--souq-weight-bold)"),
         text("ابدأ بالتصفح وأضف منتجاتك المفضلة إلى السلة", "text-base", MUTED),

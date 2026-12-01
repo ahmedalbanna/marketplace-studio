@@ -182,6 +182,56 @@
 	--souq-radius-popup: var(--souq-radius-4xl);
 	--souq-radius-top: var(--souq-radius-xs) var(--souq-radius-xs) 0 0;
 	--souq-radius-bottom: var(--souq-radius-none) var(--souq-radius-none) var(--souq-radius-2xl) var(--souq-radius-2xl);
+
+	--souq-icon-12: 12px;
+	--souq-icon-13: 13px;
+	--souq-icon-14: 14px;
+	--souq-icon-15: 15px;
+	--souq-icon-16: 16px;
+	--souq-icon-17: 17px;
+	--souq-icon-18: 18px;
+	--souq-icon-19: 19px;
+	--souq-icon-20: 20px;
+	--souq-icon-21: 21px;
+	--souq-icon-22: 22px;
+	--souq-icon-24: 24px;
+	--souq-icon-26: 26px;
+	--souq-icon-28: 28px;
+	--souq-icon-30: 30px;
+	--souq-icon-32: 32px;
+	--souq-icon-34: 34px;
+	--souq-icon-36: 36px;
+	--souq-icon-40: 40px;
+	--souq-icon-42: 42px;
+	--souq-icon-46: 46px;
+	--souq-icon-48: 48px;
+	--souq-icon-52: 52px;
+	--souq-icon-56: 56px;
+	--souq-icon-90: 90px;
+	--souq-icon-110: 110px;
+	--souq-icon-xs: var(--souq-icon-14);
+	--souq-icon-sm: var(--souq-icon-16);
+	--souq-icon-md: var(--souq-icon-20);
+	--souq-icon-lg: var(--souq-icon-24);
+	--souq-icon-xl: var(--souq-icon-32);
+	--souq-icon-2xl: var(--souq-icon-40);
+	--souq-icon-3xl: var(--souq-icon-48);
+	--souq-icon-display: var(--souq-icon-90);
+	--souq-icon-color: var(--souq-ink);
+	--souq-icon-color-muted: var(--souq-ink-muted);
+	--souq-icon-color-accent: var(--souq-primary);
+	--souq-icon-stroke: 1.75;
+	--souq-icon-set: "lucide";
+	--souq-icon-style: outline;
+	--souq-icon-default: var(--souq-icon-18);
+	--souq-icon-button: var(--souq-icon-18);
+	--souq-icon-nav: var(--souq-icon-22);
+	--souq-icon-line-cap: round;
+	--souq-icon-line-join: round;
+	--souq-asset-logo-height: 32px;
+	--souq-asset-avatar-size: 56px;
+	--souq-asset-thumb-radius: var(--souq-radius-md);
+	--souq-asset-hero-radius: var(--souq-radius-2xl);
 }
 
 html,
@@ -200,6 +250,23 @@ select {
 	font-family: var(--souq-font-sans);
 	font-weight: var(--souq-weight-regular);
 	letter-spacing: var(--souq-tracking-normal);
+}
+
+.lucide,
+[class*="lucide-"] {
+	font-size: var(--souq-icon-default);
+	line-height: 1;
+	stroke: currentColor;
+	fill: none;
+	stroke-width: var(--souq-icon-stroke);
+	stroke-linecap: var(--souq-icon-line-cap);
+	stroke-linejoin: var(--souq-icon-line-join);
+	flex-shrink: 0;
+	color: var(--souq-icon-color);
+}
+
+button [class*="lucide-"] {
+	font-size: var(--souq-icon-button);
 }
 
 .souq-grid {

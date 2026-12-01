@@ -115,7 +115,7 @@ def reset_demo_button():
         },
         mobile={"left": "12px", "bottom": "140px", "padding": "var(--souq-space-2) var(--souq-space-2)"},
         children=[
-            icon("lucide-rotate-ccw", MUTED, {"fontSize": "15px"}),
+            icon("lucide-rotate-ccw", MUTED, {"fontSize": "var(--souq-icon-15)"}),
             text("إعادة تعيين", "text-2xs", MUTED, "var(--souq-weight-bold)"),
         ],
         events=run(
@@ -171,7 +171,7 @@ def phone_shell(children, active=None, action_bar=False):
                 "padding": "var(--souq-space-1) var(--souq-space-0)",
             },
             children=[
-                icon(ic, color, {"fontSize": "22px"}),
+                icon(ic, color, {"fontSize": "var(--souq-icon-22)"}),
                 text(label, "text-xs", color, "var(--souq-weight-medium)"),
             ],
             events=run("click", script) if script else None,
@@ -252,7 +252,7 @@ def phone_shell(children, active=None, action_bar=False):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                 children=[
-                    icon("lucide-store", BLUE_DARK, {"fontSize": "24px"}),
+                    icon("lucide-store", BLUE_DARK, {"fontSize": "var(--souq-icon-24)"}),
                     div(
                         styles={
                             "display": "flex",
@@ -301,7 +301,7 @@ def phone_shell(children, active=None, action_bar=False):
                         ],
                         events=run("click", "router.push('/explore')"),
                     ),
-                    icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"}),
+                    icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-22)"}),
                     div(
                         styles={
                             "backgroundColor": BLUE_DARK,
@@ -356,7 +356,7 @@ def simple_header(title, icon_left="lucide-arrow-right"):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                 children=[
-                    icon(icon_left, TEXT, {"fontSize": "22px"}),
+                    icon(icon_left, TEXT, {"fontSize": "var(--souq-icon-22)"}),
                     text(title, "text-lg", TEXT, "var(--souq-weight-bold)"),
                 ],
             ),
@@ -372,11 +372,11 @@ def simple_header(title, icon_left="lucide-arrow-right"):
                             "height": "28px",
                         },
                         children=[
-                            icon("lucide-user-round", TEXT, {"fontSize": "21px"})
+                            icon("lucide-user-round", TEXT, {"fontSize": "var(--souq-icon-21)"})
                         ],
                         events=run("click", "router.push('/account')"),
                     ),
-                    icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"}),
+                    icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-22)"}),
                 ],
             ),
         ],

@@ -17,7 +17,7 @@ HEADER = div(
             children=[
                 div(
                     styles={"display": "flex", "alignItems": "center", "padding": "var(--souq-space-1)"},
-                    children=[icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})],
+                    children=[icon("lucide-arrow-right", TEXT, {"fontSize": "var(--souq-icon-22)"})],
                     events=run("click", "router.back()"),
                 ),
                 text("تفاصيل المنتج", "text-base", TEXT, "var(--souq-weight-bold)"),
@@ -25,7 +25,7 @@ HEADER = div(
         ),
         div(
             styles={"display": "flex", "alignItems": "center", "padding": "var(--souq-space-1)"},
-            children=[icon("lucide-shopping-bag", TEXT, {"fontSize": "22px"})],
+            children=[icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-22)"})],
             events=run("click", "router.push('/cart')"),
         ),
     ],
@@ -54,7 +54,7 @@ floating = div(
                 "alignItems": "center",
                 "justifyContent": "center",
             },
-            children=[icon("lucide-share-2", MUTED, {"fontSize": "18px"})],
+            children=[icon("lucide-share-2", MUTED, {"fontSize": "var(--souq-icon-18)"})],
             events=run("click", "shareProduct()"),
         ),
         div(
@@ -68,7 +68,7 @@ floating = div(
                 "alignItems": "center",
                 "justifyContent": "center",
             },
-            children=[icon("lucide-refresh-cw", MUTED, {"fontSize": "18px"})],
+            children=[icon("lucide-refresh-cw", MUTED, {"fontSize": "var(--souq-icon-18)"})],
             events=run("click", "resetProduct()"),
         ),
     ],
@@ -110,7 +110,7 @@ image_area = div(
     },
     mobile={"width": "100%", "height": "300px", "borderRadius": "var(--souq-radius-none)"},
     children=[
-        icon("{{ galleryIcon }}", "var(--souq-ink-muted)", {"fontSize": "110px"}),
+        icon("{{ galleryIcon }}", "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-110)"}),
         gallery_dots,
     ],
 )
@@ -139,7 +139,7 @@ vendor_line = div(
     },
     children=[
         text("{{ product.vendor }}", "text-sm", GREEN, "var(--souq-weight-bold)"),
-        icon("lucide-badge-check", GREEN, {"fontSize": "14px"}),
+        icon("lucide-badge-check", GREEN, {"fontSize": "var(--souq-icon-14)"}),
         text("• {{ product.reviews }} تقييم ({{ product.rating }} ★)", "text-sm", MUTED),
     ],
 )
@@ -152,7 +152,7 @@ review_link = div(
         "marginTop": "var(--souq-space-2)",
     },
     children=[
-        icon("lucide-pen-line", BLUE_DARK, {"fontSize": "15px"}),
+        icon("lucide-pen-line", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
         text("اكتب تقييماً وشارك تجربتك", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
     ],
     events=run("click", "router.push('/review/' + product.id)"),
@@ -192,7 +192,7 @@ tax_note = div(
         "marginTop": "var(--souq-space-2)",
     },
     children=[
-        icon("lucide-info", MUTED, {"fontSize": "14px"}),
+        icon("lucide-info", MUTED, {"fontSize": "var(--souq-icon-14)"}),
         text("شامل الضريبة • توصيل مجاني متاح", "text-sm", MUTED),
     ],
 )
@@ -208,7 +208,7 @@ guarantee = div(
         "marginTop": "var(--souq-space-4)",
     },
     children=[
-        icon("lucide-shield-check", GREEN, {"fontSize": "22px"}),
+        icon("lucide-shield-check", GREEN, {"fontSize": "var(--souq-icon-22)"}),
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
             children=[
@@ -290,7 +290,7 @@ def chooser(label, selected_label, options, kind, state):
                         icon(
                             "lucide-check",
                             "{{ " + selected + " ? 'var(--souq-surface)' : 'transparent' }}",
-                            {"fontSize": "16px"},
+                            {"fontSize": "var(--souq-icon-16)"},
                         )
                     ],
                     events=run("click", click),
@@ -394,7 +394,7 @@ info_tiles = div(
                 "padding": "var(--souq-space-3)",
             },
             children=[
-                icon("lucide-shield", BLUE_DARK, {"fontSize": "18px"}),
+                icon("lucide-shield", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"}),
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
@@ -415,7 +415,7 @@ info_tiles = div(
                 "padding": "var(--souq-space-3)",
             },
             children=[
-                icon("lucide-rotate-ccw", BLUE_DARK, {"fontSize": "18px"}),
+                icon("lucide-rotate-ccw", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"}),
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
@@ -506,7 +506,7 @@ def related_card(name, price, ic, tone):
                     "alignItems": "center",
                     "justifyContent": "center",
                 },
-                children=[icon(ic, "var(--souq-ink-muted)", {"fontSize": "36px"})],
+                children=[icon(ic, "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-36)"})],
             ),
             div(
                 styles={
@@ -712,7 +712,7 @@ bottom = div(
                 icon(
                     "lucide-heart",
                     "{{ isWishlisted(product.id) ? 'var(--souq-danger-bright)' : 'var(--souq-ink-subtle)' }}",
-                    {"fontSize": "22px"},
+                    {"fontSize": "var(--souq-icon-22)"},
                 )
             ],
             events=run("click", "toggleWishlist(product.id)"),
@@ -725,7 +725,7 @@ bottom = div(
                 "width": "32px",
                 "height": "32px",
             },
-            children=[icon("lucide-message-circle", MUTED, {"fontSize": "22px"})],
+            children=[icon("lucide-message-circle", MUTED, {"fontSize": "var(--souq-icon-22)"})],
             events=run("click", "router.push('/review/' + product.id)"),
         ),
         div(

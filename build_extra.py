@@ -27,7 +27,7 @@ HEADER = div(
                         "alignItems": "center",
                         "padding": "var(--souq-space-1)",
                     },
-                    children=[icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})],
+                    children=[icon("lucide-arrow-right", TEXT, {"fontSize": "var(--souq-icon-22)"})],
                     events=run("click", "router.back()"),
                 ),
                 text("صفحة المتجر", "text-lg", TEXT, "var(--souq-weight-bold)"),
@@ -36,7 +36,7 @@ HEADER = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
             children=[
-                icon("lucide-share-2", TEXT, {"fontSize": "21px"}),
+                icon("lucide-share-2", TEXT, {"fontSize": "var(--souq-icon-21)"}),
                 div(
                     styles={
                         "display": "flex",
@@ -45,7 +45,7 @@ HEADER = div(
                         "width": "30px",
                         "height": "30px",
                     },
-                    children=[icon("lucide-shopping-bag", TEXT, {"fontSize": "21px"})],
+                    children=[icon("lucide-shopping-bag", TEXT, {"fontSize": "var(--souq-icon-21)"})],
                     events=run("click", "router.push('/cart')"),
                 ),
             ],
@@ -275,7 +275,7 @@ store_product_card = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "42px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-42)"},
                 ),
                 div(
                     styles={
@@ -305,7 +305,7 @@ store_product_card = div(
                         icon(
                             "lucide-heart",
                             "{{ isWishlisted(dataItem.id) ? 'var(--souq-danger-bright)' : 'var(--souq-border-strong)' }}",
-                            {"fontSize": "15px"},
+                            {"fontSize": "var(--souq-icon-15)"},
                         )
                     ],
                     events=runstop("click.stop", "toggleWishlist(dataItem.id)"),
@@ -331,7 +331,7 @@ store_product_card = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                     children=[
-                        icon("lucide-star", ORANGE, {"fontSize": "13px"}),
+                        icon("lucide-star", ORANGE, {"fontSize": "var(--souq-icon-13)"}),
                         text(
                             "{{ dataItem.rating }} ({{ dataItem.reviews }})",
                             "text-xs",
@@ -403,21 +403,21 @@ trust_card = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-badge-check", GREEN, {"fontSize": "17px"}),
+                icon("lucide-badge-check", GREEN, {"fontSize": "var(--souq-icon-17)"}),
                 text("متجر موثق من سوق اليمن", "text-xs", "var(--souq-success)", "var(--souq-weight-bold)"),
             ],
         ),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-truck", GREEN, {"fontSize": "17px"}),
+                icon("lucide-truck", GREEN, {"fontSize": "var(--souq-icon-17)"}),
                 text("توصيل إلى جميع المحافظات", "text-xs", "var(--souq-success)", "var(--souq-weight-bold)"),
             ],
         ),
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-rotate-ccw", GREEN, {"fontSize": "17px"}),
+                icon("lucide-rotate-ccw", GREEN, {"fontSize": "var(--souq-icon-17)"}),
                 text("إرجاع مجاني خلال 12 يوماً", "text-xs", "var(--souq-success)", "var(--souq-weight-bold)"),
             ],
         ),
@@ -585,7 +585,7 @@ address = div(
         "gap": "var(--souq-space-3)",
     },
     children=[
-        icon("lucide-map-pin", BLUE_DARK, {"fontSize": "20px"}),
+        icon("lucide-map-pin", BLUE_DARK, {"fontSize": "var(--souq-icon-20)"}),
         div(
             styles={
                 "display": "flex",
@@ -628,12 +628,12 @@ payment = div(
                 "padding": "var(--souq-space-3)",
             },
             children=[
-                icon("lucide-wallet", BLUE_DARK, {"fontSize": "20px"}),
+                icon("lucide-wallet", BLUE_DARK, {"fontSize": "var(--souq-icon-20)"}),
                 text("المحفظة الإلكترونية", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
                     "{{ payment === 'wallet' ? 'var(--souq-border-active-color)' : 'transparent' }}",
-                    {"fontSize": "18px"},
+                    {"fontSize": "var(--souq-icon-18)"},
                 ),
             ],
             events=run("click", "payment.value = 'wallet'"),
@@ -649,12 +649,12 @@ payment = div(
                 "padding": "var(--souq-space-3)",
             },
             children=[
-                icon("lucide-banknote", MUTED, {"fontSize": "20px"}),
+                icon("lucide-banknote", MUTED, {"fontSize": "var(--souq-icon-20)"}),
                 text("الدفع عند الاستلام", "text-sm", TEXT, "var(--souq-weight-medium)", styles={"flex": "1"}),
                 icon(
                     "lucide-circle-check",
                     "{{ payment === 'cod' ? 'var(--souq-border-active-color)' : 'transparent' }}",
-                    {"fontSize": "18px"},
+                    {"fontSize": "var(--souq-icon-18)"},
                 ),
             ],
             events=run("click", "payment.value = 'cod'"),
@@ -686,7 +686,7 @@ checkout_item_row = div(
                 block(
                     "Icon",
                     props={"icon": "{{ dataItem.icon }}"},
-                    styles={"color": "var(--souq-ink-muted)", "fontSize": "18px"},
+                    styles={"color": "var(--souq-ink-muted)", "fontSize": "var(--souq-icon-18)"},
                 )
             ],
         ),
@@ -798,7 +798,7 @@ success = div(
         "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
-        icon("lucide-shield-check", GREEN, {"fontSize": "18px"}),
+        icon("lucide-shield-check", GREEN, {"fontSize": "var(--souq-icon-18)"}),
         text(
             "دفع آمن ومحمي • استرداد كامل إن لم يصل طلبك", "text-xs", "var(--souq-success-dark)", "var(--souq-weight-medium)"
         ),
@@ -978,7 +978,7 @@ success_icon = div(
         "alignItems": "center",
         "justifyContent": "center",
     },
-    children=[icon("lucide-circle-check", GREEN, {"fontSize": "42px"})],
+    children=[icon("lucide-circle-check", GREEN, {"fontSize": "var(--souq-icon-42)"})],
 )
 
 success_summary = div(
@@ -1204,7 +1204,7 @@ notifications_header = div(
 notification_row = div(
     styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
     children=[
-        icon("{{ dataItem.icon }}", "{{ dataItem.read ? 'var(--souq-ink-subtle)' : 'var(--souq-border-active-color)' }}", {"fontSize": "20px"}),
+        icon("{{ dataItem.icon }}", "{{ dataItem.read ? 'var(--souq-ink-subtle)' : 'var(--souq-border-active-color)' }}", {"fontSize": "var(--souq-icon-20)"}),
         div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1"}, children=[
             text("{{ dataItem.title }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
             text("{{ dataItem.detail }}", "text-xs", MUTED),

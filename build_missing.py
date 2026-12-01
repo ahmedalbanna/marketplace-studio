@@ -37,7 +37,7 @@ return_stage_row = div(
                 icon(
                     "{{ dataItem.done ? 'lucide-check' : 'lucide-clock' }}",
                     "{{ dataItem.done ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}",
-                    {"fontSize": "13px"},
+                    {"fontSize": "var(--souq-icon-13)"},
                 )
             ],
         ),
@@ -233,7 +233,7 @@ thread_row = div(
         "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
-        icon("lucide-store", BLUE_DARK, {"fontSize": "18px"}),
+        icon("lucide-store", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"}),
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1", "minWidth": "0"},
             children=[

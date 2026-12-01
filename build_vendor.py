@@ -51,7 +51,7 @@ def vendor_shell(children, active=None):
                 "padding": "var(--souq-space-1) var(--souq-space-0)",
             },
             children=[
-                icon(ic, color, {"fontSize": "21px"}),
+                icon(ic, color, {"fontSize": "var(--souq-icon-21)"}),
                 text(label, "text-xs", color, "var(--souq-weight-medium)"),
             ],
             events=run("click", script) if script else None,
@@ -105,7 +105,7 @@ def vendor_shell(children, active=None):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                 children=[
-                    icon("lucide-store", BLUE_DARK, {"fontSize": "24px"}),
+                    icon("lucide-store", BLUE_DARK, {"fontSize": "var(--souq-icon-24)"}),
                     div(
                         styles={
                             "display": "flex",
@@ -180,7 +180,7 @@ def vendor_header(title):
                             "height": "28px",
                         },
                         children=[
-                            icon("lucide-arrow-right", TEXT, {"fontSize": "22px"})
+                            icon("lucide-arrow-right", TEXT, {"fontSize": "var(--souq-icon-22)"})
                         ],
                         events=run("click", "router.back()"),
                     ),
@@ -190,7 +190,7 @@ def vendor_header(title):
             div(
                 styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
                 children=[
-                    div(children=[icon("lucide-bell", TEXT, {"fontSize": "21px"})], events=run("click", "router.push('/notifications')")),
+                    div(children=[icon("lucide-bell", TEXT, {"fontSize": "var(--souq-icon-21)"})], events=run("click", "router.push('/notifications')")),
                     div(
                         styles={
                             "width": "30px",
@@ -297,7 +297,7 @@ def field(label, variable, placeholder, input_type=None, icon_name=None):
         props["type"] = input_type
     inner = [block("TextInput", props=props, styles={"flex": "1", "width": "100%"})]
     if icon_name:
-        inner.insert(0, icon(icon_name, MUTED, {"fontSize": "19px"}))
+        inner.insert(0, icon(icon_name, MUTED, {"fontSize": "var(--souq-icon-19)"}))
     return div(
         styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)"},
         children=[
@@ -356,7 +356,7 @@ vendor_profile = div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
                         text("متجر محمد للإلكترونيات", "text-sm", TEXT, "var(--souq-weight-bold)"),
-                        icon("lucide-badge-check", BLUE_DARK, {"fontSize": "15px"}),
+                        icon("lucide-badge-check", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
                     ],
                 ),
                 text("تقييم المتجر 4.9 ★ (156) • صنعاء، اليمن", "text-2xs", MUTED),
@@ -397,7 +397,7 @@ dash_actions = div(
                 "backgroundColor": tone,
             },
             children=[
-                icon(ic, color, {"fontSize": "22px"}),
+                icon(ic, color, {"fontSize": "var(--souq-icon-22)"}),
                 text(label, "text-2xs", TEXT, "var(--souq-weight-bold)"),
             ],
             events=run("click", f"router.push('{route}')"),
@@ -546,7 +546,7 @@ fulfillment = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
-                        icon("lucide-hourglass", ORANGE, {"fontSize": "16px"}),
+                        icon("lucide-hourglass", ORANGE, {"fontSize": "var(--souq-icon-16)"}),
                         text("الطلبات الواردة", "text-xs", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
@@ -566,7 +566,7 @@ fulfillment = div(
                         "paddingTop": "var(--souq-space-2)",
                     },
                     children=[
-                        icon("lucide-package", MUTED, {"fontSize": "15px"}),
+                        icon("lucide-package", MUTED, {"fontSize": "var(--souq-icon-15)"}),
                         text("{{ preparingCount }} جاري التجهيز", "text-2xs", MUTED),
                     ],
                 ),
@@ -586,7 +586,7 @@ fulfillment = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
-                        icon("lucide-circle-check", GREEN, {"fontSize": "16px"}),
+                        icon("lucide-circle-check", GREEN, {"fontSize": "var(--souq-icon-16)"}),
                         text("تم التسليم", "text-xs", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
@@ -606,7 +606,7 @@ fulfillment = div(
                         "paddingTop": "var(--souq-space-2)",
                     },
                     children=[
-                        icon("lucide-star", ORANGE, {"fontSize": "15px"}),
+                        icon("lucide-star", ORANGE, {"fontSize": "var(--souq-icon-15)"}),
                         text("98% رضا العملاء", "text-2xs", MUTED),
                     ],
                 ),
@@ -637,7 +637,7 @@ review_banners = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
-                        icon("lucide-shield-alert", ORANGE, {"fontSize": "19px"}),
+                        icon("lucide-shield-alert", ORANGE, {"fontSize": "var(--souq-icon-19)"}),
                         div(
                             styles={
                                 "display": "flex",
@@ -669,7 +669,7 @@ review_banners = div(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
-                        icon("lucide-badge-check", BLUE_DARK, {"fontSize": "19px"}),
+                        icon("lucide-badge-check", BLUE_DARK, {"fontSize": "var(--souq-icon-19)"}),
                         div(
                             styles={
                                 "display": "flex",
@@ -791,7 +791,7 @@ dash_status_card = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-badge-check", BLUE_DARK, {"fontSize": "20px"}),
+                icon("lucide-badge-check", BLUE_DARK, {"fontSize": "var(--souq-icon-20)"}),
                 text("حالة التوثيق", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
@@ -847,7 +847,7 @@ dash_intro = div(
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
-                icon("lucide-bell", BLUE_DARK, {"fontSize": "15px"}),
+                icon("lucide-bell", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
                 text("{{ newOrderCount }} طلبات جديدة", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
@@ -871,7 +871,7 @@ dash_product_card = card(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-boxes", BLUE_DARK, {"fontSize": "19px"}),
+                icon("lucide-boxes", BLUE_DARK, {"fontSize": "var(--souq-icon-19)"}),
                 text("أداء المنتجات", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
@@ -1119,7 +1119,7 @@ prod_add = div(
                 "padding": "var(--souq-space-2) var(--souq-space-4)",
             },
             children=[
-                icon("lucide-plus", WHITE, {"fontSize": "17px"}),
+                icon("lucide-plus", WHITE, {"fontSize": "var(--souq-icon-17)"}),
                 text("إضافة منتج جديد", "text-xs", WHITE, "var(--souq-weight-bold)"),
             ],
             events=run("click", "router.push('/vendor/add-product')"),
@@ -1159,7 +1159,7 @@ prod_card = div(
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "26px"})
+                        icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-26)"})
                     ],
                 ),
                 div(
@@ -1303,7 +1303,7 @@ prod_row = div(
                 "justifyContent": "center",
                 "flexShrink": 0,
             },
-            children=[icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "22px"})],
+            children=[icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-22)"})],
         ),
         div(
             styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1"},
@@ -1376,7 +1376,7 @@ prod_approval_card = div(
         "padding": "var(--souq-space-4)",
     },
     children=[
-        icon("lucide-shield-alert", ORANGE, {"fontSize": "22px"}),
+        icon("lucide-shield-alert", ORANGE, {"fontSize": "var(--souq-icon-22)"}),
         text("{{ approvalBannerText }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("المنتجات المرسلة تظهر في قائمة اعتماد المنصة", "text-2xs", MUTED),
     ],
@@ -1435,7 +1435,7 @@ prod_intro = div(
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
-                icon("lucide-shield-alert", BLUE_DARK, {"fontSize": "15px"}),
+                icon("lucide-shield-alert", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
                 text("{{ pendingApprovalCount }} بانتظار الاعتماد", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
@@ -1461,7 +1461,7 @@ prod_performance = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-chart-column", BLUE_DARK, {"fontSize": "18px"}),
+                icon("lucide-chart-column", BLUE_DARK, {"fontSize": "var(--souq-icon-18)"}),
                 text("أداء الكتالوج", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
@@ -1603,7 +1603,7 @@ orders_alert = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-alarm-clock", RED, {"fontSize": "22px"}),
+                icon("lucide-alarm-clock", RED, {"fontSize": "var(--souq-icon-22)"}),
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
@@ -1699,7 +1699,7 @@ ord_card = div(
                 "gap": "var(--souq-space-2)",
             },
             children=[
-                icon("lucide-package", MUTED, {"fontSize": "17px"}),
+                icon("lucide-package", MUTED, {"fontSize": "var(--souq-icon-17)"}),
                 div(
                     styles={
                         "display": "flex",
@@ -1904,7 +1904,7 @@ ord_intro = div(
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
-                icon("lucide-bell", BLUE_DARK, {"fontSize": "15px"}),
+                icon("lucide-bell", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
                 text("{{ newCount }} طلبات تنتظر الرد", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
@@ -2247,7 +2247,7 @@ photo_tile = div(
         "flexShrink": 0,
     },
     children=[
-        icon("lucide-image", MUTED, {"fontSize": "22px"}),
+        icon("lucide-image", MUTED, {"fontSize": "var(--souq-icon-22)"}),
         div(
             styles={
                 "position": "absolute",
@@ -2261,7 +2261,7 @@ photo_tile = div(
                 "alignItems": "center",
                 "justifyContent": "center",
             },
-            children=[icon("lucide-x", WHITE, {"fontSize": "12px"})],
+            children=[icon("lucide-x", WHITE, {"fontSize": "var(--souq-icon-12)"})],
             events=run("click", "removePhoto(dataItem.id)"),
         ),
     ],
@@ -2283,7 +2283,7 @@ add_media = card(
             },
             events=run("click", "addPhoto()"),
             children=[
-                icon("lucide-image-plus", BLUE_DARK, {"fontSize": "30px"}),
+                icon("lucide-image-plus", BLUE_DARK, {"fontSize": "var(--souq-icon-30)"}),
                 text("اضغط لإضافة صورة", "text-sm", TEXT, "var(--souq-weight-bold)"),
                 text(
                     "JPG, PNG أو WEBP • حتى 1080×1080 • 5 صور كحد أقصى",
@@ -2341,7 +2341,7 @@ add_shipping = card(
                 "padding": "var(--souq-space-2)",
             },
             children=[
-                icon("lucide-shield-check", GREEN, {"fontSize": "17px"}),
+                icon("lucide-shield-check", GREEN, {"fontSize": "var(--souq-icon-17)"}),
                 text(
                     "سيتم فحص المنتج تلقائياً قبل النشر للتأكد من مطابقته لمعايير سوق اليمن",
                     "text-2xs",
@@ -2465,7 +2465,7 @@ add_review_note = div(
         "padding": "var(--souq-space-4)",
     },
     children=[
-        icon("lucide-shield-check", GREEN, {"fontSize": "22px"}),
+        icon("lucide-shield-check", GREEN, {"fontSize": "var(--souq-icon-22)"}),
         text("ماذا يحدث بعد الإرسال؟", "text-sm", "var(--souq-success-dark)", "var(--souq-weight-bold)"),
         text("• يراجع المنصة المنتج قبل النشر", "text-xs", "var(--souq-success)"),
         text("• تصلك حالة الاعتماد في لوحة المنتجات", "text-xs", "var(--souq-success)"),
@@ -2536,7 +2536,7 @@ add_intro = div(
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
-                icon("lucide-circle-check", BLUE_DARK, {"fontSize": "15px"}),
+                icon("lucide-circle-check", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
                 text("{{ readyCount }} / 5 مكتمل", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
@@ -2789,14 +2789,14 @@ approval_current = card(
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
                     children=[
-                        icon("lucide-shield-check", BLUE_DARK, {"fontSize": "20px"}),
+                        icon("lucide-shield-check", BLUE_DARK, {"fontSize": "var(--souq-icon-20)"}),
                         text("مراجعة المنتج", "text-sm", TEXT, "var(--souq-weight-bold)"),
                     ],
                 ),
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-1)"},
                     children=[
-                        icon("lucide-clock", ORANGE, {"fontSize": "15px"}),
+                        icon("lucide-clock", ORANGE, {"fontSize": "var(--souq-icon-15)"}),
                         text("مدة المراجعة 6 دقائق", "text-2xs", ORANGE, "var(--souq-weight-bold)"),
                     ],
                 ),
@@ -2817,7 +2817,7 @@ approval_current = card(
                         "flexShrink": "0",
                     },
                     children=[
-                        icon("{{ activeItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "28px"})
+                        icon("{{ activeItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-28)"})
                     ],
                 ),
                 div(
@@ -2836,7 +2836,7 @@ approval_current = card(
                                 "gap": "var(--souq-space-1)",
                             },
                             children=[
-                                icon("lucide-store", MUTED, {"fontSize": "13px"}),
+                                icon("lucide-store", MUTED, {"fontSize": "var(--souq-icon-13)"}),
                                 text("{{ activeItem.vendor }}", "text-2xs", MUTED),
                             ],
                         ),
@@ -2876,7 +2876,7 @@ approval_current = card(
                         "alignItems": "center",
                         "justifyContent": "center",
                     },
-                    children=[icon("lucide-image", MUTED, {"fontSize": "22px"})],
+                    children=[icon("lucide-image", MUTED, {"fontSize": "var(--souq-icon-22)"})],
                 )
                 for _ in range(4)
             ],
@@ -2944,7 +2944,7 @@ approval_empty = div(
         "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
     children=[
-        icon("lucide-circle-check", GREEN, {"fontSize": "40px"}),
+        icon("lucide-circle-check", GREEN, {"fontSize": "var(--souq-icon-40)"}),
         text("تمت مراجعة كل المنتجات", "text-sm", "var(--souq-success)", "var(--souq-weight-bold)"),
     ],
     visibility="{{ !activeItem }}",
@@ -2972,7 +2972,7 @@ queue_card = div(
                 "justifyContent": "center",
                 "flexShrink": "0",
             },
-            children=[icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "20px"})],
+            children=[icon("{{ dataItem.icon }}", "var(--souq-ink-muted)", {"fontSize": "var(--souq-icon-20)"})],
         ),
         div(
             styles={
@@ -3051,7 +3051,7 @@ approval_intro = div(
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
             },
             children=[
-                icon("lucide-hourglass", BLUE_DARK, {"fontSize": "15px"}),
+                icon("lucide-hourglass", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
                 text("{{ reviewPosition }} • {{ pendingCount }} قيد المراجعة", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
         ),
@@ -3079,7 +3079,7 @@ approval_help = div(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
             children=[
-                icon("lucide-info", ORANGE, {"fontSize": "18px"}),
+                icon("lucide-info", ORANGE, {"fontSize": "var(--souq-icon-18)"}),
                 text("نصائح المراجعة", "text-sm", TEXT, "var(--souq-weight-bold)"),
             ],
         ),
@@ -3239,7 +3239,7 @@ kyc_status_badge = div(
                 icon(
                     "lucide-badge-check",
                     "{{ kycStatus === 'approved' ? 'var(--souq-success)' : kycStatus === 'rejected' ? 'var(--souq-danger)' : 'var(--souq-warning)' }}",
-                    {"fontSize": "20px"},
+                    {"fontSize": "var(--souq-icon-20)"},
                 ),
                 text(
                     "{{ kycLabel }}",
@@ -3321,7 +3321,7 @@ kyc_store_card = card(
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)"},
             children=[
-                icon("lucide-store", BLUE_DARK, {"fontSize": "22px"}),
+                icon("lucide-store", BLUE_DARK, {"fontSize": "var(--souq-icon-22)"}),
                 div(
                     styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"},
                     children=[
@@ -3454,7 +3454,7 @@ kyc_docs = card(
                                 "justifyContent": "center",
                             },
                             children=[
-                                icon("lucide-id-card", MUTED, {"fontSize": "30px"})
+                                icon("lucide-id-card", MUTED, {"fontSize": "var(--souq-icon-30)"})
                             ],
                         ),
                         text("الهوية الوطنية (الوجه الخلفي)", "text-2xs", TEXT, "var(--souq-weight-medium)"),
@@ -3466,7 +3466,7 @@ kyc_docs = card(
                             },
                             children=[
                                 icon(
-                                    "lucide-circle-check", GREEN, {"fontSize": "13px"}
+                                    "lucide-circle-check", GREEN, {"fontSize": "var(--souq-icon-13)"}
                                 ),
                                 text("سارية حتى 2028", "text-2xs", GREEN),
                             ],
@@ -3486,7 +3486,7 @@ kyc_docs = card(
                                 "justifyContent": "center",
                             },
                             children=[
-                                icon("lucide-id-card", MUTED, {"fontSize": "30px"})
+                                icon("lucide-id-card", MUTED, {"fontSize": "var(--souq-icon-30)"})
                             ],
                         ),
                         text("الهوية الوطنية (الوجه الأمامي)", "text-2xs", TEXT, "var(--souq-weight-medium)"),
@@ -3500,7 +3500,7 @@ kyc_docs = card(
                                 icon(
                                     "lucide-shield-check",
                                     BLUE_DARK,
-                                    {"fontSize": "13px"},
+                                    {"fontSize": "var(--souq-icon-13)"},
                                 ),
                                 text("موثق 100%", "text-2xs", BLUE_DARK),
                             ],
@@ -3584,7 +3584,7 @@ violation_row = div(
         "padding": "var(--souq-space-2)",
     },
     children=[
-        icon("lucide-file-warning", ORANGE, {"fontSize": "18px"}),
+        icon("lucide-file-warning", ORANGE, {"fontSize": "var(--souq-icon-18)"}),
         div(
             styles={
                 "display": "flex",
@@ -3663,7 +3663,7 @@ kyc_guide = div(
         "padding": "var(--souq-space-4)",
     },
     children=[
-        icon("lucide-shield-check", BLUE_DARK, {"fontSize": "22px"}),
+        icon("lucide-shield-check", BLUE_DARK, {"fontSize": "var(--souq-icon-22)"}),
         text("كيف تسرّع التوثيق؟", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"),
         text("• تأكد من مطابقة الاسم في السجل والهوية", "text-xs", MUTED),
         text("• ارفع صوراً واضحة وغير مقتطعة", "text-xs", MUTED),
