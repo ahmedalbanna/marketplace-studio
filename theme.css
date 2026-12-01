@@ -65,6 +65,11 @@
 	--souq-accent-amber: #F9A825;
 
 	--souq-font-sans: "Inter", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+	--souq-font-body: var(--souq-font-sans);
+	--souq-font-heading: var(--souq-font-sans);
+	--souq-font-ui: var(--souq-font-sans);
+	--souq-font-arabic: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+	--souq-font-numeric: "Roboto Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 	--souq-text-2xs: 11px;
 	--souq-text-xs: 12px;
 	--souq-text-sm: 13px;
@@ -303,9 +308,27 @@ button,
 input,
 textarea,
 select {
-	font-family: var(--souq-font-sans);
+	font-family: var(--souq-font-body);
 	font-weight: var(--souq-weight-regular);
 	letter-spacing: var(--souq-tracking-normal);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--souq-font-heading);
+}
+
+code,
+pre,
+kbd,
+.souq-mono,
+.souq-numeric {
+	font-family: var(--souq-font-numeric);
+	font-variant-numeric: tabular-nums;
 }
 
 .lucide,
