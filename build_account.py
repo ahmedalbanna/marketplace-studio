@@ -10,7 +10,7 @@ def mobile_header(title):
             "padding": "var(--souq-space-3) var(--souq-space-4)",
             "minHeight": "56px",
             "gap": "var(--souq-space-2)",
-            "borderBottom": "1px solid " + BORDER,
+            "borderBottom": "var(--souq-border-hairline)",
         },
         mobile={"display": "flex"},
         children=[
@@ -76,7 +76,7 @@ def card(children, margin="var(--souq-space-4) var(--souq-space-4) var(--souq-sp
             "flexDirection": "column",
             "gap": "var(--souq-space-3)",
             "backgroundColor": WHITE,
-            "border": "1px solid " + BORDER,
+            "border": "var(--souq-border-hairline)",
             "borderRadius": "var(--souq-radius-3xl)",
             "padding": padding,
             "margin": margin,
@@ -328,7 +328,7 @@ phone_field = div(
                 "display": "flex",
                 "alignItems": "center",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-xl)",
                 "minHeight": "52px",
                 "overflow": "hidden",
@@ -389,7 +389,7 @@ password_field = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-xl)",
                 "padding": "var(--souq-space-0) var(--souq-space-3)",
                 "minHeight": "52px",
@@ -433,7 +433,7 @@ login_form = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-4)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
         "margin": "var(--souq-space-0) var(--souq-space-4)",
@@ -536,7 +536,7 @@ quick_login = div(
                 "justifyContent": "center",
                 "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -906,7 +906,7 @@ otp_box = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
         "margin": "var(--souq-space-0) var(--souq-space-4)",
@@ -1019,7 +1019,7 @@ otp_resend = div(
                         "gap": "var(--souq-space-2)",
                         "flex": "1",
                         "backgroundColor": WHITE,
-                        "border": "1px solid " + BORDER,
+                        "border": "var(--souq-border-hairline)",
                         "borderRadius": "var(--souq-radius-md)",
                         "padding": "var(--souq-space-3) var(--souq-space-2)",
                     },
@@ -1036,7 +1036,7 @@ otp_resend = div(
                         "gap": "var(--souq-space-2)",
                         "flex": "1",
                         "backgroundColor": WHITE,
-                        "border": "1px solid " + BORDER,
+                        "border": "var(--souq-border-hairline)",
                         "borderRadius": "var(--souq-radius-md)",
                         "padding": "var(--souq-space-3) var(--souq-space-2)",
                     },
@@ -1751,7 +1751,7 @@ address_type_row = div(
                 "backgroundColor": "{{ addressType === '"
                 + key
                 + "' ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-                "border": "1px solid {{ addressType === '"
+                "border": "var(--souq-border-width-1) solid {{ addressType === '"
                 + key
                 + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             },
@@ -1918,7 +1918,7 @@ address_default = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-3) var(--souq-space-4)",
         "margin": "var(--souq-space-0) var(--souq-space-4)",
@@ -1956,7 +1956,7 @@ address_save_bar = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",
@@ -2245,10 +2245,10 @@ account_stats = div(
     styles={"display": "grid", "gridTemplateColumns": "repeat(4, minmax(0,1fr))", "gap": "var(--souq-space-2)", "margin": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-0)"},
     mobile={"gridTemplateColumns": "repeat(2, minmax(0,1fr))"},
     children=[
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ ordersCount }}", "text-lg", BLUE_DARK, "var(--souq-weight-bold)"), text("طلباتي", "text-2xs", MUTED)]),
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ wishlistCount }}", "text-lg", RED, "var(--souq-weight-bold)"), text("المفضلة", "text-2xs", MUTED)]),
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ cartCount }}", "text-lg", GREEN, "var(--souq-weight-bold)"), text("السلة", "text-2xs", MUTED)]),
-        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ points }}", "text-lg", ORANGE, "var(--souq-weight-bold)"), text("النقاط", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ ordersCount }}", "text-lg", BLUE_DARK, "var(--souq-weight-bold)"), text("طلباتي", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ wishlistCount }}", "text-lg", RED, "var(--souq-weight-bold)"), text("المفضلة", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ cartCount }}", "text-lg", GREEN, "var(--souq-weight-bold)"), text("السلة", "text-2xs", MUTED)]),
+        div(styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"}, children=[text("{{ points }}", "text-lg", ORANGE, "var(--souq-weight-bold)"), text("النقاط", "text-2xs", MUTED)]),
     ],
 )
 
@@ -2265,7 +2265,7 @@ for ic, label, detail, color, script in [
 ]:
     account_rows.append(
         div(
-            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
+            styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
             children=[
                 icon(ic, color, {"fontSize": "20px"}),
                 div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1"}, children=[text(label, "text-sm", TEXT, "var(--souq-weight-bold)"), text(detail, "text-xs", MUTED)]),
@@ -2306,7 +2306,7 @@ write_page(
 
 # ========================================================= Address book
 address_book_card = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-3xl)", "padding": "var(--souq-space-4)"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-3xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(
             styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
@@ -2439,7 +2439,7 @@ review_product = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-3)",
         "margin": "var(--souq-space-0) var(--souq-space-4)",
@@ -2661,7 +2661,7 @@ review_photos_card = card(
                         "width": "78px",
                         "height": "78px",
                         "borderRadius": "var(--souq-radius-xl)",
-                        "border": "1px dashed " + BORDER,
+                        "border": "var(--souq-border-dashed)",
                         "backgroundColor": WHITE,
                         "flexShrink": "0",
                     },
@@ -2684,7 +2684,7 @@ recommend_row = div(
         "justifyContent": "space-between",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-3) var(--souq-space-4)",
         "margin": "var(--souq-space-0) var(--souq-space-4)",
@@ -2749,7 +2749,7 @@ review_submit_bar = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",

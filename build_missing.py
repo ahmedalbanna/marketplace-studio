@@ -64,7 +64,7 @@ return_detail = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
         "width": "100%",
@@ -102,7 +102,7 @@ return_form = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
         "width": "100%",
@@ -151,7 +151,7 @@ returns_content = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-3)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-3xl)",
                 "padding": "var(--souq-space-4)",
             },
@@ -228,7 +228,7 @@ thread_row = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": "{{ dataItem.id === selectedId ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-xl)",
         "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
@@ -293,7 +293,7 @@ conversation = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
         "minHeight": "360px",
@@ -369,7 +369,7 @@ write_page(
 
 # ========================================================= Buyer disputes
 my_dispute_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
@@ -434,7 +434,7 @@ write_page(
 )
 
 dispute_detail_card = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-3xl)", "padding": "var(--souq-space-4)", "width": "100%"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-3xl)", "padding": "var(--souq-space-4)", "width": "100%"},
     visibility="{{ !!active }}",
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[

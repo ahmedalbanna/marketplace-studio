@@ -58,7 +58,7 @@ search_box = block(
         "height": "44px",
         "backgroundColor": BG,
         "borderRadius": "var(--souq-radius-md)",
-        "border": "none",
+        "border": "var(--souq-border-none)",
     },
 )
 search_row = div(
@@ -83,7 +83,7 @@ for label, ic, color, expr in [
                 "padding": "var(--souq-space-0) var(--souq-space-3)",
                 "borderRadius": "var(--souq-radius-pill)",
                 "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-                "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "flexShrink": 0,
             },
             children=[
@@ -166,7 +166,7 @@ sidebar = div(
         "gap": "var(--souq-space-2)",
         "overflowX": "auto",
         "padding": "var(--souq-space-2) var(--souq-space-4)",
-        "borderBottom": "1px solid " + BORDER,
+        "borderBottom": "var(--souq-border-hairline)",
     },
     children=sidebar_items,
 )
@@ -230,7 +230,7 @@ subcat_card = div(
                 "height": "76px",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "backgroundColor": "{{ dataItem.tone }}",
-                "border": "2px solid {{ subCategory === dataItem.label ? 'var(--souq-primary)' : 'transparent' }}",
+                "border": "var(--souq-border-width-2) solid {{ subCategory === dataItem.label ? 'var(--souq-primary)' : 'transparent' }}",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center",
@@ -325,7 +325,7 @@ product_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
         "borderRadius": "var(--souq-radius-2xl)",
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "overflow": "hidden",
         "backgroundColor": WHITE,
     },

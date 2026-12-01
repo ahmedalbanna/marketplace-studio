@@ -62,7 +62,7 @@ def admin_shell(children, active=None):
         styles={
             "display": "none",
             "backgroundColor": WHITE,
-            "borderTop": "1px solid " + BORDER,
+            "borderTop": "var(--souq-border-hairline)",
             "boxShadow": "var(--souq-elevation-3)",
             "padding": "var(--souq-space-2) var(--souq-space-1)",
         },
@@ -99,7 +99,7 @@ def admin_shell(children, active=None):
             "justifyContent": "space-between",
             "gap": "var(--souq-space-4)",
             "padding": "var(--souq-space-4) var(--souq-space-0)",
-            "borderBottom": "1px solid " + BORDER,
+            "borderBottom": "var(--souq-border-hairline)",
         },
         mobile={"display": "none"},
         children=[
@@ -145,7 +145,7 @@ def admin_shell(children, active=None):
             "justifyContent": "space-between",
             "marginTop": "var(--souq-space-10)",
             "padding": "var(--souq-space-6) var(--souq-space-0)",
-            "borderTop": "1px solid " + BORDER,
+            "borderTop": "var(--souq-border-hairline)",
         },
         mobile={"display": "none"},
         children=[
@@ -167,7 +167,7 @@ def admin_header(title):
             "padding": "var(--souq-space-3) var(--souq-space-4)",
             "minHeight": "56px",
             "gap": "var(--souq-space-2)",
-            "borderBottom": "1px solid " + BORDER,
+            "borderBottom": "var(--souq-border-hairline)",
         },
         mobile={"display": "flex"},
         children=[
@@ -219,7 +219,7 @@ def card(children, margin="var(--souq-space-0) var(--souq-space-4)", padding="va
             "flexDirection": "column",
             "gap": "var(--souq-space-3)",
             "backgroundColor": WHITE,
-            "border": "1px solid " + BORDER,
+            "border": "var(--souq-border-hairline)",
             "borderRadius": "var(--souq-radius-3xl)",
             "padding": padding,
             "margin": margin,
@@ -269,7 +269,7 @@ def chip(label, expr, script):
             "borderRadius": "var(--souq-radius-pill)",
             "flexShrink": "0",
             "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-            "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+            "border": "var(--souq-border-width-1) solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
         },
         children=[
             text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-medium)")
@@ -408,7 +408,7 @@ dash_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -434,7 +434,7 @@ dash_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -461,7 +461,7 @@ dash_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -488,7 +488,7 @@ dash_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -743,7 +743,7 @@ revenue_card = card(
                 "gap": "var(--souq-space-2)",
                 "height": "86px",
                 "direction": "ltr",
-                "borderBottom": "1px solid " + BORDER,
+                "borderBottom": "var(--souq-border-hairline)",
                 "paddingBottom": "var(--souq-space-1)",
             },
             children=[
@@ -752,7 +752,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "22px",
                         "backgroundColor": "var(--souq-primary-soft)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -760,7 +760,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "34px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -768,7 +768,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "28px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -776,7 +776,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "52px",
                         "backgroundColor": "var(--souq-primary-mid)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -784,7 +784,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "44px",
                         "backgroundColor": "var(--souq-primary)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -792,7 +792,7 @@ revenue_card = card(
                         "flex": "1",
                         "height": "74px",
                         "backgroundColor": BLUE_DARK,
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
             ],
@@ -1147,7 +1147,7 @@ dispute_order = card(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "var(--souq-space-3)",
-                "borderTop": "1px solid " + BORDER,
+                "borderTop": "var(--souq-border-hairline)",
                 "paddingTop": "var(--souq-space-3)",
             },
             children=[
@@ -1282,7 +1282,7 @@ dispute_evidence = card(
                         "backgroundColor": "{{ evidence.includes("
                         + str(i)
                         + ") ? 'var(--souq-primary-soft)' : 'var(--souq-surface-muted)' }}",
-                        "border": "2px solid {{ evidence.includes("
+                        "border": "var(--souq-border-width-2) solid {{ evidence.includes("
                         + str(i)
                         + ") ? 'var(--souq-primary)' : 'transparent' }}",
                         "display": "flex",
@@ -1359,7 +1359,7 @@ def resolution_card(title, desc, value, badge=None):
             "alignItems": "center",
             "gap": "var(--souq-space-2)",
             "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-            "border": "1px solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+            "border": "var(--souq-border-width-1) solid {{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             "borderRadius": "var(--souq-radius-xl)",
             "padding": "var(--souq-space-3)",
         },
@@ -1369,7 +1369,7 @@ def resolution_card(title, desc, value, badge=None):
                     "width": "18px",
                     "height": "18px",
                     "borderRadius": "var(--souq-radius-pill)",
-                    "border": "2px solid {{ "
+                    "border": "var(--souq-border-width-2) solid {{ "
                     + selected
                     + " ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
                     "backgroundColor": "{{ " + selected + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
@@ -1472,7 +1472,7 @@ dispute_submit_bar = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",
@@ -1725,7 +1725,7 @@ case_switcher = div(
                 "backgroundColor": "{{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
                 "borderRadius": "var(--souq-radius-xl)",
                 "padding": "var(--souq-space-2) var(--souq-space-3)",
-                "border": "1px solid {{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) solid {{ active.id === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
             },
             children=[
                 text(
@@ -2151,7 +2151,7 @@ case_options = card(
                         "backgroundColor": "{{ decision === '"
                         + value
                         + "' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
-                        "border": "1px solid {{ decision === '"
+                        "border": "var(--souq-border-width-1) solid {{ decision === '"
                         + value
                         + "' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                         "borderRadius": "var(--souq-radius-xl)",
@@ -2163,7 +2163,7 @@ case_options = card(
                                 "width": "16px",
                                 "height": "16px",
                                 "borderRadius": "var(--souq-radius-pill)",
-                                "border": "2px solid {{ decision === '"
+                                "border": "var(--souq-border-width-2) solid {{ decision === '"
                                 + value
                                 + "' ? 'var(--souq-primary)' : 'var(--souq-border-light)' }}",
                                 "flexShrink": "0",
@@ -2337,7 +2337,7 @@ case_mobile_actions = div(
         "zIndex": "9",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
@@ -2493,15 +2493,15 @@ dispute_list_stats = div(
     styles={"display": "grid", "gridTemplateColumns": "repeat(3, minmax(0,1fr))", "gap": "var(--souq-space-2)", "margin": "var(--souq-space-0) var(--souq-space-4)"},
     children=[
         div(
-            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
             children=[text("{{ openCount }}", "text-xl", RED, "var(--souq-weight-bold)"), text("نزاعات مفتوحة", "text-2xs", MUTED)],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
             children=[text("{{ resolvedCount }}", "text-xl", GREEN, "var(--souq-weight-bold)"), text("تمت التسوية", "text-2xs", MUTED)],
         ),
         div(
-            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
+            styles={"display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "var(--souq-space-1)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
             children=[text("{{ totalAmountLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)"), text("قيمة النزاعات", "text-2xs", MUTED)],
         ),
     ],
@@ -2516,7 +2516,7 @@ dispute_list_filters = chip_row(
 )
 
 dispute_list_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
     children=[
         div(
             styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
@@ -2544,7 +2544,7 @@ dispute_list_row = div(
             ],
         ),
         div(
-            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "var(--souq-space-2)"},
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "borderTop": "var(--souq-border-hairline)", "paddingTop": "var(--souq-space-2)"},
             children=[
                 text("{{ dataItem.reasonLabel }}", "text-xs", ORANGE, "var(--souq-weight-bold)"),
                 text("فتح التحكيم ←", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
@@ -2680,7 +2680,7 @@ admin_kyc_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -2696,7 +2696,7 @@ admin_kyc_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -2712,7 +2712,7 @@ admin_kyc_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -2728,7 +2728,7 @@ admin_kyc_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -3053,7 +3053,7 @@ kyc_queue_card = div(
         "alignItems": "center",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-xl)",
         "padding": "var(--souq-space-3)",
     },
@@ -3121,7 +3121,7 @@ admin_kyc_mobile_actions = div(
         "zIndex": "9",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
@@ -3322,7 +3322,7 @@ admin_appr_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -3338,7 +3338,7 @@ admin_appr_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -3354,7 +3354,7 @@ admin_appr_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -3571,7 +3571,7 @@ admin_appr_card = div(
         "alignItems": "center",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-xl)",
         "padding": "var(--souq-space-3)",
     },
@@ -3641,7 +3641,7 @@ admin_appr_mobile_actions = div(
         "zIndex": "9",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
     children=[
@@ -3803,7 +3803,7 @@ write_page(
 
 # ========================================================= Admin payouts
 payout_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
@@ -3817,7 +3817,7 @@ payout_row = div(
         ]),
         div(styles={"display": "flex", "gap": "var(--souq-space-2)"}, visibility="{{ dataItem.status === 'pending' }}", children=[
             div(styles={"flex": "1", "backgroundColor": GREEN, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, children=[text("اعتماد التحويل", "text-xs", WHITE, "var(--souq-weight-bold)")], events=run("click", "approve(dataItem.id)")),
-            div(styles={"flex": "1", "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, children=[text("رفض", "text-xs", RED, "var(--souq-weight-bold)")], events=run("click", "reject(dataItem.id)")),
+            div(styles={"flex": "1", "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2)", "textAlign": "center"}, children=[text("رفض", "text-xs", RED, "var(--souq-weight-bold)")], events=run("click", "reject(dataItem.id)")),
         ]),
     ],
 )
@@ -3864,7 +3864,7 @@ write_page(
 
 # ========================================================= Admin returns
 admin_return_row = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),

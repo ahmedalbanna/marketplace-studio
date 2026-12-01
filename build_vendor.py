@@ -61,7 +61,7 @@ def vendor_shell(children, active=None):
         styles={
             "display": "none",
             "backgroundColor": WHITE,
-            "borderTop": "1px solid " + BORDER,
+            "borderTop": "var(--souq-border-hairline)",
             "boxShadow": "var(--souq-elevation-3)",
             "padding": "var(--souq-space-2) var(--souq-space-1)",
         },
@@ -98,7 +98,7 @@ def vendor_shell(children, active=None):
             "justifyContent": "space-between",
             "gap": "var(--souq-space-4)",
             "padding": "var(--souq-space-4) var(--souq-space-0)",
-            "borderBottom": "1px solid " + BORDER,
+            "borderBottom": "var(--souq-border-hairline)",
         },
         mobile={"display": "none"},
         children=[
@@ -142,7 +142,7 @@ def vendor_shell(children, active=None):
             "justifyContent": "space-between",
             "marginTop": "var(--souq-space-10)",
             "padding": "var(--souq-space-6) var(--souq-space-0)",
-            "borderTop": "1px solid " + BORDER,
+            "borderTop": "var(--souq-border-hairline)",
         },
         mobile={"display": "none"},
         children=[
@@ -164,7 +164,7 @@ def vendor_header(title):
             "padding": "var(--souq-space-3) var(--souq-space-4)",
             "minHeight": "56px",
             "gap": "var(--souq-space-2)",
-            "borderBottom": "1px solid " + BORDER,
+            "borderBottom": "var(--souq-border-hairline)",
         },
         mobile={"display": "flex"},
         children=[
@@ -217,7 +217,7 @@ def card(children, margin="var(--souq-space-0) var(--souq-space-4)", padding="va
             "flexDirection": "column",
             "gap": "var(--souq-space-3)",
             "backgroundColor": WHITE,
-            "border": "1px solid " + BORDER,
+            "border": "var(--souq-border-hairline)",
             "borderRadius": "var(--souq-radius-3xl)",
             "padding": padding,
             "margin": margin,
@@ -267,7 +267,7 @@ def chip(label, expr, script):
             "borderRadius": "var(--souq-radius-pill)",
             "flexShrink": "0",
             "backgroundColor": "{{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-            "border": "1px solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+            "border": "var(--souq-border-width-1) solid {{ " + expr + " ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
         },
         children=[
             text(label, "text-xs", "{{ " + expr + " ? 'var(--souq-surface)' : 'var(--souq-ink-subtle)' }}", "var(--souq-weight-medium)")
@@ -325,7 +325,7 @@ vendor_profile = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-3) var(--souq-space-4)",
         "margin": "var(--souq-space-0) var(--souq-space-4)",
@@ -461,7 +461,7 @@ wallet_card = div(
                         "flex": "1",
                         "height": "24px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -469,7 +469,7 @@ wallet_card = div(
                         "flex": "1",
                         "height": "40px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -477,7 +477,7 @@ wallet_card = div(
                         "flex": "1",
                         "height": "32px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -485,7 +485,7 @@ wallet_card = div(
                         "flex": "1",
                         "height": "50px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -493,7 +493,7 @@ wallet_card = div(
                         "flex": "1",
                         "height": "38px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
                 div(
@@ -501,7 +501,7 @@ wallet_card = div(
                         "flex": "1",
                         "height": "30px",
                         "backgroundColor": "var(--souq-primary-light)",
-                        "borderRadius": "var(--souq-radius-xs) var(--souq-radius-xs) 0 0",
+                        "borderRadius": "var(--souq-radius-top)",
                     }
                 ),
             ],
@@ -538,7 +538,7 @@ fulfillment = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -562,7 +562,7 @@ fulfillment = div(
                         "display": "flex",
                         "alignItems": "center",
                         "gap": "var(--souq-space-2)",
-                        "borderTop": "1px solid " + BORDER,
+                        "borderTop": "var(--souq-border-hairline)",
                         "paddingTop": "var(--souq-space-2)",
                     },
                     children=[
@@ -578,7 +578,7 @@ fulfillment = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-2)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -602,7 +602,7 @@ fulfillment = div(
                         "display": "flex",
                         "alignItems": "center",
                         "gap": "var(--souq-space-2)",
-                        "borderTop": "1px solid " + BORDER,
+                        "borderTop": "var(--souq-border-hairline)",
                         "paddingTop": "var(--souq-space-2)",
                     },
                     children=[
@@ -696,7 +696,7 @@ dash_order_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-3)",
     },
@@ -729,7 +729,7 @@ dash_order_card = div(
                     children=[
                         div(
                             styles={
-                                "border": "1px solid " + BORDER,
+                                "border": "var(--souq-border-hairline)",
                                 "borderRadius": "var(--souq-radius-md)",
                                 "padding": "var(--souq-space-2) var(--souq-space-3)",
                             },
@@ -783,7 +783,7 @@ dash_status_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -801,7 +801,7 @@ dash_status_card = div(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "borderTop": "1px solid " + BORDER,
+                "borderTop": "var(--souq-border-hairline)",
                 "paddingTop": "var(--souq-space-3)",
             },
             children=[
@@ -909,7 +909,7 @@ dash_product_card = card(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "borderTop": "1px solid " + BORDER,
+                "borderTop": "var(--souq-border-hairline)",
                 "paddingTop": "var(--souq-space-3)",
             },
             children=[
@@ -1015,7 +1015,7 @@ prod_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -1030,7 +1030,7 @@ prod_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -1045,7 +1045,7 @@ prod_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -1060,7 +1060,7 @@ prod_stats = div(
                 "flexDirection": "column",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -1138,7 +1138,7 @@ prod_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-3)",
     },
@@ -1223,7 +1223,7 @@ prod_card = div(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "borderTop": "1px solid " + BORDER,
+                "borderTop": "var(--souq-border-hairline)",
                 "paddingTop": "var(--souq-space-2)",
             },
             children=[
@@ -1239,7 +1239,7 @@ prod_card = div(
                     children=[
                         div(
                             styles={
-                                "border": "1px solid " + BORDER,
+                                "border": "var(--souq-border-hairline)",
                                 "borderRadius": "var(--souq-radius-sm)",
                                 "padding": "var(--souq-space-2) var(--souq-space-3)",
                             },
@@ -1288,7 +1288,7 @@ prod_row = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "padding": "var(--souq-space-3) var(--souq-space-3)",
-        "borderBottom": "1px solid " + BORDER,
+        "borderBottom": "var(--souq-border-hairline)",
     },
     mobile={"display": "none"},
     children=[
@@ -1339,7 +1339,7 @@ prod_row = div(
             styles={"display": "flex", "gap": "var(--souq-space-2)"},
             children=[
                 div(
-                    styles={"border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-sm)", "padding": "var(--souq-space-2) var(--souq-space-3)"},
+                    styles={"border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-sm)", "padding": "var(--souq-space-2) var(--souq-space-3)"},
                     children=[text("تحرير", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
                     events=run("click", "router.push('/vendor/add-product?id=' + dataItem.id)"),
                 ),
@@ -1361,7 +1361,7 @@ prod_table = block(
         "dataKey": "id",
         "emptyStateMessage": "لا توجد منتجات مطابقة للبحث أو الفلتر",
     },
-    styles={"display": "flex", "flexDirection": "column", "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "backgroundColor": WHITE},
+    styles={"display": "flex", "flexDirection": "column", "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "backgroundColor": WHITE},
     mobile={"display": "none"},
     slots={"default": {"slotName": "default", "slotContent": [prod_row]}},
 )
@@ -1388,7 +1388,7 @@ prod_tips = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -1453,7 +1453,7 @@ prod_performance = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -1647,7 +1647,7 @@ ord_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-3)",
     },
@@ -1733,7 +1733,7 @@ ord_card = div(
                 div(
                     styles={
                         "flex": "1",
-                        "border": "1px solid " + BORDER,
+                        "border": "var(--souq-border-hairline)",
                         "borderRadius": "var(--souq-radius-md)",
                         "padding": "var(--souq-space-2)",
                         "textAlign": "center",
@@ -1810,7 +1810,7 @@ ord_summary_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -1844,7 +1844,7 @@ ord_summary_card = div(
             styles={
                 "display": "flex",
                 "justifyContent": "space-between",
-                "borderTop": "1px solid " + BORDER,
+                "borderTop": "var(--souq-border-hairline)",
                 "paddingTop": "var(--souq-space-3)",
             },
             children=[text("إجمالي المبيعات", "text-xs", MUTED), text("{{ salesLabel }} ر.ي", "text-sm", BLUE_DARK, "var(--souq-weight-bold)")],
@@ -2277,7 +2277,7 @@ add_media = card(
                 "alignItems": "center",
                 "justifyContent": "center",
                 "gap": "var(--souq-space-1)",
-                "border": "1px dashed " + BORDER,
+                "border": "var(--souq-border-dashed)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-6) var(--souq-space-3)",
             },
@@ -2385,7 +2385,7 @@ add_submit_bar = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",
@@ -2412,7 +2412,7 @@ add_checklist = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-3xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -2444,7 +2444,7 @@ add_checklist = div(
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "space-between",
-                "borderTop": "1px solid " + BORDER,
+                "borderTop": "var(--souq-border-hairline)",
                 "paddingTop": "var(--souq-space-3)",
             },
             children=[
@@ -2723,7 +2723,7 @@ approval_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -2739,7 +2739,7 @@ approval_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -2755,7 +2755,7 @@ approval_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -2956,7 +2956,7 @@ queue_card = div(
         "alignItems": "center",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-xl)",
         "padding": "var(--souq-space-3)",
     },
@@ -3272,7 +3272,7 @@ kyc_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -3288,7 +3288,7 @@ kyc_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -3304,7 +3304,7 @@ kyc_stats = div(
                 "alignItems": "center",
                 "gap": "var(--souq-space-1)",
                 "backgroundColor": WHITE,
-                "border": "1px solid " + BORDER,
+                "border": "var(--souq-border-hairline)",
                 "borderRadius": "var(--souq-radius-2xl)",
                 "padding": "var(--souq-space-3)",
             },
@@ -3409,7 +3409,7 @@ kyc_store_card = card(
                 div(
                     styles={
                         "backgroundColor": WHITE,
-                        "border": "1px solid " + BORDER,
+                        "border": "var(--souq-border-hairline)",
                         "borderRadius": "var(--souq-radius-md)",
                         "padding": "var(--souq-space-2)",
                     },
@@ -3418,7 +3418,7 @@ kyc_store_card = card(
                 div(
                     styles={
                         "backgroundColor": WHITE,
-                        "border": "1px solid " + BORDER,
+                        "border": "var(--souq-border-hairline)",
                         "borderRadius": "var(--souq-radius-md)",
                         "padding": "var(--souq-space-2)",
                     },
@@ -3579,7 +3579,7 @@ violation_row = div(
         "alignItems": "center",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-lg)",
         "padding": "var(--souq-space-2)",
     },
@@ -3618,7 +3618,7 @@ kyc_submit_bar = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",
@@ -3793,7 +3793,7 @@ earnings_kpis = div(
 )
 
 payout_row = div(
-    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-3) var(--souq-space-0)", "borderBottom": "1px solid " + BORDER},
+    styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "var(--souq-space-3)", "padding": "var(--souq-space-3) var(--souq-space-0)", "borderBottom": "var(--souq-border-hairline)"},
     children=[
         div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
@@ -3819,7 +3819,7 @@ settlement_rows = div(
         div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("إجمالي المبيعات", "text-sm", MUTED), text("588,000 ر.ي", "text-sm", TEXT, "var(--souq-weight-medium)")]),
         div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("عمولة المنصة (8%)", "text-sm", MUTED), text("- 47,040 ر.ي", "text-sm", RED, "var(--souq-weight-medium)")]),
         div(styles={"display": "flex", "justifyContent": "space-between"}, children=[text("الشحن والضرائب", "text-sm", MUTED), text("- 12,500 ر.ي", "text-sm", RED, "var(--souq-weight-medium)")]),
-        div(styles={"display": "flex", "justifyContent": "space-between", "borderTop": "1px solid " + BORDER, "paddingTop": "var(--souq-space-2)"}, children=[text("صافي التسوية", "text-sm", TEXT, "var(--souq-weight-bold)"), text("528,460 ر.ي", "text-sm", GREEN, "var(--souq-weight-bold)")]),
+        div(styles={"display": "flex", "justifyContent": "space-between", "borderTop": "var(--souq-border-hairline)", "paddingTop": "var(--souq-space-2)"}, children=[text("صافي التسوية", "text-sm", TEXT, "var(--souq-weight-bold)"), text("528,460 ر.ي", "text-sm", GREEN, "var(--souq-weight-bold)")]),
     ],
 )
 

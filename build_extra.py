@@ -14,7 +14,7 @@ HEADER = div(
         "padding": "var(--souq-space-3) var(--souq-space-4)",
         "minHeight": "56px",
         "gap": "var(--souq-space-2)",
-        "borderBottom": "1px solid " + BORDER,
+        "borderBottom": "var(--souq-border-hairline)",
     },
     mobile={"display": "flex"},
     children=[
@@ -63,7 +63,7 @@ store_chip = div(
         "padding": "var(--souq-space-2) var(--souq-space-3)",
         "borderRadius": "var(--souq-radius-xl)",
         "backgroundColor": "{{ activeStoreId === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-surface)' }}",
-        "border": "1px solid {{ activeStoreId === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+        "border": "var(--souq-border-width-1) solid {{ activeStoreId === dataItem.id ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
     },
     children=[
         text(
@@ -227,7 +227,7 @@ store_stats = div(
         "display": "flex",
         "gap": "var(--souq-space-3)",
         "backgroundColor": "var(--souq-primary-dark)",
-        "borderRadius": "var(--souq-radius-none) var(--souq-radius-none) var(--souq-radius-2xl) var(--souq-radius-2xl)",
+        "borderRadius": "var(--souq-radius-bottom)",
         "padding": "var(--souq-space-3) var(--souq-space-5)",
         "margin": "-var(--souq-space-3) var(--souq-space-4) var(--souq-space-4)",
     },
@@ -255,7 +255,7 @@ store_product_card = div(
     styles={
         "display": "flex",
         "flexDirection": "column",
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "backgroundColor": WHITE,
         "overflow": "hidden",
@@ -377,7 +377,7 @@ about_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -430,7 +430,7 @@ contact_card = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -576,7 +576,7 @@ checkout_header = simple_header("إتمام الطلب")
 
 address = div(
     styles={
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
         "margin": "var(--souq-space-4) var(--souq-space-4) var(--souq-space-0)",
@@ -622,7 +622,7 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "var(--souq-space-3)",
-                "border": "1px solid {{ payment === 'wallet' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) solid {{ payment === 'wallet' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ payment === 'wallet' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "padding": "var(--souq-space-3)",
@@ -643,7 +643,7 @@ payment = div(
                 "display": "flex",
                 "alignItems": "center",
                 "gap": "var(--souq-space-3)",
-                "border": "1px solid {{ payment === 'cod' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
+                "border": "var(--souq-border-width-1) solid {{ payment === 'cod' ? 'var(--souq-primary)' : 'var(--souq-border)' }}",
                 "borderRadius": "var(--souq-radius-xl)",
                 "backgroundColor": "{{ payment === 'cod' ? 'var(--souq-primary-soft)' : 'var(--souq-surface)' }}",
                 "padding": "var(--souq-space-3)",
@@ -668,7 +668,7 @@ checkout_item_row = div(
         "alignItems": "center",
         "gap": "var(--souq-space-2)",
         "padding": "var(--souq-space-2) var(--souq-space-0)",
-        "borderBottom": "1px solid " + BORDER,
+        "borderBottom": "var(--souq-border-hairline)",
     },
     children=[
         div(
@@ -713,7 +713,7 @@ summary = div(
         "display": "flex",
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -745,7 +745,7 @@ summary = div(
             styles={
                 "display": "flex",
                 "justifyContent": "space-between",
-                "borderTop": "1px solid " + BORDER,
+                "borderTop": "var(--souq-border-hairline)",
                 "paddingTop": "var(--souq-space-3)",
                 "marginTop": "var(--souq-space-2)",
             },
@@ -763,7 +763,7 @@ promo = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-2)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
@@ -811,7 +811,7 @@ place = div(
         "alignItems": "center",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "borderTop": "1px solid " + BORDER,
+        "borderTop": "var(--souq-border-hairline)",
         "padding": "var(--souq-space-3)",
         "position": "fixed",
         "left": "0",
@@ -987,7 +987,7 @@ success_summary = div(
         "flexDirection": "column",
         "gap": "var(--souq-space-3)",
         "backgroundColor": WHITE,
-        "border": "1px solid " + BORDER,
+        "border": "var(--souq-border-hairline)",
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
         "width": "100%",
@@ -1136,7 +1136,7 @@ reviews_filters = div(
 )
 
 reviews_card = div(
-    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
+    styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-2)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-4)"},
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.author }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -1202,7 +1202,7 @@ notifications_header = div(
 )
 
 notification_row = div(
-    styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "1px solid " + BORDER, "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
+    styles={"display": "flex", "alignItems": "flex-start", "gap": "var(--souq-space-3)", "backgroundColor": WHITE, "border": "var(--souq-border-hairline)", "borderRadius": "var(--souq-radius-2xl)", "padding": "var(--souq-space-3)"},
     children=[
         icon("{{ dataItem.icon }}", "{{ dataItem.read ? 'var(--souq-ink-subtle)' : 'var(--souq-primary)' }}", {"fontSize": "20px"}),
         div(styles={"display": "flex", "flexDirection": "column", "gap": "var(--souq-space-1)", "flex": "1"}, children=[
