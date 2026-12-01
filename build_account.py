@@ -199,6 +199,7 @@ def error_line(expr):
         mobile={"margin": "var(--souq-space-0) var(--souq-space-4)"},
         children=[text(expr, "text-xs", RED, "var(--souq-weight-medium)")],
         visibility=expr,
+        classes=["souq-alert", "souq-alert--error"],
     )
 
 
@@ -215,6 +216,7 @@ def form_body(children):
         },
         mobile={"padding": "var(--souq-space-0) var(--souq-space-0) var(--souq-space-7)"},
         children=children,
+        classes=["souq-form"],
     )
 
 
@@ -2334,7 +2336,7 @@ address_book_card = div(
             styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"},
             children=[
                 div(styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"}, children=[icon("lucide-house", BLUE_DARK, {"fontSize": "var(--souq-icon-20)"}), text("{{ dataItem.label }}", "text-sm", TEXT, "var(--souq-weight-bold)")]),
-                div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-1) var(--souq-space-2)"}, visibility="{{ dataItem.isDefault }}", children=[text("افتراضي", "text-2xs", GREEN, "var(--souq-weight-bold)")]),
+                div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-pill)", "padding": "var(--souq-space-1) var(--souq-space-2)"}, classes=["souq-badge", "souq-badge--success"], visibility="{{ dataItem.isDefault }}", children=[text("افتراضي", "text-2xs", GREEN, "var(--souq-weight-bold)")]),
             ],
         ),
         text("{{ dataItem.recipientName }}", "text-base", TEXT, "var(--souq-weight-bold)"),
@@ -2954,8 +2956,8 @@ forgot_tree = phone_shell(
         form_body([
             labelled_input("رقم الهاتف", "phone", "771234567", "lucide-smartphone", "tel", "استخدم الرقم الذي سجلت به حسابك"),
             error_line("errorMessage"),
-            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")]),
-            div(styles={"backgroundColor": BG, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, visibility="{{ !!demoCode }}", children=[text("{{ demoCode }}", "text-sm", BLUE_DARK, "var(--souq-weight-bold)", styles={"direction": "ltr"})]),
+            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, classes=["souq-alert", "souq-alert--success"], visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")]),
+            div(styles={"backgroundColor": BG, "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, classes=["souq-alert", "souq-alert--info"], visibility="{{ !!demoCode }}", children=[text("{{ demoCode }}", "text-sm", BLUE_DARK, "var(--souq-weight-bold)", styles={"direction": "ltr"})]),
             wide_button("إرسال رمز الاستعادة", "requestCode()"),
             div(visibility="{{ codeSent }}", styles={"padding": "var(--souq-space-1) var(--souq-space-0)"}, children=[wide_button("متابعة إعادة التعيين", "goReset()", outline=True)]),
         ]),
@@ -3011,7 +3013,7 @@ reset_tree = phone_shell(
             labelled_input("رمز الاستعادة", "code", "482915", "lucide-shield-check", "text", "الرمز المكون من 6 أرقام", "left"),
             labelled_input("كلمة المرور الجديدة", "password", "6 أحرف على الأقل", "lucide-lock", "password"),
             error_line("errorMessage"),
-            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")]),
+            div(styles={"backgroundColor": "var(--souq-success-soft)", "borderRadius": "var(--souq-radius-md)", "padding": "var(--souq-space-2) var(--souq-space-3)"}, classes=["souq-alert", "souq-alert--success"], visibility="{{ !!message }}", children=[text("{{ message }}", "text-xs", GREEN, "var(--souq-weight-medium)")]),
             wide_button("تحديث كلمة المرور", "submitReset()"),
             inline_button("العودة لتسجيل الدخول", "router.push('/login')"),
         ]),
