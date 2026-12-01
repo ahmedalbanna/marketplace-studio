@@ -60,7 +60,7 @@ def block(
 
 
 def div(
-    styles=None, children=None, mobile=None, bid=None, events=None, visibility=None
+    styles=None, children=None, mobile=None, bid=None, events=None, visibility=None, classes=None
 ):
     return block(
         "div",
@@ -71,6 +71,7 @@ def div(
         events=events,
         original="div",
         visibility=visibility,
+        classes=classes,
     )
 
 

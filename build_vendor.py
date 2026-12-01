@@ -633,6 +633,7 @@ review_banners = div(
                 "borderRadius": "var(--souq-radius-xl)",
                 "padding": "var(--souq-space-3) var(--souq-space-3)",
             },
+            classes=["souq-alert", "souq-alert--warning"],
             children=[
                 div(
                     styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
@@ -1375,6 +1376,7 @@ prod_approval_card = div(
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
+    classes=["souq-alert", "souq-alert--warning"],
     children=[
         icon("lucide-shield-alert", ORANGE, {"fontSize": "var(--souq-icon-22)"}),
         text("{{ approvalBannerText }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
@@ -1438,6 +1440,11 @@ prod_intro = div(
                 icon("lucide-shield-alert", BLUE_DARK, {"fontSize": "var(--souq-icon-15)"}),
                 text("{{ pendingApprovalCount }} بانتظار الاعتماد", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
             ],
+        ),
+        div(
+            styles={"display": "flex", "alignItems": "center", "justifyContent": "center", "gap": "var(--souq-space-2)", "flexShrink": 0, "minHeight": "var(--souq-size-44)", "padding": "var(--souq-space-2) var(--souq-space-3)", "borderRadius": "var(--souq-radius-md)", "backgroundColor": "var(--souq-primary)"},
+            children=[icon("lucide-plus", "var(--souq-surface)", {"fontSize": "var(--souq-icon-18)"}), text("إضافة منتج", "text-sm", "var(--souq-surface)", "var(--souq-weight-medium)")],
+            events=run("click", "router.push('/vendor/add-product')"),
         ),
     ],
 )
@@ -1598,6 +1605,7 @@ orders_alert = div(
         "padding": "var(--souq-space-3)",
         "margin": "var(--souq-space-0) var(--souq-space-4)",
     },
+    classes=["souq-alert", "souq-alert--error"],
     visibility="{{ newCount > 0 }}",
     children=[
         div(
@@ -3075,6 +3083,7 @@ approval_help = div(
         "borderRadius": "var(--souq-radius-2xl)",
         "padding": "var(--souq-space-4)",
     },
+    classes=["souq-alert", "souq-alert--warning"],
     children=[
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
@@ -3232,6 +3241,7 @@ kyc_status_badge = div(
         "borderRadius": "var(--souq-radius-xl)",
         "padding": "var(--souq-space-3) var(--souq-space-3)",
     },
+    classes=["souq-badge"],
     children=[
         div(
             styles={"display": "flex", "alignItems": "center", "gap": "var(--souq-space-2)"},
