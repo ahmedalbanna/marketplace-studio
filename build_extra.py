@@ -818,6 +818,7 @@ place = div(
         "right": "0",
         "bottom": "67px",
         "zIndex": "9",
+        "boxShadow": "var(--souq-elevation-3)",
     },
     mobile={"display": "flex"},
     children=[

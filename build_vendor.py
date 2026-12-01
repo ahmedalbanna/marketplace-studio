@@ -62,6 +62,7 @@ def vendor_shell(children, active=None):
             "display": "none",
             "backgroundColor": WHITE,
             "borderTop": "1px solid " + BORDER,
+            "boxShadow": "var(--souq-elevation-3)",
             "padding": "var(--souq-space-2) var(--souq-space-1)",
         },
         mobile={
@@ -2391,6 +2392,7 @@ add_submit_bar = div(
         "right": "0",
         "bottom": "67px",
         "zIndex": "9",
+        "boxShadow": "var(--souq-elevation-3)",
     },
     mobile={"display": "flex"},
     children=[

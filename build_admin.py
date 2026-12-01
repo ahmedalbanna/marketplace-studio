@@ -63,6 +63,7 @@ def admin_shell(children, active=None):
             "display": "none",
             "backgroundColor": WHITE,
             "borderTop": "1px solid " + BORDER,
+            "boxShadow": "var(--souq-elevation-3)",
             "padding": "var(--souq-space-2) var(--souq-space-1)",
         },
         mobile={

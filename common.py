@@ -111,6 +111,7 @@ def reset_demo_button():
             "borderRadius": "var(--souq-radius-pill)",
             "backgroundColor": WHITE,
             "border": "1px solid " + BORDER,
+            "boxShadow": "var(--souq-elevation-2)",
         },
         mobile={"left": "12px", "bottom": "140px", "padding": "var(--souq-space-2) var(--souq-space-2)"},
         children=[
@@ -182,6 +183,7 @@ def phone_shell(children, active=None, action_bar=False):
             "flexDirection": "row",
             "backgroundColor": WHITE,
             "borderTop": "1px solid " + BORDER,
+            "boxShadow": "var(--souq-elevation-3)",
             "padding": "var(--souq-space-2) var(--souq-space-1)",
             "position": "sticky",
             "bottom": "0",
@@ -347,6 +349,7 @@ def simple_header(title, icon_left="lucide-arrow-right"):
             "minHeight": "56px",
             "gap": "var(--souq-space-2)",
             "borderBottom": "1px solid " + BORDER,
+            "boxShadow": "var(--souq-elevation-1)",
         },
         mobile={"display": "flex"},
         children=[
