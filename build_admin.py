@@ -1122,6 +1122,7 @@ dispute_intro = div(
                         "padding": "var(--souq-space-1) var(--souq-space-2)",
                         "alignSelf": "flex-start",
                     },
+                    classes=["souq-badge", "souq-badge--warning"],
                     children=[text("ضمان حماية المشتري", "text-2xs", "var(--souq-warning)", "var(--souq-weight-bold)")],
                 ),
             ],
@@ -1796,6 +1797,7 @@ case_header = card(
                                 "borderRadius": "var(--souq-radius-pill)",
                                 "padding": "var(--souq-space-1) var(--souq-space-2)",
                             },
+                                classes=["souq-badge"],
                             children=[
                                 text(
                                     "{{ active.status === 'open' ? 'قيد التحكيم' : 'تم التسوية' }}",
@@ -2775,6 +2777,7 @@ admin_kyc_current = card(
                         "borderRadius": "var(--souq-radius-pill)",
                         "padding": "var(--souq-space-1) var(--souq-space-2)",
                     },
+                    classes=["souq-badge"],
                     children=[
                         text(
                             "{{ active.status === 'pending' ? 'قيد المراجعة' : active.status === 'approved' ? 'موثق' : 'مرفوض' }}",
@@ -3092,6 +3095,7 @@ kyc_queue_card = div(
                 "padding": "var(--souq-space-2) var(--souq-space-2)",
                 "visibility": "{{ dataItem.id === active.id ? 'hidden' : 'visible' }}",
             },
+            classes=["souq-badge"],
             children=[text("فتح للتدقيق", "text-xs", BLUE_DARK, "var(--souq-weight-bold)")],
             events=run("click", "selectCase(dataItem.id)"),
         ),
@@ -3868,7 +3872,7 @@ admin_return_row = div(
     children=[
         div(styles={"display": "flex", "alignItems": "center", "justifyContent": "space-between"}, children=[
             text("{{ dataItem.id }}", "text-sm", TEXT, "var(--souq-weight-bold)", styles={"direction": "ltr"}),
-            text("المرحلة {{ dataItem.stage }} من 4", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
+            text("{{ dataItem.stageLabel }}", "text-xs", BLUE_DARK, "var(--souq-weight-bold)"),
         ]),
         text("{{ dataItem.product }}", "text-sm", TEXT, "var(--souq-weight-bold)"),
         text("الطلب {{ dataItem.order }} • {{ dataItem.updated }}", "text-xs", MUTED),
@@ -3892,12 +3896,13 @@ admin_returns_tree = admin_shell(
     active="returns",
 )
 
-admin_returns_script = """import { returnRequests, updateReturnStatus } from "@app/store.js"
+admin_returns_script = """import { computed } from "vue"
+import { returnRequests, updateReturnStatus } from "@app/store.js"
 
 export default function setup() {
-\tconst items = returnRequests
-\tfunction advance(id, stage) { updateReturnStatus(id, stage) }
-\treturn { items, advance }
+	const stageLabels = { 1: 'طلب مقدم', 2: 'جاري الاستلام', 3: 'تم الفحص', 4: 'تم الاسترداد' }
+	const items = computed(() => returnRequests.map((item) => ({ ...item, stageLabel: stageLabels[Number(item.stage)] || 'قيد المراجعة' })))
+	return { items, advance }
 }
 """
 write_page(
